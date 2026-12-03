@@ -1,0 +1,90 @@
+{
+ "name": "jigs",
+ "date": "2026-11-23",
+ "parts": {
+  "mast_wheel_coupon": {
+   "source": "mast.carriage_adapter sliced z_arm -88..-68 (lower wheel pair at dz -80)",
+   "print": "same orientation as the carriage (arm face on the bed), same walls / infill, PETG",
+   "use": "press the 6 mm Al sleeve into the concentric bore, fit both wheels with the real M5x30 / fenders / eccentric spacer / nylocs at the real torques, slide onto the mast end. PASS: the concentric wheel sits in its V with the sleeve ~0.1 mm proud of the PETG floor (fingernail), and the eccentric reaches 'cannot spin by finger, rolls without binding' near the middle of its travel. FAIL: change mast.WH_FACE_OFF (or the eccentric seat) and re-run mast.py + jigs.py - never shim.",
+   "valid": true,
+   "bbox_mm": [
+    20.0,
+    51.0,
+    19.1
+   ],
+   "volume_cm3": 11.85,
+   "stl": "cad/out/stl/jigs__mast_wheel_coupon.stl"
+  },
+  "stage_strip_template_top": {
+   "holes": [
+    {
+     "from_rear_end_mm": 9.0,
+     "from_lower_edge_mm": 12.2,
+     "finished_d": 7.2,
+     "kind": "eccentric"
+    },
+    {
+     "from_rear_end_mm": 129.0,
+     "from_lower_edge_mm": 12.2,
+     "finished_d": 5.5,
+     "kind": "concentric"
+    }
+   ],
+   "pitch_mm": 120.0,
+   "strip": "3 x 25 x 140 aluminium flat",
+   "print": "plate (lettered face) on the bed, lips up; PETG, 3 walls, 30 %; ~20 min",
+   "use": "push the strip into the template: rear end against the stop, LOWER EDGE lip on the strip edge that faces down on the carrier. Clamp both to the drill-press table, centre-punch (or 3 mm pilot) through both guide holes, remove the template, drill 5.5 and 7.2 (step up 3 -> 5 -> 5.5 / 7.2), deburr. No notch.",
+   "valid": true,
+   "bbox_mm": [
+    142.5,
+    30.4,
+    6.0
+   ],
+   "volume_cm3": 15.2,
+   "stl": "cad/out/stl/jigs__stage_strip_template_top.stl"
+  },
+  "stage_strip_template_bottom": {
+   "holes": [
+    {
+     "from_rear_end_mm": 9.0,
+     "from_lower_edge_mm": 12.3,
+     "finished_d": 5.5,
+     "kind": "concentric"
+    },
+    {
+     "from_rear_end_mm": 129.0,
+     "from_lower_edge_mm": 12.3,
+     "finished_d": 7.2,
+     "kind": "eccentric"
+    }
+   ],
+   "pitch_mm": 120.0,
+   "strip": "3 x 25 x 140 aluminium flat",
+   "print": "plate (lettered face) on the bed, lips up; PETG, 3 walls, 30 %; ~20 min",
+   "use": "push the strip into the template: rear end against the stop, LOWER EDGE lip on the strip edge that faces down on the carrier. Clamp both to the drill-press table, centre-punch (or 3 mm pilot) through both guide holes, remove the template, drill 5.5 and 7.2 (step up 3 -> 5 -> 5.5 / 7.2), deburr. No notch.",
+   "valid": true,
+   "bbox_mm": [
+    142.5,
+    30.4,
+    6.0
+   ],
+   "volume_cm3": 15.2,
+   "stl": "cad/out/stl/jigs__stage_strip_template_bottom.stl"
+  },
+  "so100_deck_coupon": {
+   "source": "arm_so100.p_deck top 3 mm (z 129.0..132.0) cropped to the 4 SO-100 base holes + 10 mm",
+   "base_bolt": "M4",
+   "hole_d": 4.5,
+   "print": "top face on the bed (as the deck); PETG; ~20 min",
+   "use": "day-0 MEAS step 8: set the real SO-100 base on it and drop the 4 base bolts through. All 4 drop in freely = print the deck. Any hole off = fix SO_HOLES / spec.SO100_BASE_BOLT, re-run arm_so100.py + jigs.py, re-print the coupon (never the 11.5 h deck first).",
+   "valid": true,
+   "bbox_mm": [
+    89.7,
+    83.6,
+    3.0
+   ],
+   "volume_cm3": 22.27,
+   "stl": "cad/out/stl/jigs__so100_deck_coupon.stl"
+  }
+ }
+}

@@ -1,0 +1,5005 @@
+{
+ "revision": "REV5.1 (2026-11-22): REV5 + review fixes (metal axle spacer, 140 mm elbow arch loop, fuse pilot holes, creep-to-stop calibration)",
+ "summary": {
+  "elbow": "vertical axis (260 + r, -110); 0 deg = +X shelf, 180 = -X basket, swings CW through -Y; SER0044 #2 direct, 2x 608 25 apart on M8, metal stops 0/180",
+  "tcp": "(260 + r + 130 cos e, -110 - 130 sin e, z_arm - 45); software reach cap 209 with the elbow < 90 deg (TCP x <= 599)",
+  "sweep_worst": {
+   "min_clearance_mm": 0.2,
+   "where": "elbow 0 reach 0: striker_m5 - stop_0deg"
+  },
+  "interferences_total": 0,
+  "servo_sf": {
+   "flip": 3.12,
+   "travel": 4.24,
+   "midflip_dynamic": 2.39,
+   "hold_static": 3.85
+  },
+  "structure_hub_moment_Nm": 7.32
+ },
+ "parts": [
+  {
+   "name": "spine_2020",
+   "provenance": "bought",
+   "source": "2020 V-slot 500 mm bar 3 UNCUT (team override; BOM 4-pack), 0.50 kg/m - tap M5 in both end bores",
+   "mass_kg": 0.25,
+   "bbox": {
+    "x": [
+     -120.0,
+     380.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     678.0,
+     698.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "stage_bracket",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0907,
+   "bbox": {
+    "x": [
+     -125.0,
+     -25.0
+    ],
+    "y": [
+     -146.0,
+     -65.0
+    ],
+    "z": [
+     530.0,
+     718.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "motor_plate",
+   "provenance": "printed",
+   "source": "designed (PETG, flat 5 mm, +-3 mm motor slots = belt tensioner, pulley guard lip)",
+   "mass_kg": 0.0116,
+   "bbox": {
+    "x": [
+     -125.0,
+     -73.0
+    ],
+    "y": [
+     -83.0,
+     -60.0
+    ],
+    "z": [
+     645.0,
+     718.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "pad_rear",
+   "provenance": "printed",
+   "source": "designed (TPU 95A) - part 'pad' (same as pad_front)",
+   "mass_kg": 0.0013,
+   "bbox": {
+    "x": [
+     -115.0,
+     -110.0
+    ],
+    "y": [
+     -99.0,
+     -88.0
+    ],
+    "z": [
+     666.0,
+     686.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "nema17",
+   "provenance": "vendor-model",
+   "source": "vendor/adafruit_324_nema17.step (33 mm body) + 7 mm extension = MT-1704HS168A 40 mm body (team-owned)",
+   "mass_kg": 0.28,
+   "bbox": {
+    "x": [
+     -118.15,
+     -75.85
+    ],
+    "y": [
+     -82.0,
+     -20.0
+    ],
+    "z": [
+     666.85,
+     709.15
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "gt2_pulley_20t",
+   "provenance": "owned",
+   "source": "GT2 20T 5 mm bore (common.gt2_pulley) - GT2 kit / team stock",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -105.37,
+     -88.63
+    ],
+    "y": [
+     -83.0,
+     -67.0
+    ],
+    "z": [
+     679.63,
+     696.37
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "gt2_idler",
+   "provenance": "owned",
+   "source": "GT2 toothless idler 5 mm bore (common.gt2_idler)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     326.0,
+     344.0
+    ],
+    "y": [
+     -82.75,
+     -74.25
+    ],
+    "z": [
+     679.0,
+     697.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "gt2_belt_6mm",
+   "provenance": "owned",
+   "source": "GT2 6 mm open belt ~904 mm loop + 2x ~30 mm tails in the clamp (cut 1.0 m)",
+   "mass_kg": 0.0082,
+   "bbox": {
+    "x": [
+     -104.4,
+     342.4
+    ],
+    "y": [
+     -81.5,
+     -75.5
+    ],
+    "z": [
+     680.6,
+     695.4
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "end_cap",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0251,
+   "bbox": {
+    "x": [
+     325.0,
+     392.0
+    ],
+    "y": [
+     -124.0,
+     -63.5
+    ],
+    "z": [
+     674.0,
+     716.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "pad_front",
+   "provenance": "printed",
+   "source": "designed (TPU 95A) - part 'pad' (same as pad_rear)",
+   "mass_kg": 0.0013,
+   "bbox": {
+    "x": [
+     383.0,
+     388.0
+    ],
+    "y": [
+     -99.0,
+     -88.0
+    ],
+    "z": [
+     696.0,
+     716.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "bumper_nose",
+   "provenance": "printed",
+   "source": "designed (TPU 95A, 15 mm hollow, BRIGHT colour)",
+   "mass_kg": 0.0174,
+   "bbox": {
+    "x": [
+     388.17,
+     407.0
+    ],
+    "y": [
+     -126.0,
+     -61.5
+    ],
+    "z": [
+     672.0,
+     718.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "ribbon_floor_1",
+   "provenance": "printed",
+   "source": "designed (PETG) - part 'ribbon_floor' x3 (identical)",
+   "mass_kg": 0.0159,
+   "bbox": {
+    "x": [
+     -22.0,
+     97.0
+    ],
+    "y": [
+     -148.0,
+     -120.0
+    ],
+    "z": [
+     671.0,
+     696.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "ribbon_floor_2",
+   "provenance": "printed",
+   "source": "designed (PETG) - part 'ribbon_floor' x3 (identical)",
+   "mass_kg": 0.0159,
+   "bbox": {
+    "x": [
+     97.0,
+     216.0
+    ],
+    "y": [
+     -148.0,
+     -120.0
+    ],
+    "z": [
+     671.0,
+     696.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "ribbon_floor_3",
+   "provenance": "printed",
+   "source": "designed (PETG) - part 'ribbon_floor' x3 (identical)",
+   "mass_kg": 0.0159,
+   "bbox": {
+    "x": [
+     216.0,
+     335.0
+    ],
+    "y": [
+     -148.0,
+     -120.0
+    ],
+    "z": [
+     671.0,
+     696.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "idc_fixed",
+   "provenance": "owned",
+   "source": "2x5 IDC socket (1.27 ribbon) + 2x5 box header on the cheek = arm module connector",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     -66.0,
+     -46.0
+    ],
+    "y": [
+     -137.0,
+     -128.0
+    ],
+    "z": [
+     682.0,
+     694.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "limit_switch",
+   "provenance": "owned",
+   "source": "Pololu #1404 snap-action switch https://www.pololu.com/product/1404 (dims est.), body flush in the flange",
+   "mass_kg": 0.002,
+   "bbox": {
+    "x": [
+     -125.0,
+     -115.0
+    ],
+    "y": [
+     -81.0,
+     -74.6
+    ],
+    "z": [
+     627.0,
+     647.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "limit_switch_lever",
+   "provenance": "owned",
+   "source": "Pololu #1404 lever (part of limit_switch; trips at r = -1, 2 mm over-travel at the hard stop)",
+   "mass_kg": 0.0,
+   "bbox": {
+    "x": [
+     -115.0,
+     -107.0
+    ],
+    "y": [
+     -80.2,
+     -75.4
+    ],
+    "z": [
+     629.0,
+     643.0
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "ribbon_10way",
+   "provenance": "owned",
+   "source": "10-way 1.27 mm flat ribbon ~934 mm on the arm (loop 450 + fixed tail 38 + moving tail 446), 2x5 IDC both ends",
+   "mass_kg": 0.022,
+   "bbox": {
+    "x": [
+     -48.0,
+     328.0
+    ],
+    "y": [
+     -144.5,
+     -88.2
+    ],
+    "z": [
+     646.0,
+     715.8
+    ]
+   },
+   "group": "split 50/50"
+  },
+  {
+   "name": "usb_loop",
+   "provenance": "bought",
+   "source": "wrist-cam USB in the rolling loop (beside the ribbon, R15)",
+   "mass_kg": 0.008,
+   "bbox": {
+    "x": [
+     -45.03,
+     243.25
+    ],
+    "y": [
+     -131.25,
+     -127.75
+    ],
+    "z": [
+     673.85,
+     707.35
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "bar_2020",
+   "provenance": "bought",
+   "source": "2020 V-slot cut to 215 from 500 mm bar 4 (BOM 4-pack), 0.50 kg/m - tap M5 in the front bore",
+   "mass_kg": 0.1075,
+   "bbox": {
+    "x": [
+     129.0,
+     344.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     630.0,
+     650.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "carrier",
+   "provenance": "printed",
+   "source": "designed (PETG wheel plate, 12 mm bosses, C-pocket for the bar) - CARRIER=printed",
+   "mass_kg": 0.104,
+   "bbox": {
+    "x": [
+     43.0,
+     191.0
+    ],
+    "y": [
+     -120.0,
+     -68.0
+    ],
+    "z": [
+     627.0,
+     716.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "axle_strip_top",
+   "provenance": "owned",
+   "source": "3 x 25 x 140 aluminium flat (team stock), drilled 5.5 + 7.2 (eccentric seat), notch 42 x 16 for the bridge",
+   "mass_kg": 0.026,
+   "bbox": {
+    "x": [
+     44.0,
+     184.0
+    ],
+    "y": [
+     -99.0,
+     -96.0
+    ],
+    "z": [
+     695.5,
+     720.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "axle_strip_bottom",
+   "provenance": "owned",
+   "source": "3 x 25 x 140 aluminium flat (team stock), drilled 5.5 + 7.2 (eccentric seat)",
+   "mass_kg": 0.028,
+   "bbox": {
+    "x": [
+     44.0,
+     184.0
+    ],
+    "y": [
+     -99.0,
+     -96.0
+    ],
+    "z": [
+     656.0,
+     681.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "wheel_front_top",
+   "provenance": "owned",
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     160.8,
+     185.2
+    ],
+    "y": [
+     -115.21,
+     -104.98
+    ],
+    "z": [
+     695.5,
+     719.9
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "wheel_rear_bottom",
+   "provenance": "owned",
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     40.8,
+     65.2
+    ],
+    "y": [
+     -115.21,
+     -104.98
+    ],
+    "z": [
+     656.1,
+     680.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "wheel_front_bottom",
+   "provenance": "owned",
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     160.8,
+     185.2
+    ],
+    "y": [
+     -115.21,
+     -104.98
+    ],
+    "z": [
+     656.1,
+     680.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "wheel_rear_top",
+   "provenance": "owned",
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     40.8,
+     65.2
+    ],
+    "y": [
+     -115.21,
+     -104.98
+    ],
+    "z": [
+     695.5,
+     719.9
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "axle_front_top",
+   "provenance": "owned",
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + 6 mm spacer + nyloc, 4 N.m metal-to-metal",
+   "mass_kg": 0.014,
+   "bbox": {
+    "x": [
+     165.5,
+     180.5
+    ],
+    "y": [
+     -120.21,
+     -80.05
+    ],
+    "z": [
+     700.2,
+     715.2
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "axle_rear_bottom",
+   "provenance": "owned",
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + 6 mm spacer + nyloc, 4 N.m metal-to-metal",
+   "mass_kg": 0.014,
+   "bbox": {
+    "x": [
+     45.5,
+     60.5
+    ],
+    "y": [
+     -120.21,
+     -80.05
+    ],
+    "z": [
+     660.8,
+     675.8
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "axle_front_bottom",
+   "provenance": "owned",
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + eccentric spacer (stem in the strip, hex between strip and wheel) + nyloc, 4 N.m metal-to-metal",
+   "mass_kg": 0.013,
+   "bbox": {
+    "x": [
+     165.5,
+     180.5
+    ],
+    "y": [
+     -120.21,
+     -80.05
+    ],
+    "z": [
+     660.8,
+     675.8
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "axle_rear_top",
+   "provenance": "owned",
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + eccentric spacer (stem in the strip, hex between strip and wheel) + nyloc, 4 N.m metal-to-metal",
+   "mass_kg": 0.013,
+   "bbox": {
+    "x": [
+     45.5,
+     60.5
+    ],
+    "y": [
+     -120.21,
+     -80.05
+    ],
+    "z": [
+     700.2,
+     715.2
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "belt_clamp",
+   "provenance": "printed",
+   "source": "designed (PETG, toothed upper jaw)",
+   "mass_kg": 0.0021,
+   "bbox": {
+    "x": [
+     105.0,
+     127.9
+    ],
+    "y": [
+     -91.0,
+     -68.0
+    ],
+    "z": [
+     681.25,
+     688.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "ribbon_bridge_tray",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0163,
+   "bbox": {
+    "x": [
+     75.0,
+     115.0
+    ],
+    "y": [
+     -148.0,
+     -88.0
+    ],
+    "z": [
+     704.0,
+     716.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "elbow_yoke",
+   "provenance": "printed",
+   "source": "designed (PETG, prints on its +Y face, no supports but the bar-pocket bridge)",
+   "mass_kg": 0.1197,
+   "bbox": {
+    "x": [
+     304.0,
+     455.0
+    ],
+    "y": [
+     -147.0,
+     -48.0
+    ],
+    "z": [
+     526.5,
+     658.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "elbow_strip",
+   "provenance": "owned",
+   "source": "3 x 25 x 82 aluminium flat (team stock), drilled 8.4 + 2x 5.5",
+   "mass_kg": 0.017,
+   "bbox": {
+    "x": [
+     369.0,
+     451.0
+    ],
+    "y": [
+     -122.5,
+     -97.5
+    ],
+    "z": [
+     523.5,
+     526.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "servo_elbow",
+   "provenance": "bought",
+   "source": "DFRobot SER0044 DSS-M15S 270 deg w/ feedback #2 - TEAM-BOUGHT outside the Build18 budget (R-E0), parts_lib model",
+   "mass_kg": 0.06,
+   "bbox": {
+    "x": [
+     400.0,
+     420.0
+    ],
+    "y": [
+     -127.25,
+     -71.5
+    ],
+    "z": [
+     616.0,
+     660.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "bearing_608_upper",
+   "provenance": "owned",
+   "source": "608-2RS 8x22x7 (team stock, spec ELBOW)",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     399.0,
+     421.0
+    ],
+    "y": [
+     -121.0,
+     -99.0
+    ],
+    "z": [
+     564.7,
+     571.7
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "bearing_608_lower",
+   "provenance": "owned",
+   "source": "608-2RS 8x22x7 (team stock, spec ELBOW)",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     399.0,
+     421.0
+    ],
+    "y": [
+     -121.0,
+     -99.0
+    ],
+    "z": [
+     539.7,
+     546.7
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "elbow_axle",
+   "provenance": "owned",
+   "source": "M8x60 8.8 hex bolt ISO 4014 + 3 M8 washers + M8 nyloc + 6061 tube 12x2 inner-race spacer cut 18.3 (shoulder + 0.3)",
+   "mass_kg": 0.036,
+   "bbox": {
+    "x": [
+     402.0,
+     418.0
+    ],
+    "y": [
+     -118.0,
+     -102.0
+    ],
+    "z": [
+     518.2,
+     583.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "stop_0deg",
+   "provenance": "owned",
+   "source": "M5x30 SHCS + nyloc through plate + alu strip (R-E1)",
+   "mass_kg": 0.005,
+   "bbox": {
+    "x": [
+     370.06,
+     379.3
+    ],
+    "y": [
+     -121.22,
+     -112.72
+    ],
+    "z": [
+     516.5,
+     551.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "stop_180deg",
+   "provenance": "owned",
+   "source": "M5x30 SHCS + nyloc through plate + alu strip (R-E1)",
+   "mass_kg": 0.005,
+   "bbox": {
+    "x": [
+     440.7,
+     449.94
+    ],
+    "y": [
+     -121.22,
+     -112.72
+    ],
+    "z": [
+     516.5,
+     551.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "stop_sleeve_0deg",
+   "provenance": "printed",
+   "source": "designed (TPU 95A sleeve 5.2 x 9 x 10) - part 'stop_sleeve'",
+   "mass_kg": 0.0005,
+   "bbox": {
+    "x": [
+     370.18,
+     379.18
+    ],
+    "y": [
+     -121.47,
+     -112.47
+    ],
+    "z": [
+     536.5,
+     546.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "stop_sleeve_180deg",
+   "provenance": "printed",
+   "source": "designed (TPU 95A sleeve 5.2 x 9 x 10) - part 'stop_sleeve'",
+   "mass_kg": 0.0005,
+   "bbox": {
+    "x": [
+     440.82,
+     449.82
+    ],
+    "y": [
+     -121.47,
+     -112.47
+    ],
+    "z": [
+     536.5,
+     546.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "switch_block",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0011,
+   "bbox": {
+    "x": [
+     429.79,
+     446.83
+    ],
+    "y": [
+     -146.25,
+     -130.98
+    ],
+    "z": [
+     536.5,
+     553.0
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "elbow_switch",
+   "provenance": "owned",
+   "source": "subminiature roller-lever microswitch (team stock, e.g. SS-5GL2 class), COM+NO -> J5:14 GPIO21 ELBOW_STOWED",
+   "mass_kg": 0.002,
+   "bbox": {
+    "x": [
+     436.02,
+     448.04
+    ],
+    "y": [
+     -137.97,
+     -126.88
+    ],
+    "z": [
+     541.5,
+     561.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "elbow_switch_lever",
+   "provenance": "owned",
+   "source": "lever + roller of elbow_switch (pressed by the hub lug from theta ~175.6)",
+   "mass_kg": 0.0,
+   "bbox": {
+    "x": [
+     442.81,
+     449.33
+    ],
+    "y": [
+     -130.18,
+     -116.92
+    ],
+    "z": [
+     555.5,
+     557.5
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "gripper_board",
+   "provenance": "owned",
+   "source": "perfboard 40x30 on the yoke: 2x5 box header, 470 uF, 2x 4-pin servo headers, 2-pin ELBOW_STOWED",
+   "mass_kg": 0.014,
+   "bbox": {
+    "x": [
+     308.0,
+     348.0
+    ],
+    "y": [
+     -125.0,
+     -95.0
+    ],
+    "z": [
+     658.0,
+     668.6
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "yoke_cables",
+   "provenance": "owned",
+   "source": "stationary leads: gripper 4-way extension A->board, wrist USB A->bar, elbow servo lead, ELBOW_STOWED pair",
+   "mass_kg": 0.012,
+   "bbox": {
+    "x": [
+     297.25,
+     455.89
+    ],
+    "y": [
+     -137.11,
+     -63.1
+    ],
+    "z": [
+     541.1,
+     669.7
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "elbow_hub",
+   "provenance": "printed",
+   "source": "designed (PETG, upright, bore vertical; support under the lug tip only)",
+   "mass_kg": 0.0481,
+   "bbox": {
+    "x": [
+     368.0,
+     432.0
+    ],
+    "y": [
+     -127.0,
+     -93.0
+    ],
+    "z": [
+     538.7,
+     613.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "elbow_horn",
+   "provenance": "bought",
+   "source": "25T aluminium CLAMPING disc horn (team order, R-E0 c) + 2x M2x10 PA66 fuse pins at r 8 (0/165 deg)",
+   "mass_kg": 0.008,
+   "bbox": {
+    "x": [
+     398.0,
+     422.0
+    ],
+    "y": [
+     -122.0,
+     -98.0
+    ],
+    "z": [
+     606.0,
+     619.5
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "striker_m5",
+   "provenance": "owned",
+   "source": "M5x20 SHCS + captive M5 nut in the lug (R-E1 striker at r 36)",
+   "mass_kg": 0.005,
+   "bbox": {
+    "x": [
+     369.75,
+     378.25
+    ],
+    "y": [
+     -114.25,
+     -105.75
+    ],
+    "z": [
+     539.5,
+     564.5
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "forearm_2020",
+   "provenance": "bought",
+   "source": "2020 V-slot offcut 81 mm (from the bar-4 remainder), tap M5 in the front bore",
+   "mass_kg": 0.0405,
+   "bbox": {
+    "x": [
+     393.0,
+     474.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     585.0,
+     605.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "gripper_frame",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0502,
+   "bbox": {
+    "x": [
+     434.0,
+     542.0
+    ],
+    "y": [
+     -150.0,
+     -51.08
+    ],
+    "z": [
+     542.0,
+     636.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "servo_ser0044",
+   "provenance": "bought",
+   "source": "DFRobot SER0044 DSS-M15S 270 deg w/ analog feedback https://www.dfrobot.com/product-1971.html (datasheet dims)",
+   "mass_kg": 0.06,
+   "bbox": {
+    "x": [
+     474.75,
+     529.25
+    ],
+    "y": [
+     -83.0,
+     -63.0
+    ],
+    "z": [
+     565.0,
+     612.5
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "wristcam",
+   "provenance": "bought",
+   "source": "38 x 38 mm UVC USB board camera + M12 ~100 deg lens (spec CAMERAS 2026-11-22), parts_lib usb_cam_38mm",
+   "mass_kg": 0.022,
+   "bbox": {
+    "x": [
+     477.0,
+     501.0
+    ],
+    "y": [
+     -140.0,
+     -102.0
+    ],
+    "z": [
+     580.0,
+     618.3
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "cam_spacers",
+   "provenance": "owned",
+   "source": "2x M2 x 16 + 5.2 mm nylon spacers + M2 nuts",
+   "mass_kg": 0.001,
+   "bbox": {
+    "x": [
+     483.6,
+     488.8
+    ],
+    "y": [
+     -140.0,
+     -102.0
+    ],
+    "z": [
+     614.0,
+     618.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "servo_lead",
+   "provenance": "bought",
+   "source": "SER0044 lead: GND / +5V / PWM conductors to P-clip B, then the 4-way servo extension (wear part)",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     471.05,
+     484.36
+    ],
+    "y": [
+     -87.45,
+     -67.65
+    ],
+    "z": [
+     610.08,
+     634.55
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "servo_feedback_lead",
+   "provenance": "bought",
+   "source": "SER0044 4th wire: analog position FEEDBACK -> extension -> board -> ribbon -> J5:10 GRIP_FB (GPIO36)",
+   "mass_kg": 0.001,
+   "bbox": {
+    "x": [
+     471.05,
+     484.36
+    ],
+    "y": [
+     -82.65,
+     -66.05
+    ],
+    "z": [
+     610.08,
+     634.55
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "usb_wrist_local",
+   "provenance": "bought",
+   "source": "wrist-cam USB (high-flex, OD 3.5) cam -> P-clip B",
+   "mass_kg": 0.002,
+   "bbox": {
+    "x": [
+     466.45,
+     481.25
+    ],
+    "y": [
+     -122.75,
+     -82.75
+    ],
+    "z": [
+     616.25,
+     635.75
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "finger_root_fixed",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0038,
+   "bbox": {
+    "x": [
+     525.0,
+     542.0
+    ],
+    "y": [
+     -150.0,
+     -135.0
+    ],
+    "z": [
+     545.0,
+     576.2
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "finray_fixed",
+   "provenance": "printed",
+   "source": "designed (TPU 95A fin-ray, same part number as finray_driven, flipped)",
+   "mass_kg": 0.0059,
+   "bbox": {
+    "x": [
+     532.0,
+     592.0
+    ],
+    "y": [
+     -149.0,
+     -135.0
+    ],
+    "z": [
+     545.0,
+     565.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "finger_root_driven",
+   "provenance": "printed",
+   "source": "designed (PETG, on the SER0044 aluminium horn)",
+   "mass_kg": 0.0079,
+   "bbox": {
+    "x": [
+     496.93,
+     542.69
+    ],
+    "y": [
+     -83.0,
+     -53.32
+    ],
+    "z": [
+     545.0,
+     565.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "finray_driven",
+   "provenance": "printed",
+   "source": "designed (TPU 95A fin-ray)",
+   "mass_kg": 0.0059,
+   "bbox": {
+    "x": [
+     528.85,
+     587.47
+    ],
+    "y": [
+     -70.45,
+     -44.49
+    ],
+    "z": [
+     545.0,
+     565.0
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "elbow_loop",
+   "provenance": "owned",
+   "source": "elbow service loop A->B: gripper 4-way extension + wrist USB, cut 140 mm",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     397.59,
+     474.63
+    ],
+    "y": [
+     -144.85,
+     -81.1
+    ],
+    "z": [
+     630.6,
+     669.23
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "fasteners_fixed",
+   "provenance": "owned",
+   "source": "fastener heads/nuts (keep-out solids; mass in the fasteners row)",
+   "mass_kg": 0.0,
+   "bbox": {
+    "x": [
+     -122.75,
+     369.75
+    ],
+    "y": [
+     -137.5,
+     -57.0
+    ],
+    "z": [
+     532.5,
+     715.75
+    ]
+   },
+   "group": "carriage"
+  },
+  {
+   "name": "fasteners_moving",
+   "provenance": "owned",
+   "source": "fastener heads/nuts (keep-out solids; mass in the fasteners row)",
+   "mass_kg": 0.0,
+   "bbox": {
+    "x": [
+     77.25,
+     444.28
+    ],
+    "y": [
+     -143.65,
+     -69.75
+    ],
+    "z": [
+     524.8,
+     715.8
+    ]
+   },
+   "group": "moving"
+  },
+  {
+   "name": "fasteners_elbow",
+   "provenance": "owned",
+   "source": "fastener heads/nuts (keep-out solids; mass in the fasteners row)",
+   "mass_kg": 0.0,
+   "bbox": {
+    "x": [
+     417.25,
+     531.25
+    ],
+    "y": [
+     -149.75,
+     -65.15
+    ],
+    "z": [
+     539.0,
+     618.3
+    ]
+   },
+   "group": "elbow-turning"
+  },
+  {
+   "name": "fasteners (M2/M3/M5/M8)",
+   "provenance": "owned",
+   "source": "estimate",
+   "mass_kg": 0.12,
+   "bbox": null
+  }
+ ],
+ "total_mass_kg": 1.836,
+ "cg_global_mm": [
+  180.7,
+  -93.7,
+  648.5
+ ],
+ "mass_breakdown": {
+  "carried_by_lift_carriage": {
+   "mass_kg": 0.82,
+   "cg_global_mm": [
+    22.4,
+    -85.5,
+    679.5
+   ]
+  },
+  "moving_stage_plus_elbow_plus_gripper": {
+   "mass_kg": 1.016,
+   "cg_global_mm": [
+    308.4,
+    -100.4,
+    623.5
+   ],
+   "note": "at reach 150, elbow 0 (DEFAULT_POSE)"
+  },
+  "moving_stage_plus_gripper": {
+   "mass_kg": 1.016,
+   "cg_global_mm": [
+    308.4,
+    -100.4,
+    623.5
+   ],
+   "note": "alias kept for assembly.py"
+  },
+  "with_structural_print_density_075": {
+   "carriage": 0.867,
+   "moving": 1.113,
+   "total": 1.98
+  },
+  "elbow_turning_group": {
+   "mass_kg": 0.33,
+   "cg_radius_mm": 57.6,
+   "m_r_kgm": 0.019,
+   "J_kgm2": 0.00198
+  },
+  "cg_vs_reach_elbow_payload": {
+   "reach0_elbow180": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      21.9,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.016,
+     "cg": [
+      128.1,
+      -106.0,
+      623.5
+     ]
+    },
+    "total": {
+     "mass_kg": 1.836,
+     "cg": [
+      80.7,
+      -96.8,
+      648.5
+     ]
+    },
+    "tcp": [
+     130.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach0_elbow180_payload0.5": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      21.9,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.516,
+     "cg": [
+      128.7,
+      -107.3,
+      600.9
+     ]
+    },
+    "total": {
+     "mass_kg": 2.336,
+     "cg": [
+      91.2,
+      -99.6,
+      628.5
+     ]
+    },
+    "tcp": [
+     130.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach150_elbow0": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      22.4,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.016,
+     "cg": [
+      308.4,
+      -100.4,
+      623.5
+     ]
+    },
+    "total": {
+     "mass_kg": 1.836,
+     "cg": [
+      180.7,
+      -93.7,
+      648.5
+     ]
+    },
+    "tcp": [
+     540.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach150_elbow0_payload0.5": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      22.4,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.516,
+     "cg": [
+      384.8,
+      -103.6,
+      600.9
+     ]
+    },
+    "total": {
+     "mass_kg": 2.336,
+     "cg": [
+      257.6,
+      -97.2,
+      628.5
+     ]
+    },
+    "tcp": [
+     540.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach209_elbow0": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      22.6,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.016,
+     "cg": [
+      367.4,
+      -100.4,
+      623.5
+     ]
+    },
+    "total": {
+     "mass_kg": 1.836,
+     "cg": [
+      213.4,
+      -93.7,
+      648.5
+     ]
+    },
+    "tcp": [
+     599.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach209_elbow0_payload0.5": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      22.6,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.516,
+     "cg": [
+      443.8,
+      -103.6,
+      600.9
+     ]
+    },
+    "total": {
+     "mass_kg": 2.336,
+     "cg": [
+      295.9,
+      -97.2,
+      628.5
+     ]
+    },
+    "tcp": [
+     599.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach339_elbow0": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      23.0,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.016,
+     "cg": [
+      497.4,
+      -100.4,
+      623.5
+     ]
+    },
+    "total": {
+     "mass_kg": 1.836,
+     "cg": [
+      285.5,
+      -93.7,
+      648.5
+     ]
+    },
+    "tcp": [
+     729.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach339_elbow0_payload0.5": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      23.0,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.516,
+     "cg": [
+      573.8,
+      -103.6,
+      600.9
+     ]
+    },
+    "total": {
+     "mass_kg": 2.336,
+     "cg": [
+      380.5,
+      -97.2,
+      628.5
+     ]
+    },
+    "tcp": [
+     729.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach339_elbow180": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      23.0,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.016,
+     "cg": [
+      467.1,
+      -106.0,
+      623.5
+     ]
+    },
+    "total": {
+     "mass_kg": 1.836,
+     "cg": [
+      268.8,
+      -96.8,
+      648.5
+     ]
+    },
+    "tcp": [
+     469.0,
+     -110.0,
+     555.0
+    ]
+   },
+   "reach339_elbow180_payload0.5": {
+    "carriage": {
+     "mass_kg": 0.82,
+     "cg": [
+      23.0,
+      -85.5,
+      679.5
+     ]
+    },
+    "moving": {
+     "mass_kg": 1.516,
+     "cg": [
+      467.7,
+      -107.3,
+      600.9
+     ]
+    },
+    "total": {
+     "mass_kg": 2.336,
+     "cg": [
+      311.6,
+      -99.6,
+      628.5
+     ]
+    },
+    "tcp": [
+     469.0,
+     -110.0,
+     555.0
+    ]
+   }
+  },
+  "spec_budget": {
+   "arm_carriage": 0.85,
+   "arm_moving": 1.11
+  }
+ },
+ "reach": {
+  "spec_REACH_MAX": 339.0,
+  "software_range_mm": [
+   0.0,
+   339.0
+  ],
+  "software_cap_elbow_below_90": 209.0,
+  "hard_stops_mm": [
+   -3.0,
+   342.0
+  ],
+  "home_switch_trip_mm": -1.0,
+  "tcp_x_range_elbow0": [
+   390.0,
+   599.0
+  ],
+  "tcp_x_range_elbow180": [
+   130.0,
+   469.0
+  ],
+  "tcp_requirement_x": 560.0,
+  "meets_tcp_560": true,
+  "drop_points_over_basket": "elbow 180: TCP x 130 + r -> r 0..150 covers basket x 130..280 (basket x (82.0, 328.0))",
+  "fingertip_x_elbow0_cap": 651.0,
+  "fingertips_x_elbow0_r0": 442.0,
+  "spine_tip_x_with_nose": 407.0,
+  "turn_radius_spine_tip_mm": 426.0,
+  "stop_clearances": {
+   "lo_carrier_to_pad_rear_mm": 0.0,
+   "lo_carrier_to_switch_BODY_mm": 6.0,
+   "trip_carrier_to_switch_lever_mm": 0.0,
+   "r0_carrier_to_switch_lever_mm": 1.0,
+   "lo_wheel_rear_bottom_to_bracket_mm": 2.8,
+   "lo_bar_to_bracket_mm": 26.02,
+   "hi_carrier_to_pad_front_mm": 0.0,
+   "hi_front_wheel_inside_spine_end_mm": 15.0,
+   "hi_carrier_to_end_cap_mm": 0.7,
+   "hi_servo_elbow_to_end_cap_mm": 200.46,
+   "hi_yoke_to_end_cap_mm": 105.91,
+   "hi_elbow0_gripper_frame_to_nose_mm": 228.85,
+   "r0_servo_elbow_to_spine_mm": 17.5,
+   "r100_board_to_floor_strip_mm": 161.4,
+   "r100_yoke_to_floor_strip_mm": 13.0,
+   "r0_floor_to_axle_nylocs_mm": 0.99,
+   "closed_finray_driven_to_finray_fixed_mm": 3.75,
+   "elbow1_striker_to_stop0_sleeve_mm": 0.63,
+   "elbow179_striker_to_stop180_sleeve_mm": 0.63,
+   "elbow0_striker_to_stop0_sleeve_mm": 0.0,
+   "elbow180_striker_to_stop180_sleeve_mm": 0.0,
+   "elbow180_lug_to_stop_bolt_head_mm": 0.9,
+   "hub_bottom_to_plate_mm": 2.2,
+   "axle_end_below_forearm_mm": 1.5,
+   "stowed_switch_pretravel_mm": {
+    "elbow170": -3.84,
+    "elbow174": -1.12,
+    "elbow175": -0.44,
+    "elbow176": 0.24,
+    "elbow178": 1.6,
+    "elbow180": 2.97
+   }
+  },
+  "pose_log": []
+ },
+ "elbow": {
+  "axis_at_r0": [
+   260.0,
+   -110.0
+  ],
+  "forearm_mm": 130.0,
+  "drop_mm": 45.0,
+  "range_deg": [
+   0.0,
+   180.0
+  ],
+  "sense": "clockwise from above (+X -> -Y -> -X)",
+  "servo": "SER0044 #2 inverted on the yoke plate, spline on the axis, body toward +Y; clamping 25T horn pinned to the hub (2x M2 PA66, r 8, 0/165 deg)",
+  "bearings": "2x 608-2RS, 25 mm c-c (R-E8 minimum; 30 would lower the axle head 5 mm toward the basket), ONE central shoulder in the hub",
+  "axle": "M8x60 8.8 hex, up through alu strip + plate + 2 washers + lower IR + ALU tube spacer 18.3 (shoulder + 0.3) + upper IR + washer + nyloc, snug + 1/4 turn (~2.5 N.m); end 1.5 nominal / >= 0.7 worst case under the forearm",
+  "stops": {
+   "striker_radius": 36.0,
+   "stop_angles_deg": {
+    "stop_0deg": 191.15847193529234,
+    "stop_180deg": -11.158471935292342
+   },
+   "sleeve": "TPU 95A 5.2 x 9 x 10 under an M5x30 SHCS head, nyloc under the alu strip",
+   "contact": "striker (D5) on sleeve (D9) at exactly 0 / 180 deg"
+  },
+  "stowed_switch": {
+   "position_deg": -35.0,
+   "lever_tip": [
+    -10.5,
+    39.0
+   ],
+   "pretravel_mm": {
+    "elbow170": -3.84,
+    "elbow174": -1.12,
+    "elbow175": -0.44,
+    "elbow176": 0.24,
+    "elbow178": 1.6,
+    "elbow180": 2.97
+   },
+   "closes_from_deg": 175.6
+  },
+  "sweep": {
+   "rows": [
+    {
+     "elbow_deg": 0,
+     "reach": 0.0,
+     "min_clearance_mm": 0.2,
+     "pair": "striker_m5 - stop_0deg"
+    },
+    {
+     "elbow_deg": 0,
+     "reach": 100.0,
+     "min_clearance_mm": 9.0,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 0,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 100.0,
+     "min_clearance_mm": 14.2,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 100.0,
+     "min_clearance_mm": 19.6,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 100.0,
+     "min_clearance_mm": 20.4,
+     "pair": "elbow_loop - end_cap"
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 100.0,
+     "min_clearance_mm": 20.5,
+     "pair": "elbow_loop - end_cap"
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 100.0,
+     "min_clearance_mm": 9.9,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 100.0,
+     "min_clearance_mm": 15.3,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 339.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 100.0,
+     "min_clearance_mm": 20.3,
+     "pair": "elbow_loop - end_cap"
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 209.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 339.0,
+     "min_clearance_mm": null,
+     "pair": "nothing within 12 mm"
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 100.0,
+     "min_clearance_mm": 20.3,
+     "pair": "elbow_loop - end_cap"
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 209.0,
+     "min_clearance_mm": 68.3,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 339.0,
+     "min_clearance_mm": 68.3,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 100.0,
+     "min_clearance_mm": 20.0,
+     "pair": "elbow_loop - ribbon_floor_3"
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 209.0,
+     "min_clearance_mm": 50.0,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 339.0,
+     "min_clearance_mm": 50.0,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 100.0,
+     "min_clearance_mm": 19.9,
+     "pair": "elbow_loop - ribbon_floor_3"
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 209.0,
+     "min_clearance_mm": 37.5,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 339.0,
+     "min_clearance_mm": 37.5,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 0.0,
+     "min_clearance_mm": 1.5,
+     "pair": "forearm_2020 - elbow_axle"
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 100.0,
+     "min_clearance_mm": 13.2,
+     "pair": "elbow_loop - ribbon_floor_3"
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 209.0,
+     "min_clearance_mm": 36.3,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 339.0,
+     "min_clearance_mm": 36.8,
+     "pair": "gripper_frame - ribbon_10way"
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 0.0,
+     "min_clearance_mm": 0.2,
+     "pair": "striker_m5 - stop_180deg"
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 100.0,
+     "min_clearance_mm": 7.2,
+     "pair": "elbow_loop - ribbon_floor_3"
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 209.0,
+     "min_clearance_mm": 23.7,
+     "pair": "elbow_loop - bumper_nose"
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 339.0,
+     "min_clearance_mm": 38.4,
+     "pair": "gripper_frame - ribbon_10way"
+    }
+   ],
+   "worst": {
+    "min_clearance_mm": 0.2,
+    "where": "elbow 0 reach 0: striker_m5 - stop_0deg"
+   },
+   "method": "OCC exact distance between every turning solid and every non-turning arm solid (bbox prefilter 12 mm); elbow 0..180 step 15 at reach [0.0, 100.0, 209.0, 339.0] (reach > 209 only with the elbow >= 90, software cap)"
+  },
+  "other_subsystems": {
+   "mast_x_gap": 35.8,
+   "carriage_x_gap": 15.8,
+   "lift_screw_gap": 34.8,
+   "head_gap": 18.4,
+   "base_deck_z_gap": 96.5,
+   "basket": [
+    {
+     "elbow_deg": 0,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 0,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 0,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 0,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 15,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 30,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 45,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 60,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 75,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 90,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 105,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 209.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 120,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 209.0,
+     "lowest_part_over_basket": "finray_fixed",
+     "z_rel": -55.0,
+     "gap_at_lift_hard_stop_290": 31.0,
+     "gap_at_z_arm_min_300": 41.0
+    },
+    {
+     "elbow_deg": 135,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 209.0,
+     "lowest_part_over_basket": "finray_fixed",
+     "z_rel": -55.0,
+     "gap_at_lift_hard_stop_290": 31.0,
+     "gap_at_z_arm_min_300": 41.0
+    },
+    {
+     "elbow_deg": 150,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 209.0,
+     "lowest_part_over_basket": "finray_fixed",
+     "z_rel": -55.0,
+     "gap_at_lift_hard_stop_290": 31.0,
+     "gap_at_z_arm_min_300": 41.0
+    },
+    {
+     "elbow_deg": 165,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 0.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 60.0,
+     "lowest_part_over_basket": "stop_0deg",
+     "z_rel": -83.5,
+     "gap_at_lift_hard_stop_290": 2.5,
+     "gap_at_z_arm_min_300": 12.5
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 120.0,
+     "lowest_part_over_basket": "elbow_yoke",
+     "z_rel": -73.5,
+     "gap_at_lift_hard_stop_290": 12.5,
+     "gap_at_z_arm_min_300": 22.5
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 209.0,
+     "lowest_part_over_basket": "finray_fixed",
+     "z_rel": -55.0,
+     "gap_at_lift_hard_stop_290": 31.0,
+     "gap_at_z_arm_min_300": 41.0
+    },
+    {
+     "elbow_deg": 180,
+     "reach": 339.0,
+     "lowest_part_over_basket": "carrier",
+     "z_rel": 27.0,
+     "gap_at_lift_hard_stop_290": 113.0,
+     "gap_at_z_arm_min_300": 123.0
+    }
+   ],
+   "basket_worst": {
+    "elbow_deg": 0,
+    "reach": 0.0,
+    "lowest_part_over_basket": "stop_0deg",
+    "z_rel": -83.5,
+    "gap_at_lift_hard_stop_290": 2.5,
+    "gap_at_z_arm_min_300": 12.5
+   },
+   "note": "x gaps hold at EVERY lift height (the arm never goes behind x -125); the head is above z 1110 and the arm top stays z_arm+120 (unchanged, lift soft max 960); basket rim z 204 per spec (if the basket walls grow, keep z <= 208 under x 215..310 at the stow height)"
+  },
+  "engineering": {
+   "turning_group_cad": {
+    "mass_kg": 0.33,
+    "cg_radius_mm": 57.6,
+    "m_r_kgm": 0.019,
+    "J_kgm2": 0.00198
+   },
+   "item_0p5kg": {
+    "m_r_kgm": 0.084,
+    "J_kgm2": 0.01043
+   },
+   "item_0p35kg_cap": {
+    "m_r_kgm": 0.0645,
+    "J_kgm2": 0.00789
+   },
+   "servo": {
+    "capacity_hot_Nm": 0.77,
+    "cases_Nm": {
+     "flip_150dps_10rads2_item0p5": 0.247,
+     "travel_sill_stowed_empty": 0.182,
+     "midflip_with_2ms2_bump": 0.322,
+     "hold_routed": 0.2,
+     "fixed_finger_shelf_push_6N": 0.15
+    },
+    "sf": {
+     "flip": 3.12,
+     "travel": 4.24,
+     "midflip_dynamic": 2.39,
+     "hold_static": 3.85
+    },
+    "vs_audit_sim_inputs": {
+     "m_r_item_ratio": 0.95,
+     "J_item_ratio": 0.95,
+     "m_r_empty_ratio": 0.83,
+     "J_empty_ratio": 0.86
+    },
+    "load_routing": "driven pivot is -37 mm on the +Y side of the forearm line: a -X shelf push on the driven finger makes a +Z (CCW) torque = toward theta < 0 = INTO the 0 deg metal stop (R-E2); the fixed finger (25 mm on -Y) pushes away from it (0.150 N.m at the 6 N cap, held by the servo)."
+   },
+   "structure": {
+    "design_moment_at_hub_Nm": 7.32,
+    "note": "max(50 N at the TCP x 130, 30 N lift-seated crash at the fingertip x 182) + gravity of the turning group + 0.5 kg",
+    "bearings": {
+     "radial_N": 318.0,
+     "C0_608_N": 1370,
+     "sf": 4.3,
+     "seat_pressure_MPa": 2.06
+    },
+    "axle_M8_8p8": {
+     "stress_MPa": 146.0,
+     "sf_yield_640": 4.4
+    },
+    "bottom_plate_axle_section": {
+     "stress_MPa": 5.1,
+     "sf_across_layers": 3.9
+    },
+    "bottom_plate_web_root_gusset": {
+     "stress_MPa": 1.3,
+     "sf_across_layers": 14.9
+    },
+    "web": {
+     "stress_MPa": 2.8,
+     "sf_in_plane": 16.1
+    },
+    "forearm_2020": {
+     "stress_MPa": 10.6,
+     "sf_yield": 13.7
+    },
+    "hub_tunnel_bearing_MPa": {
+     "value": 1.41,
+     "sf": 32.0
+    },
+    "stop_shove": {
+     "torque_Nm": 6.5,
+     "striker_force_N": 181.0,
+     "rated_N": 560,
+     "sf": 3.1,
+     "lug_root_stress_MPa": 8.6,
+     "lug_sf_in_plane": 5.2,
+     "stop_bolt": "M5 8.8 in shear ~6 kN; bears on the 3 mm alu strip (12 MPa) + 10 mm PETG (3.6 MPa)"
+    },
+    "fuse": "2x M2 PA66 at r 8 (0/165 deg, printed pilots, hub = drill jig): pair shears at ~1.3-2.3 N.m (one pin 0.65-1.15); shear band set by the R-E10 bench pull (no shear at 6 N, shears by 20 N at the tip = 2.6 N.m); one pin if two do not shear by 20 N. Only torques AWAY from a stop reach the pins/servo; shoves into a stop go striker -> TPU sleeve -> M5 -> alu strip -> plate."
+   }
+  },
+  "axle_stack_check": {
+   "nyloc_torque": "snug + 1/4 turn (~2.5 N.m)",
+   "clamp_N": 1562.0,
+   "spacer": "6061 tube 12 x 2, cut 18.3 (shoulder 18.0 + 0.3)",
+   "spacer_stress_MPa": 24.9,
+   "spacer_sf_vs_6061_yield_240": 10.0,
+   "petg_plate_under_washers_MPa": 10.7,
+   "petg_plate_sf_in_plane_45": 4.2,
+   "bearing_axial_preload": "none possible: spacer 0.3 longer than the shoulder -> hub float 0.3 + bearing play, gravity seats it on the lower 608",
+   "gapping_moment_Nm": 12.5,
+   "design_moment_Nm": 7.32,
+   "note": "above the gapping moment (only in the 50 N / crash design case) the bolt shank bears in the strip and plate: the axle SF 4.4 and plate SF stand; the old 8 N.m through a printed spacer was ~85 MPa on PETG (review item)"
+  }
+ },
+ "wheels": {
+  "type": "solid_V",
+  "axle_dz_mm": 39.4,
+  "span_mm": 120.0,
+  "loads_N": {
+   "empty": {
+    "front_top": 21.2,
+    "rear_bottom": 11.2
+   },
+   "payload_0p5kg": {
+    "front_top": 41.1,
+    "rear_bottom": 26.2
+   },
+   "note": "independent of reach (stations move with the load); CAD moving-group mass 1.016 kg, CG 135 mm ahead of the front axle"
+  },
+  "loads_N_uncapped_r339": {
+   "empty": {
+    "front_top": 21.2,
+    "rear_bottom": 11.2
+   },
+   "payload_0p5kg": {
+    "front_top": 41.1,
+    "rear_bottom": 26.2
+   },
+   "note": "independent of reach (stations move with the load); CAD moving-group mass 1.016 kg, CG 135 mm ahead of the front axle"
+  },
+  "note": "wheel loads at the software cap (elbow 0, r 209) and, for information, uncapped r 339 elbow 0 (software forbids)"
+ },
+ "belt_force": {
+  "pulley_pitch_radius_mm": 6.366,
+  "belt_force_at_holding_torque_N": 62.8,
+  "force_needed_N": 3.6,
+  "speed": "50 mm/s, 0.2 m/s2 (R-A2)",
+  "stall_gate": "arm stalls at 600 g (R-A1); never raise the 6 N cap",
+  "tmc2209": {
+   "Vref": "set for the 600 g stall, recorded on the tray lid",
+   "rock_threshold_N": 15.2
+  }
+ },
+ "tcp_droop": {
+  "spine": 0.82,
+  "spine_slope_over_lever": 1.31,
+  "bar": 0.23,
+  "wheel_slack_0p05": 0.41,
+  "stage_bracket": "1-2 (est., measured in BT-1, budget 2.0)",
+  "elbow_yoke_hub_bearings_est": 1.5,
+  "arm_total_est": 5.8,
+  "bt1_limit": 10.0,
+  "system_budget": 10.0,
+  "at_reach_mm": 209.0,
+  "tcp_x": 599.0
+ },
+ "load_checks": {
+  "at_cap": {
+   "moment_on_carriage_Nm": {
+    "full_reach_payload": 9.65,
+    "budget": 7.5,
+    "margin_pct": -28.7,
+    "budget_at_160mm_lift_wheel_spacing": 7.5,
+    "margin_pct_at_160": -28.7,
+    "at_reach_mm": 209.0,
+    "tcp_x": 599.0,
+    "lift_wheel_load_N_at_160mm": 30.2,
+    "lift_wheel_limit_N": 30.0,
+    "M_allowed_at_160mm_Nm": 9.6,
+    "with_item_cap_0p35kg_Nm": 8.58,
+    "lift_wheel_load_N_item_cap": 26.8,
+    "note": "EXCEEDS the 7.5 N.m budget at reach 209, elbow 0 (TCP x 599) with 0.5 kg; the lift carriage has 160 mm wheel-pair spacing (mast rev3b). Payload alone is 3.55 N.m of it."
+   },
+   "spine": {
+    "root_moment_Nm": 8.31,
+    "stress_MPa": 12.0,
+    "sf_yield": 12.0
+   },
+   "crash_gravity_seated": {
+    "F_N": 33.2,
+    "fingertip_x": 651.0,
+    "front_wheel_N": 169.0,
+    "rear_wheel_N": 116.0,
+    "wheel_sf_vs_bearing_static_680N": 4.0,
+    "spine_root_Nm": 25.4,
+    "spine_stress_MPa": 37.0,
+    "spine_sf_yield": 3.9,
+    "carriage_moment_Nm": 25.7,
+    "carriage_top_M5_tension_N": 98.0,
+    "carriage_bolt_sf": 20.3,
+    "bar_ledge_reaction_N": 214.0,
+    "bar_ledge_stress_MPa": 1.1,
+    "bar_ledge_sf_petg55": 51.0,
+    "note": "lift nut gravity-seated (change request): a descending arm landing on a board unloads the carriage from the nut, so the fingertip load is capped at ~(arm + lift carriage + payload) weight"
+   },
+   "crash_85N_if_lift_fix_rejected": {
+    "F_N": 85.0,
+    "fingertip_x": 651.0,
+    "front_wheel_N": 402.0,
+    "rear_wheel_N": 297.0,
+    "wheel_sf_vs_bearing_static_680N": 1.7,
+    "spine_root_Nm": 65.1,
+    "spine_stress_MPa": 94.0,
+    "spine_sf_yield": 1.5,
+    "carriage_moment_Nm": 66.0,
+    "carriage_top_M5_tension_N": 252.0,
+    "carriage_bolt_sf": 7.9,
+    "bar_ledge_reaction_N": 550.0,
+    "bar_ledge_stress_MPa": 2.7,
+    "bar_ledge_sf_petg55": 20.0
+   },
+   "rock": {
+    "F_rock_N_at_full_reach": 15.2,
+    "rev3_F_rock_N": 15.8,
+    "cap_margin": 2.54,
+    "note": "estimate: REV3 integration value minus the extra overturning moment of (moving group + 0.5 kg) shifted 35 mm further out, at TCP height 945 mm; integration to re-run the full stability sweep"
+   }
+  },
+  "uncapped_r339_elbow0_for_information": {
+   "moment_on_carriage_Nm": {
+    "full_reach_payload": 11.58,
+    "budget": 7.5,
+    "margin_pct": -54.4,
+    "budget_at_160mm_lift_wheel_spacing": 7.5,
+    "margin_pct_at_160": -54.4,
+    "at_reach_mm": 339.0,
+    "tcp_x": 729.0,
+    "lift_wheel_load_N_at_160mm": 36.2,
+    "lift_wheel_limit_N": 30.0,
+    "M_allowed_at_160mm_Nm": 9.6,
+    "with_item_cap_0p35kg_Nm": 10.32,
+    "lift_wheel_load_N_item_cap": 32.3,
+    "note": "EXCEEDS the 7.5 N.m budget at reach 339, elbow 0 (TCP x 729) with 0.5 kg; the lift carriage has 160 mm wheel-pair spacing (mast rev3b). Payload alone is 4.19 N.m of it."
+   },
+   "spine": {
+    "root_moment_Nm": 10.25,
+    "stress_MPa": 14.9,
+    "sf_yield": 9.8
+   },
+   "crash_gravity_seated": {
+    "F_N": 33.2,
+    "fingertip_x": 781.0,
+    "front_wheel_N": 169.0,
+    "rear_wheel_N": 116.0,
+    "wheel_sf_vs_bearing_static_680N": 4.0,
+    "spine_root_Nm": 29.7,
+    "spine_stress_MPa": 43.0,
+    "spine_sf_yield": 3.4,
+    "carriage_moment_Nm": 30.0,
+    "carriage_top_M5_tension_N": 115.0,
+    "carriage_bolt_sf": 17.4,
+    "bar_ledge_reaction_N": 214.0,
+    "bar_ledge_stress_MPa": 1.1,
+    "bar_ledge_sf_petg55": 51.0,
+    "note": "lift nut gravity-seated (change request): a descending arm landing on a board unloads the carriage from the nut, so the fingertip load is capped at ~(arm + lift carriage + payload) weight"
+   }
+  }
+ },
+ "shelf_clearance": {
+  "gripper_lowest_rel_tcp": -16.0,
+  "gripper_lowest_rel_z_arm": -61.0,
+  "gripper_highest_rel_z_arm": 36.0,
+  "arm_lowest_rel_z_arm": -83.5,
+  "arm_highest_rel_z_arm": 120.0,
+  "rule": "z_arm >= board_top + 45 (TCP) and the shoulder-screw head 16 under the TCP clears the board",
+  "lift_limit": "arm top z_arm+120 unchanged -> lift soft max 960 stands",
+  "stow_lowest_z": 266.5,
+  "basket_top_z": 204.0
+ },
+ "gripper": {
+  "type": "single-acting jaw: SER0044 drives one TPU fin-ray directly; fixed fin-ray opposite; no gears",
+  "pivot_forearm_frame": "(102, 37) from the elbow axis at elbow 0",
+  "parallel_opening_mm": 55.0,
+  "driven_swing_deg": [
+   -45.0,
+   49.5
+  ],
+  "open_gap": {
+   "straight_flank_end_mm": 112.2,
+   "mouth_at_lead_in_tips_mm": 125.9,
+   "max_item_for_plus30_mm": 95.9,
+   "lead_in": "30 deg x 8 mm on both fin-ray tips"
+  },
+  "items_in_jaw_path_box": [],
+  "gap_table_mm": {
+   "g0.00_theta-45": {
+    "x262": 22.1,
+    "x280": null,
+    "x300": null,
+    "x310": null
+   },
+   "g0.25_theta-21": {
+    "x262": 42.7,
+    "x280": 35.7,
+    "x300": null,
+    "x310": null
+   },
+   "g0.47_theta-0": {
+    "x262": 54.9,
+    "x280": 54.9,
+    "x300": 54.9,
+    "x310": null
+   },
+   "g0.60_theta12": {
+    "x262": null,
+    "x280": 64.8,
+    "x300": 68.9,
+    "x310": null
+   },
+   "g0.75_theta26": {
+    "x262": null,
+    "x280": 77.5,
+    "x300": null,
+    "x310": null
+   },
+   "g1.00_theta50": {
+    "x262": 86.3,
+    "x280": 107.4,
+    "x300": null,
+    "x310": null
+   }
+  },
+  "contact_angle_table": {
+   "table": {
+    "D20": {
+     "D": 20,
+     "centre": [
+      280.0,
+      -125.0
+     ],
+     "contact_theta_deg": -33.5,
+     "included_angle_deg": 33.5,
+     "lever_mm": 69.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 13.1,
+     "grip_N_at_0p5Nm": 7.3
+    },
+    "D30": {
+     "D": 30,
+     "centre": [
+      280.0,
+      -120.0
+     ],
+     "contact_theta_deg": -25.5,
+     "included_angle_deg": 25.5,
+     "lever_mm": 64.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 14.2,
+     "grip_N_at_0p5Nm": 7.9
+    },
+    "D40": {
+     "D": 40,
+     "centre": [
+      280.0,
+      -115.0
+     ],
+     "contact_theta_deg": -16.2,
+     "included_angle_deg": 16.2,
+     "lever_mm": 58.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 15.6,
+     "grip_N_at_0p5Nm": 8.6
+    },
+    "D53": {
+     "D": 53,
+     "centre": [
+      280.0,
+      -108.5
+     ],
+     "contact_theta_deg": -2.5,
+     "included_angle_deg": 2.5,
+     "lever_mm": 50.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 18.2,
+     "grip_N_at_0p5Nm": 10.1
+    },
+    "D66": {
+     "D": 66,
+     "centre": [
+      280.7,
+      -102.0
+     ],
+     "contact_theta_deg": 14.0,
+     "included_angle_deg": 14.0,
+     "lever_mm": 40.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 22.3,
+     "grip_N_at_0p5Nm": 12.4
+    },
+    "D80": {
+     "D": 80,
+     "centre": [
+      289.7,
+      -95.0
+     ],
+     "contact_theta_deg": 28.5,
+     "included_angle_deg": 28.5,
+     "lever_mm": 40.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 22.4,
+     "grip_N_at_0p5Nm": 12.4
+    },
+    "D95": {
+     "D": 95,
+     "centre": [
+      297.5,
+      -87.5
+     ],
+     "contact_theta_deg": 41.8,
+     "included_angle_deg": 41.8,
+     "lever_mm": 39.0,
+     "on_finray": true,
+     "fits_open_jaw": true,
+     "holds_mu06": true,
+     "grip_N_at_0p9Nm": 23.0,
+     "grip_N_at_0p5Nm": 12.8
+    }
+   },
+   "worst_included_angle_deg": 41.8,
+   "limit_mu06_deg": 62.0
+  },
+  "grip_force": {
+   "rule": "R-G2: close to contact, then the smallest over-travel that passes the 1.05 kg hang + 1 mm; items <= 0.35 kg (R-G1)"
+  },
+  "wrist_cam": {
+   "pcb_back_x_local": 202.0,
+   "axis_local": [
+    -121.0,
+    44.0
+   ],
+   "lens_face_x_local": 221.0,
+   "note": "behind the cam wall, lens through it; looks along the fingers ~25 deg above the finger plane at the tips; replaces the VL53L5CX"
+  },
+  "fingers_lowest_z_at_stow": 266.5
+ },
+ "cables": {
+  "elbow_loop": {
+   "cut_length_A_to_B_mm": 140.0,
+   "chord_mm": {
+    "min": 48.2,
+    "max": 86.3
+   },
+   "per_angle": {
+    "elbow0": {
+     "elbow_deg": 0,
+     "min_bend_radius_mm": 28.6,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 2.1,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow15": {
+     "elbow_deg": 15,
+     "min_bend_radius_mm": 27.4,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 1.6,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow30": {
+     "elbow_deg": 30,
+     "min_bend_radius_mm": 25.3,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 1.6,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow45": {
+     "elbow_deg": 45,
+     "min_bend_radius_mm": 21.8,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 2.8,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow60": {
+     "elbow_deg": 60,
+     "min_bend_radius_mm": 19.6,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 5.6,
+     "nearest": "elbow_yoke"
+    },
+    "elbow75": {
+     "elbow_deg": 75,
+     "min_bend_radius_mm": 18.7,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 1.6,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow90": {
+     "elbow_deg": 90,
+     "min_bend_radius_mm": 18.8,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 2.2,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow105": {
+     "elbow_deg": 105,
+     "min_bend_radius_mm": 19.0,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 4.6,
+     "nearest": "ribbon_floor_3"
+    },
+    "elbow120": {
+     "elbow_deg": 120,
+     "min_bend_radius_mm": 19.8,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 6.7,
+     "nearest": "gripper_frame"
+    },
+    "elbow135": {
+     "elbow_deg": 135,
+     "min_bend_radius_mm": 21.1,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 6.7,
+     "nearest": "gripper_frame"
+    },
+    "elbow150": {
+     "elbow_deg": 150,
+     "min_bend_radius_mm": 22.2,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 6.7,
+     "nearest": "gripper_frame"
+    },
+    "elbow165": {
+     "elbow_deg": 165,
+     "min_bend_radius_mm": 22.1,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 6.4,
+     "nearest": "elbow_yoke"
+    },
+    "elbow180": {
+     "elbow_deg": 180,
+     "min_bend_radius_mm": 20.3,
+     "keepout_penalty": 0.0,
+     "solver_ok": true,
+     "clearance_mm": 5.7,
+     "nearest": "elbow_yoke"
+    }
+   },
+   "min_bend_radius_mm": 18.7,
+   "min_bend_radius_inner_cable_mm": 17.0,
+   "usb_min_bend_mm": 15.0,
+   "min_clearance_free_span_mm": 1.6,
+   "cut_tolerance_min_radius_mm": {
+    "cut_130": 17.8,
+    "cut_150": 19.7
+   },
+   "shape": "arch: tie A on the yoke-arm tab top (bundle leaves toward +X/-Y, 45 deg down) -> free span over the -Y side -> tie B on post B (bundle vertical, then a fixed R>=10 turn on the gripper side); top of the arch <= z_arm + 69",
+   "method": "discrete elastica (min bending energy at fixed length, clamped tangents at A and B, keep-outs = yoke arm, servo plate + body, board, the stationary run; above z 16 = turning group top) at every 15 deg; clearance = OCC distance of the free span",
+   "anchors": {
+    "A": [
+     250.0,
+     -130.0,
+     56.0
+    ],
+    "A_dir": [
+     1.0,
+     -0.5,
+     -1.0
+    ],
+    "B_local": [
+     190.0,
+     -84.5,
+     79.0
+    ]
+   },
+   "note": "REV5.1: was 49 mm near-axis (R ~8-10 at 90 deg). 140 mm keeps the USB above its 15 mm minimum at every angle and over a +-10 mm cut tolerance; mark A and B on the bundle before tying"
+  },
+  "rolling_loop": {
+   "loop_centre_x": {
+    "r-3": 150.0,
+    "r0": 151.5,
+    "r339": 321.0,
+    "r342": 322.5
+   },
+   "bend_radius_ribbon_mm": 16.0,
+   "bend_radius_usb_mm": 15.0,
+   "fixed_run_min_mm": 172.0,
+   "moving_run_min_mm": 228.0,
+   "loop_far_edge_at_342": 339.7,
+   "end_cap_x": 380.0,
+   "note": "constant length: the loop centre moves r/2 between the hard stops; both runs stay straight and tied at their anchors"
+  },
+  "leads": {
+   "ribbon_10way": {
+    "arm_path_mm": 934.0,
+    "segments": {
+     "loop_incl_bend": 450.0,
+     "fixed_tail": 38.0,
+     "moving_tail": 446.0
+    },
+    "vs_REV4": "+33 mm (loop R10 -> R16, step-down after the cheek); the board stays at the same place on the stationary yoke",
+    "joints_crossed": [
+     "reach (rolling loop)"
+    ]
+   },
+   "wrist_usb": {
+    "arm_side_mm": 1271.0,
+    "joints_crossed": [
+     "elbow (loop A-B)",
+     "reach (rolling loop beside the ribbon, R15)"
+    ],
+    "note": "from the cam JST to the stage-bracket cheek; then with the J5 harness down the lift umbilical to the laptop (elec W8000): high-flex >= 1.8 m total"
+   },
+   "gripper_servo_extension": {
+    "needed_mm": 221.0,
+    "use": "4-way servo extension 150-300 mm (R-P3 wear part)",
+    "joints_crossed": [
+     "elbow (loop A-B)"
+    ],
+    "stock_lead_to_B_mm": 42.0
+   },
+   "elbow_servo_lead": {
+    "mm": 95.0,
+    "joints_crossed": [],
+    "note": "servo on the stationary side: its lead never crosses the elbow"
+   },
+   "elbow_stowed_leads": {
+    "mm": 288.0,
+    "joints_crossed": [],
+    "note": "along the plate top outside the striker circle and up the web: never swept"
+   }
+  },
+  "lift_and_pan": "the arm's cables ride the lift carriage as one module; the lift umbilical and the head USB belong to mast/head (unchanged)"
+ },
+ "ribbon": {
+  "segments_mm": {
+   "loop_incl_bend": 450.0,
+   "fixed_tail": 38.0,
+   "moving_tail": 446.0
+  },
+  "total_mm": 934.0,
+  "bend_radius_mm": 16.0,
+  "conductors": "per elec J5 (REV5: the two former I2C conductors carry ELBOW_FB J5:13 and ELBOW_STOWED J5:14; PWM_ELBOW cond 8)"
+ },
+ "interfaces": {
+  "consumes": {
+   "lift_carriage_face": {
+    "x": -125.0,
+    "bolt_pattern": "4x M5 THROUGH, 40 (Y) x 120 (Z), centred (y=-110, z=z_arm) - FROZEN, unchanged"
+   }
+  },
+  "provides": {
+   "TCP": "(260 + r + 130 cos e, -110 - 130 sin e, z_arm - 45)",
+   "arm_envelope_rel_z_arm": {
+    "z": [
+     -83.5,
+     120.0
+    ]
+   },
+   "elbow_swing_envelope": "cylinder r 101 about (260 + r, -110), z_arm-62..+22, on the -Y side (base stationary, R-E4)",
+   "x_envelope_fixed": [
+    -125.0,
+    407.0
+   ],
+   "electrical": [
+    "Module connector: 2x5 IDC in the stage-bracket cheek channel (unchanged)",
+    "Board on the yoke: gripper SER0044 (4-way extension across the elbow), elbow SER0044 #2 (direct), ELBOW_STOWED 2-pin, 470 uF",
+    "Wrist USB: own cable, rolling loop beside the ribbon, to the laptop"
+   ]
+  }
+ },
+ "robustness": {
+  "requirement": {
+   "static_sf": 3.0,
+   "survive_hard_stop_crash": true,
+   "printed_gears": false,
+   "threads_in_plastic": false
+  },
+  "load_paths": [
+   {
+    "load_path": "Payload + arm weight -> front-top V-wheel (loaded, concentric)",
+    "load": "41.1 N static (0.5 kg at full reach)",
+    "part": "V-wheel (Delrin rim, 2x 625)",
+    "failure_mode": "rim creep / flat spot",
+    "safety_factor": 0.7,
+    "note": "SF vs the 30 N creep guideline (LOAD_REQ), NOT vs fracture (bearings ~680 N static -> SF > 20). Wheels are swappable wear parts (2 spares). Do not park extended with a payload. Expect a few mm of lateral fingertip wobble (single-rail carriage is soft about Z/X) - do not chase it with preload."
+   },
+   {
+    "load_path": "Same -> M5 axle stack (head - washer - alu sleeve - alu strip - spacer/eccentric - wheel - nyloc)",
+    "load": "41 N x 11.5 mm",
+    "part": "M5 8.8, alu sleeve, alu strip",
+    "failure_mode": "bolt bending / loosening",
+    "safety_factor": "> 20",
+    "note": "ALL FOUR axles clamp metal-to-metal at 4 N.m + nyloc; the eccentric stems sit in the 3 mm aluminium strip (7.2 hole), not in PETG. No re-torque, no forks, no paint-mark ritual."
+   },
+   {
+    "load_path": "Axle -> PETG boss (radial bearing on the 10 mm sleeve)",
+    "load": "41.1 N",
+    "part": "carrier boss",
+    "failure_mode": "bore ovalising / creep",
+    "safety_factor": 161.0,
+    "note": "carrier printed with layers horizontal -> axle load presses ACROSS layers; no axial clamp load in PETG"
+   },
+   {
+    "load_path": "Wheel couple -> spine 2020 (500, uncut) cantilever from the stage bracket",
+    "load": "8.31 N.m root moment",
+    "part": "spine 2020",
+    "failure_mode": "yield",
+    "safety_factor": 12.0
+   },
+   {
+    "load_path": "Spine -> stage bracket (pocket + axial M5 + 2x cheek T-nuts on a C-channel cheek) -> 4x M5 THROUGH-bolts into the metal lift plate",
+    "load": "9.65 N.m about Y (7.5 budget at 125 mm lift wheel spacing: -28.7 % margin; -28.7 % at the requested 160 mm)",
+    "part": "stage bracket (PETG, printed on its side: flange/cheek bend in-plane of the layers; cheek C-channel root ~13 MPa in the 30 N crash, SF > 3)",
+    "failure_mode": "flange crack, bolt pull-through",
+    "safety_factor": "> 10",
+    "note": "top M5 tension at the normal load ~37 N vs ~2 kN (M5 + 15 mm fender washer on PETG into metal)"
+   },
+   {
+    "load_path": "Bar -> carrier C-pocket (lower + upper ledge in compression, 3x M5 roll-in T-nuts retain only)",
+    "load": "550 N ledge couple in the 85 N crash",
+    "part": "carrier ledges / bar",
+    "failure_mode": "bar tilts in the carrier, ledge crush",
+    "safety_factor": 20.0,
+    "note": "moment carried by the two ledges in compression across 62 mm, not by T-nut prying (REV3: T-nuts at SF 2.3)"
+   },
+   {
+    "load_path": "Belt drive (TMC2209 Vref cap 6 N)",
+    "load": "3.6 N needed, 6 N cap",
+    "part": "GT2 6 mm glass belt",
+    "failure_mode": "belt tooth jump / break",
+    "safety_factor": 83.0,
+    "note": "cap/need = 1.7: BT-2 breakaway <= 3 N is an ACCEPTANCE GATE (ribbon drag + preload must not eat the margin)"
+   },
+   {
+    "load_path": "Own-axis crash into a hard stop at 100 mm/s (cap 6 N; mis-set Vref -> ~63 N)",
+    "load": "63 N worst case",
+    "part": "TPU pads (one part number) on the flange / end-cap crossing plate; M5 into the spine's tapped bore",
+    "failure_mode": "pad tear, end cap pulled off the spine",
+    "safety_factor": 3.3,
+    "note": "stops sized for 210 N; the wheels carry no stop load; the home switch BODY is 5 mm behind the pad face (only the lever is reachable)"
+   },
+   {
+    "load_path": "Lift-driven crash, descending, GRAVITY-SEATED lift nut (change request): fingertip load capped at 33 N",
+    "load": "front wheel 169 N, spine root 25.4 N.m (37 MPa), top carriage M5 98 N",
+    "part": "wheels / spine / carriage bolts",
+    "failure_mode": "Delrin flat spot; spine set; bolt pull-through",
+    "safety_factor": "wheel bearings 4.0, spine 3.9 (yield), carriage M5 20.3",
+    "note": "GOVERNING CASE WITH THE HARDWARE FIX: all >= 3 by hardware. Upward crash stays on planner rule + lift current cap; weakest element is then the Delrin wheel (intended fuse, 2 spares)."
+   },
+   {
+    "load_path": "Same crash at 85 N (only if the gravity-seated nut is REJECTED by mast/lift)",
+    "load": "front wheel 402 N, spine root 65.1 N.m, top carriage M5 252 N",
+    "part": "wheels / spine / carriage bolts",
+    "failure_mode": "spine permanent set",
+    "safety_factor": "wheel bearings 1.7, spine 1.5 (yield), carriage M5 7.9",
+    "note": "carriage joint is now fine (M5 through into metal, was M3 nuts in PETG at SF 1.5); spine stays < 3 -> planner rule needed ONLY in this fallback"
+   },
+   {
+    "load_path": "Grip: SER0044 (0.9 N.m design) -> driven root on the aluminium horn (4x M3 in metal) + M3 shoulder screw below (double shear)",
+    "load": "10-22 N at the contact (lever 40-70 mm)",
+    "part": "driven root / horn screws",
+    "failure_mode": "horn screws shear / root hub crack",
+    "safety_factor": "> 10",
+    "note": "never hold stall (grip rule)"
+   },
+   {
+    "load_path": "Gripper stall into a printed stop (closed -45 / open +49.5 deg)",
+    "load": "60 N at 15 mm",
+    "part": "root stop tab 6 x 18 / frame stop blocks",
+    "failure_mode": "tab or block shear",
+    "safety_factor": 16.0,
+    "note": "tab and blocks are in the XY plane = layer plane of their prints"
+   },
+   {
+    "load_path": "Fixed finger: grip reaction -> fixed root -> 2x M3 into captive nuts -> cradle wing",
+    "load": "~22 N x 40 mm",
+    "part": "finger_root_fixed / wing",
+    "failure_mode": "nut pull-out / wing crack",
+    "safety_factor": "~7"
+   },
+   {
+    "load_path": "Fin-ray retention: TPU T-tongue in the PETG T-slot + 1 M3 pin (no preload through TPU)",
+    "load": "pull-out >= 30 N (BT-5)",
+    "part": "finray",
+    "failure_mode": "tongue pulls out",
+    "safety_factor": "test",
+    "note": "swap in ~1 min; 2 spare fin-rays"
+   },
+   {
+    "load_path": "Ribbon at both anchors",
+    "load": "dynamic loop R16, covered by the 20-stroke BT-2b run",
+    "part": "10-way 1.27 ribbon",
+    "failure_mode": "IDC strain / conductor fatigue",
+    "safety_factor": "test",
+    "note": "tied behind strain-relief bars on the floor strip and under the tray; no load reaches the IDCs"
+   },
+   {
+    "load_path": "Elbow: forearm moment -> hub tunnel -> 2x 608 (25 mm apart, ONE central shoulder) -> M8 axle -> yoke bottom plate (+ alu strip) -> web -> sleeve -> bar",
+    "load": "7.32 N.m at the hub (design: 50 N at the TCP / 30 N lift crash at the fingertip, + gravity with 0.5 kg)",
+    "part": "608 pair / M8 8.8 / PETG yoke",
+    "failure_mode": "bearing brinelling, axle yield, plate crack across layers",
+    "safety_factor": "608 4.3 (C0), axle 4.4 (yield), plate 3.9 / 14.9 across layers (axle section / gusseted root), web 16.1 in-plane, forearm 13.7",
+    "note": "the servo carries torque only; bearing seat pressure 2.1 MPa; printed parts in compression or in-plane except the plate (across layers, SF stated)"
+   },
+   {
+    "load_path": "Elbow shove INTO a stop: striker M5 (r 36, captive nut in the lug) -> TPU sleeve -> M5 stop bolt -> alu strip + plate",
+    "load": "181 N (50 N tangential at the TCP)",
+    "part": "lug / stop bolts",
+    "failure_mode": "lug bending, bolt shear",
+    "safety_factor": "rating 3.1, lug 5.2 in-plane",
+    "note": "the servo never meets a stop in use (soft ends 2 deg off, set by the creep-to-stop routine, R-E3); stops at exactly 0 / 180 deg"
+   },
+   {
+    "load_path": "Elbow shove AWAY from a stop: horn -> 2x M2 PA66 fuse pins (r 8) -> hub",
+    "load": "1.3-2.3 N.m shears the PAIR (one pin 0.65-1.15; R-E10)",
+    "part": "fuse pins",
+    "failure_mode": "pins shear (intended), servo protected",
+    "safety_factor": "fuse",
+    "note": "ELBOW_STOWED switch sees a sheared fuse (servo FB cannot); 10 spare pins on the forearm; stubs fall into the forearm top slot"
+   },
+   {
+    "load_path": "Elbow servo SER0044 #2 (0.77 N.m hot)",
+    "load": "flip 0.25 / travel 0.18 / mid-flip+bump 0.32 / hold 0.20 N.m",
+    "part": "servo gear train",
+    "failure_mode": "gear strip",
+    "safety_factor": "flip 3.1, travel 4.2, dynamic 2.4, hold 3.9",
+    "note": "scaled from the actuator-audit MuJoCo runs by the CAD m*r / J (ratios {\"m_r_item_ratio\": 0.95, \"J_item_ratio\": 0.95, \"m_r_empty_ratio\": 0.83, \"J_empty_ratio\": 0.86}); interlocks R-E4/R-E5 apply"
+   }
+  ],
+  "directive_compliance": {
+   "printed_gears": "none",
+   "threads_in_plastic": "none: M5 into tapped aluminium / T-nuts / nylocs, M3 into captive nuts, M8 axle into a nyloc; the M2 PA66 fuse pins self-tap the drilled 2.0 holes (not re-tightened)",
+   "one_way_assembly": "fuse pins 0/165 deg; forearm bolts on -Y only; hub slides in from -Y only; servo body toward +Y only (window)",
+   "no_adjustment": "eccentrics set once (R-A3); elbow stops fixed metal; switch pre-travel by geometry; axle spacer is a cut length, not a fit; soft ends by a one-command firmware creep routine",
+   "loosening": "nylocs on axle, stops and wheel axles; thread-locker on the pulley grubs; servo tabs on captive nuts",
+   "wear_parts": "fin-rays, TPU pads + stop sleeves, fuse pins, hub, forearm, switch (pre-wired spare), V-wheels",
+   "unique_printed_parts": {
+    "count": 17,
+    "parts": [
+     "belt_clamp",
+     "bumper_nose",
+     "carrier",
+     "elbow_hub",
+     "elbow_yoke",
+     "end_cap",
+     "finger_root_driven",
+     "finger_root_fixed",
+     "finray",
+     "gripper_frame",
+     "motor_plate",
+     "pad",
+     "ribbon_bridge_tray",
+     "ribbon_floor",
+     "stage_bracket",
+     "stop_sleeve",
+     "switch_block"
+    ]
+   }
+  }
+ },
+ "assembly_sequence": [
+  {
+   "step": 1,
+   "title": "Day-0 stock gate + measure both SER0044",
+   "parts": [
+    "V-wheels x10",
+    "eccentric spacers x3",
+    "6 mm spacers x10",
+    "3 x 25 aluminium flat >= 370 mm",
+    "608-2RS x2",
+    "SER0044 x2 + 25T clamping horn",
+    "38x38 UVC cam + M12 lens",
+    "6061 tube 12 x 2 (ID 8), >= 25 mm"
+   ],
+   "fasteners": [],
+   "tool": "calipers, 5 V supply + servo tester, kitchen-scale weights",
+   "direction": "-",
+   "warnings": [
+    "Do not print arm parts before the gate. Check the extrusion is true V-slot; measure WHEEL_AXLE_DZ for mini V wheels.",
+    "SER0044 (both): spline-to-tab height (elbow plate depends on it) + horn screw pattern by calipers; ONE servo-tester check each (sweeps, feedback reads 0/90 deg). No separate stall measurement.",
+    "Cam: PCB hole pattern (34 mm assumed) and lens length (12 mm assumed); update CAM_C / CAM_M2 before printing the gripper frame."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Prepare the 2020 and the strips",
+   "parts": [
+    "spine 500 (UNCUT)",
+    "moving bar 215",
+    "forearm 81 (offcut)",
+    "2x 3x25x140 + 1x 3x25x82 alu strip"
+   ],
+   "fasteners": [],
+   "tool": "chop saw + deburr, M5 tap, drill 5.5 / 7.2 / 8.4, centre punch, file",
+   "direction": "-",
+   "warnings": [
+    "Tap M5: both spine ends, the bar FRONT end, the forearm FRONT end.",
+    "Carrier strips: holes 120.0 apart (5.5 concentric / 7.2 eccentric), notch the top strip 42 x 16 at x -76..-34.",
+    "Elbow strip 82 mm: 8.4 in the middle, 2x 5.5 at +-35.3 mm along it and 7.0 mm off its centreline (drill through the printed plate as a jig)."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Wheel carrier sub-assembly (all four axles)",
+   "parts": [
+    "carrier",
+    "axle_strip_top",
+    "axle_strip_bottom",
+    "4x V-wheel"
+   ],
+   "fasteners": [
+    "4x M5x40 ISO 7380 + M5 fender washer",
+    "4x 12.2 mm alu compression sleeve",
+    "2x 6 mm alu spacer",
+    "2x eccentric spacer",
+    "4x M5 nyloc"
+   ],
+   "tool": "3 mm hex key + 8 mm spanner, torque driver 4 N.m",
+   "direction": "sleeves into the bosses from +Y, strips on the -Y face, bolts from +Y toward -Y",
+   "warnings": [
+    "Loaded wheels = front-TOP and rear-BOTTOM (concentric).",
+    "Eccentric axles finger-tight until step 4."
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Carrier onto the spine, set the eccentrics once (R-A3)",
+   "parts": [
+    "spine_2020"
+   ],
+   "fasteners": [],
+   "tool": "8 mm spanner, torque driver 4 N.m",
+   "direction": "slide the carrier onto the spine from its +X end",
+   "warnings": [
+    "No play, carrier rolls freely; 4 N.m metal-to-metal + nyloc; paint-mark."
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Bar into the carrier C-pocket",
+   "parts": [
+    "bar_2020"
+   ],
+   "fasteners": [
+    "3x M5x16 ISO 7380 + roll-in T-nuts (bar +Y slot)"
+   ],
+   "tool": "3 mm hex key",
+   "direction": "T-nuts in the bar slot first; bar slid in from -X; bolts from +Y through the web",
+   "warnings": [
+    "The ledges carry the moment; the T-nuts only retain."
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Stage bracket + home switch + rear pad",
+   "parts": [
+    "stage_bracket",
+    "limit_switch",
+    "pad (rear)"
+   ],
+   "fasteners": [
+    "2x M2x12 + nuts (switch)"
+   ],
+   "tool": "1.5 mm key, contact glue",
+   "direction": "switch into its through-pocket from the carriage face",
+   "warnings": [
+    "Switch body flush with the carriage face; lever trips at reach -1."
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Motor plate + motor + pulley",
+   "parts": [
+    "motor_plate",
+    "nema17",
+    "gt2_pulley_20t"
+   ],
+   "fasteners": [
+    "4x M3x8 (motor, slots)",
+    "2x M3x20 + nuts",
+    "pulley grubs on the D-flat + thread-locker"
+   ],
+   "tool": "2.5 / 1.5 mm keys",
+   "direction": "motor from +Y onto the plate; plate onto the bracket's +Y tabs",
+   "warnings": [
+    "Pulley teeth in y -75..-82; motor screws loose until the belt is on."
+   ]
+  },
+  {
+   "step": 8,
+   "title": "Spine into the stage bracket",
+   "parts": [
+    "spine (with carrier and bar)",
+    "stage_bracket"
+   ],
+   "fasteners": [
+    "1x M5x16 ISO 10642 (axial)",
+    "2x M5x10 + T-nuts (cheek)"
+   ],
+   "tool": "3 mm hex key",
+   "direction": "spine end into the pocket from +X; countersunk screw from -X",
+   "warnings": [
+    "Axial head flush or below the carriage face."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Ribbon floor + ribbon + wrist USB (rolling loop R16 / USB R15)",
+   "parts": [
+    "ribbon_floor x3",
+    "idc_fixed",
+    "ribbon_10way",
+    "wrist USB (high-flex)"
+   ],
+   "fasteners": [
+    "6x M5x10 + T-nuts",
+    "2x M3x12 + nuts (IDC)",
+    "cable ties"
+   ],
+   "tool": "3 / 2.5 mm keys",
+   "direction": "ribbon on y -142..-129 (stripe toward the spine), USB beside it on y -126.5, both under the strain-relief bar of strip 1",
+   "warnings": [
+    "Ribbon leaves the IDC along the cheek channel at z 86 and steps down to the floor after the cheek (x -24).",
+    "Tie ribbon + USB together behind both strain-relief bars; mark LOOP_L0 = 400 mm between the anchors."
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Bridge / tray, end cap, idler, belt",
+   "parts": [
+    "ribbon_bridge_tray",
+    "end_cap",
+    "gt2_idler",
+    "gt2_belt_6mm",
+    "belt_clamp",
+    "pad (front)"
+   ],
+   "fasteners": [
+    "2x M3x12 (bridge)",
+    "1x M5x16 countersunk (end cap)",
+    "1x M5x10 + T-nut",
+    "1x M5x25 ISO 7380 + captive nut (idler)",
+    "2x M3x16 + nuts (clamp)"
+   ],
+   "tool": "3 / 2.5 mm keys",
+   "direction": "bridge from above, end cap from +X, clamp from the top",
+   "warnings": [
+    "Tension with the motor slots (5 mm deflection at 5 N), then tighten.",
+    "Run 0..339 by hand: ribbon + USB must roll, not fold."
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Gripper sub-assembly with the wrist cam (bench, parallel from day 1)",
+   "parts": [
+    "gripper_frame",
+    "servo_ser0044",
+    "finger roots",
+    "finray x2",
+    "wristcam"
+   ],
+   "fasteners": [
+    "4x M3x12 + nyloc (servo tabs)",
+    "4x M3x6 into the horn (driven root)",
+    "1x M3 shoulder screw + nut",
+    "2x M3x16 + captive nuts (fixed root)",
+    "2x M3x20 + nut (fin-ray pins)",
+    "2x M2x16 countersunk + 5.2 mm nylon spacers + M2 nuts (cam)"
+   ],
+   "tool": "2.5 / 2 / 1.5 mm keys, servo tester",
+   "direction": "cam PCB drops into the cradle slot behind the cam wall (lens through the wall), M2 from the item side; servo into the cradle from above; root on the horn from below; fin-rays slide up into the T-slots",
+   "warnings": [
+    "Servo at the PARALLEL position (55 mm) before the horn goes on; check both printed stops.",
+    "Tie the servo lead and the USB to rib B on the sleeve top (one tie each); lens focus 10-30 cm, lock nut tight."
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Elbow hub sub-assembly",
+   "parts": [
+    "elbow_hub",
+    "2x 608-2RS",
+    "inner-race spacer (6061 tube 12 x 2, cut 18.3 +-0.1, deburred)"
+   ],
+   "fasteners": [],
+   "tool": "vise with soft jaws, hacksaw + file, calipers",
+   "direction": "LOWER 608 pressed in from below; UPPER 608 slid FLAT along the tunnel (+Y side has 2 mm extra) and dropped into its pocket; spacer dropped in through the tunnel",
+   "warnings": [
+    "Both outer races sit on the one central shoulder; nothing else locates them.",
+    "Spacer = shoulder 18.0 + 0.3 (a cut length, not a fit): the races can never be pulled together; 0.2-0.5 mm hub float is intended."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Yoke onto the bar end + stops + switch + board",
+   "parts": [
+    "elbow_yoke",
+    "elbow_strip",
+    "stop_sleeve x2",
+    "switch_block",
+    "elbow_switch",
+    "gripper_board"
+   ],
+   "fasteners": [
+    "2x M5x10 ISO 7380 + roll-in T-nuts (bar top slot)",
+    "2x M5x10 ISO 7380 + roll-in T-nuts (bar -Y slot)",
+    "1x M5x16 ISO 10642 axial (bar front bore, key through the access bore)",
+    "2x M5x30 SHCS + nyloc (stops, head up, TPU sleeve under the head)",
+    "2x M3x16 + nuts (switch block)",
+    "2x M2 + nuts (switch)",
+    "4x M2.5 (board)"
+   ],
+   "tool": "3 / 4 / 2.5 mm keys, 8 mm spanner",
+   "direction": "sleeve over the bar front end from +X; axial screw BEFORE the elbow servo (it blocks the access bore); strip under the plate",
+   "warnings": [
+    "The ribbon IDC plugs onto the board header; tie the ribbon to the sleeve."
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Hub onto the axle",
+   "parts": [
+    "hub sub-assembly",
+    "M8x60 8.8 hex bolt",
+    "3x M8 washer",
+    "M8 nyloc"
+   ],
+   "fasteners": [
+    "M8x60 + nyloc, snug + 1/4 turn (~2.5 N.m)"
+   ],
+   "tool": "13 mm spanner x2 (one through the tunnel)",
+   "direction": "hub slides in from -Y between the servo plate and the bottom plate; bolt up from below through strip, plate, 2 washers, lower inner race, spacer, upper inner race; washer + nyloc dropped in through the tunnel",
+   "warnings": [
+    "Nyloc snug + 1/4 turn only (the nylon locks it; more torque just crushes the PETG plate).",
+    "Hub turns freely by hand 0-180 with a little axial float (<= 0.5 mm) - that is correct; bolt end >= 0.7 under the tunnel floor (forearm slides in without touching)."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Forearm + gripper onto the hub",
+   "parts": [
+    "forearm_2020 (81)",
+    "gripper sub-assembly"
+   ],
+   "fasteners": [
+    "2x M5x16 ISO 7380 + roll-in T-nuts (forearm -Y slot, through the hub's -Y wall)",
+    "4x M5x10 + T-nuts + 1x M5x16 countersunk (gripper sleeve)"
+   ],
+   "tool": "3 mm hex key",
+   "direction": "forearm into the tunnel from +X until flush with the hub's -X face (bolts on -Y only = one way); gripper sleeve over its front end",
+   "warnings": [
+    "The -Y bolts pull the forearm onto the -Y tunnel wall: forearm on the elbow axis line."
+   ]
+  },
+  {
+   "step": 16,
+   "title": "Fuse pins + elbow servo (R-E3, R-E6, R-E8)",
+   "parts": [
+    "elbow_horn (25T clamping disc)",
+    "servo_elbow (SER0044 #2)"
+   ],
+   "fasteners": [
+    "2x M2x10 PA66 (fuse)",
+    "4x M3x12 + fender washers into captive nuts (oversize 4.5 tab holes)",
+    "horn pinch screw"
+   ],
+   "tool": "2.0 mm drill, 1.5 mm key (pin push-out), servo tester",
+   "direction": "clamp the disc on the hub top (centred on the spline bore); drill 2.0 down through the printed 1.8 pilot holes (0 / 165 deg, the hub is the jig - no template), through disc + hub; screw the PA66 pins in, heads up",
+   "warnings": [
+    "Servo at 1500 us, forearm at 90 deg (scribe marks on hub and servo plate), servo lowered through the plate window onto the horn spline, pinch screw.",
+    "Swing 0-180 by hand, THEN tighten the 4 tab screws (no side load on the spline).",
+    "Witness paint line across disc and hub. Pin stubs drop into the forearm top slot: push out with the 1.5 mm key, slide out of the slot end."
+   ]
+  },
+  {
+   "step": 17,
+   "title": "Elbow calibration (R-E3) + switch check (R-E7)",
+   "parts": [],
+   "fasteners": [],
+   "tool": "serial console",
+   "direction": "-",
+   "warnings": [
+    "One command (firmware ELBOW_CAL): creep to each stop at <= 10 deg/s until ELBOW_FB stops changing, back off 2 deg, store pulse + ELBOW_FB. Repeat after any servo swap.",
+    "ELBOW_STOWED must close between 174 and 177 deg and stay closed at the 180 soft end (pre-travel ~3 mm by geometry)."
+   ]
+  },
+  {
+   "step": 18,
+   "title": "Elbow loop + leads",
+   "parts": [
+    "4-way servo extension (300 mm)",
+    "wrist USB (thin high-flex)",
+    "elbow servo lead",
+    "ELBOW_STOWED leads"
+   ],
+   "fasteners": [
+    "2 cable ties at A (tab on the yoke-arm top)",
+    "2 at B (post on the gripper sleeve)",
+    "tape the two cables together every ~30 mm in the loop",
+    "ties along the yoke"
+   ],
+   "tool": "flush cutter, marker",
+   "direction": "mark A and B on the taped bundle 140 mm apart (+-10 ok), tie at A with the bundle leaving the tab's chamfered end, tie at B vertical on the post; extension to the board's gripper header, elbow servo to its own header; switch leads along the plate top OUTSIDE the striker circle and up the web's -Y face",
+   "warnings": [
+    "Swing 0-180 slowly: the loop arches over the -Y side, never kinks (min radius ~18 mm by calc), never touches the servo plate or the yoke arm.",
+    "50 flips with the camera streaming: 0 dropped frames / re-enumerations."
+   ]
+  },
+  {
+   "step": 19,
+   "title": "Bench tests on the bench plate",
+   "parts": [
+    "bench_plate"
+   ],
+   "fasteners": [
+    "4x M5x25 + washers + nylocs"
+   ],
+   "tool": "DMM, kitchen-scale weights, string + smooth bar",
+   "direction": "-",
+   "warnings": [
+    "FIVE gates (~45 min): (1) BT-2b: 20 strokes against a 200 g weight on a string; (2) arm stalls at 600 g (R-A1) - repeat after any driver/Vref change; (3) elbow: 5x 6 N pushes each way at 0 and 180 (no fuse shear) + 10 loaded flips; (4) gripper hangs 1.05 kg 15 s; (5) ruler droop at the reach cap <= 10 mm.",
+    "Optional, only with a spare pin pair on hand: one 20 N tip pull shears the fuse (5 min), re-pin."
+   ]
+  },
+  {
+   "step": 20,
+   "title": "Arm module onto the lift carriage",
+   "parts": [
+    "arm module"
+   ],
+   "fasteners": [
+    "4x M5 ISO 7380 + fender washer, 40 x 120"
+   ],
+   "tool": "3 mm ball-end key",
+   "direction": "from +X",
+   "warnings": [
+    "Plug J5 / J14 / J12 and the wrist USB; strain-relief at the carriage.",
+    "Travel pose: z_arm >= 350, reach 0, elbow 180 (ELBOW_STOWED closed); elbow swings only at z_arm >= 420 (change request to spec/firmware)."
+   ]
+  }
+ ],
+ "print_list": {
+  "items": [
+   {
+    "part": "stage_bracket",
+    "material": "PETG",
+    "orientation": "on its -Y face (y -146 on the bed): no supports; print a spare",
+    "qty": 2,
+    "est_hours_each": 5.9,
+    "decision_hours_each": 5.0,
+    "mass_g_each": 90.7,
+    "stl": null
+   },
+   {
+    "part": "motor_plate",
+    "material": "PETG",
+    "orientation": "flat (+Y face on the bed), lip up",
+    "qty": 1,
+    "est_hours_each": 1.0,
+    "decision_hours_each": 0.6,
+    "mass_g_each": 12.6,
+    "stl": null
+   },
+   {
+    "part": "carrier (wheel_plate)",
+    "material": "PETG",
+    "orientation": "standing on its bottom edge; 5 walls / 40 % infill; support only under the 62 x 24 upper ledge",
+    "qty": 1,
+    "est_hours_each": 5.4,
+    "decision_hours_each": 5.5,
+    "mass_g_each": 81.7,
+    "stl": null
+   },
+   {
+    "part": "elbow_yoke",
+    "material": "PETG",
+    "orientation": "on its +Y face (y -48 on the bed): every feature extrudes up, no supports (bar-pocket roof bridges 20 mm); 6 walls / 50 % infill",
+    "qty": 1,
+    "est_hours_each": 9.1,
+    "decision_hours_each": null,
+    "mass_g_each": 141.5,
+    "stl": null
+   },
+   {
+    "part": "elbow_hub",
+    "material": "PETG",
+    "orientation": "upright, bore vertical; easy-remove support under the striker-lug tip only; 6 walls; print a spare",
+    "qty": 2,
+    "est_hours_each": 4.3,
+    "decision_hours_each": null,
+    "mass_g_each": 65.6,
+    "stl": null
+   },
+   {
+    "part": "gripper_frame",
+    "material": "PETG",
+    "orientation": "on its -Y face (y -150 on the bed); supports under the stop ring and the cradle wing",
+    "qty": 1,
+    "est_hours_each": 3.7,
+    "decision_hours_each": 3.5,
+    "mass_g_each": 54.7,
+    "stl": null
+   },
+   {
+    "part": "end_cap",
+    "material": "PETG",
+    "orientation": "on its +X face",
+    "qty": 1,
+    "est_hours_each": 2.0,
+    "decision_hours_each": 2.0,
+    "mass_g_each": 27.3,
+    "stl": null
+   },
+   {
+    "part": "ribbon_floor (ONE part number)",
+    "material": "PETG",
+    "orientation": "floor on the bed",
+    "qty": 4,
+    "est_hours_each": 1.2,
+    "decision_hours_each": 0.6,
+    "mass_g_each": 14.5,
+    "stl": null
+   },
+   {
+    "part": "finger_root_driven",
+    "material": "PETG",
+    "orientation": "flat",
+    "qty": 2,
+    "est_hours_each": 1.0,
+    "decision_hours_each": 0.6,
+    "mass_g_each": 11.5,
+    "stl": null
+   },
+   {
+    "part": "finger_root_fixed",
+    "material": "PETG",
+    "orientation": "bottom on the bed",
+    "qty": 2,
+    "est_hours_each": 0.6,
+    "decision_hours_each": 0.6,
+    "mass_g_each": 5.5,
+    "stl": null
+   },
+   {
+    "part": "ribbon_bridge_tray",
+    "material": "PETG",
+    "orientation": "upside down (top on the bed)",
+    "qty": 1,
+    "est_hours_each": 1.4,
+    "decision_hours_each": 1.0,
+    "mass_g_each": 17.8,
+    "stl": null
+   },
+   {
+    "part": "belt_clamp",
+    "material": "PETG",
+    "orientation": "teeth up",
+    "qty": 2,
+    "est_hours_each": 0.4,
+    "decision_hours_each": 0.25,
+    "mass_g_each": 3.0,
+    "stl": null
+   },
+   {
+    "part": "switch_block",
+    "material": "PETG",
+    "orientation": "upright",
+    "qty": 2,
+    "est_hours_each": 0.4,
+    "decision_hours_each": null,
+    "mass_g_each": 1.6,
+    "stl": null
+   },
+   {
+    "part": "pad (ONE part number, front = rear)",
+    "material": "TPU 95A",
+    "orientation": "flat",
+    "qty": 3,
+    "est_hours_each": 0.4,
+    "decision_hours_each": 0.1,
+    "mass_g_each": 1.3,
+    "stl": null
+   },
+   {
+    "part": "stop_sleeve (ONE part number)",
+    "material": "TPU 95A",
+    "orientation": "upright, solid",
+    "qty": 6,
+    "est_hours_each": 0.3,
+    "decision_hours_each": null,
+    "mass_g_each": 0.5,
+    "stl": null
+   },
+   {
+    "part": "bumper_nose",
+    "material": "TPU 95A (bright colour)",
+    "orientation": "open side up",
+    "qty": 1,
+    "est_hours_each": 2.7,
+    "decision_hours_each": 0.8,
+    "mass_g_each": 17.4,
+    "stl": null
+   },
+   {
+    "part": "finray (ONE part number, REV5 lead-in tip)",
+    "material": "TPU 95A",
+    "orientation": "flat 20 mm extrusion, 3/2 perimeters",
+    "qty": 4,
+    "est_hours_each": 1.1,
+    "decision_hours_each": 1.2,
+    "mass_g_each": 5.9,
+    "stl": null
+   },
+   {
+    "part": "bench_plate (fixture)",
+    "material": "PETG",
+    "orientation": "foot on the bed",
+    "qty": 1,
+    "est_hours_each": 7.1,
+    "decision_hours_each": 2.0,
+    "mass_g_each": 109.3,
+    "stl": null
+   }
+  ],
+  "total_est_hours": 62.7,
+  "max_part_hours": [
+   9.1,
+   "elbow_yoke"
+  ]
+ },
+ "guidance_resolution": [
+  {
+   "item": "ELBOW (spec FINAL FEATURE SET, actuators.md R-E0..R-E10)",
+   "action": "DONE in CAD: SER0044 #2 inverted on the stationary yoke, direct drive, 2x 608 25 mm apart on an M8 8.8 axle (one central shoulder), 81 mm 2020 forearm through the hub, metal stops at exactly 0/180 (M5 striker r 36 on captured TPU sleeves), one-way M2 PA66 fuse pair at r 8, ELBOW_STOWED roller switch on a fixed block, swing CW through -Y (driven-finger push goes into the 0 deg stop). Swept 0..180 at every reach in CAD (report elbow_sweep)."
+  },
+  {
+   "item": "Wrist webcam, VL53L5CX removed",
+   "action": "DONE: 38x38 UVC behind a cam wall at the palm, lens face x 221 (REV4 ToF 219); ToF, standoffs and Qwiic lead deleted."
+  },
+  {
+   "item": "Gripper: open gap >= item + 30, lead-in chamfers",
+   "action": "DONE: 30 deg x 8 mm lead-in on the fin-ray tips (one part number); max item for +30 in the gripper table."
+  },
+  {
+   "item": "Cable length across every joint range",
+   "action": "DONE (REV5.1): elbow loop 140 mm arch, elastica min bend radius + clearance at every 15 deg; rolling loop at -3/0/339/342; USB in the loop at R15 (loop R10 -> R16)."
+  },
+  {
+   "item": "Forearm sweep clear of mast/carriage/spine/head at all lift heights",
+   "action": "DONE: CAD sweep vs the arm's own parts + spec envelopes of mast, carriage, lift screw, head, basket, base."
+  }
+ ],
+ "interference_results": {
+  "by_pose": {
+   "default": [],
+   "stow": [],
+   "high_reach": [],
+   "hardstop_lo_elbow180": [],
+   "hardstop_hi_elbow180": [],
+   "cap_elbow0_grip1": [],
+   "r339_elbow180_grip0": [],
+   "r100_elbow90_grip0.5": [],
+   "r0_elbow45_grip0": [],
+   "r0_elbow135_grip1": [],
+   "hardstop_hi_elbow0_beyond_cap": []
+  },
+  "fastener_head_checks": {
+   "default": [],
+   "stow": [],
+   "cap_elbow0_grip1": [],
+   "r100_elbow90_grip0.5": []
+  },
+  "skipped_intended_contacts": [
+   [
+    "spine_2020",
+    "stage_bracket"
+   ],
+   [
+    "spine_2020",
+    "end_cap"
+   ],
+   [
+    "spine_2020",
+    "ribbon_floor_1"
+   ],
+   [
+    "spine_2020",
+    "ribbon_floor_2"
+   ],
+   [
+    "spine_2020",
+    "ribbon_floor_3"
+   ],
+   [
+    "ribbon_floor_2",
+    "ribbon_floor_3"
+   ],
+   [
+    "motor_plate",
+    "stage_bracket"
+   ],
+   [
+    "motor_plate",
+    "nema17"
+   ],
+   [
+    "nema17",
+    "stage_bracket"
+   ],
+   [
+    "nema17",
+    "gt2_pulley_20t"
+   ],
+   [
+    "gt2_pulley_20t",
+    "gt2_belt_6mm"
+   ],
+   [
+    "gt2_idler",
+    "gt2_belt_6mm"
+   ],
+   [
+    "gt2_idler",
+    "end_cap"
+   ],
+   [
+    "pad_rear",
+    "stage_bracket"
+   ],
+   [
+    "pad_front",
+    "end_cap"
+   ],
+   [
+    "bumper_nose",
+    "end_cap"
+   ],
+   [
+    "limit_switch",
+    "stage_bracket"
+   ],
+   [
+    "idc_fixed",
+    "stage_bracket"
+   ],
+   [
+    "ribbon_floor_1",
+    "ribbon_floor_2"
+   ],
+   [
+    "bar_2020",
+    "carrier"
+   ],
+   [
+    "bar_2020",
+    "elbow_yoke"
+   ],
+   [
+    "belt_clamp",
+    "carrier"
+   ],
+   [
+    "ribbon_bridge_tray",
+    "carrier"
+   ],
+   [
+    "gt2_belt_6mm",
+    "carrier"
+   ],
+   [
+    "gt2_belt_6mm",
+    "belt_clamp"
+   ],
+   [
+    "wheel_front_top",
+    "spine_2020"
+   ],
+   [
+    "wheel_rear_bottom",
+    "spine_2020"
+   ],
+   [
+    "wheel_front_bottom",
+    "spine_2020"
+   ],
+   [
+    "wheel_rear_top",
+    "spine_2020"
+   ],
+   [
+    "wheel_front_top",
+    "axle_front_top"
+   ],
+   [
+    "wheel_rear_bottom",
+    "axle_rear_bottom"
+   ],
+   [
+    "wheel_front_bottom",
+    "axle_front_bottom"
+   ],
+   [
+    "wheel_rear_top",
+    "axle_rear_top"
+   ],
+   [
+    "axle_front_top",
+    "carrier"
+   ],
+   [
+    "axle_rear_bottom",
+    "carrier"
+   ],
+   [
+    "axle_front_bottom",
+    "carrier"
+   ],
+   [
+    "axle_rear_top",
+    "carrier"
+   ],
+   [
+    "axle_strip_top",
+    "carrier"
+   ],
+   [
+    "axle_strip_bottom",
+    "carrier"
+   ],
+   [
+    "axle_strip_top",
+    "axle_front_top"
+   ],
+   [
+    "axle_strip_top",
+    "axle_rear_top"
+   ],
+   [
+    "axle_strip_bottom",
+    "axle_front_bottom"
+   ],
+   [
+    "axle_strip_bottom",
+    "axle_rear_bottom"
+   ],
+   [
+    "axle_strip_top",
+    "ribbon_10way"
+   ],
+   [
+    "elbow_yoke",
+    "elbow_strip"
+   ],
+   [
+    "elbow_yoke",
+    "elbow_axle"
+   ],
+   [
+    "elbow_strip",
+    "elbow_axle"
+   ],
+   [
+    "elbow_yoke",
+    "servo_elbow"
+   ],
+   [
+    "elbow_yoke",
+    "stop_0deg"
+   ],
+   [
+    "elbow_yoke",
+    "stop_180deg"
+   ],
+   [
+    "elbow_strip",
+    "stop_0deg"
+   ],
+   [
+    "elbow_strip",
+    "stop_180deg"
+   ],
+   [
+    "stop_0deg",
+    "stop_sleeve_0deg"
+   ],
+   [
+    "stop_180deg",
+    "stop_sleeve_180deg"
+   ],
+   [
+    "elbow_yoke",
+    "stop_sleeve_0deg"
+   ],
+   [
+    "elbow_yoke",
+    "stop_sleeve_180deg"
+   ],
+   [
+    "elbow_axle",
+    "bearing_608_upper"
+   ],
+   [
+    "elbow_axle",
+    "bearing_608_lower"
+   ],
+   [
+    "elbow_yoke",
+    "switch_block"
+   ],
+   [
+    "switch_block",
+    "elbow_switch"
+   ],
+   [
+    "elbow_switch",
+    "elbow_switch_lever"
+   ],
+   [
+    "elbow_yoke",
+    "gripper_board"
+   ],
+   [
+    "elbow_hub",
+    "bearing_608_upper"
+   ],
+   [
+    "elbow_hub",
+    "bearing_608_lower"
+   ],
+   [
+    "elbow_hub",
+    "forearm_2020"
+   ],
+   [
+    "elbow_hub",
+    "elbow_horn"
+   ],
+   [
+    "elbow_hub",
+    "striker_m5"
+   ],
+   [
+    "elbow_horn",
+    "servo_elbow"
+   ],
+   [
+    "elbow_horn",
+    "forearm_2020"
+   ],
+   [
+    "forearm_2020",
+    "gripper_frame"
+   ],
+   [
+    "servo_ser0044",
+    "gripper_frame"
+   ],
+   [
+    "servo_ser0044",
+    "finger_root_driven"
+   ],
+   [
+    "finger_root_driven",
+    "finray_driven"
+   ],
+   [
+    "finger_root_fixed",
+    "finray_fixed"
+   ],
+   [
+    "finger_root_fixed",
+    "gripper_frame"
+   ],
+   [
+    "finray_driven",
+    "finray_fixed"
+   ],
+   [
+    "finger_root_driven",
+    "gripper_frame"
+   ],
+   [
+    "wristcam",
+    "gripper_frame"
+   ],
+   [
+    "wristcam",
+    "cam_spacers"
+   ],
+   [
+    "cam_spacers",
+    "gripper_frame"
+   ],
+   [
+    "ribbon_10way",
+    "ribbon_floor_1"
+   ],
+   [
+    "ribbon_10way",
+    "ribbon_floor_2"
+   ],
+   [
+    "ribbon_10way",
+    "ribbon_floor_3"
+   ],
+   [
+    "ribbon_10way",
+    "ribbon_bridge_tray"
+   ],
+   [
+    "ribbon_10way",
+    "carrier"
+   ],
+   [
+    "ribbon_10way",
+    "bar_2020"
+   ],
+   [
+    "ribbon_10way",
+    "elbow_yoke"
+   ],
+   [
+    "ribbon_10way",
+    "gripper_board"
+   ],
+   [
+    "ribbon_10way",
+    "idc_fixed"
+   ],
+   [
+    "ribbon_10way",
+    "stage_bracket"
+   ],
+   [
+    "usb_loop",
+    "ribbon_floor_1"
+   ],
+   [
+    "usb_loop",
+    "ribbon_floor_2"
+   ],
+   [
+    "usb_loop",
+    "ribbon_floor_3"
+   ],
+   [
+    "usb_loop",
+    "ribbon_bridge_tray"
+   ],
+   [
+    "usb_loop",
+    "stage_bracket"
+   ],
+   [
+    "usb_loop",
+    "ribbon_10way"
+   ],
+   [
+    "servo_lead",
+    "servo_ser0044"
+   ],
+   [
+    "servo_feedback_lead",
+    "servo_ser0044"
+   ],
+   [
+    "servo_lead",
+    "servo_feedback_lead"
+   ],
+   [
+    "servo_lead",
+    "gripper_frame"
+   ],
+   [
+    "servo_feedback_lead",
+    "gripper_frame"
+   ],
+   [
+    "usb_wrist_local",
+    "wristcam"
+   ],
+   [
+    "usb_wrist_local",
+    "gripper_frame"
+   ],
+   [
+    "usb_wrist_local",
+    "servo_lead"
+   ],
+   [
+    "usb_wrist_local",
+    "servo_feedback_lead"
+   ],
+   [
+    "elbow_loop",
+    "usb_wrist_local"
+   ],
+   [
+    "elbow_loop",
+    "servo_lead"
+   ],
+   [
+    "elbow_loop",
+    "servo_feedback_lead"
+   ],
+   [
+    "elbow_loop",
+    "gripper_frame"
+   ],
+   [
+    "elbow_loop",
+    "yoke_cables"
+   ],
+   [
+    "elbow_loop",
+    "elbow_yoke"
+   ],
+   [
+    "yoke_cables",
+    "elbow_yoke"
+   ],
+   [
+    "yoke_cables",
+    "gripper_board"
+   ],
+   [
+    "yoke_cables",
+    "servo_elbow"
+   ],
+   [
+    "yoke_cables",
+    "elbow_switch"
+   ],
+   [
+    "yoke_cables",
+    "switch_block"
+   ],
+   [
+    "carrier",
+    "pad_rear"
+   ],
+   [
+    "carrier",
+    "limit_switch_lever"
+   ],
+   [
+    "carrier",
+    "pad_front"
+   ],
+   [
+    "limit_switch",
+    "limit_switch_lever"
+   ],
+   [
+    "limit_switch_lever",
+    "stage_bracket"
+   ],
+   [
+    "striker_m5",
+    "stop_sleeve_0deg"
+   ],
+   [
+    "striker_m5",
+    "stop_sleeve_180deg"
+   ],
+   [
+    "elbow_hub",
+    "elbow_switch_lever"
+   ]
+  ],
+  "skip_reasons": {
+   "bolted / seated": "face contact by design (pocket, bolt-on, glued pad, connector on its seat)",
+   "wheels / spine": "V ridge and shoulders bear on the V-slot flanks (common.vslot() is a simplified rectangle slot)",
+   "axle stacks": "bolt, sleeve, alu strip, spacer / eccentric, nyloc through the carrier boss and the wheel bore; strips sit on the web's -Y face",
+   "elbow": "axle through plate/strip/bearings, stop bolts + sleeves through plate/strip, outer races in the hub, forearm in the tunnel, horn pins in the hub top wall, servo spline in the horn, servo tabs on the plate, switch in its block",
+   "gripper": "servo tabs on the cradle, horn under the driven root, fin-ray tongues in the root T-slots, fixed root under the wing, strap under the driven root (shoulder screw), fin-ray tips touch when closed (compliant), cam behind the cam wall",
+   "cables": "ribbon / USB lie on the floor / tray / groove / bar / yoke and end in their connectors; leads tied at P-clips A and B",
+   "hard stops": "carrier on the TPU pads and on the switch lever only at the stop poses; striker on the TPU stop sleeves at 0/180; hub lug on the ELBOW_STOWED lever from 175.6 deg",
+   "fasteners_*": "heads are checked separately by head_check() against every part they are not seated in"
+  },
+  "envelope_violations": {
+   "default": [],
+   "stow": [],
+   "high_reach": [],
+   "hardstop_lo_elbow180": [],
+   "hardstop_hi_elbow180": [],
+   "cap_elbow0_grip1": [],
+   "r339_elbow180_grip0": [],
+   "r100_elbow90_grip0.5": [],
+   "r0_elbow45_grip0": [],
+   "r0_elbow135_grip1": [],
+   "hardstop_hi_elbow0_beyond_cap": []
+  },
+  "elbow_sweep_worst": {
+   "min_clearance_mm": 0.2,
+   "where": "elbow 0 reach 0: striker_m5 - stop_0deg"
+  }
+ },
+ "printability_results": {
+  "bed_fit": {
+   "stage_bracket": [
+    "ok"
+   ],
+   "motor_plate": [
+    "ok"
+   ],
+   "carrier": [
+    "ok"
+   ],
+   "belt_clamp": [
+    "ok"
+   ],
+   "ribbon_bridge_tray": [
+    "ok"
+   ],
+   "end_cap": [
+    "ok"
+   ],
+   "ribbon_floor": [
+    "ok"
+   ],
+   "gripper_frame": [
+    "ok"
+   ],
+   "finger_root_driven": [
+    "ok"
+   ],
+   "finger_root_fixed": [
+    "ok"
+   ],
+   "finray": [
+    "ok"
+   ],
+   "pad": [
+    "ok"
+   ],
+   "bumper_nose": [
+    "ok"
+   ],
+   "elbow_yoke": [
+    "ok"
+   ],
+   "elbow_hub": [
+    "ok"
+   ],
+   "stop_sleeve": [
+    "ok"
+   ],
+   "switch_block": [
+    "ok"
+   ],
+   "bench_plate": [
+    "ok"
+   ]
+  },
+  "downfacing_area_mm2_over45deg": {
+   "stage_bracket": 2844.0,
+   "motor_plate": 32.0,
+   "carrier": 2915.0,
+   "belt_clamp": 5.0,
+   "ribbon_bridge_tray": 926.0,
+   "end_cap": 119.0,
+   "ribbon_floor": 242.0,
+   "gripper_frame": 3846.0,
+   "finger_root_driven": 98.0,
+   "finger_root_fixed": 135.0,
+   "finray": 0.0,
+   "pad": 0.0,
+   "bumper_nose": 180.0,
+   "elbow_yoke": 3872.0,
+   "elbow_hub": 1221.0,
+   "stop_sleeve": 0.0,
+   "switch_block": 0.0,
+   "bench_plate": 132.0
+  }
+ },
+ "assumptions": [
+  "SER0044: parts_lib datasheet model (40 x 20 x 40.5, tabs at 27.8, spline top 44.5 above the base); measure spline-to-tab on arrival.",
+  "Clamping 25T horn D24 x 3 + D10 boss; M2 PA66 pins self-tapping in 2.0 holes.",
+  "38x38 UVC: 34 mm hole square, lens holder 20 x 20 x 5, M12 lens 12 mm (parts_lib).",
+  "PETG design strengths: 45 MPa in-plane, 20 MPa across layers; 608 C0 1370 N; M8 8.8 yield 640 MPa; 2020 W 690 mm3.",
+  "Servo torques: actuator-audit MuJoCo peaks scaled by the CAD m*r / J of the turning group (ratios in elbow.engineering)."
+ ],
+ "interface_change_requests": [
+  "spec.py: TCP = (TCP_RETRACTED_X + reach + 130 cos(elbow), ARM_Y - 130 sin(elbow), z_arm - 45) (was (260 + r, -110, z_arm)); add ELBOW axis (260 + r, -110), DROP 45, swing CW through -Y, range 0..180, REACH_CAP0 209 for elbow < 90; ELBOW bearing '2x 608 25 mm c-c on M8, one shoulder', actuator 'SER0044 #2 (team-bought)'; POSE_HIGH_REACH reach 330 -> 200 + elbow_deg 0 (TCP 590); POSE_STOW elbow_deg 180; ARM_SWEEP_KEEPOUT + elbow swing cylinder; MASS_EST arm_moving 1.11.",
+  "base (basket): nothing above z 213 under x 215..310, y -147..-48 at the stow height (elbow axle head z_arm-81.8); if the basket walls grow to >= 120 mm (e2e), stow at z_arm >= 302 or notch the wall there.",
+  "sim / sw (URDF, MJCF, CONTRACT): elbow_joint at the REV4 TCP, forearm 130, gripper 45 below (twin used 60: re-run the e2e/dynamics once with 45); wrist_camera frame from arm_joints.json; gripper_tof removed; arm ribbon conductors 9/10 now ELBOW_FB / ELBOW_STOWED.",
+  "assembly.py: arm joints now include elbow_deg (turning parts listed in arm_joints.json); sensors.vl53l5cx is gone (use sensors.wrist_camera); the gripper pivot is (GX + 130, PIV_Y, z_arm - 45) rotated by the elbow; new part names (elbow_*, servo_elbow, forearm_2020, wristcam, ...).",
+  "videos/check_elbow_sweep.py: retire the proxy (real elbow now in CAD; arm.py reports the sweep).",
+  "elec: board moved to the yoke (same place, stationary); J12 servo pair feeds both SER0044 on the board; 4-way extension 150-300 mm across the elbow; ELBOW_STOWED on J5:14; wrist USB in the arm rolling loop (R15) - ribbon arm path +33 mm vs REV4.",
+  "build_plan / BOM: forearm = 81 mm 2020 offcut; 82 mm of 3x25 alu flat; M8x60 8.8 hex + nyloc + 3 washers; 2x M5x30 SHCS + nylocs; M5x20 + nut; 2x 608 (team stock); subminiature roller switch (team stock) - $0 Build18 change; SER0044 #2 + horns team-bought (R-E0).",
+  "spec.py (REV5.1): POSE_STOW z_arm 300 -> 350; add ELBOW_SWING_MIN_Z_ARM = 420 (elbow may move only above it, R-E4 interlock); ELBOW dict actuator 'SER0044 #2' (not MG90S); POSE_HIGH_REACH reach 330 -> 200, elbow 0; single item cap 0.35 kg.",
+  "plan/actuators.md: fuse pins at 0 / 165 deg (CAD), pair band 1.3-2.3 N.m; R-E3 soft ends by ELBOW_CAL creep routine (2 deg back-off) instead of the 0.5 mm feeler.",
+  "plan/build_plan.md: elbow loop 140 mm (was 125); remove the MG90S elbow bump test; arm bench gates = the five in arm step 19; 6061 tube 12x2 >= 25 mm in the BOM ($0, team stock / makerspace).",
+  "sim (MJCF + harness/motors.json): elbow revolute at (260 + r, -110) drop 45, forearm 130, 0..180, 0.77 N.m; arm_act +-6 N; pan + gripper 0.77 N.m; rotary jaw; then one full-robot batch (tip shove, 3-item order, flips at lift 300/350/420/700/975) - the arm-only check is cad/out/arm_mech_sim.json.",
+  "firmware/sw: ELBOW_CAL command; elbow swing interlock z_arm >= 420; elbow joint + ELBOW_STOWED in PROTO/CONTRACT/URDF; delete the I2C ToF tasks before driving GPIO19 = PWM_ELBOW.",
+  "mast: confirm the gravity-seated lift nut + nut-separation switch are in the mast CAD/report (arm crash SF >= 3 depends on them)."
+ ],
+ "open_questions": [
+  "Measure SER0044 #2 spline-to-tab height and the cam board hole pattern before printing the yoke / gripper frame.",
+  "Basket wall height under the elbow at the stow height (see change request).",
+  "Re-run the e2e twin + dynamics once with the real elbow geometry (drop 45, not 60) - sim owner."
+ ],
+ "decision_trace": [
+  {
+   "item": "Elbow between the sliding carriage and a 130 mm forearm (spec ELBOW + FINAL FEATURE SET)",
+   "status": "implemented",
+   "where": "p_hub, p_yoke, p_forearm, ELB_*"
+  },
+  {
+   "item": "SER0044 #2 direct drive, metal stops, fuse, ELBOW_STOWED (R-E0..R-E10)",
+   "status": "implemented",
+   "where": "p_servo_elbow, p_horn, p_stop, p_elbow_switch"
+  },
+  {
+   "item": "Wrist webcam; VL53L5CX removed",
+   "status": "implemented",
+   "where": "p_wristcam, CAM_*"
+  },
+  {
+   "item": "Gripper lead-in chamfers, open gap >= item + 30",
+   "status": "implemented",
+   "where": "finray_local, report gripper.open_gap"
+  },
+  {
+   "item": "Cable length across every joint range",
+   "status": "checked",
+   "where": "report cables"
+  },
+  {
+   "item": "Forearm sweep clear at all lift heights",
+   "status": "checked",
+   "where": "report elbow.sweep / elbow.other_subsystems"
+  }
+ ],
+ "mechanism_sim": {
+  "source": "cad/out/arm_mech_sim.py -> arm_mech_sim.json (MuJoCo 3.3.7 on gpu-4090, arm-only, REV5 geometry + masses from this report)",
+  "elbow": {
+   "flip_needed_peak_Nm": 0.164,
+   "flip_sf_vs_0p77_hot": 4.7,
+   "hold_with_2ms2_sideways_Nm": 0.201,
+   "hold_sf": 3.83,
+   "servo_limited_tracking_err_deg": 7.37,
+   "shelf_push_6N_fixed_finger_Nm": 0.215,
+   "shelf_push_6N_sf": 3.6,
+   "shove_50N_ramped_stop_N": 178.9,
+   "shove_50N_step_stop_N": 364.6,
+   "runaway_150dps_into_stop_N": 194.7,
+   "stop_sf": {
+    "ramped_vs_560_rating": 3.1,
+    "step_vs_560_rating": 1.5,
+    "step_vs_weakest_element_lug": 2.6,
+    "runaway_vs_560": 2.9
+   },
+   "lateral_6N_fingertip": "a 6 N SIDEWAYS push at the fingertip (1.08 N.m, not a commanded load: the reach only moves at elbow 0/180, along the forearm) back-drives the servo (it yields at ~4.3 N there) without reaching the fuse band (1.3-2.3); ELBOW_FB / flip-done flags it"
+  },
+  "reach": {
+   "needed_peak_N": 4.34,
+   "sf_vs_6N_cap": 1.38,
+   "capped_tracking_err_mm": 0.86,
+   "base_bump_during_reach": "2 m/s2 base bump mid-stroke with 0.5 kg: cap reached, ~13 mm lag (lost steps) - excluded by R-E5 (base never moves while the arm moves), re-home on retract"
+  },
+  "gripper": {
+   "cases": {
+    "flip_item0.35_d50_grip50": {
+     "dropped": false,
+     "slip_peak_mm": 9.49
+    },
+    "flip_item0.35_d30_grip50": {
+     "dropped": true,
+     "slip_peak_mm": 31594.6
+    },
+    "flip_item0.5_d50_grip50": {
+     "dropped": false,
+     "slip_peak_mm": 9.58
+    },
+    "flip_item0.2_d80_grip50": {
+     "dropped": false,
+     "slip_peak_mm": 9.38
+    },
+    "flip_item0.35_d50_grip50_bump_y": {
+     "dropped": false,
+     "slip_peak_mm": 9.52
+    },
+    "hang_1.05kg_d50_grip100_15s": {
+     "dropped": false,
+     "slip_peak_mm": 0.2
+    },
+    "hang_1.05kg_d50_grip50_15s": {
+     "dropped": false,
+     "slip_peak_mm": 0.31
+    },
+    "flip_item0.35_d50_grip50_mu1.0_artefact_check": {
+     "dropped": false,
+     "slip_peak_mm": 9.55
+    },
+    "flip_item0.35_d40_grip50_mu0.64": {
+     "dropped": false,
+     "slip_peak_mm": 9.58
+    },
+    "flip_item0.25_d30_grip50_mu0.64": {
+     "dropped": true,
+     "slip_peak_mm": 31594.06
+    },
+    "flip_item0.35_d30_grip100_mu0.64": {
+     "dropped": true,
+     "slip_peak_mm": 31579.26
+    }
+   },
+   "note": "rigid-jaw model, mu 0.5-0.64, grip 50 %% (0.385 N.m). D40-D80 items up to 0.5 kg and the 1.05 kg hang hold through the 150 deg/s flip and a 2 m/s2 bump; the ~9.5 mm shift is the soft-contact creep artefact (identical at mu 1.0). D30 items drop even at 100 %% grip in this model (wedge > friction): keep demo items >= 40 mm diameter (review low item) - the bench hang test stays the proof."
+  },
+  "verdict": {
+   "elbow_dynamic_sf": 4.7,
+   "elbow_dynamic_pass": true,
+   "elbow_static_hold_sf": 3.83,
+   "elbow_static_pass": true,
+   "elbow_servo_limited_max_err_deg": 7.37,
+   "elbow_tracks_within_8deg": true,
+   "peak_stop_force_N": 364.6,
+   "stop_rating_N": 560,
+   "stop_sf": 1.5,
+   "reach_needed_peak_N": 4.34,
+   "reach_sf_vs_cap": 1.38,
+   "reach_capped_max_err_mm": 13.24,
+   "gripper_no_drop": {
+    "flip_item0.35_d50_grip50": true,
+    "flip_item0.35_d30_grip50": false,
+    "flip_item0.5_d50_grip50": true,
+    "flip_item0.2_d80_grip50": true,
+    "flip_item0.35_d50_grip50_bump_y": true,
+    "hang_1.05kg_d50_grip100_15s": true,
+    "hang_1.05kg_d50_grip50_15s": true,
+    "flip_item0.35_d50_grip50_mu1.0_artefact_check": true,
+    "flip_item0.35_d40_grip50_mu0.64": true,
+    "flip_item0.25_d30_grip50_mu0.64": false,
+    "flip_item0.35_d30_grip100_mu0.64": false
+   },
+   "gripper_flip_worst_slip_mm": 31594.6
+  }
+ },
+ "basket_clearance": {
+  "lowest_arm_point_rel_z_arm": -83.5,
+  "basket_rim_z": 204.0,
+  "basket_floor_z": 110.0,
+  "by_z_arm": {
+   "290": {
+    "lowest_z": 206.5,
+    "gap_to_rim_mm": 2.5,
+    "max_standing_item_height_mm": 86.0
+   },
+   "300": {
+    "lowest_z": 216.5,
+    "gap_to_rim_mm": 12.5,
+    "max_standing_item_height_mm": 96.0
+   },
+   "350": {
+    "lowest_z": 266.5,
+    "gap_to_rim_mm": 62.5,
+    "max_standing_item_height_mm": 146.0
+   },
+   "420": {
+    "lowest_z": 336.5,
+    "gap_to_rim_mm": 132.5,
+    "max_standing_item_height_mm": 216.0
+   }
+  },
+  "rule": "change request: POSE_STOW z_arm 350 (items up to ~146 mm tall stay clear), elbow swings ONLY at z_arm >= 420 (items up to ~216 mm), enforced in firmware with the R-E4 interlocks; the elbow loop arch (top z_arm+69) and the forearm are above the arm's lowest point"
+ },
+ "review_resolution": [
+  {
+   "priority": "high",
+   "item": "Sim is stale (no REV5 elbow in the MJCF; 8 N / 1.47 N.m limits; prismatic gripper)",
+   "resolution": "DONE for the arm: MuJoCo mechanism check of the REV5 arm (cad/out/arm_mech_sim.py, gpu-4090): elbow revolute 0..180 at 0.77 N.m, reach 6 N cap + 3.5 N drag, rotary jaw, 0 / 0.35 / 0.5 kg, 2 m/s2 bumps in x/y/z, 6 N finger pushes, 50 N shove, runaway into a stop. Results: elbow SF 4.7 dynamic / 3.8 hold, tracking <= 7.4 deg; reach SF 1.38 vs the 6 N cap (waiver W-A1); stops: see mechanism_sim. Full-robot MJCF regeneration + e2e (tip shove, 3-item order, basket items) stays with the sim owner (change request)."
+  },
+  {
+   "priority": "high",
+   "item": "Elbow axle clamps through a printed PETG spacer at ~8 N.m",
+   "resolution": "DONE: 6061 tube spacer cut 18.3 = shoulder + 0.3 (no preload possible), nyloc snug + 1/4 turn (~2.5 N.m); printed spacer deleted from the print list; clamp 1562 N, PETG plate 10.7 MPa under the washers (SF 4.2)"
+  },
+  {
+   "priority": "high",
+   "item": "Elbow loop 49 mm folds to R 8-10 at 90 deg (USB min 15)",
+   "resolution": "DONE: 140 mm arch A (yoke-arm tab) -> B (post on the gripper sleeve); elastica min radius 18.7 (inner cable 17.0) over 0..180, >= 17.8 for a +-10 mm cut error, free-span clearance >= 1.6 mm; build_plan's 125 -> 140 (change request)"
+  },
+  {
+   "priority": "high",
+   "item": "Stow height vs items standing in the basket",
+   "resolution": "numbers in basket_clearance; change request POSE_STOW z_arm 350 + swing only at z_arm >= 420 (firmware interlock, CONTRACT)"
+  },
+  {
+   "priority": "medium",
+   "item": "Arm bench gates",
+   "resolution": "DONE: step 19 = five gates (~45 min); BT-1 6.0 mm limit dropped (10 mm system budget), 200-cycle ribbon test dropped, one servo-tester check on day 0"
+  },
+  {
+   "priority": "medium",
+   "item": "Hand-set numbers disagree",
+   "resolution": "DONE in arm: cap 6 N in calc and text (F_CAP), fuse pair band 1.3-2.3 N.m, pins 0/165 (CAD is the reference). Other files -> change requests (actuators.md 150 -> 165, motors.json, MJCF, spec ELBOW, build_plan)."
+  },
+  {
+   "priority": "medium",
+   "item": "Fiddly fuse drilling + feeler calibration",
+   "resolution": "DONE: hub printed with 1.8 pilots at 0/165 = drill jig; step 17 = one ELBOW_CAL firmware command (creep to stop, back off 2 deg)"
+  },
+  {
+   "priority": "medium",
+   "item": "Crash SF depends on the gravity-seated lift nut + nut switch",
+   "resolution": "change request to mast (confirm in mast_report); fallback planner rule kept in the robustness table"
+  },
+  {
+   "priority": "medium",
+   "item": "GPIO19 / ToF tasks / elbow in PROTO",
+   "resolution": "change request to firmware/sw (not arm-owned)"
+  },
+  {
+   "priority": "low",
+   "item": "Reach waiver SF 1.5, 41 N front wheel",
+   "resolution": "accepted as reviewed; BT-2b and the 600 g stall gate kept"
+  },
+  {
+   "priority": "low",
+   "item": "Measure servo spline-to-tab + cam holes before printing",
+   "resolution": "kept as step 1"
+  }
+ ]
+}

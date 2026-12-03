@@ -1,0 +1,134 @@
+# autocart_mission parameters. Floats must be written with a decimal point (ROS 2 parameter types are strict).
+# Limits, speeds, drop points, the lidar corridor and the elevator recipe are GENERATED from sw/constants.yaml
+# (sw/tools/gen_constants.py): edit the YAML there, not here.
+mission:
+  ros__parameters:
+    end_effector: 'so100'            # GENERATED (sw/constants.yaml end_effector): so100 (default) | elbow (fallback)
+    navigation: nav2                 # nav2 | bench (bench = no driving, robot already parked at the shelf)
+    web_host: 127.0.0.1              # 0.0.0.0 for phones on the hotspot: then a token is REQUIRED (generated if empty)
+    web_port: 8080
+    web_token: ''                    # shared token (?token=... on the page URL); printed in the log when generated
+    tag_frame_fmt: 'tag36h11:{id}'   # apriltag_ros (christianrauch) TF child frame per tag
+    base_frame: base_footprint
+    tag_samples: 5                   # tag frames stamped AFTER the head stopped; median, rejected if spread > max
+    tag_max_spread: 0.010
+    people_topic: /people/nearest_distance   # std_msgs/Float32 from the YOLO person detector (change request)
+    scan_topic: /scan_filtered       # blind rear-right sector already masked by scan_mask_node
+    cmd_vel_topic: /cmd_vel
+    nudge_speed: 0.05
+    nudge_min_speed: 0.03            # slowest speed the wheel PID holds (MEASURE on the floor)
+    nudge_tol: 0.005
+    speed_limit_topic: /speed_limit  # nav2 controller_server SpeedLimit (percentage), re-published at 1 Hz
+    bridge_node: /bridge             # hardware limits are read from its parameters at preflight (if it declares them)
+    bench_tags: ''                   # bench only: '{"3": [-0.110, -0.42, 0.62]}' replaces the AprilTag lookup
+    vmax: {lift: 0.048, arm: 0.05, pan: 1.57, gripper: 0.15, elbow: 2.618}   # TIMEOUT basis only
+    geometry:
+      tcp_x: -0.110
+      tcp_y0: -0.260
+      lift_min: 0.3
+      lift_max: 0.96                 # spec: Z_ARM_MAX 975 accepted
+      arm_min: 0.0
+      arm_max: 0.339                 # spec: uncut 500 mm spine; min(this, bridge arm_max) at preflight
+      pan_min: -2.042
+      pan_max: 2.042
+      grip_min: 0.0
+      grip_max: 0.107
+      tcp_drop: 0.045                # TCP below lift_joint (forearm hangs under the carriage): lift = tcp_z + tcp_drop
+      forearm: 0.13                  # elbow axis -> TCP
+    mission:
+      travel_pan: 1.5708
+      travel_lift_max: 0.6
+      travel_lift: 0.35
+      drop_lift: 0.395               # lift_joint for releasing (TCP 0.35 = rim 0.20 + hanging item, + tcp_drop)
+      drop_reaches: [0.05, 0.11, 0.17]    # arm_joint at elbow = pi, item k -> drop_reaches[k % n] (spread in the basket)
+      drop_settle: 0.6
+      elbow_swing_lift_min: 0.45     # the elbow swings only with the lift at/above this (gripper clear of the pile)
+      elbow_stowed: 3.14159
+      elbow_out: 0.0
+      insert: 0.02
+      pregrasp_back: 0.10
+      plan_pan: 0.0
+      tag_correction: [0.0, 0.0, 0.0]  # CALIBRATE: taped tag at a known spot, pan 0 -> true - measured (base frame)
+      yaw_tol: 0.07
+      base_tol: 0.010
+      tof_align: false               # gripper ToF REMOVED: ALIGN = head-camera tag estimate (no /gripper/tof wait)
+      tof_tag_agree: 0.03
+      max_grip_attempts: 2
+      min_hold_gap: 0.004            # fallback only; preflight empty-close calibration sets the real threshold
+      width_tol: 0.015
+      nav_timeout: 120.0
+      max_nav_attempts: 2
+      lift_timeout_factor: 2.5
+      pause_timeout: 900.0
+      item_timeout: 420.0
+      auto_arm: true
+      step_mode: false               # true for the first hardware runs: web "Resume / next step" gates every phase
+      group_by_shelf: true
+      pick_log_csv: ''               # e.g. /tmp/autocart_picks.csv while tuning
+    tof:
+      roi_lo: 2
+      roi_hi: 6
+      finger_range: 0.06
+    safety:
+      person_slow: 1.5
+      person_hold: 0.6
+      person_timeout: 1.0
+      require_person_detector: false
+      scan_slow: 0.6                 # all-round obstacle_near SLOW (kept; the corridor below is the person rule)
+      hold_clear_s: 2.0
+      slow_fraction: 0.4             # Nav2 speed limit only
+      corridor_front_x: 0.245        # lidar corridor ahead of the bumper = PRIMARY person SLOW/HOLD (no detector needed)
+      corridor_half_width: 0.25
+      corridor_slow: 1.5
+      corridor_hold: 0.6
+      shelf_slow_radius: 1.2         # CR-MECH4: corridor HOLD -> SLOW within this of the shelf park pose
+    elevator:                        # sim/reports/elevator.md RECIPE rev B (elevator_behavior.py)
+      staging_dist: 0.85
+      staging_side_offset: 0.1
+      lateral_tol: 0.05
+      skew_in_deg: -10.0
+      skew_out_deg: 10.0
+      skew_tol_deg: 3.0
+      speed: 0.3
+      turn_point: 0.56
+      exit_goal: 0.45
+      progress_dist: 0.03
+      progress_window_s: 1.4
+      backoff_dist: 0.55
+      backoff_speed: 0.15
+      max_retries: 2.0
+      battery_min_mV: 12000.0
+      hold_dist: 0.25
+    so100:                           # END_EFFECTOR so100 (so100_mission.py); item rule R5 rev 3, docking R8 band, drop points
+      item_max_kg_front: 0.25
+      item_max_kg_deep: 0.05
+      front_depth_max: 0.1
+      deep_depth_max: 0.15
+      depth_min: 0.05
+      jaw_max: 0.06                  # close-out CR-SO100-SIM1: item WIDTH w (along the shelf face) = the jaw axis; venue rule <= 0.05
+      jaw_min: 0.025
+      depth_size_max: 0.06           # item d (front-to-back, along the pad thickness), verified chain envelope
+      depth_size_min: 0.025
+      height_min: 0.06
+      height_max: 0.12
+      face_x_nominal: 0.42
+      dock_band: [-0.01, 0.005]      # R8 rev 3: re-dock unless the measured face is within -10..+5 mm of nominal
+      require_lip_tag: true          # R8: refuse an item-tag pick when the bay has no lip tags (face not measured)
+      max_redock: 2
+      lip_tag_dz: 0.03               # MEASURE: board top - lip tag centre
+      board_match_tol: 0.06
+      lateral_aim: 0.0               # close-out CR-SO100-SIM1 (was -0.005): the chain aims the open-gap centre (chains.GAP_AIM_MM 12)
+      max_lateral: 0.015
+      sag_empty_mm: [0.0, 0.0]       # R7 MEASURE: TCP droop empty [front row, deep row] -> added to the grasp z
+      sag_loaded_mm: [10.0, 10.0]    # R7 MEASURE: TCP droop with the item -> added to the 20 mm item clearance
+      drop_x: [0.15, 0.21, 0.27]
+      stage_lift_max: 0.15
+      stow_q: [0.0, 0.1, 0.0, 0.96, 0.0, 0.0]
+      stow_cmd_q: [0.0, 0.09, 0.0, 0.96, 0.0, 0.0]
+      stow_tol: 0.08
+      grip_open: 1.2
+      grip_close: -0.15
+      grip_stow: 0.0
+      hold_margin: 0.15
+      grip_hold_min: 0.25
+      r9_face_margin: 0.01

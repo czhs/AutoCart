@@ -1,0 +1,27 @@
+# AprilTag 36h11 table for tag_targets (guide rev 2026-11-21: SHELF TAGS ONLY + virtual item slots).
+#
+# Physical tags: 80-100 mm (black square edge = size), printed with a >= 1-cell white border on a FLAT card, one per
+# shelf bay, taped to the shelf board's front edge so the card hangs down in front of the lip (tag centre ~60 mm below
+# the board top). At ~1 m from the head camera (C270 640x480, 54 deg from above) an 80 mm tag is ~59 x 35 px: reliable.
+# Items get NO tags (30-40 mm item tags were ~22 x 13 px: below reliable detection). Each item position is a SLOT:
+# a fixed offset from its shelf tag; the gripper VL53L5CX does the last centimetres.
+#
+# Tag / slot frame (apriltag convention): origin at the tag centre, x = right as seen FACING the shelf, y = up, z = out
+# of the shelf towards the robot. Slot offset = [right, up, out] in metres. Only the tag POSITION is measured; the
+# frame's yaw comes from normal_yaw_map (yaw of the outward normal in the map frame, measure after mapping) or, without
+# it, from the parking pose (shelf on the robot's right).
+# Order ids sent to autocart_mission are the SLOT ids (TF frame tag36h11:<slot id>).
+#
+# MEASURE on the demo set-up: tag centre height below the board top (here 0.060) and each item's lateral position.
+default_size: 0.080
+targets:
+  # --- shelf tags (physical) ---
+  - {id: 0,  name: shelf_a_low,  kind: shelf, size: 0.080}
+  - {id: 1,  name: shelf_a_high, kind: shelf, size: 0.080}
+  - {id: 2,  name: shelf_b_low,  kind: shelf, size: 0.080}
+  - {id: 3,  name: shelf_b_high, kind: shelf, size: 0.080}
+  - {id: 20, name: dropoff,      kind: shelf, size: 0.080}
+  # --- item slots (virtual): up = 0.060 (tag centre below board top) + half the item height; out = -(setback + depth/2)
+  - {id: 10, name: soup_can,   kind: slot, ref: 0, offset: [-0.100, 0.110, -0.068]}   # 100 mm tall, 66 mm dia, 35 mm back
+  - {id: 11, name: cereal_box, kind: slot, ref: 0, offset: [0.100, 0.135, -0.065]}    # 150 mm tall, 60 mm deep
+  - {id: 12, name: tea_box,    kind: slot, ref: 2, offset: [0.000, 0.100, -0.070]}    # 80 mm tall, 70 mm deep

@@ -1,0 +1,111 @@
+{
+ "_note": "Electrical/actuator models for the battery/motor-current metrics and the stepper stall model. Sources: elec/electrical_design.md rev C2 (lift T2 current 0.40-0.55 A, 12 mm/s default, crash ~170 N; arm stops 210 N), cad/out/arm_report.json rev3 (belt cap 8 N, stall set 6-10 N by Vref), spec.py STEPPER. Numbers marked ESTIMATE are not measured; update after bench tests T0/T2/T5.",
+ "battery_V": 12.8,
+ "baseline_A": 0.19,
+ "_baseline": "relay coil 0.17 + LEDs/dividers/TMC logic 0.02 (laptop runs on its own battery)",
+ "drive_dc": {
+  "joints": [
+   "left_wheel_joint",
+   "right_wheel_joint"
+  ],
+  "model": "FIT0185 131:1 at the wheel shaft",
+  "kt_Nm_per_A": 0.66,
+  "R_ohm": 1.714,
+  "ke_V_s_per_rad": 1.31,
+  "i_noload_A": 0.35,
+  "ilim_A": 2.13,
+  "driver_eff": 0.95,
+  "_ke": "ESTIMATE: (12 V - 0.35 A*R) / 8.69 rad/s (83 rpm)"
+ },
+ "steppers": {
+  "lift_joint": {
+   "model": "MT-1704HS168A + Tr8x2 direct",
+   "run_A": 0.5,
+   "hold_A": 0.25,
+   "R_phase_ohm": 1.5,
+   "hold_Nm_at_rated": 0.4,
+   "rated_A": 1.68,
+   "transmission": "screw",
+   "self_locking": false,
+   "lead_m": 0.008,
+   "eff": 0.59,
+   "_lead": "2026-11-23: TR8x8 (8 mm lead, 4-start) with coil-short brake; TR8x2 fallback: lead_m 0.002, eff 0.30, self_locking true",
+   "_eff": "ESTIMATE (TR8x8 at mu 0.20: eff 0.59; TR8x2 was 0.30) = conservative for the torque SF (dry brass nut, mu ~0.2); eff_crash 0.50 = mast_report friction table at mu 0.088 (worst case for crash thrust)",
+   "eff_crash": 0.5,
+   "torque_derate_vs_rpm": [
+    [
+     0,
+     1.0
+    ],
+    [
+     360,
+     0.8
+    ],
+    [
+     600,
+     0.5
+    ],
+    [
+     750,
+     0.3
+    ]
+   ],
+   "_derate": "ESTIMATE until bench T2/T5: 12 V NEMA17 pull-out torque fraction vs rpm at 0.5 A (elec: 360 rpm needs ~8.6 V, 600 rpm ~13.5 V = at the edge of a 12.8 V pack). 12 mm/s = 360 rpm, 20 mm/s = 600 rpm. A 1 m Tr8 screw simply supported has its first critical speed near 700-750 rpm (whip).",
+   "stop_rating_N": null,
+   "_stop": "lift top stop = coaxial rubber pad, bottom = 10 mm nut lost motion (elec C10); no rating given - the crash scenario reports the rating needed (3 x peak)"
+  },
+  "arm_joint": {
+   "model": "MT-1704HS168A + GT2 20T",
+   "run_A": 0.35,
+   "hold_A": 0.18,
+   "R_phase_ohm": 1.5,
+   "hold_Nm_at_rated": 0.4,
+   "rated_A": 1.68,
+   "transmission": "pulley",
+   "pulley_r_m": 0.006366,
+   "eff": 0.9,
+   "eff_crash": 0.95,
+   "force_cap_N": 8.0,
+   "force_cap_crash_N": 10.0,
+   "_cap": "TMC2209 Vref set so the belt stalls at 6-10 N (arm_report rev3): normal cap 8 N, crash test at the 10 N upper end",
+   "torque_derate_vs_rpm": [
+    [
+     0,
+     1.0
+    ],
+    [
+     300,
+     0.85
+    ],
+    [
+     600,
+     0.6
+    ]
+   ],
+   "stop_rating_N": 210.0,
+   "_stop": "printed/TPU arm stops sized for 210 N (elec C10)"
+  }
+ },
+ "servos": {
+  "head_pan_joint": {
+   "model": "SER0044",
+   "stall_Nm": 1.47,
+   "stall_A": 1.2,
+   "idle_A": 0.1,
+   "V": 5.0,
+   "buck_eff": 0.9,
+   "transmission": "direct"
+  },
+  "gripper_joint": {
+   "model": "SER0044",
+   "stall_Nm": 1.47,
+   "stall_A": 1.2,
+   "idle_A": 0.1,
+   "V": 5.0,
+   "buck_eff": 0.9,
+   "transmission": "lever",
+   "lever_m": 0.02,
+   "_lever": "ESTIMATE effective horn radius for the gap DOF"
+  }
+ }
+}

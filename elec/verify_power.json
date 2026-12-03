@@ -1,0 +1,100 @@
+{
+  "area": "POWER & SAFETY",
+  "date": "2026-11-21",
+  "verdict": "works_with_changes",
+  "summary": "The power architecture works with zero mandatory purchases, but five things must change. (1) The DFR1015 has ONE output, chosen by a solder pad. It is not four rails at once. Leave it at 5 V for the servos only. Power the sensors from the ESP32 3V3 pin, which runs off laptop USB. (2) The EP1210 BMS trips at 30 A, not 10 A. 10 A is only the continuous rating, so the 15 A fuse is the real overload protection and must sit within ~10 cm of the battery + tab. (3) Put electrolytic bulk capacitors on the motor-driver and buck inputs, because the hot-plug LC ringing on the 14.6 V bus can approach the 29-30 V limits of the TMC2209 and DFR1015. (4) Firmware must sense the relay output, battery voltage and e-stop through an ADC divider, and must require a re-arm after the e-stop is released. (5) The DRV8871 default limit is ~2.0 A per motor, not the 3.6 A in the design doc. That still gives 4.4-5.3 kg.cm per wheel against the 3.4 kg.cm needed.",
+  "sources": {
+    "EP1210_spec_sheet": "https://cdn.shopify.com/s/files/1/2364/9089/files/EP1210-4S.pdf (voltage window 9.2-14.6 V, charge 14.4 V, 10 A continuous, 15 A for 5 s, 5 A max charge, BMS OCP >30+-5 A after 1.0 s, cell UV 2.2 V, short circuit 200-1200 us, charge 32-140 F)",
+    "DRV8871_TI": "https://www.ti.com/lit/ds/symlink/drv8871.pdf (VM 6.5-45 V, abs max 50 V; ITRIP = VILIM/RILIM with VILIM 59/64/69 kV; RILIM >= 15k; IOCP 3.7/4.5/6.4 A, retry 3 ms; UVLO ~6.1-6.4 V; VIH 1.5 V; app circuit uses 47 uF bulk)",
+    "DRV8871_Adafruit": "https://learn.adafruit.com/adafruit-drv8871-brushed-dc-motor-driver-breakout/overview (default Rlim 30k = ~2 A, 6.5-45 V)",
+    "FIT0186": "https://wiki.dfrobot.com/12V_DC_Motor_251rpm_w_Encoder__SKU__FIT0186_ (12 V, no-load 350 mA, stall 7 A, encoder Hall 5 V; output type not stated)",
+    "DFR1015": "https://www.dfrobot.com/product-2599.html (7.5-30 V in, 24 V recommended max; ONE output selected by solder pad, 5 V from the factory; 5 V: 3 A without a heatsink, 5 A with one; OTP at 70 C)",
+    "SER0044": "https://wiki.dfrobot.com/SER0044 (4.8-7.2 V; stall 1.4 A at 6 V and 1.76 A at 7 V; locking torque 11.5 kg.cm at 6 V; resting 80 mA; feedback 0-3.3 V)",
+    "TMC2209": "https://www.analog.com/en/products/tmc2209.html (VS 4.75-29 V operating, 1.77 A RMS for the SilentStepStick)",
+    "SilentStepStick_FAQ": "https://learn.watterott.com/silentstepstick/faq/ (never remove motor power or the motor while it moves; use EN for e-stop; VM before VIO on variable-logic boards)",
+    "ESP32_DevKitC": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/esp32/get-started-devkitc.html (power options are mutually exclusive: USB, 5V pin or 3V3 pin, use only one)"
+  },
+  "power_tree": [
+    "EP1210 + tab (F2) -> 14 AWG -> F1 15 A ATC (<=10 cm from tab) -> XT60 battery disconnect = main ON/OFF -> UNSWITCHED 12.8-14.6 V bus",
+    "UNSWITCHED bus -> F2 (5 A ideal, 15 A on hand) -> 18-20 AWG -> TMC2209 VM x3 (lift/arm/pan), 220-470 uF/25 V electrolytic at the perfboard VM node + 100 nF per carrier  [steppers keep holding during an e-stop]",
+    "UNSWITCHED bus -> relay coil feed: pin 86 <- e-stop#1 NC <- e-stop#2 (mast) NC <- unswitched +; pin 85 -> GND; 1N400x across 86/85 (cathode to 86)",
+    "UNSWITCHED bus -> 100k/22k divider -> ESP32 GPIO36 (ADC1): battery voltage (always on, 0.12 mA)",
+    "Relay 30 <- unswitched bus; relay 87 -> SWITCHED bus (14 AWG)",
+    "SWITCHED bus -> F3 15 A (7.5 A ideal) -> XT60 drive branch -> 18 AWG -> DRV8871 VM x2 (Rlim 30k stock, ITRIP 1.97-2.30 A), 100-470 uF/25 V at each VM terminal -> FIT0186 x2 (0.1 uF ceramic across each motor's terminals if on hand)",
+    "SWITCHED bus -> F4 accessory fuse (3 A ideal, 15 A on hand) -> DFR1015 IN (5 V pad, as shipped) with 100-220 uF/25 V at IN -> 20 AWG 5 V bus -> SER0044 gripper (470 uF at the servo end if on hand) + MG90S tilt",
+    "SWITCHED bus -> 100k/22k divider -> ESP32 GPIO35 (ADC1): relay/e-stop state (covers both e-stops and a dropped relay)",
+    "Laptop (own battery) USB -> ESP32 DevKitC (USB ONLY; never also on its 5V pin) -> ESP32 3V3 (AMS1117 1 A) -> I2C sensors BNO085, VL53L4CD, AMG8833, VL53L5CX (all 3.3 V Vin); ESP32 5V/VBUS pin -> FIT0186 encoder Vcc (2x ~10-20 mA, stays alive during an e-stop)",
+    "Laptop USB -> RPLIDAR C1 and stereo camera (bus-powered; not on the robot battery)"
+  ],
+  "current_budget_battery_A": {
+    "assumptions": "Battery 12.8 V nominal. Steppers modelled as Adafruit #324 class (12 V, 0.35 A/phase, ~34 ohm), as the CAD reports assume: about 8.4 W each at full current = 0.73 A from the battery through the chopper, and ~0.15 A each at IHOLD. Relay coil ~85 ohm (typical ISO-mini, MEASURE it). DFR1015 efficiency 88%.",
+    "idle_estop_released_nothing_moving": 0.67,
+    "idle_breakdown": "steppers holding 3x0.15 = 0.45, buck + servo rest ~0.05, relay coil 0.15-0.17",
+    "typical_driving": 2.34,
+    "typical_breakdown": "drive 2x0.8 = 1.6, steppers holding 0.45, servos 0.12, relay 0.17",
+    "peak_all_at_once": 7.8,
+    "peak_breakdown": "drive both at ITRIP max 2x2.30 = 4.60, three steppers at full current 3x0.73 = 2.19, gripper + tilt stalled 9.3 W out = 0.83 A in, relay 0.17",
+    "worst_fault": "DRV8871 OCP (IOCP <= 6.4 A each, 1.5 us deglitch, 3 ms retry) is pulsed, so the average stays low. If the current limit fails, FIT0186 stall at 14.6 V = 7*14.6/12 = 8.5 A per motor, 17 A for two. The BMS does NOT trip until >30 A for 1 s, so F1/F3 (15 A) must clear it: ~1.1x rating, a slow blow. Firmware stall detection (encoder speed ~0 with PWM > 50% for > 1 s -> PWM off) is the practical guard.",
+    "vs_battery_rating": "Peak 7.8 A < 10 A continuous rating and < 15 A/5 s. OK.",
+    "runtime_typical_h": 3.8,
+    "rails": {
+      "DFR1015_5V": "rest 0.09 A; worst 1.87 A (SER0044 stall ~1.17 A at 5 V, scaled from 1.4 A at 6 V, + MG90S ~0.7 A typical stall, not specified by TowerPro) = 9.3 W < 3 A/15 W no-heatsink rating. OK without a heatsink.",
+      "ESP32_3V3_from_laptop_USB": "ESP32 with WiFi/BT off ~0.08-0.15 A + BNO085 ~0.015 + VL53L5CX ~0.1 (ranging) + VL53L4CD ~0.02 + AMG8833 ~0.005 = ~0.3 A < 1 A LDO and < 0.5 A USB2 port",
+      "encoders": "2 x ~0.02 A at 5 V from ESP32 VBUS"
+    }
+  },
+  "voltage_range_check_12.8_to_14.6V": {
+    "FIT0186": "12 V rated. At 14.6 V the speed is 1.22x and the stall current 8.5 A, but the DRV8871 ITRIP caps it. Cap software PWM at 85% for 12 V-equivalent speed if wanted. OK",
+    "DRV8871": "6.5-45 V operating, 50 V abs max. OK",
+    "TMC2209_VM": "4.75-29 V. OK with margin as long as bulk electrolytics stop the hot-plug ringing (the 2x overshoot of 14.6 V is 29.2 V)",
+    "DFR1015_IN": "7.5-30 V (<=24 V recommended). OK, needs an input electrolytic for the same ringing reason",
+    "relay_coil": "Nominal 12 V automotive. 14.6 V is normal car charging voltage. Coil ~0.17 A / 2.5 W. OK",
+    "BMS_cutoff": "Cell UV 2.2 V = 8.8 V pack. All loads still run at 8.8 V (DRV8871 UVLO 6.4 V, buck min 7.5 V), so the battery would be over-discharged. Firmware low-voltage cutoff required: warn at 12.4 V, stop at 12.0 V under light load (~10% SOC)."
+  },
+  "fuses": {
+    "F1_main": "15 A ATC at the battery + tab (on hand). Protects the 14 AWG harness. Required because the BMS only trips above 30 A after 1 s",
+    "F3_drive": "7.5 A ideal (2x2.3 A ITRIP max + margin). With the 15 A fuses on hand, the branch wire must be >= 18 AWG",
+    "F2_steppers": "3-5 A ideal (<= 2.2 A load). With 15 A on hand: 18-20 AWG to the perfboard and a solid-wire VM bus on the board",
+    "F4_buck": "2-3 A ideal (<= 1 A input). With 15 A on hand: 18-20 AWG",
+    "note": "Smaller ATC values are optional. Ask Build18/TechSpark or use a car fuse assortment the team already owns. Not a mandatory purchase."
+  },
+  "wire_gauges": {
+    "battery_to_F1_XT60_relay_switched_bus": "14 AWG (the fuse-holder leads; 15 A)",
+    "DRV8871_VM_feeds": "18 AWG",
+    "motor_leads": "as supplied (<= 2.3 A), twisted pair",
+    "TMC2209_VM_bus": "18-20 AWG",
+    "stepper_phases": "22-24 AWG twisted pairs (<= 0.5 A); 28 AWG ribbon OK for the arm stepper at <= 0.35 A",
+    "servo_5V": "20 AWG from the buck to the mast/ribbon; 2 ribbon conductors each for V+ and GND. Loop resistance 0.174 ohm -> 0.20 V drop at stall -> 4.80 V at the servo (22 AWG gives 4.74 V)",
+    "relay_coil_and_estop_loop": "22 AWG (0.17 A); the mast e-stop's 2 wires can be 24-26 AWG"
+  },
+  "estop_design": [
+    "Chain: unswitched + -> e-stop#1 NC -> e-stop#2 NC -> relay 86; 85 -> GND. A press, a broken wire, a pulled connector or a dead battery all drop the relay. This is fail-safe.",
+    "The relay contacts switch the drive motors and the buck (servos) only. The steppers stay on the unswitched bus because a TMC2209 must not lose VM while a motor is moving (SilentStepStick FAQ). The lift is held by the self-locking worm anyway. The arm and pan have no gravity load.",
+    "The steppers are therefore NOT hardware-stopped by the e-stop. Firmware must stop all STEP generation within one control tick when GPIO35 reads 'switched bus off'. The arm is already current-limited to ~9 N (arm report).",
+    "Re-arm: when the e-stop is released, the relay closes and the bus returns. Firmware must hold DRV8871 IN1=IN2=0 and stop servo PWM until a new explicit 'arm' command arrives from ROS, so the robot does not lurch.",
+    "Single-channel limit: a welded relay is not detected by the chain itself. At every power-up, press the e-stop and check that GPIO35 reads ~0 V.",
+    "The e-stop NO contacts are not needed. GPIO35 senses the relay output and covers both buttons and a relay that fails to pull in.",
+    "Flyback: put a 1N4001-4007 across the coil (cathode to 86/+) to protect the 3 A e-stop contacts from the coil's inductive arc. It adds only a few ms of release time. It becomes mandatory if the ESP32 ever drives the coil through a transistor. If the relay already has a built-in diode or resistor (check the label), observe its polarity."
+  ],
+  "grounding": [
+    "Star ground at the battery negative / one bus bar on the tray: separate returns to it from the DRV8871 pair, the TMC2209 VM bus, the DFR1015 and the relay pin 85.",
+    "One logic ground wire runs from the ESP32 GND to the star. The driver logic shares each breakout's GND pin, so keep signal wires bundled with that ground.",
+    "USB: the laptop runs on its own battery and floats, so its only connection to robot ground is the ESP32 USB cable. The lidar and camera are powered only by the laptop. Result: no loop. Do not run the robot with the laptop charger AND the robot battery charger both plugged into mains.",
+    "Never power the DevKitC from the DFR1015 at the same time as USB (Espressif: power sources are mutually exclusive).",
+    "Servo signals: put a 1 k series resistor in each PWM line so an unpowered servo (e-stop) is not back-fed from the GPIO; firmware also stops PWM on an e-stop."
+  ],
+  "inrush_brownout": [
+    "Source impedance: battery+BMS ~30-40 mOhm + fuse ~5 + relay ~5 + 1 m of 14 AWG 8 mOhm ~= 60 mOhm. A 7 A step causes a 0.42 V sag, so the bus stays >= 11.6 V at low SOC. The DRV8871 (6.4 V UVLO) and the buck (7.5 V min) are far from dropout.",
+    "The ESP32 runs from laptop USB, so motor starts cannot reset it.",
+    "Relay or XT60 closure into ceramic-only inputs plus the harness inductance can ring up to ~2x14.6 = 29 V. That is at the TMC2209 29 V limit and close to the DFR1015 30 V max. Low-ESR-but-not-ceramic electrolytics (100-470 uF, >= 25 V) at each node damp it.",
+    "Energy dumped when the relay opens with a motor at 2.3 A: with L ~1 mH, the 100 uF bulk rises sqrt(L*I^2/C) ~= 7 V -> ~22 V < 45 V DRV8871. OK.",
+    "TMC2209 registers reset whenever VM is lost (battery unplugged). Firmware must check GSTAT.reset/IFCNT and rewrite the UART config before re-enabling. Keep EN high (disabled) until VBAT > 11 V on GPIO36."
+  ],
+  "charging": [
+    "Robot OFF: e-stop pressed, then unplug the XT60 battery disconnect.",
+    "Use the bundled 14.4 V 5 A charger (CC to 14.2 V, CV at 14.4 V until the current falls below 0.5 A). Charge ~2-2.5 h from empty. Do not exceed 5 A.",
+    "Give the charger an XT60 pigtail that matches the battery side (check polarity with a multimeter first; no driver on the robot has reverse-polarity protection), or charge from the F2 tabs.",
+    "Charge only between 0 and 45 C. The BMS low-temperature cutoff is only ~-5 C +-5 C, so a battery brought in cold in January must warm up for an hour first.",
+    "Charge on a non-flammable surface and attended. Store at ~50-60%."
+  ]
+}

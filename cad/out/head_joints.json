@@ -1,0 +1,124 @@
+{
+ "subsystem": "head",
+ "rev": "rev3.5 (rev3.4 CR-MECH1 metal yaw stop + review: module-aware, 3x M5x35, lobe-to-rim rib, go/no-go checks, pan-repeatability gate), 2026-11-22",
+ "frame": "global mm (X right/arm side, Y forward, Z up)",
+ "exported_pose": {
+  "pan_deg": 0.0,
+  "tilt_deg": -40.0
+ },
+ "note": "out/head.step and the parts list are at DEFAULT_POSE (pan 0). Animate: p = T(origin) * Rz(pan) * T(-origin) * p_export. Tilt is FIXED (no joint motion); 'tilt_deg' is kept as a fixed joint with no parts for tool compatibility. All grasping at pan 0.",
+ "joints": {
+  "pan_deg": {
+   "type": "revolute",
+   "urdf_name": "head_pan_joint",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -165.0,
+    -85.0,
+    1166.5
+   ],
+   "range_spec_deg": [
+    -117.0,
+    117.0
+   ],
+   "range_soft_deg": [
+    -117.0,
+    117.0
+   ],
+   "range_mech_deg": [
+    -120.0,
+    120.0
+   ],
+   "positive": "CCW from above; pan 0 = optical axis +X; +90 = +Y (drive direction)",
+   "parent": "fixed",
+   "actuator": "SER0044 direct drive, absolute (PAN_FB) - no homing; fallback: pinned at 0",
+   "vmax_deg_s": 90.0,
+   "parts": [
+    "head/cam_bracket",
+    "head/yaw_striker_M5x35",
+    "head/striker_sleeve_tpu",
+    "head/webcam_C270_PLACEHOLDER"
+   ]
+  },
+  "tilt_deg": {
+   "type": "fixed",
+   "urdf_name": "head_tilt_fixed",
+   "axis_at_pan0": [
+    0,
+    -1,
+    0
+   ],
+   "origin": [
+    -127.74,
+    -55.0,
+    1202.04
+   ],
+   "value_deg": -40.0,
+   "range_mech_deg": [
+    -40.0,
+    -40.0
+   ],
+   "parent": "pan_deg",
+   "parts": []
+  },
+  "z_arm": {
+   "parts": []
+  },
+  "reach": {
+   "parts": []
+  },
+  "grip_open": {
+   "parts": []
+  }
+ },
+ "urdf": {
+  "head_pan_link": {
+   "parent": "base_link (via mast)",
+   "joint": "head_pan_joint revolute about +Z",
+   "origin_m": [
+    -0.165,
+    -0.085,
+    1.1665
+   ],
+   "limit_rad": [
+    -2.0420352248333655,
+    2.0420352248333655
+   ],
+   "velocity_rad_s": 1.57
+  },
+  "head_camera_link": {
+   "parent": "head_pan_link",
+   "joint": "fixed",
+   "xyz_m_in_head_pan_link": [
+    0.0373,
+    0.03,
+    0.0355
+   ],
+   "rpy_rad": [
+    0.0,
+    0.6981,
+    0.0
+   ],
+   "note": "REP-103 body frame (x forward along the optical axis, z = image up AFTER the 90 deg software rotation). PLACEHOLDER until T0; calibrate the extrinsic once against a chassis AprilTag."
+  },
+  "head_camera_optical_frame": "child of head_camera_link, rpy (-pi/2, 0, -pi/2) - for the ROTATED (portrait-corrected) image",
+  "camera_mounting": "PORTRAIT. Raw sensor rows run along image-up. Rotate the raw image +90 deg (cable end up) or -90 deg (cable end down) before apriltag_ros, or publish a raw optical frame = optical frame rotated about its z by the same angle."
+ },
+ "fixed_parts": [
+  "head/head_cradle",
+  "head/pan_servo_SER0044",
+  "head/head_xh4_connector",
+  "head/m5x20_shcs_mast_0",
+  "head/mast_sleeve_8x5x8_0",
+  "head/m5x20_shcs_mast_1",
+  "head/mast_sleeve_8x5x8_1",
+  "head/yaw_stop_bolt_M5x35_p",
+  "head/stop_sleeve_tpu_p",
+  "head/yaw_stop_bolt_M5x35_n",
+  "head/stop_sleeve_tpu_n"
+ ]
+}

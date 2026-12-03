@@ -1,0 +1,45 @@
+{
+ "_note": "expected robot mass / CoM. 'subsystem_reports' = sum of the current cad/out/*_report.json (what the placeholder is generated from); 'integration_rev2' = integration_report.md table (older revs: head 0.90 kg, arm rev2); the harness warns at > 10 % or > 15 mm.",
+ "subsystem_reports": {
+  "stow": {
+   "mass_kg": 11.042,
+   "com_m": [
+    -0.0314,
+    0.0313,
+    0.2403
+   ]
+  }
+ },
+ "integration_rev2": {
+  "stow": {
+   "mass_kg": 11.3,
+   "com_m": [
+    -0.0455,
+    0.041299999999999996,
+    0.2717
+   ]
+  },
+  "default": {
+   "mass_kg": 11.3,
+   "com_m": [
+    -0.0455,
+    0.0355,
+    0.32439999999999997
+   ]
+  },
+  "high_reach": {
+   "mass_kg": 11.8,
+   "com_m": [
+    -0.048,
+    0.016,
+    0.395
+   ]
+  }
+ },
+ "revisions": {
+  "base": "G (rev F + guide review: 11 mm front catch caster / no high-",
+  "mast": "rev3b - Tr8x2 lead-screw lift (decision_lift.md rev B) + dec",
+  "arm": "REV3 (2026-11-21): decision_arm.md rev3 FINAL - spine-over V",
+  "head": "rev3.1 (servo pan + fixed tilt + shell-on C270 in portrait s"
+ }
+}

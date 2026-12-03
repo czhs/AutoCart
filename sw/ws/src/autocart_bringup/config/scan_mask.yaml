@@ -1,0 +1,13 @@
+# CONTRACT 2.8 / 4: bringup copy of the scan_mask parameters (passed to autocart_hw_bridge/bridge.launch.py as
+# scan_mask_config by robot.launch.py and sim.launch.py). Sectors in the `laser` frame (deg, CCW, x forward), from
+# cad/out/base_report.json merged_blocked_intervals [[-128.3,-107.3],[-90.2,-38.7]] deg from CAD +X (ros = cad - 90):
+#   mast keep-out  -> [141.7, 162.7]   (rear-left)
+#   basket+e-stop  -> [179.8, -128.7]  (rear-right, wraps through 180)
+# NOTE the QUOTES: an unquoted `nan` is a YAML float and kills scan_mask (InvalidParameterTypeException).
+# Replace with the calibration-mode output from the real robot. Day-1 sim test decides nan vs crop.
+scan_mask:
+  ros__parameters:
+    sectors_deg: [141.7, 162.7, 179.8, -128.7]
+    margin_deg: 2.0
+    mask_mode: "nan"      # "nan" | "crop"
+    notch_value: "nan"    # "nan" | "below_min" (crop mode only)

@@ -1,0 +1,1595 @@
+[
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 25.0,
+"h": 50.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+55.0
+],
+"secs": 28.3,
+"n_ik": 20,
+"ok": true,
+"approach": "top-down",
+"r": 337.2,
+"z_arm": 312.0,
+"q": [
+-0.0,
+3.451,
+-1.187,
+-1.035,
+0.0
+],
+"sf": {
+"static": 3.96,
+"sj": "shoulder_lift",
+"dyn": 3.18,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.21,
+"sj": "shoulder_lift",
+"dyn": 4.51,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+12.2,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+36.6,
+"jaw vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+55.0
+],
+"secs": 44.5,
+"n_ik": 67,
+"ok": true,
+"approach": "tilt15@0",
+"r": 327.8,
+"z_arm": 301.3,
+"q": [
+-0.0,
+3.404,
+-1.22,
+-1.216,
+0.0
+],
+"sf": {
+"static": 2.89,
+"sj": "shoulder_lift",
+"dyn": 2.44,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.12,
+"sj": "shoulder_lift",
+"dyn": 3.65,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+9.3,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+30.1,
+"gripper vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 25.0,
+"h": 50.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+55.0
+],
+"secs": 74.5,
+"n_ik": 48,
+"ok": true,
+"approach": "tilt15@0",
+"r": 338.8,
+"z_arm": 316.2,
+"q": [
+0.0,
+3.467,
+-1.595,
+-0.905,
+0.0
+],
+"sf": {
+"static": 2.24,
+"sj": "shoulder_lift",
+"dyn": 1.91,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 3.23,
+"sj": "shoulder_lift",
+"dyn": 2.87,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+12.9,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+30.1,
+"gripper vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 25.0,
+"h": 120.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+85.0
+],
+"secs": 27.9,
+"n_ik": 29,
+"ok": true,
+"approach": "top-down",
+"r": 336.6,
+"z_arm": 316.3,
+"q": [
+0.0,
+3.244,
+-0.941,
+-1.073,
+0.0
+],
+"sf": {
+"static": 3.9,
+"sj": "shoulder_lift",
+"dyn": 3.25,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.13,
+"sj": "shoulder_lift",
+"dyn": 4.55,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+11.8,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+66.6,
+"jaw vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+85.0
+],
+"secs": 27.6,
+"n_ik": 56,
+"ok": true,
+"approach": "tilt15@0",
+"r": 333.2,
+"z_arm": 300.0,
+"q": [
+-0.0,
+3.164,
+-0.902,
+-1.295,
+0.0
+],
+"sf": {
+"static": 3.01,
+"sj": "shoulder_lift",
+"dyn": 2.61,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.28,
+"sj": "shoulder_lift",
+"dyn": 3.87,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+10.6,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+59.3,
+"shoulder vs bin wall +X"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 25.0,
+"h": 120.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+85.0
+],
+"secs": 58.2,
+"n_ik": 89,
+"ok": true,
+"approach": "tilt30@0",
+"r": 336.2,
+"z_arm": 300.0,
+"q": [
+-0.0,
+3.28,
+-1.132,
+-1.443,
+0.0
+],
+"sf": {
+"static": 2.36,
+"sj": "shoulder_lift",
+"dyn": 2.07,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 3.52,
+"sj": "shoulder_lift",
+"dyn": 3.19,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+11.6,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+54.9,
+"gripper vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 50.0,
+"h": 50.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+80.0
+],
+"secs": 28.5,
+"n_ik": 29,
+"ok": true,
+"approach": "top-down",
+"r": 336.8,
+"z_arm": 315.7,
+"q": [
+0.0,
+3.28,
+-0.981,
+-1.07,
+0.0
+],
+"sf": {
+"static": 3.91,
+"sj": "shoulder_lift",
+"dyn": 3.24,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.14,
+"sj": "shoulder_lift",
+"dyn": 4.54,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+11.9,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+61.6,
+"jaw vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+80.0
+],
+"secs": 30.5,
+"n_ik": 56,
+"ok": true,
+"approach": "tilt15@0",
+"r": 333.2,
+"z_arm": 300.0,
+"q": [
+-0.0,
+3.206,
+-0.947,
+-1.292,
+0.0
+],
+"sf": {
+"static": 3.01,
+"sj": "shoulder_lift",
+"dyn": 2.6,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.27,
+"sj": "shoulder_lift",
+"dyn": 3.86,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+10.5,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+55.1,
+"gripper vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 50.0,
+"h": 50.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+80.0
+],
+"secs": 18.0,
+"n_ik": 87,
+"ok": true,
+"approach": "tilt15@0",
+"r": 338.8,
+"z_arm": 315.5,
+"q": [
+-0.0,
+3.242,
+-1.326,
+-0.948,
+0.0
+],
+"sf": {
+"static": 2.23,
+"sj": "shoulder_lift",
+"dyn": 1.94,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 3.21,
+"sj": "shoulder_lift",
+"dyn": 2.9,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+13.0,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+55.1,
+"gripper vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 50.0,
+"h": 120.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+110.0
+],
+"secs": 3.6,
+"n_ik": 36,
+"ok": true,
+"approach": "top-down",
+"r": 336.4,
+"z_arm": 321.9,
+"q": [
+-0.0,
+3.078,
+-0.771,
+-1.077,
+0.0
+],
+"sf": {
+"static": 3.92,
+"sj": "shoulder_lift",
+"dyn": 3.34,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.16,
+"sj": "shoulder_lift",
+"dyn": 4.65,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+11.9,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+78.7,
+"shoulder vs bin wall +X"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+110.0
+],
+"secs": 19.0,
+"n_ik": 150,
+"ok": true,
+"approach": "tilt15@0",
+"r": 329.1,
+"z_arm": 339.7,
+"q": [
+-0.0,
+3.272,
+-1.052,
+-1.253,
+0.0
+],
+"sf": {
+"static": 2.91,
+"sj": "shoulder_lift",
+"dyn": 2.5,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.15,
+"sj": "shoulder_lift",
+"dyn": 3.72,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+9.7,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+85.1,
+"gripper vs floor"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 50.0,
+"h": 120.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+110.0
+],
+"secs": 18.0,
+"n_ik": 129,
+"ok": true,
+"approach": "tilt30@0",
+"r": 338.4,
+"z_arm": 308.1,
+"q": [
+-0.0,
+3.144,
+-0.968,
+-1.471,
+0.0
+],
+"sf": {
+"static": 2.4,
+"sj": "shoulder_lift",
+"dyn": 2.13,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 3.58,
+"sj": "shoulder_lift",
+"dyn": 3.27,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+12.7,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+68.8,
+"shoulder vs bin wall +X"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+830.0
+],
+"secs": 24.1,
+"n_ik": 182,
+"ok": true,
+"approach": "tilt30@180",
+"r": 337.1,
+"z_arm": 933.5,
+"q": [
+0.0,
+2.117,
+-0.814,
+0.451,
+0.0
+],
+"sf": {
+"static": 3.62,
+"sj": "shoulder_lift",
+"dyn": 3.37,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.64,
+"sj": "shoulder_lift",
+"dyn": 4.41,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+8.1,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+162.7,
+"wrist vs shelf back"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+830.0
+],
+"secs": 26.8,
+"n_ik": 185,
+"ok": true,
+"approach": "tilt30@180",
+"r": 335.9,
+"z_arm": 945.6,
+"q": [
+-0.0,
+2.415,
+-1.248,
+0.586,
+0.0
+],
+"sf": {
+"static": 2.45,
+"sj": "shoulder_lift",
+"dyn": 2.28,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 3.21,
+"sj": "shoulder_lift",
+"dyn": 3.04,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+10.5,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+122.7,
+"wrist vs shelf back"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+830.0
+],
+"secs": 17.6,
+"n_ik": 177,
+"ok": true,
+"approach": "tilt15@180",
+"r": 338.7,
+"z_arm": 919.1,
+"q": [
+0.0,
+2.251,
+-1.332,
+0.572,
+0.0
+],
+"sf": {
+"static": 2.08,
+"sj": "shoulder_lift",
+"dyn": 1.94,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 2.9,
+"sj": "shoulder_lift",
+"dyn": 2.75,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+11.7,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+110.1,
+"wrist vs shelf back"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+860.0
+],
+"secs": 25.8,
+"n_ik": 175,
+"ok": true,
+"approach": "tilt30@180",
+"r": 337.9,
+"z_arm": 953.2,
+"q": [
+-0.0,
+2.028,
+-0.798,
+0.523,
+0.0
+],
+"sf": {
+"static": 3.75,
+"sj": "shoulder_lift",
+"dyn": 3.51,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.85,
+"sj": "shoulder_lift",
+"dyn": 4.61,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+6.5,
+"upper_arm vs stage/bumper_nose_5"
+],
+"clear_env": [
+162.7,
+"wrist vs shelf back"
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+860.0
+],
+"secs": 20.7,
+"n_ik": 176,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+103
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+36
+],
+[
+[
+"robot",
+"upper_arm vs stage/gt2_belt_6mm"
+],
+20
+],
+[
+[
+"robot",
+"upper_arm vs stage/bumper_nose_5"
+],
+7
+],
+[
+[
+"robot",
+"lower_arm vs stage/bumper_nose_5"
+],
+5
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+3
+]
+]
+},
+{
+"mount": "drop200y0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+860.0
+],
+"secs": 22.1,
+"n_ik": 166,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+123
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+21
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+13
+],
+[
+[
+"robot",
+"upper_arm vs stage/bumper_nose_5"
+],
+9
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 25.0,
+"h": 50.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+55.0
+],
+"secs": 16.8,
+"n_ik": 15,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+13
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+1
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+1
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+55.0
+],
+"secs": 20.7,
+"n_ik": 9,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+5
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+3
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+1
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 25.0,
+"h": 50.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+55.0
+],
+"secs": 50.2,
+"n_ik": 1,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+1
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 25.0,
+"h": 120.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+85.0
+],
+"secs": 16.7,
+"n_ik": 92,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+77
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+8
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+7
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+85.0
+],
+"secs": 15.4,
+"n_ik": 78,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+55
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+13
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+10
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 25.0,
+"h": 120.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+85.0
+],
+"secs": 26.8,
+"n_ik": 58,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+34
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+14
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+10
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 50.0,
+"h": 50.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+80.0
+],
+"secs": 17.7,
+"n_ik": 75,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+62
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+8
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+5
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+80.0
+],
+"secs": 14.8,
+"n_ik": 67,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+48
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+11
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+8
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 50.0,
+"h": 50.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+80.0
+],
+"secs": 48.4,
+"n_ik": 48,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+27
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+12
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+9
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 50.0,
+"h": 120.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+110.0
+],
+"secs": 21.0,
+"n_ik": 129,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+112
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+9
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+8
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+110.0
+],
+"secs": 20.5,
+"n_ik": 125,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+92
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+19
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+14
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 50.0,
+"h": 120.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+110.0
+],
+"secs": 22.3,
+"n_ik": 89,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+62
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+19
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+8
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+830.0
+],
+"secs": 32.2,
+"n_ik": 186,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+96
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+71
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+8
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+8
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+2
+],
+[
+[
+"robot",
+"wrist vs stage/end_cap"
+],
+1
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+830.0
+],
+"secs": 19.8,
+"n_ik": 202,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+114
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+80
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+6
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+1
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+1
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+830.0
+],
+"secs": 23.0,
+"n_ik": 177,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+123
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+35
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+19
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 60.0,
+"gmax": 60.0,
+"target": [
+480.0,
+-110.0,
+860.0
+],
+"secs": 66.2,
+"n_ik": 186,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+107
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+59
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+13
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+5
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+2
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 100.0,
+"gmax": 60.0,
+"target": [
+520.0,
+-110.0,
+860.0
+],
+"secs": 30.2,
+"n_ik": 181,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+100
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+71
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+8
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+1
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+1
+]
+]
+},
+{
+"mount": "drop175y0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 150.0,
+"gmax": 60.0,
+"target": [
+570.0,
+-110.0,
+860.0
+],
+"secs": 28.9,
+"n_ik": 175,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+123
+],
+[
+[
+"robot",
+"shoulder vs stage/carrier_u"
+],
+33
+],
+[
+[
+"robot",
+"shoulder vs stage/end_cap"
+],
+19
+]
+]
+}
+]

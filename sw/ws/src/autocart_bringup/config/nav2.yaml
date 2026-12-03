@@ -1,0 +1,314 @@
+# AutoCart Nav2 parameters (ROS 2 Humble). Owner: navigation. Base frame base_footprint, scan /scan_filtered.
+#
+# Robot facts used here (cad/src/spec.py, cad/out/base_report.json, integration_report.md, CONTRACT 2.3/2.4):
+#  * Diff drive, wheels +-0.190 m, FIT0185 83 rpm on 90 mm wheels = 0.39 m/s no-load; bridge clamps 0.35 m/s, 1.5 rad/s.
+#  * Footprint (CAD -> ROS x = Y, y = -X), metres, in base_footprint (rev2 numbers: RE-DERIVE from rev3 CAD):
+#      base frame x -0.205..0.245 (lidar stand at the front), y -0.200..0.200
+#      basket overhang on the RIGHT (arm side): x -0.200..-0.020 to y -0.290; stowed gripper fingertips ~y -0.31
+#      e-stop/mast rear x -0.210..-0.235; head/mast on the left up to y 0.29
+#    CONVEX 6-point hull (guide rev: the concave 11-vertex version modelled a 1.1-1.25 m head bump the 0.185 m lidar can
+#    never check). Drive ONLY with the arm stowed (reach 0) and the lift <= 0.45 m (mission interlock, change request).
+#  * Shelves: the scan plane (0.185 m) passes UNDER the lowest shelf board (0.350 m). Every shelf / table front MUST have a
+#    floor-to->=0.25 m cardboard skirt flush with its front face (demo checklist, autocart_bringup/README.md), otherwise
+#    the costmap and collision_monitor only see the shelf legs.
+#  * Lidar (RPLIDAR C1) at (0.212, 0, 0.185 above floor): rear-right ~73 deg blind (basket + mast). => NO REVERSING:
+#    RPP allow_reversing false, velocity_smoother min vx = 0, no BackUp behaviour, custom BTs without BackUp.
+#  * Tip-over: forward decel to start rocking ~0.16 g at HIGH_REACH, 0.197 g lateral at DEFAULT => accel 0.5 / decel
+#    0.8 m/s^2 (<= 0.08 g) always, and the speed_governor (autocart_perception) crawls at 0.10 m/s when z_arm > 0.45 m.
+#  * Speed: nominal cruise 0.30 m/s, hard cap 0.35 (velocity_smoother). People nearby -> /speed_limit (speed_governor).
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: False
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+    bt_loop_duration: 10
+    default_server_timeout: 20
+    wait_for_service_timeout: 1000
+    # set to the installed paths by nav.launch.py (RewrittenYaml)
+    default_nav_to_pose_bt_xml: ""
+    default_nav_through_poses_bt_xml: ""
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_compute_path_through_poses_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_spin_action_bt_node
+      - nav2_wait_action_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_is_stuck_condition_bt_node
+      - nav2_goal_reached_condition_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_globally_updated_goal_condition_bt_node
+      - nav2_is_path_valid_condition_bt_node
+      - nav2_initial_pose_received_condition_bt_node
+      - nav2_reinitialize_global_localization_service_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_distance_controller_bt_node
+      - nav2_speed_controller_bt_node
+      - nav2_truncate_path_action_bt_node
+      - nav2_truncate_path_local_action_bt_node
+      - nav2_goal_updater_node_bt_node
+      - nav2_recovery_node_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_round_robin_node_bt_node
+      - nav2_transform_available_condition_bt_node
+      - nav2_time_expired_condition_bt_node
+      - nav2_path_expiring_timer_condition
+      - nav2_distance_traveled_condition_bt_node
+      - nav2_single_trigger_bt_node
+      - nav2_goal_updated_controller_bt_node
+      - nav2_is_battery_low_condition_bt_node
+      - nav2_navigate_through_poses_action_bt_node
+      - nav2_navigate_to_pose_action_bt_node
+      - nav2_remove_passed_goals_action_bt_node
+      - nav2_planner_selector_bt_node
+      - nav2_controller_selector_bt_node
+      - nav2_goal_checker_selector_bt_node
+      - nav2_controller_cancel_bt_node
+      - nav2_path_longer_on_approach_bt_node
+      - nav2_wait_cancel_bt_node
+      - nav2_spin_cancel_bt_node
+      - nav2_is_battery_charging_condition_bt_node
+
+bt_navigator_navigate_through_poses_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+bt_navigator_navigate_to_pose_rclcpp_node:
+  ros__parameters:
+    use_sim_time: False
+
+controller_server:
+  ros__parameters:
+    use_sim_time: False
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.5
+    speed_limit_topic: "speed_limit"          # nav2_msgs/SpeedLimit from autocart_perception/speed_governor
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["general_goal_checker"]   # ONE checker: the default BTs pass no goal_checker_id
+    controller_plugins: ["FollowPath"]
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.20         # slow robot (crawl 0.10 m/s, rotate-in-place phases)
+      movement_time_allowance: 10.0
+    general_goal_checker:                     # shelf parking pose; the last cm are done by perception (tag/ToF) + arm
+      plugin: "nav2_controller::SimpleGoalChecker"
+      stateful: True
+      xy_goal_tolerance: 0.10                 # guide rev: 6 cm / 0.08 rad was tighter than a 131:1 diff drive + 10 Hz
+      yaw_goal_tolerance: 0.15                # SLAM can hold -> 15 s dither at the goal on the bench
+    FollowPath:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.30
+      lookahead_dist: 0.6
+      min_lookahead_dist: 0.3
+      max_lookahead_dist: 0.9
+      lookahead_time: 1.5
+      use_velocity_scaled_lookahead_dist: true
+      rotate_to_heading_angular_vel: 0.8
+      transform_tolerance: 0.2
+      min_approach_linear_velocity: 0.10      # >= 2x stiction speed of the FIT0185 gearmotors (0.02 m/s stalls)
+      approach_velocity_scaling_dist: 0.6
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.5
+      use_regulated_linear_velocity_scaling: true
+      use_cost_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 0.9
+      regulated_linear_scaling_min_speed: 0.12
+      cost_scaling_dist: 0.4
+      cost_scaling_gain: 1.0
+      inflation_cost_scaling_factor: 4.0
+      use_rotate_to_heading: true             # diff drive: turn in place before driving off / at the goal. Near shelves the
+                                              # mission sends an aisle pre-pose with the parking heading, so the final leg
+                                              # is straight and the 0.15 rad yaw tolerance removes the terminal turn.
+      rotate_to_heading_min_angle: 0.6
+      max_angular_accel: 1.5
+      allow_reversing: false                  # rear-right lidar blind sector (spec decision 2026-11-21)
+      max_robot_pose_search_dist: 10.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: False
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_footprint
+      rolling_window: true
+      width: 4
+      height: 4
+      resolution: 0.05
+      footprint: "[[0.245, 0.200], [0.245, -0.200], [-0.020, -0.310], [-0.235, -0.310], [-0.235, 0.290], [0.000, 0.290]]"
+      footprint_padding: 0.02
+      plugins: ["obstacle_layer", "inflation_layer"]
+      # plain 2D obstacle layer on the masked scan (guide rev: the VoxelLayer had no 3D source and 16 x 5 cm voxels)
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        footprint_clearing_enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan_filtered
+          data_type: "LaserScan"
+          expected_update_rate: 0.5           # s; C1 scans ~10 Hz. Stale scan (lidar/USB dropout) -> costmap not current -> controller stops (2026-11-23)
+          clearing: True
+          marking: True
+          inf_is_valid: False                 # masked body beams are NaN (CONTRACT 2.8)
+          max_obstacle_height: 2.0
+          raytrace_max_range: 4.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 3.5
+          obstacle_min_range: 0.0
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 5.0
+        inflation_radius: 0.45                # >= circumscribed radius 0.39 + padding
+      always_send_full_costmap: True
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: False
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_footprint
+      footprint: "[[0.245, 0.200], [0.245, -0.200], [-0.020, -0.310], [-0.235, -0.310], [-0.235, 0.290], [0.000, 0.290]]"
+      footprint_padding: 0.02
+      resolution: 0.05
+      track_unknown_space: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        footprint_clearing_enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan_filtered
+          data_type: "LaserScan"
+          clearing: True
+          marking: True
+          inf_is_valid: False
+          max_obstacle_height: 1.30
+          raytrace_max_range: 6.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 5.0
+          obstacle_min_range: 0.0
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        # inscribed ~0.20 m (half width), circumscribed ~0.39 m (convex hull): inflate past circumscribed so NavFn keeps the asymmetric
+        # robot off walls; low scaling keeps the path centred in 0.9-1.2 m store aisles.
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.55
+      always_send_full_costmap: True
+
+map_server:
+  ros__parameters:
+    use_sim_time: False
+    yaml_filename: ""
+
+map_saver:
+  ros__parameters:
+    use_sim_time: False
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: True
+
+planner_server:
+  ros__parameters:
+    use_sim_time: False
+    expected_planner_frequency: 10.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.25
+      use_astar: true
+      allow_unknown: true
+
+behavior_server:
+  ros__parameters:
+    use_sim_time: False
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    # no backup / drive_on_heading (never reverses: rear-right blind sector) and no spin (never rotate next to a
+    # shelf; slam_toolbox does not need it). Recoveries = clear costmaps + wait.
+    behavior_plugins: ["wait"]
+    wait:
+      plugin: "nav2_behaviors/Wait"
+    global_frame: odom
+    robot_base_frame: base_footprint
+    transform_tolerance: 0.2
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 0.8
+    min_rotational_vel: 0.3
+    rotational_acc_lim: 1.5
+
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: False
+    smoothing_frequency: 20.0
+    scale_velocities: False
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.35, 0.0, 1.2]
+    min_velocity: [0.0, 0.0, -1.2]            # vx >= 0: no reversing
+    max_accel: [0.5, 0.0, 1.5]                # 0.05 g: well under the 0.16 g rocking threshold at full lift
+    max_decel: [-0.8, 0.0, -2.0]              # 0.08 g (integration: <= 0.1 g when z_arm > 0.45)
+    odom_topic: "odom"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0
+
+# Last stage before the bridge: cmd_vel_smoothed -> collision_monitor -> /cmd_vel. Uses the masked scan.
+# NOTE: a collision_monitor "stop" (and teleop) bypass the velocity_smoother decel limit. The tip-over guarantee is the
+# FIRMWARE wheel_accel ramp (12 rad/s^2 x 0.045 m = 0.54 m/s^2 <= 0.8): verify on blocks that a 0.3 -> 0 step ramps.
+collision_monitor:
+  ros__parameters:
+    use_sim_time: False
+    base_frame_id: "base_footprint"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "cmd_vel_smoothed"
+    cmd_vel_out_topic: "cmd_vel"
+    transform_tolerance: 0.5
+    source_timeout: 2.0
+    base_shift_correction: True
+    stop_pub_timeout: 2.0
+    polygons: ["PolygonStop", "PolygonSlow", "FootprintApproach"]
+    PolygonStop:                              # 6 cm band in front of the bumper: hard stop
+      type: "polygon"
+      points: [0.31, 0.21, 0.31, -0.21, 0.25, -0.21, 0.25, 0.21]
+      action_type: "stop"
+      max_points: 3
+      visualize: True
+      polygon_pub_topic: "polygon_stop"
+      enabled: True
+    PolygonSlow:                              # 0.35 m band ahead, +-0.25 m wide: 50 % speed (guide rev: the old 0.5 m x
+      type: "polygon"                         # 0.65 m zone fired all the time in a 0.9 m aisle -> approach 0.02 m/s)
+      points: [0.60, 0.25, 0.60, -0.25, 0.25, -0.25, 0.25, 0.25]
+      action_type: "slowdown"
+      max_points: 3
+      slowdown_ratio: 0.5
+      visualize: True
+      polygon_pub_topic: "polygon_slowdown"
+      enabled: True
+    FootprintApproach:                        # full (convex) footprint, incl. rotate-in-place sweeps
+      type: "polygon"
+      action_type: "approach"
+      footprint_topic: "/local_costmap/published_footprint"
+      time_before_collision: 1.2
+      simulation_time_step: 0.1
+      max_points: 3
+      visualize: False
+      enabled: True
+    observation_sources: ["scan"]
+    scan:
+      type: "scan"
+      topic: "/scan_filtered"
+      enabled: True

@@ -1,0 +1,348 @@
+{
+ "subsystem": "arm",
+ "revision": "REV5.1 (2026-11-22): REV5 + review fixes (metal axle spacer, 140 mm elbow arch loop, fuse pilot holes, creep-to-stop calibration)",
+ "exported_at_pose": {
+  "z_arm": 600.0,
+  "reach": 150.0,
+  "pan_deg": 0.0,
+  "tilt_deg": -20.0,
+  "grip_open": 0.7,
+  "elbow_deg": 0.0
+ },
+ "frame": "global (spec.py), mm / deg; parts in out/arm.step are at exported_at_pose",
+ "joints": {
+  "z_arm": {
+   "type": "prismatic",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": [
+    "axle_front_bottom",
+    "axle_front_top",
+    "axle_rear_bottom",
+    "axle_rear_top",
+    "axle_strip_bottom",
+    "axle_strip_top",
+    "bar_2020",
+    "bearing_608_lower",
+    "bearing_608_upper",
+    "belt_clamp",
+    "bumper_nose",
+    "cam_spacers",
+    "carrier",
+    "elbow_axle",
+    "elbow_horn",
+    "elbow_hub",
+    "elbow_loop",
+    "elbow_strip",
+    "elbow_switch",
+    "elbow_switch_lever",
+    "elbow_yoke",
+    "end_cap",
+    "fasteners_elbow",
+    "fasteners_fixed",
+    "fasteners_moving",
+    "finger_root_driven",
+    "finger_root_fixed",
+    "finray_driven",
+    "finray_fixed",
+    "forearm_2020",
+    "gripper_board",
+    "gripper_frame",
+    "gt2_belt_6mm",
+    "gt2_idler",
+    "gt2_pulley_20t",
+    "idc_fixed",
+    "limit_switch",
+    "limit_switch_lever",
+    "motor_plate",
+    "nema17",
+    "pad_front",
+    "pad_rear",
+    "ribbon_10way",
+    "ribbon_bridge_tray",
+    "ribbon_floor_1",
+    "ribbon_floor_2",
+    "ribbon_floor_3",
+    "servo_elbow",
+    "servo_feedback_lead",
+    "servo_lead",
+    "servo_ser0044",
+    "spine_2020",
+    "stage_bracket",
+    "stop_0deg",
+    "stop_180deg",
+    "stop_sleeve_0deg",
+    "stop_sleeve_180deg",
+    "striker_m5",
+    "switch_block",
+    "usb_loop",
+    "usb_wrist_local",
+    "wheel_front_bottom",
+    "wheel_front_top",
+    "wheel_rear_bottom",
+    "wheel_rear_top",
+    "wristcam",
+    "yoke_cables"
+   ],
+   "delta": "translate by (z_arm - 600) along +Z",
+   "range": [
+    300.0,
+    960.0
+   ],
+   "note": "arm top (wheel tops) z_arm+120 (unchanged); lowest point z_arm-81.8 (elbow axle head) - basket rim z 204 clears at the lift hard stop 290 by 4.2 mm"
+  },
+  "reach": {
+   "type": "prismatic",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "axle_front_bottom",
+    "axle_front_top",
+    "axle_rear_bottom",
+    "axle_rear_top",
+    "axle_strip_bottom",
+    "axle_strip_top",
+    "bar_2020",
+    "bearing_608_lower",
+    "bearing_608_upper",
+    "belt_clamp",
+    "cam_spacers",
+    "carrier",
+    "elbow_axle",
+    "elbow_horn",
+    "elbow_hub",
+    "elbow_loop",
+    "elbow_strip",
+    "elbow_switch",
+    "elbow_switch_lever",
+    "elbow_yoke",
+    "fasteners_elbow",
+    "fasteners_moving",
+    "finger_root_driven",
+    "finger_root_fixed",
+    "finray_driven",
+    "finray_fixed",
+    "forearm_2020",
+    "gripper_board",
+    "gripper_frame",
+    "ribbon_bridge_tray",
+    "servo_elbow",
+    "servo_feedback_lead",
+    "servo_lead",
+    "servo_ser0044",
+    "stop_0deg",
+    "stop_180deg",
+    "stop_sleeve_0deg",
+    "stop_sleeve_180deg",
+    "striker_m5",
+    "switch_block",
+    "usb_wrist_local",
+    "wheel_front_bottom",
+    "wheel_front_top",
+    "wheel_rear_bottom",
+    "wheel_rear_top",
+    "wristcam",
+    "yoke_cables"
+   ],
+   "delta": "translate by (reach - 150) along +X",
+   "range": [
+    0.0,
+    339.0
+   ],
+   "software_cap_when_elbow_below_90deg": 209.0,
+   "hard_stops": [
+    -3.0,
+    342.0
+   ],
+   "home_switch_trip_reach": -1.0,
+   "urdf": {
+    "name": "arm_joint",
+    "type": "prismatic",
+    "lower": 0.0,
+    "upper": 0.339,
+    "units": "m",
+    "mimic": null
+   },
+   "coupled": [
+    {
+     "part": "ribbon_10way + usb_loop",
+     "ratio": 0.5,
+     "note": "rolling loop R16 (USB R15): loop moves reach/2"
+    }
+   ]
+  },
+  "elbow_deg": {
+   "type": "revolute",
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "origin": "(260 + reach, -110, z_arm)",
+   "origin_at_exported_pose": [
+    410.0,
+    -110.0,
+    600.0
+   ],
+   "parts": [
+    "cam_spacers",
+    "elbow_horn",
+    "elbow_hub",
+    "fasteners_elbow",
+    "finger_root_driven",
+    "finger_root_fixed",
+    "finray_driven",
+    "finray_fixed",
+    "forearm_2020",
+    "gripper_frame",
+    "servo_feedback_lead",
+    "servo_lead",
+    "servo_ser0044",
+    "striker_m5",
+    "usb_wrist_local",
+    "wristcam"
+   ],
+   "coupled": [
+    {
+     "part": "elbow_loop",
+     "note": "arch loop A->B, 140 mm, elastica shape regenerated per angle"
+    }
+   ],
+   "range": [
+    0.0,
+    180.0
+   ],
+   "hard_stops_deg": [
+    -0.0,
+    180.0
+   ],
+   "stop_note": "metal stops (striker on TPU sleeve) at exactly 0 and 180; soft ends 2 deg off each stop by the creep-to-stop routine (R-E3); ELBOW_STOWED closes from 175.6 deg",
+   "sense": "theta turns the forearm CLOCKWISE seen from above (+X -> -Y -> -X): axis -Z",
+   "urdf": {
+    "name": "elbow_joint",
+    "type": "revolute",
+    "parent": "arm_link",
+    "child": "forearm_link",
+    "origin_xyz_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "axis_ros": "see sw/CONTRACT.md frame map (CAD -Z)",
+    "lower": 0.0,
+    "upper": 3.1416,
+    "velocity": 2.62,
+    "effort": 0.77,
+    "note": "arm_link origin = elbow axis at z_arm (REV4 TCP); forearm_link -> gripper_tcp at (+130, 0, -45) mm CAD; servo SER0044 #2 with feedback"
+   }
+  },
+  "grip_open": {
+   "type": "revolute",
+   "range": [
+    0.0,
+    1.0
+   ],
+   "angle_deg": "theta(g) = -45.0 + 94.5 * g  (driven finger, CCW about +Z in the forearm frame; g 0 = closed stop -45 deg, g 1 = open stop 50 deg, theta 0 = parallel jaws at 55 mm)",
+   "hard_stops_deg": [
+    -45.0,
+    49.5
+   ],
+   "members": [
+    {
+     "parts": [
+      "finger_root_driven",
+      "finray_driven"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "sign": 1,
+     "origin": "forearm frame: (102.0, 37.0, -45.0) at elbow 0 -> (362.0 + reach, -73.0, z_arm - 45)",
+     "origin_at_exported_pose": [
+      362.0,
+      -73.0,
+      555.0
+     ],
+     "angle_at_export_deg": 21.14999999999999
+    },
+    {
+     "parts": [],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "sign": 0,
+     "origin": "n/a",
+     "note": "single-acting jaw: the fixed finger (finger_root_fixed, finray_fixed) is rigid on the forearm"
+    }
+   ],
+   "urdf": {
+    "name": "gripper_joint",
+    "type": "revolute",
+    "lower": -0.7854,
+    "upper": 0.8639,
+    "note": "joint value = driven-finger angle (rad); grip_open = (angle - -0.7854) / 1.6493 rad"
+   },
+   "delta_from_export_deg": "rotate driven by (theta(g) - 21.1) about its origin (after the elbow transform)"
+  },
+  "pan_deg": {
+   "type": "none",
+   "parts": [],
+   "note": "head subsystem"
+  },
+  "tilt_deg": {
+   "type": "none",
+   "parts": [],
+   "note": "head subsystem"
+  }
+ },
+ "tcp": "(260 + reach + 130 cos(elbow), -110 - 130 sin(elbow), z_arm - 45)",
+ "tcp_examples": {
+  "elbow0_r0": [
+   390.0,
+   -110.0,
+   -45.0
+  ],
+  "elbow0_cap": [
+   599.0,
+   -110.0,
+   -45.0
+  ],
+  "elbow180_r0": [
+   130.0,
+   -110.00000000000001,
+   -45.0
+  ],
+  "elbow180_r160": [
+   290.0,
+   -110.00000000000001,
+   -45.0
+  ]
+ },
+ "sensors": {
+  "wrist_camera": {
+   "parent": "forearm_link",
+   "origin_rel_elbow_axis_mm": [
+    91.0,
+    -11.0,
+    -1.0
+   ],
+   "look": "along the forearm (+X at elbow 0)",
+   "note": "lens glass centre; 38x38 UVC + M12 ~100 deg; ROS frame wrist_camera_optical_frame; replaces the deleted vl53l5cx"
+  }
+ },
+ "notes": [
+  "fasteners_moving rides the reach; fasteners_elbow turns with the elbow (heads are keep-out solids)",
+  "software reach cap 209 with the elbow < 90 deg (TCP x <= 599 = REV4 max); 0..339 with the elbow at 180",
+  "single-stage arm: NO mimic joint"
+ ]
+}

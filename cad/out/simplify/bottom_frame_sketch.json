@@ -1,0 +1,519 @@
+{
+ "bbox_overlaps_new_vs_vendor_models": [
+  [
+   "cradle_saddle_sketch",
+   "gearmotor_R"
+  ],
+  [
+   "cradle_saddle_sketch",
+   "gearmotor_L"
+  ]
+ ],
+ "interferences_new_parts_mm3": [
+  [
+   "cradle_saddle_sketch",
+   "battery_strap",
+   862.5
+  ],
+  [
+   "tray_stud_S3p",
+   "electronics_tray",
+   102.3
+  ],
+  [
+   "tray_stud_S4p",
+   "electronics_tray",
+   58.9
+  ]
+ ],
+ "battery_sweep": {
+  "hits": [],
+  "battery_top_z": 87.0,
+  "R_bottom_z": 90.0,
+  "headroom_under_R_mm": 3.0,
+  "ok": true
+ },
+ "mast_interface": {
+  "stub_top": {
+   "x": [
+    -155.0,
+    -102.0
+   ],
+   "y": [
+    -120.0,
+    -100.0
+   ],
+   "z": 110.0
+  },
+  "R_top": {
+   "x": [
+    -155.0,
+    155.0
+   ],
+   "y": [
+    -120.0,
+    -100.0
+   ],
+   "z": 110.0
+  },
+  "cheek_bolt_on_slot": true,
+  "note": "foot_cheek_px bolt (-129.5, -110) drops into R's top slot (slot runs along X at y -110): unchanged"
+ },
+ "mass_delta": {
+  "removed": [
+   [
+    "member_A_2020x190_offcut",
+    0.095,
+    [
+     92.0,
+     -75.0,
+     100.0
+    ]
+   ],
+   [
+    "member_B_2020x190_offcut",
+    0.095,
+    [
+     -92.0,
+     -75.0,
+     100.0
+    ]
+   ],
+   [
+    "member_X_2040x204_offcut",
+    0.1734,
+    [
+     -0.0,
+     40.0,
+     100.0
+    ]
+   ],
+   [
+    "mast_stub_2020x53_offcut",
+    0.0265,
+    [
+     -128.5,
+     -110.0,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_6",
+    0.01,
+    [
+     75.4,
+     -163.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_7",
+    0.01,
+    [
+     -75.4,
+     -163.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_8",
+    0.01,
+    [
+     75.4,
+     13.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_9",
+    0.01,
+    [
+     108.6,
+     13.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_10",
+    0.01,
+    [
+     -108.6,
+     13.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_11",
+    0.01,
+    [
+     -75.4,
+     13.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_12",
+    0.01,
+    [
+     -148.4,
+     -93.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_13",
+    0.01,
+    [
+     -148.4,
+     -126.6,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_14",
+    0.01,
+    [
+     -108.6,
+     -93.4,
+     100.0
+    ]
+   ],
+   [
+    "corner_bracket_15",
+    0.01,
+    [
+     -108.6,
+     -126.6,
+     100.0
+    ]
+   ],
+   [
+    "member_root_plate_A",
+    0.0102,
+    [
+     92.0,
+     -159.0,
+     86.2
+    ]
+   ],
+   [
+    "member_root_plate_B",
+    0.0102,
+    [
+     -92.0,
+     -159.0,
+     86.2
+    ]
+   ],
+   [
+    "battery_cradle",
+    0.14,
+    [
+     -0.0,
+     -39.6,
+     43.8
+    ]
+   ],
+   [
+    "tray_support_bracket",
+    0.0179,
+    [
+     57.2,
+     -101.3,
+     103.6
+    ]
+   ],
+   [
+    "tray_stud_S3",
+    0.003,
+    [
+     -92.0,
+     -28.0,
+     112.5
+    ]
+   ],
+   [
+    "tray_nut_S3",
+    0.003,
+    [
+     -92.0,
+     -28.0,
+     115.5
+    ]
+   ],
+   [
+    "tray_stud_S4",
+    0.003,
+    [
+     29.0,
+     -98.0,
+     110.5
+    ]
+   ],
+   [
+    "tray_nut_S4",
+    0.003,
+    [
+     29.0,
+     -98.0,
+     115.5
+    ]
+   ],
+   [
+    "drawer_sled",
+    0.1792,
+    [
+     211.5,
+     -124.3,
+     109.9
+    ]
+   ],
+   [
+    "drawer_stop_tab",
+    0.0023,
+    [
+     114.0,
+     -38.2,
+     102.8
+    ]
+   ],
+   [
+    "storage_bin",
+    0.3,
+    [
+     205.0,
+     -115.0,
+     143.8
+    ]
+   ]
+  ],
+  "added": [
+   [
+    "cross_rail_R_2020x310",
+    0.155,
+    [
+     -0.0,
+     -110.0,
+     100.0
+    ]
+   ],
+   [
+    "R_bracket_0",
+    0.01,
+    [
+     148.4,
+     -93.4,
+     100.0
+    ]
+   ],
+   [
+    "R_bracket_1",
+    0.01,
+    [
+     148.4,
+     -126.6,
+     100.0
+    ]
+   ],
+   [
+    "R_bracket_2",
+    0.01,
+    [
+     -148.4,
+     -93.4,
+     100.0
+    ]
+   ],
+   [
+    "R_bracket_3",
+    0.01,
+    [
+     -148.4,
+     -126.6,
+     100.0
+    ]
+   ],
+   [
+    "cradle_saddle_sketch",
+    0.1693,
+    [
+     -2.2,
+     -52.8,
+     47.0
+    ]
+   ],
+   [
+    "raised_tray_sketch",
+    0.2376,
+    [
+     205.0,
+     -115.0,
+     236.7
+    ]
+   ],
+   [
+    "trestle_100",
+    0.0773,
+    [
+     100.0,
+     -115.0,
+     168.5
+    ]
+   ],
+   [
+    "trestle_165",
+    0.0773,
+    [
+     165.0,
+     -115.0,
+     168.5
+    ]
+   ],
+   [
+    "tray_stud_S3p",
+    0.003,
+    [
+     -78.5,
+     -35.0,
+     111.6
+    ]
+   ],
+   [
+    "tray_stud_S4p",
+    0.003,
+    [
+     0.0,
+     -110.0,
+     115.5
+    ]
+   ],
+   [
+    "tray_nut_S3p",
+    0.003,
+    [
+     -78.5,
+     -35.0,
+     111.6
+    ]
+   ],
+   [
+    "tray_nut_S4p",
+    0.003,
+    [
+     0.0,
+     -110.0,
+     115.5
+    ]
+   ]
+  ],
+  "dm_kg": -0.3932,
+  "d_my_kgmm": 9.22,
+  "d_mx_kgmm": -23.41,
+  "d_mz_kgmm": -12.05
+ },
+ "tip_scaling_rear_edge": {
+  "DEFAULT_POSE": {
+   "mass_kg": [
+    12.729,
+    12.336
+   ],
+   "cg_y": [
+    -40.9,
+    -41.46
+   ],
+   "rear_margin_mm": [
+    129.1,
+    128.5
+   ],
+   "tip_force_ratio": 0.9649,
+   "tip_17p7N_becomes": 17.08,
+   "tip_16p3N_becomes": 15.73,
+   "mujoco_20p5N_becomes": 19.78
+  },
+  "POSE_STOW": {
+   "mass_kg": [
+    12.729,
+    12.336
+   ],
+   "cg_y": [
+    -40.9,
+    -41.46
+   ],
+   "rear_margin_mm": [
+    129.1,
+    128.5
+   ],
+   "tip_force_ratio": 0.9649,
+   "tip_17p7N_becomes": 17.08,
+   "tip_16p3N_becomes": 15.73,
+   "mujoco_20p5N_becomes": 19.78
+  },
+  "POSE_HIGH_REACH": {
+   "mass_kg": [
+    12.729,
+    12.336
+   ],
+   "cg_y": [
+    -40.9,
+    -41.46
+   ],
+   "rear_margin_mm": [
+    129.1,
+    128.5
+   ],
+   "tip_force_ratio": 0.9649,
+   "tip_17p7N_becomes": 17.08,
+   "tip_16p3N_becomes": 15.73,
+   "mujoco_20p5N_becomes": 19.78
+  }
+ },
+ "printable": {
+  "cradle_saddle_bbox": [
+   208.0,
+   204.5,
+   92.0
+  ],
+  "raised_tray_bbox": [
+   244.8,
+   174.8,
+   43.0
+  ],
+  "trestle_bbox": [
+   20.0,
+   162.0,
+   117.0
+  ],
+  "raised_tray_mass_kg": 0.238,
+  "trestle_mass_kg_each": 0.077,
+  "a1_bed": 256
+ },
+ "lidar": {
+  "tray_underside_z": 227.0,
+  "scan_z": 185.0,
+  "trestle_arcs_deg": [
+   [
+    -78.2,
+    -67.7
+   ],
+   [
+    -70.2,
+    -56.9
+   ]
+  ],
+  "merged_trestle_arc_deg": [
+   -78.2,
+   -56.9
+  ],
+  "blocked_deg_trestles": 21.3,
+  "old_bin_arc_deg": [
+   -78.9,
+   -39.1
+  ],
+  "mast_arc_deg": [
+   -126.2,
+   -106.4
+  ],
+  "clear_deg_new": 318.9,
+  "clear_deg_old": 300.4
+ }
+}

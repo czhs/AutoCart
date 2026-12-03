@@ -1,0 +1,5397 @@
+{
+ "closeout_rev_H": [
+  {
+   "item": "rear corner casters (spec FINAL FEATURE SET, elevator CR-E9)",
+   "status": "DONE",
+   "detail": "caster_RL/RR at swivel (+-150, -190) on corner_caster_block_L/R (one design, L mirrored); centre rear caster, its saddle block, both skids and both rear under-rail brackets deleted; swivel circles clear (mechanisms.caster_swivels); same geometry as the simulated 'cc' base."
+  },
+  {
+   "item": "removable battery (videos #1)",
+   "status": "DONE",
+   "detail": "rev H2: 152 x 94 x 66 battery at z 21..87 on an 18 mm cradle floor, open-rear cradle with rear runners to y -185 (set down + push), front stop wall, 1 strap; slides out rearward under the rear end rail with 3 mm headroom, 4 mm past the root plates (narrowed), 32 mm past the corner blocks; path checked in 20 mm steps (mechanisms.battery_removal). Cost: cradle clearance 18 mm (TERRAIN_REQ 30 -> exception CR), sim-checked (simulation.elevator_recipe_recheck_H2)."
+  },
+  {
+   "item": "pull-out basket on rails with detent; items cannot bounce/fall out",
+   "status": "DONE",
+   "detail": "drawer: T-key in the right rail top slot, gravity detent (rigid ridges in the rear rail top-slot V), lip = closed stop, tab = open stop at 126 mm; bin moved to x 85..325 + 1 divider; basket_sim 0/300 orders lost an item, drawer never opened (simulation.basket_and_drawer)."
+  },
+  {
+   "item": "elevator change requests (CR-E9)",
+   "status": "DONE",
+   "detail": "casters modelled, one block design per side (mirror), no shims; swivel sweep clear of frame, cradle and drawer; elevator recipe re-run on the rev H geometry 168/168 (simulation)."
+  },
+  {
+   "item": "remove ToF mounts",
+   "status": "DONE",
+   "detail": "lidar stand nut slots, ToF wedge/board/frame code deleted; nothing on the base references the VL53L4CD."
+  },
+  {
+   "item": "elec rev C2 tray connectors",
+   "status": "DONE",
+   "detail": "J6 polarized 4-pin, J14 2x2, J12 XT30 in the connector register (was crosscheck FAIL 'doc drift C4')."
+  }
+ ],
+ "guidance_resolution": [
+  {
+   "item": "HIGH: high-centering on thresholds (rigid 4-point diamond)",
+   "action": "DONE",
+   "detail": "FRONT_CASTER_LIFT 2 -> 11 mm (front caster is a catch wheel; robot = wheels + rear caster tripod). Used 11, not the guide's 10, because the front caster also moved to y +180 (contacts +160 / -200): zero wheel lift with the REAR caster on 13 mm needs >= 10.4 mm. New terrain_checks.high_centering computes every case: lift 11 mm: forward crossings leave at most 1.14 mm wheel lift (front caster on the 13 mm threshold), carried by momentum above 0.13 m/s; rear caster on 13 mm and every 10 / 6 mm case: wheels stay down. REVERSING over a threshold still lifts the wheels (see reverse/* cases): Nav2 must cross thresholds forward at the frozen 0.30 m/s (rev H2: one speed for thresholds, lips and the elevator), no turning within 0.3 m. Lift 2 mm (rev F) beached: see lift_2mm. Decel cap 0.5 m/s^2 (rock threshold 0.98 m/s^2 in HIGH_REACH), PWM ramp on software stops, forward crossings at the frozen 0.30 m/s (rev H2), no turning within 0.3 m, CG >= 30 mm behind the axle (now 40.9). T2 is the first day-1 test; the 2 mm block is exported as a fallback STL; Stretch layout noted as last resort."
+  },
+  {
+   "item": "HIGH: drive force margin (fit 75 kOhm ILIM on day 0)",
+   "action": "DONE in the base model + ELEC change request",
+   "detail": "drive rows, DRV8871 notes, assembly step 1 and terrain_checks.drive_force now assume 2.99 A (66 N vs 56 N); T0 >= 60 N stays as acceptance. The resistor itself is an ELEC/pinmap change (change_requests)."
+  },
+  {
+   "item": "HIGH: wheel/hub/motor-face fasteners",
+   "action": "DONE (one part not possible)",
+   "detail": "Spot-faces 7.5 x 1.5 so an M3 washer fits under each head (engagement still 3.0 mm); assembly: threadlocker into the female thread with a toothpick, snug ~0.5 N*m, witness marks; hub: one set screw on the D flat, threadlocker on both, daily check; overnight loaded park on day 1 (no separate gate, rev H2). NOT DONE: wheel mid-plane 20 mm from the gearbox face. The hub is already at full engagement (shaft tip 0.5 mm inside its outer face) and the Pololu wheel core is solid (moving the face to x 170 puts 93 mm^3 of shaft into the wheel), so 20 mm needs a 380 -> 370 track change in spec (WHEEL_CX), offered as a SPEC change request."
+  },
+  {
+   "item": "HIGH: front crash path (laptop and lidar are the bumper)",
+   "action": "DONE",
+   "detail": "front clips 100 mm long (y 130.7..230.7), bolts at y 140/180 (40 mm apart: bolt tension down by 3.3x); 6 mm horn on each front end lip + 10 mm foam (front face y 246.7, laptop corner y 225.2); 2 spare front clips in the print list; 'recheck lidar FWD after any bump' in assembly step 9. Bin moved to y <= -30 so the rear (rotated) clip horns clear it."
+  },
+  {
+   "item": "MED: split caster_spacer_F; one caster block design",
+   "action": "DONE",
+   "detail": "caster_block(side) is one parametric saddle for front and rear (front caster moved to y +180 under the front rail, lift 11, front outer wall 4 mm tall). Lidar stand has its own L-foot (2 M5 face + 2 M5 top slot); ToF on a separate 2-screw tof_wedge. Only the two caster blocks depend on the caster measurement."
+  },
+  {
+   "item": "MED: anti-tip rollers -> fixed skids",
+   "action": "DONE",
+   "detail": "antitip_skid (R20 nose, lowest z 20, 2x M5x16 into the 2040 bottom slot, compression load) replaces 2 forks + 2 rollers + 2 608 + 2 M8x40; M8 is gone (M3/M5 only); the 608s are free for the lift. Last base print."
+  },
+  {
+   "item": "MED: tray retention and boundary connectors",
+   "action": "DONE in the base model + ELEC change request",
+   "detail": "M5 nylocs + washers with an 8 mm nut driver (no finger clearance needed); J2/J3/J4M/J4H modelled as latching JST-XH; tie-down slots for J2/J3 added; the bulkhead comb already zip-ties J4M/J4H/J5/J6/J7. Connector choice belongs to ELEC (change_requests)."
+  },
+  {
+   "item": "MED: frame fasteners and bracket count",
+   "action": "DONE",
+   "detail": "outer bracket at each A/B root deleted (root plates kept): 18 of 20 brackets used, 2 spares (offered to the mast foot). Load-bearing joints (motor brackets, caster blocks, skids, lidar foot, battery ears, root plates) use PRE-LOADED roll-in/hammer T-nuts placed before the frame closes (assembly step 2/3); paint-mark every bolt. Rev F's 'no pre-loading needed' note reversed."
+  },
+  {
+   "item": "MED: laptop handling",
+   "action": "DONE",
+   "detail": "clip play 0.75 -> 1.5 mm per side with stick-on felt, strap kept; SSH/remote desktop on day 0; exhaust vs lidar column check and the 20-minute lid-closed YOLO test added to steps 1 and 19."
+  },
+  {
+   "item": "LOW: unverified vendor geometry / print order",
+   "action": "DONE",
+   "detail": "print queue: motor bracket first, battery cradle only after a motor is offered up, caster blocks after measuring, skids last; measure-first gate kept."
+  },
+  {
+   "item": "LOW: spec change requests",
+   "action": "DONE",
+   "detail": "added to interface_change_requests (FRONT_CASTER_LIFT, no-high-centering check, CASTER_Y, Nav2/URDF notes)."
+  },
+  {
+   "item": "Part count",
+   "action": "PARTLY",
+   "detail": "unique printed DESIGNS 13 -> 10 (motor bracket, root plate, cradle, caster block, skid, laptop clip, lidar stand, ToF wedge, tray, tray support); unique STLs 13 (L/R mirrors, F/B block heights). Hardware: no 608 / M8; M5 SHCS lengths 8/12/16 + M5x12 button + M5x16 set screw."
+  }
+ ],
+ "revision": "H2 (review 2026-11-22: motor-bracket gearbox clearance + explicit overlap check, caster data-driven corner block with fit check + fallback, 66 mm battery on an 18 mm cradle floor with rear runners (3 mm headroom), motor-lead tie points on the tray, elbow x lift sweep vs the bin, tip force from CAD masses, one 0.30 m/s crossing speed, bench gates trimmed to ~1 h). H (close-out 2026-11-22: two rear CORNER casters on corner blocks (skids + centre caster deleted), slide-out battery (z 23..88, open-rear cradle, front stop wall + strap), owned bin on a pull-out DRAWER (T-key, gravity-detent ridges, stops) with 2 dividers, ToF mounts removed, tray connectors per elec rev C2). Rev G: 11 mm front catch caster, lidar L-foot, M5x16 caster hardware, nylocs on the tray.",
+ "parts": [
+  {
+   "name": "base/side_rail_R_2040x380",
+   "provenance": "bought",
+   "source": "V-slot 2040, 0.85 kg/m",
+   "mass_kg": 0.323,
+   "bbox": {
+    "x": [
+     155.0,
+     175.0
+    ],
+    "y": [
+     -190.0,
+     190.0
+    ],
+    "z": [
+     70.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    165.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "base/side_rail_L_2040x380",
+   "provenance": "bought",
+   "source": "V-slot 2040, 0.85 kg/m",
+   "mass_kg": 0.323,
+   "bbox": {
+    "x": [
+     -175.0,
+     -155.0
+    ],
+    "y": [
+     -190.0,
+     190.0
+    ],
+    "z": [
+     70.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -165.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "name": "base/end_rail_F_2020x310",
+   "provenance": "bought",
+   "source": "V-slot 2020, 0.50 kg/m",
+   "mass_kg": 0.155,
+   "bbox": {
+    "x": [
+     -155.0,
+     155.0
+    ],
+    "y": [
+     170.0,
+     190.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    180.0,
+    100.0
+   ]
+  },
+  {
+   "name": "base/end_rail_B_2020x310",
+   "provenance": "bought",
+   "source": "V-slot 2020, 0.50 kg/m",
+   "mass_kg": 0.155,
+   "bbox": {
+    "x": [
+     -155.0,
+     155.0
+    ],
+    "y": [
+     -190.0,
+     -170.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    -180.0,
+    100.0
+   ]
+  },
+  {
+   "name": "base/member_A_2020x190_offcut",
+   "provenance": "owned",
+   "source": "team 2020 offcut cut to 190",
+   "mass_kg": 0.095,
+   "bbox": {
+    "x": [
+     82.0,
+     102.0
+    ],
+    "y": [
+     -170.0,
+     20.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    92.0,
+    -75.0,
+    100.0
+   ]
+  },
+  {
+   "name": "base/member_B_2020x190_offcut",
+   "provenance": "owned",
+   "source": "team 2020 offcut 190",
+   "mass_kg": 0.095,
+   "bbox": {
+    "x": [
+     -102.0,
+     -82.0
+    ],
+    "y": [
+     -170.0,
+     20.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -92.0,
+    -75.0,
+    100.0
+   ]
+  },
+  {
+   "name": "base/member_X_2040x204_offcut",
+   "provenance": "owned",
+   "source": "team 2040x240 offcut cut to 204 (spine cross-member)",
+   "mass_kg": 0.1734,
+   "bbox": {
+    "x": [
+     -102.0,
+     102.0
+    ],
+    "y": [
+     20.0,
+     60.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    40.0,
+    100.0
+   ]
+  },
+  {
+   "name": "base/mast_stub_2020x53_offcut",
+   "provenance": "owned",
+   "source": "rest of the 2020x170 offcut (mast-foot moment stub)",
+   "mass_kg": 0.0265,
+   "bbox": {
+    "x": [
+     -155.0,
+     -102.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -128.5,
+    -110.0,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_0",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     135.0,
+     155.0
+    ],
+    "y": [
+     150.0,
+     170.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    148.4,
+    163.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_1",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     135.0,
+     155.0
+    ],
+    "y": [
+     170.0,
+     190.0
+    ],
+    "z": [
+     70.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    148.4,
+    180.0,
+    83.4
+   ]
+  },
+  {
+   "name": "base/corner_bracket_2",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     135.0,
+     155.0
+    ],
+    "y": [
+     -170.0,
+     -150.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    148.4,
+    -163.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_3",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -155.0,
+     -135.0
+    ],
+    "y": [
+     150.0,
+     170.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -148.4,
+    163.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_4",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -155.0,
+     -135.0
+    ],
+    "y": [
+     170.0,
+     190.0
+    ],
+    "z": [
+     70.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    -148.4,
+    180.0,
+    83.4
+   ]
+  },
+  {
+   "name": "base/corner_bracket_5",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -155.0,
+     -135.0
+    ],
+    "y": [
+     -170.0,
+     -150.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -148.4,
+    -163.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_6",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     62.0,
+     82.0
+    ],
+    "y": [
+     -170.0,
+     -150.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    75.4,
+    -163.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_7",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -82.0,
+     -62.0
+    ],
+    "y": [
+     -170.0,
+     -150.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -75.4,
+    -163.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_8",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     62.0,
+     82.0
+    ],
+    "y": [
+     0.0,
+     20.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    75.4,
+    13.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_9",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     102.0,
+     122.0
+    ],
+    "y": [
+     0.0,
+     20.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    108.6,
+    13.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_10",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -122.0,
+     -102.0
+    ],
+    "y": [
+     0.0,
+     20.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -108.6,
+    13.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_11",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -82.0,
+     -62.0
+    ],
+    "y": [
+     0.0,
+     20.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -75.4,
+    13.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_12",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -155.0,
+     -135.0
+    ],
+    "y": [
+     -100.0,
+     -80.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -148.4,
+    -93.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_13",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -155.0,
+     -135.0
+    ],
+    "y": [
+     -140.0,
+     -120.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -148.4,
+    -126.6,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_14",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -122.0,
+     -102.0
+    ],
+    "y": [
+     -100.0,
+     -80.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -108.6,
+    -93.4,
+    100.0
+   ]
+  },
+  {
+   "name": "base/corner_bracket_15",
+   "provenance": "bought",
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -122.0,
+     -102.0
+    ],
+    "y": [
+     -140.0,
+     -120.0
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    -108.6,
+    -126.6,
+    100.0
+   ]
+  },
+  {
+   "name": "base/member_root_plate_A",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0102,
+   "bbox": {
+    "x": [
+     80.0,
+     104.0
+    ],
+    "y": [
+     -188.0,
+     -128.0
+    ],
+    "z": [
+     82.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    92.0,
+    -159.0,
+    86.2
+   ],
+   "material": "PETG",
+   "infill_factor": 0.9
+  },
+  {
+   "name": "base/member_root_plate_B",
+   "provenance": "printed",
+   "source": "designed (PETG)",
+   "mass_kg": 0.0102,
+   "bbox": {
+    "x": [
+     -104.0,
+     -80.0
+    ],
+    "y": [
+     -188.0,
+     -128.0
+    ],
+    "z": [
+     82.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    -92.0,
+    -159.0,
+    86.2
+   ],
+   "material": "PETG",
+   "infill_factor": 0.9
+  },
+  {
+   "name": "base/gearmotor_R",
+   "provenance": "vendor-model",
+   "source": "vendor/37d-gearmotor-100-131-150-encoder.step (stand-in for DFRobot FIT0185 131:1, spec TERRAIN_REQ)",
+   "mass_kg": 0.22,
+   "bbox": {
+    "x": [
+     92.42,
+     187.03
+    ],
+    "y": [
+     -23.3,
+     19.6
+    ],
+    "z": [
+     31.6,
+     68.4
+    ]
+   },
+   "cg_mm": [
+    134.4,
+    -4.8,
+    49.9
+   ]
+  },
+  {
+   "name": "base/hub_R",
+   "provenance": "vendor-model",
+   "source": "vendor/pololu_hub_6mm_m3.step (Pololu #1999, 6 mm bore, M3 holes)",
+   "mass_kg": 0.006,
+   "bbox": {
+    "x": [
+     178.3,
+     187.5
+    ],
+    "y": [
+     -12.7,
+     12.7
+    ],
+    "z": [
+     32.3,
+     57.7
+    ]
+   },
+   "cg_mm": [
+    184.4,
+    -0.2,
+    44.9
+   ]
+  },
+  {
+   "name": "base/wheel_R",
+   "provenance": "vendor-model",
+   "source": "vendor/pololu-wheel-90x10mm-white.step (Pololu #1435)",
+   "mass_kg": 0.025,
+   "bbox": {
+    "x": [
+     185.0,
+     196.75
+    ],
+    "y": [
+     -45.0,
+     45.0
+    ],
+    "z": [
+     -0.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    190.0,
+    -0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "base/motor_bracket_R",
+   "provenance": "printed",
+   "source": "designed (PETG, 6 mm, 100 %)",
+   "mass_kg": 0.0394,
+   "bbox": {
+    "x": [
+     149.0,
+     171.0
+    ],
+    "y": [
+     -40.0,
+     40.0
+    ],
+    "z": [
+     30.0,
+     92.0
+    ]
+   },
+   "cg_mm": [
+    160.2,
+    1.1,
+    63.6
+   ],
+   "material": "PETG",
+   "infill_factor": 1.0
+  },
+  {
+   "name": "base/gearmotor_L",
+   "provenance": "vendor-model",
+   "source": "vendor/37d-gearmotor-100-131-150-encoder.step (stand-in for DFRobot FIT0185 131:1, spec TERRAIN_REQ)",
+   "mass_kg": 0.22,
+   "bbox": {
+    "x": [
+     -187.03,
+     -92.42
+    ],
+    "y": [
+     -23.3,
+     19.6
+    ],
+    "z": [
+     31.6,
+     68.4
+    ]
+   },
+   "cg_mm": [
+    -134.4,
+    -4.8,
+    49.9
+   ]
+  },
+  {
+   "name": "base/hub_L",
+   "provenance": "vendor-model",
+   "source": "vendor/pololu_hub_6mm_m3.step (Pololu #1999, 6 mm bore, M3 holes)",
+   "mass_kg": 0.006,
+   "bbox": {
+    "x": [
+     -187.5,
+     -178.3
+    ],
+    "y": [
+     -12.7,
+     12.7
+    ],
+    "z": [
+     32.3,
+     57.7
+    ]
+   },
+   "cg_mm": [
+    -184.4,
+    -0.2,
+    45.1
+   ]
+  },
+  {
+   "name": "base/wheel_L",
+   "provenance": "vendor-model",
+   "source": "vendor/pololu-wheel-90x10mm-white.step (Pololu #1435)",
+   "mass_kg": 0.025,
+   "bbox": {
+    "x": [
+     -196.75,
+     -185.0
+    ],
+    "y": [
+     -45.0,
+     45.0
+    ],
+    "z": [
+     -0.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    -190.0,
+    0.0,
+    45.0
+   ]
+  },
+  {
+   "name": "base/motor_bracket_L",
+   "provenance": "printed",
+   "source": "designed (PETG, 6 mm, 100 %)",
+   "mass_kg": 0.0394,
+   "bbox": {
+    "x": [
+     -171.0,
+     -149.0
+    ],
+    "y": [
+     -40.0,
+     40.0
+    ],
+    "z": [
+     30.0,
+     92.0
+    ]
+   },
+   "cg_mm": [
+    -160.2,
+    1.1,
+    63.6
+   ],
+   "material": "PETG",
+   "infill_factor": 1.0
+  },
+  {
+   "name": "base/caster_F",
+   "provenance": "bought",
+   "source": "2-inch top-plate swivel caster (spec TERRAIN_REQ: 63.5 overall, 42x42 plate, swivel r~45); hole pattern ESTIMATED 30x30 M5; FRONT = catch wheel, 11 mm off the floor",
+   "mass_kg": 0.07,
+   "bbox": {
+    "x": [
+     -21.0,
+     21.0
+    ],
+    "y": [
+     135.0,
+     201.0
+    ],
+    "z": [
+     11.0,
+     74.5
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    165.9,
+    45.4
+   ]
+  },
+  {
+   "name": "base/caster_block_F",
+   "provenance": "printed",
+   "source": "designed (PETG saddle block, lift 11)",
+   "mass_kg": 0.0691,
+   "bbox": {
+    "x": [
+     -50.0,
+     50.0
+    ],
+    "y": [
+     159.0,
+     201.0
+    ],
+    "z": [
+     74.5,
+     102.0
+    ]
+   },
+   "cg_mm": [
+    0.0,
+    179.3,
+    83.8
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/caster_RR",
+   "provenance": "bought",
+   "source": "2-inch top-plate swivel caster (spec TERRAIN_REQ: 63.5 overall, 42x42 plate, swivel r~45); hole pattern ESTIMATED 30x30 M5; REAR CORNER (rev H, 4-pack: 3 used + 1 spare)",
+   "mass_kg": 0.07,
+   "bbox": {
+    "x": [
+     129.0,
+     171.0
+    ],
+    "y": [
+     -235.0,
+     -169.0
+    ],
+    "z": [
+     0.0,
+     63.5
+    ]
+   },
+   "cg_mm": [
+    150.0,
+    -204.1,
+    34.4
+   ]
+  },
+  {
+   "name": "base/corner_caster_block_R",
+   "provenance": "printed",
+   "source": "designed (PETG corner block, rev H; L is the mirror STL)",
+   "mass_kg": 0.0734,
+   "bbox": {
+    "x": [
+     108.0,
+     175.0
+    ],
+    "y": [
+     -215.0,
+     -165.0
+    ],
+    "z": [
+     63.5,
+     98.0
+    ]
+   },
+   "cg_mm": [
+    143.6,
+    -191.8,
+    79.0
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/caster_RL",
+   "provenance": "bought",
+   "source": "2-inch top-plate swivel caster (spec TERRAIN_REQ: 63.5 overall, 42x42 plate, swivel r~45); hole pattern ESTIMATED 30x30 M5; REAR CORNER (rev H, 4-pack: 3 used + 1 spare)",
+   "mass_kg": 0.07,
+   "bbox": {
+    "x": [
+     -171.0,
+     -129.0
+    ],
+    "y": [
+     -235.0,
+     -169.0
+    ],
+    "z": [
+     0.0,
+     63.5
+    ]
+   },
+   "cg_mm": [
+    -150.0,
+    -204.1,
+    34.4
+   ]
+  },
+  {
+   "name": "base/corner_caster_block_L",
+   "provenance": "printed",
+   "source": "designed (PETG corner block, rev H; L is the mirror STL)",
+   "mass_kg": 0.0734,
+   "bbox": {
+    "x": [
+     -175.0,
+     -108.0
+    ],
+    "y": [
+     -215.0,
+     -165.0
+    ],
+    "z": [
+     63.5,
+     98.0
+    ]
+   },
+   "cg_mm": [
+    -143.6,
+    -191.8,
+    79.0
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/battery_EP1210",
+   "provenance": "bought",
+   "source": "ExpertPower EP1210 12V 10Ah LiFePO4, 152x66x94 (sheet/parts.json), 1.2 kg",
+   "mass_kg": 1.2,
+   "bbox": {
+    "x": [
+     -76.0,
+     76.0
+    ],
+    "y": [
+     -90.0,
+     12.0
+    ],
+    "z": [
+     21.0,
+     87.0
+    ]
+   },
+   "cg_mm": [
+    0.0,
+    -35.0,
+    54.0
+   ]
+  },
+  {
+   "name": "base/battery_cradle",
+   "provenance": "printed",
+   "source": "designed (PETG, 5 walls; rev H2 open-rear slide-out cradle with rear runners)",
+   "mass_kg": 0.14,
+   "bbox": {
+    "x": [
+     -102.0,
+     102.0
+    ],
+    "y": [
+     -185.0,
+     19.5
+    ],
+    "z": [
+     18.0,
+     90.0
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    -39.6,
+    43.8
+   ],
+   "material": "PETG",
+   "infill_factor": 0.9
+  },
+  {
+   "name": "base/battery_strap",
+   "provenance": "owned",
+   "source": "25 mm hook-and-loop strap ~450 mm, front-to-back wrap over the front wall and back through its low slot (team stock)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -12.5,
+     12.5
+    ],
+    "y": [
+     -83.5,
+     21.0
+    ],
+    "z": [
+     19.5,
+     88.5
+    ]
+   },
+   "cg_mm": [
+    0.0,
+    -32.0,
+    54.5
+   ]
+  },
+  {
+   "name": "base/laptop_P1_gen7",
+   "provenance": "owned",
+   "source": "Lenovo ThinkPad P1 Gen 7 354.4x241.2x17.05 (PSREF), lid closed, hinge/exhaust edge +Y",
+   "mass_kg": 1.95,
+   "bbox": {
+    "x": [
+     -177.2,
+     177.2
+    ],
+    "y": [
+     -16.0,
+     225.2
+    ],
+    "z": [
+     120.0,
+     137.05
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    104.6,
+    128.5
+   ]
+  },
+  {
+   "name": "base/laptop_clip_FR",
+   "provenance": "printed",
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "mass_kg": 0.0369,
+   "bbox": {
+    "x": [
+     145.0,
+     191.7
+    ],
+    "y": [
+     130.7,
+     236.7
+    ],
+    "z": [
+     110.0,
+     134.0
+    ]
+   },
+   "cg_mm": [
+    168.1,
+    187.8,
+    116.4
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/laptop_clip_FL",
+   "provenance": "printed",
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "mass_kg": 0.0369,
+   "bbox": {
+    "x": [
+     -191.7,
+     -145.0
+    ],
+    "y": [
+     130.7,
+     236.7
+    ],
+    "z": [
+     110.0,
+     134.0
+    ]
+   },
+   "cg_mm": [
+    -168.1,
+    187.8,
+    116.4
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/laptop_clip_RL",
+   "provenance": "printed",
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "mass_kg": 0.0369,
+   "bbox": {
+    "x": [
+     -191.7,
+     -145.0
+    ],
+    "y": [
+     -27.5,
+     78.5
+    ],
+    "z": [
+     110.0,
+     134.0
+    ]
+   },
+   "cg_mm": [
+    -168.1,
+    21.4,
+    116.4
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/laptop_clip_RR",
+   "provenance": "printed",
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "mass_kg": 0.0369,
+   "bbox": {
+    "x": [
+     145.0,
+     191.7
+    ],
+    "y": [
+     -27.5,
+     78.5
+    ],
+    "z": [
+     110.0,
+     134.0
+    ]
+   },
+   "cg_mm": [
+    168.1,
+    21.4,
+    116.4
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/clip_foam_FR",
+   "provenance": "owned",
+   "source": "10 mm closed-cell foam, adhesive-backed, on the front clip horn (team stock)",
+   "mass_kg": 0.001,
+   "bbox": {
+    "x": [
+     157.2,
+     178.7
+    ],
+    "y": [
+     236.7,
+     246.7
+    ],
+    "z": [
+     121.0,
+     133.0
+    ]
+   },
+   "cg_mm": [
+    167.9,
+    241.7,
+    127.0
+   ]
+  },
+  {
+   "name": "base/clip_foam_FL",
+   "provenance": "owned",
+   "source": "10 mm closed-cell foam, adhesive-backed, on the front clip horn (team stock)",
+   "mass_kg": 0.001,
+   "bbox": {
+    "x": [
+     -178.7,
+     -157.2
+    ],
+    "y": [
+     236.7,
+     246.7
+    ],
+    "z": [
+     121.0,
+     133.0
+    ]
+   },
+   "cg_mm": [
+    -167.9,
+    241.7,
+    127.0
+   ]
+  },
+  {
+   "name": "base/laptop_strap",
+   "provenance": "owned",
+   "source": "25 mm hook-and-loop strap over the lid through the front clip ears (team stock)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -186.2,
+     186.2
+    ],
+    "y": [
+     175.2,
+     200.2
+    ],
+    "z": [
+     137.05,
+     138.55
+    ]
+   },
+   "cg_mm": [
+    0.0,
+    187.7,
+    137.8
+   ]
+  },
+  {
+   "name": "base/rplidar_c1",
+   "provenance": "bought",
+   "source": "Slamtec RPLIDAR C1 datasheet (55.6x55.6x41.3, 110 g)",
+   "mass_kg": 0.11,
+   "bbox": {
+    "x": [
+     -33.8,
+     27.8
+    ],
+    "y": [
+     206.2,
+     261.8
+    ],
+    "z": [
+     155.2,
+     196.5
+    ]
+   },
+   "cg_mm": [
+    -0.1,
+    234.0,
+    173.6
+   ]
+  },
+  {
+   "name": "base/lidar_stand",
+   "provenance": "printed",
+   "source": "designed (PETG, L-foot on the front end rail, rev G; ToF slots removed rev H)",
+   "mass_kg": 0.0835,
+   "bbox": {
+    "x": [
+     -27.8,
+     27.8
+    ],
+    "y": [
+     170.0,
+     264.8
+    ],
+    "z": [
+     90.0,
+     155.2
+    ]
+   },
+   "cg_mm": [
+    0.7,
+    227.6,
+    117.3
+   ],
+   "material": "PETG",
+   "infill_factor": 0.6
+  },
+  {
+   "name": "base/crash_foam_10mm",
+   "provenance": "owned",
+   "source": "10 mm closed-cell foam strip, adhesive-backed (team stock)",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     -27.8,
+     27.8
+    ],
+    "y": [
+     264.8,
+     274.8
+    ],
+    "z": [
+     95.0,
+     135.0
+    ]
+   },
+   "cg_mm": [
+    -0.0,
+    269.8,
+    115.0
+   ]
+  },
+  {
+   "name": "base/electronics_tray",
+   "provenance": "printed",
+   "source": "designed (tray + strain-relief comb; no e-stop pedestal, rev F)",
+   "mass_kg": 0.124,
+   "bbox": {
+    "x": [
+     -122.0,
+     38.0
+    ],
+    "y": [
+     -188.0,
+     -20.0
+    ],
+    "z": [
+     110.0,
+     141.0
+    ]
+   },
+   "cg_mm": [
+    -54.3,
+    -98.1,
+    114.6
+   ],
+   "material": "PETG",
+   "infill_factor": 0.9
+  },
+  {
+   "name": "base/tray_support_bracket",
+   "provenance": "printed",
+   "source": "designed (PETG, frame side, stays on the robot)",
+   "mass_kg": 0.0179,
+   "bbox": {
+    "x": [
+     20.0,
+     82.0
+    ],
+    "y": [
+     -112.0,
+     -90.5
+    ],
+    "z": [
+     90.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    57.2,
+    -101.3,
+    103.6
+   ],
+   "material": "PETG",
+   "infill_factor": 1.0
+  },
+  {
+   "name": "base/perfboard_with_sockets",
+   "provenance": "bought",
+   "source": "FR4 perfboard 2.54 pitch cut to 60x100 + 2x19 and 6x 1x8 female headers (generic)",
+   "mass_kg": 0.022,
+   "bbox": {
+    "x": [
+     -114.0,
+     -54.0
+    ],
+    "y": [
+     -139.0,
+     -39.0
+    ],
+    "z": [
+     119.0,
+     129.1
+    ]
+   },
+   "cg_mm": [
+    -81.5,
+    -83.3,
+    121.2
+   ]
+  },
+  {
+   "name": "base/esp32_devkitc_v4",
+   "provenance": "bought",
+   "source": "Espressif ESP32-DevKitC V4 27.94x54.3 (docs.espressif.com)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -99.97,
+     -72.03
+    ],
+    "y": [
+     -95.15,
+     -39.5
+    ],
+    "z": [
+     123.1,
+     136.3
+    ]
+   },
+   "cg_mm": [
+    -86.0,
+    -70.8,
+    132.3
+   ]
+  },
+  {
+   "name": "base/tmc2209_stepsticks_x2",
+   "provenance": "bought",
+   "source": "TMC2209 StepStick 15.24x20.32 + heatsink (lift, arm)",
+   "mass_kg": 0.008,
+   "bbox": {
+    "x": [
+     -70.12,
+     -54.88
+    ],
+    "y": [
+     -93.16,
+     -47.84
+    ],
+    "z": [
+     123.1,
+     138.2
+    ]
+   },
+   "cg_mm": [
+    -62.5,
+    -70.5,
+    132.1
+   ]
+  },
+  {
+   "name": "base/drv8871_0",
+   "provenance": "vendor-model",
+   "source": "vendor/adafruit_3190_drv8871.step (rev G / ELEC CR: 75 kOhm fitted in parallel with ILIM on day 0 -> 2.99 A)",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     -50.0,
+     -29.68
+    ],
+    "y": [
+     -82.0,
+     -57.87
+    ],
+    "z": [
+     115.99,
+     128.09
+    ]
+   },
+   "cg_mm": [
+    -39.2,
+    -66.6,
+    121.1
+   ]
+  },
+  {
+   "name": "base/drv8871_1",
+   "provenance": "vendor-model",
+   "source": "vendor/adafruit_3190_drv8871.step (rev G / ELEC CR: 75 kOhm fitted in parallel with ILIM on day 0 -> 2.99 A)",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     -50.0,
+     -29.68
+    ],
+    "y": [
+     -112.0,
+     -87.87
+    ],
+    "z": [
+     115.99,
+     128.09
+    ]
+   },
+   "cg_mm": [
+    -39.2,
+    -96.6,
+    121.1
+   ]
+  },
+  {
+   "name": "base/bno085",
+   "provenance": "vendor-model",
+   "source": "vendor/adafruit_4754_bno085.step",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -17.7,
+     7.7
+    ],
+    "y": [
+     -49.43,
+     -26.57
+    ],
+    "z": [
+     118.0,
+     122.53
+    ]
+   },
+   "cg_mm": [
+    -5.1,
+    -38.1,
+    119.1
+   ]
+  },
+  {
+   "name": "base/buck_dfr1015",
+   "provenance": "bought",
+   "source": "DFRobot DFR1015 buck 27.3x20, 2x \u00d82 holes",
+   "mass_kg": 0.005,
+   "bbox": {
+    "x": [
+     -25.65,
+     1.65
+    ],
+    "y": [
+     -135.0,
+     -115.0
+    ],
+    "z": [
+     118.0,
+     124.6
+    ]
+   },
+   "cg_mm": [
+    -12.0,
+    -125.0,
+    120.3
+   ]
+  },
+  {
+   "name": "base/relay_socket",
+   "provenance": "bought",
+   "source": "ISO mini relay socket with side mounting ear ~31x31x20 (estimate)",
+   "mass_kg": 0.015,
+   "bbox": {
+    "x": [
+     -101.5,
+     -61.0
+    ],
+    "y": [
+     -170.5,
+     -139.5
+    ],
+    "z": [
+     113.0,
+     133.0
+    ]
+   },
+   "cg_mm": [
+    -85.7,
+    -155.0,
+    122.9
+   ]
+  },
+  {
+   "name": "base/relay_iso_mini_40A",
+   "provenance": "bought",
+   "source": "ISO mini 40 A relay 28.5x28.5x25.5",
+   "mass_kg": 0.025,
+   "bbox": {
+    "x": [
+     -100.25,
+     -71.75
+    ],
+    "y": [
+     -169.25,
+     -140.75
+    ],
+    "z": [
+     133.0,
+     158.5
+    ]
+   },
+   "cg_mm": [
+    -86.0,
+    -155.0,
+    145.8
+   ]
+  },
+  {
+   "name": "base/fuse_holder_acc",
+   "provenance": "bought",
+   "source": "inline ATC blade fuse holder ~60x22x14 (accessory branch, 5 A)",
+   "mass_kg": 0.015,
+   "bbox": {
+    "x": [
+     -60.0,
+     0.0
+    ],
+    "y": [
+     -164.0,
+     -142.0
+    ],
+    "z": [
+     113.0,
+     127.0
+    ]
+   },
+   "cg_mm": [
+    -30.0,
+    -153.0,
+    120.0
+   ]
+  },
+  {
+   "name": "base/fuse_holder_main",
+   "provenance": "bought",
+   "source": "inline ATC blade fuse holder ~60x22x14, 15 A main (in the battery + lead, sits in the tray cradle)",
+   "mass_kg": 0.015,
+   "bbox": {
+    "x": [
+     -24.8,
+     34.8
+    ],
+    "y": [
+     -75.8,
+     -54.2
+    ],
+    "z": [
+     113.0,
+     127.0
+    ]
+   },
+   "cg_mm": [
+    5.0,
+    -65.0,
+    120.0
+   ]
+  },
+  {
+   "name": "base/conn_J1_BATT",
+   "provenance": "bought",
+   "source": "XT60: female on the battery lead (after F1 on the + tab), male on the tray (mated pair; team stock ASSUMED) - tray floor beside the right-edge battery notch; plug from +X",
+   "mass_kg": 0.008,
+   "bbox": {
+    "x": [
+     -8.0,
+     18.0
+    ],
+    "y": [
+     -100.0,
+     -84.5
+    ],
+    "z": [
+     113.0,
+     121.0
+    ]
+   },
+   "cg_mm": [
+    5.0,
+    -92.2,
+    117.0
+   ]
+  },
+  {
+   "name": "base/conn_J2_ENC-L",
+   "provenance": "bought",
+   "source": "JST-XH 5-pin (latching, ELEC CR) on the tray: ENC_V, GND, A, B, NC (mated pair; team stock ASSUMED) - drive bay; motor M+/M- go straight to the DRV8871 screw terminals (no plug)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     15.05,
+     29.95
+    ],
+    "y": [
+     -134.0,
+     -128.2
+    ],
+    "z": [
+     113.0,
+     125.4
+    ]
+   },
+   "cg_mm": [
+    22.5,
+    -131.1,
+    119.2
+   ]
+  },
+  {
+   "name": "base/conn_J3_ENC-R",
+   "provenance": "bought",
+   "source": "JST-XH 5-pin (latching, ELEC CR) on the tray: ENC_V, GND, A, B, NC (mated pair; team stock ASSUMED) - drive bay",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     15.05,
+     29.95
+    ],
+    "y": [
+     -116.0,
+     -110.2
+    ],
+    "z": [
+     113.0,
+     125.4
+    ]
+   },
+   "cg_mm": [
+    22.5,
+    -113.1,
+    119.2
+   ]
+  },
+  {
+   "name": "base/conn_J4M_LIFT-MOT",
+   "provenance": "bought",
+   "source": "JST-XH 4-pin (latching, ELEC CR) on the tray: 1A, 1B, 2A, 2B (lift NEMA17 at the mast foot) (mated pair; team stock ASSUMED) - bulkhead column x=-109, TOP ENTRY",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -111.9,
+     -106.1
+    ],
+    "y": [
+     -134.2,
+     -121.8
+    ],
+    "z": [
+     120.6,
+     136.6
+    ]
+   },
+   "cg_mm": [
+    -109.0,
+    -128.0,
+    128.6
+   ]
+  },
+  {
+   "name": "base/conn_J4H_LIFT-HOME",
+   "provenance": "bought",
+   "source": "JST-XH 2-pin (latching, ELEC CR) on the tray: HOME_C, HOME_NC (mated pair; team stock ASSUMED) - bulkhead column, TOP ENTRY",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -111.9,
+     -106.1
+    ],
+    "y": [
+     -120.7,
+     -113.3
+    ],
+    "z": [
+     120.6,
+     136.6
+    ]
+   },
+   "cg_mm": [
+    -109.0,
+    -117.0,
+    128.6
+   ]
+  },
+  {
+   "name": "base/conn_J5_ARM",
+   "provenance": "bought",
+   "source": "2x8 shrouded keyed box header + 16-way IDC, MAST-16 (arm column) (mated pair; team stock ASSUMED) - perfboard -X edge, TOP ENTRY",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -113.45,
+     -104.55
+    ],
+    "y": [
+     -112.0,
+     -84.1
+    ],
+    "z": [
+     120.6,
+     136.6
+    ]
+   },
+   "cg_mm": [
+    -109.0,
+    -98.0,
+    128.6
+   ]
+  },
+  {
+   "name": "base/conn_J6_HEAD",
+   "provenance": "bought",
+   "source": "polarized latching 4-pin (Micro-Fit 3.0 2x2 or GX12-4), female on the tray (elec rev C2): +5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB (mated pair; team stock ASSUMED) - bulkhead column, TOP ENTRY",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -114.0,
+     -104.0
+    ],
+    "y": [
+     -67.0,
+     -57.0
+    ],
+    "z": [
+     120.6,
+     136.6
+    ]
+   },
+   "cg_mm": [
+    -109.0,
+    -62.0,
+    128.6
+   ]
+  },
+  {
+   "name": "base/conn_J14_ARM-MOT",
+   "provenance": "bought",
+   "source": "Dupont 2x2 female on the tray (elec rev C2): 1A, 1B / 2A, 2B (arm stepper phases) (mated pair; team stock ASSUMED) - bulkhead column, TOP ENTRY",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -111.9,
+     -106.1
+    ],
+    "y": [
+     -78.9,
+     -73.1
+    ],
+    "z": [
+     120.6,
+     136.6
+    ]
+   },
+   "cg_mm": [
+    -109.0,
+    -76.0,
+    128.6
+   ]
+  },
+  {
+   "name": "base/conn_J7_ESTOP",
+   "provenance": "bought",
+   "source": "2-way screw terminal: mast e-stop NC loop (the only e-stop) -> relay coil (mated pair; team stock ASSUMED) - bulkhead column, screw from above",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     -112.8,
+     -105.2
+    ],
+    "y": [
+     -52.35,
+     -42.15
+    ],
+    "z": [
+     120.6,
+     130.6
+    ]
+   },
+   "cg_mm": [
+    -109.0,
+    -47.2,
+    125.6
+   ]
+  },
+  {
+   "name": "base/conn_J12_GRIP-PWR",
+   "provenance": "bought",
+   "source": "XT30 pigtail, female on the tray (elec rev C2): +5V_SERVO, GND_SERVO (20 AWG pair, gripper + elbow servos) (mated pair; team stock ASSUMED) - tray front pocket, XT30 pigtail lies in it",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -75.1,
+     -64.9
+    ],
+    "y": [
+     -34.8,
+     -27.2
+    ],
+    "z": [
+     113.0,
+     123.0
+    ]
+   },
+   "cg_mm": [
+    -70.0,
+    -31.0,
+    118.0
+   ]
+  },
+  {
+   "name": "base/tray_stud_S1",
+   "provenance": "owned",
+   "source": "M5x16 set screw locked (threadlocker) into rear end rail top slot (drop-in T-nut)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -112.5,
+     -107.5
+    ],
+    "y": [
+     -182.5,
+     -177.5
+    ],
+    "z": [
+     104.5,
+     120.5
+    ]
+   },
+   "cg_mm": [
+    -110.0,
+    -180.0,
+    112.5
+   ]
+  },
+  {
+   "name": "base/tray_nut_S1",
+   "provenance": "owned",
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -114.62,
+     -105.38
+    ],
+    "y": [
+     -184.0,
+     -176.0
+    ],
+    "z": [
+     113.0,
+     118.0
+    ]
+   },
+   "cg_mm": [
+    -110.0,
+    -180.0,
+    115.5
+   ]
+  },
+  {
+   "name": "base/tray_stud_S2",
+   "provenance": "owned",
+   "source": "M5x16 set screw locked (threadlocker) into rear end rail top slot (drop-in T-nut)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -14.5,
+     -9.5
+    ],
+    "y": [
+     -182.5,
+     -177.5
+    ],
+    "z": [
+     104.5,
+     120.5
+    ]
+   },
+   "cg_mm": [
+    -12.0,
+    -180.0,
+    112.5
+   ]
+  },
+  {
+   "name": "base/tray_nut_S2",
+   "provenance": "owned",
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -16.62,
+     -7.38
+    ],
+    "y": [
+     -184.0,
+     -176.0
+    ],
+    "z": [
+     113.0,
+     118.0
+    ]
+   },
+   "cg_mm": [
+    -12.0,
+    -180.0,
+    115.5
+   ]
+  },
+  {
+   "name": "base/tray_stud_S3",
+   "provenance": "owned",
+   "source": "M5x16 set screw locked (threadlocker) into member B top slot (drop-in T-nut)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -94.5,
+     -89.5
+    ],
+    "y": [
+     -30.5,
+     -25.5
+    ],
+    "z": [
+     104.5,
+     120.5
+    ]
+   },
+   "cg_mm": [
+    -92.0,
+    -28.0,
+    112.5
+   ]
+  },
+  {
+   "name": "base/tray_nut_S3",
+   "provenance": "owned",
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     -96.62,
+     -87.38
+    ],
+    "y": [
+     -32.0,
+     -24.0
+    ],
+    "z": [
+     113.0,
+     118.0
+    ]
+   },
+   "cg_mm": [
+    -92.0,
+    -28.0,
+    115.5
+   ]
+  },
+  {
+   "name": "base/tray_stud_S4",
+   "provenance": "owned",
+   "source": "M5x16 set screw locked (threadlocker) into tray_support_bracket captive nut (member A)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     26.5,
+     31.5
+    ],
+    "y": [
+     -100.5,
+     -95.5
+    ],
+    "z": [
+     102.5,
+     118.5
+    ]
+   },
+   "cg_mm": [
+    29.0,
+    -98.0,
+    110.5
+   ]
+  },
+  {
+   "name": "base/tray_nut_S4",
+   "provenance": "owned",
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "mass_kg": 0.003,
+   "bbox": {
+    "x": [
+     24.38,
+     33.62
+    ],
+    "y": [
+     -102.0,
+     -94.0
+    ],
+    "z": [
+     113.0,
+     118.0
+    ]
+   },
+   "cg_mm": [
+    29.0,
+    -98.0,
+    115.5
+   ]
+  },
+  {
+   "name": "base/drawer_sled",
+   "provenance": "printed",
+   "source": "designed (PETG sled: T-key, rigid detent ridges, stop + finger lips, rev H)",
+   "mass_kg": 0.1792,
+   "bbox": {
+    "x": [
+     82.0,
+     328.0
+    ],
+    "y": [
+     -206.0,
+     -30.0
+    ],
+    "z": [
+     96.0,
+     114.0
+    ]
+   },
+   "cg_mm": [
+    211.5,
+    -124.3,
+    109.9
+   ],
+   "material": "PETG",
+   "infill_factor": 0.6
+  },
+  {
+   "name": "base/drawer_stop_tab",
+   "provenance": "printed",
+   "source": "designed (PETG, 2x M3x12 from the sled top, rev H)",
+   "mass_kg": 0.0023,
+   "bbox": {
+    "x": [
+     106.0,
+     122.0
+    ],
+    "y": [
+     -44.0,
+     -32.0
+    ],
+    "z": [
+     96.0,
+     110.0
+    ]
+   },
+   "cg_mm": [
+    114.0,
+    -38.2,
+    102.8
+   ],
+   "material": "PETG",
+   "infill_factor": 0.8
+  },
+  {
+   "name": "base/storage_bin",
+   "provenance": "owned",
+   "source": "owned plastic bin <= 240x170x90 (ASSUMED), 4 M3 holes drilled (2 via the divider foot, 2 with fender washers); NOT printed",
+   "mass_kg": 0.3,
+   "bbox": {
+    "x": [
+     85.0,
+     325.0
+    ],
+    "y": [
+     -200.0,
+     -30.0
+    ],
+    "z": [
+     114.0,
+     204.0
+    ]
+   },
+   "cg_mm": [
+    205.0,
+    -115.0,
+    143.8
+   ]
+  },
+  {
+   "name": "base/fasteners_tnuts_lumped",
+   "provenance": "bought",
+   "source": "estimate: ~55 M5 T-nut+SHCS sets @3 g + M3/M2.5 hardware + washers + 4 fender washers",
+   "mass_kg": 0.22,
+   "bbox": null,
+   "cg_mm": [
+    0.0,
+    -10.0,
+    92.0
+   ]
+  },
+  {
+   "name": "base/wiring_harness_lumped",
+   "provenance": "bought",
+   "source": "estimate: 14/18/22 AWG power + signal wiring + IDC sockets",
+   "mass_kg": 0.17,
+   "bbox": null,
+   "cg_mm": [
+    -30.0,
+    -100.0,
+    100.0
+   ]
+  }
+ ],
+ "total_mass_kg": 7.389,
+ "cg_global_mm": [
+  9.4,
+  7.8,
+  96.2
+ ],
+ "mass_notes": {
+  "printed_rule": "PLA 1.24 g/cc x 0.90 thin-wall (basket, electronics_tray) / x 0.55 otherwise; PETG 1.27 g/cc x factor {'motor_bracket': 1.0, 'battery_cradle': 0.9, 'member_root_plate': 0.9, 'tray_support_bracket': 1.0, 'caster_block': 0.8, 'corner_caster_block': 0.8, 'drawer_sled': 0.6, 'drawer_stop_tab': 0.8, 'laptop_clip': 0.8, 'lidar_stand': 0.6, 'electronics_tray': 0.9}",
+  "printed_mass_kg": 1.009,
+  "printed_mass_task_rule_kg": 0.719,
+  "total_mass_task_rule_kg": 7.099,
+  "mass_band_kg": [
+   6.65,
+   8.13
+  ],
+  "electronics_tray_unit_kg": 0.298
+ },
+ "stability_for_integrator": {
+  "contacts_mm": {
+   "wheels": [
+    [
+     190.0,
+     0,
+     0
+    ],
+    [
+     -190.0,
+     0,
+     0
+    ]
+   ],
+   "caster_swivel_axes": [
+    [
+     0,
+     180.0,
+     0
+    ],
+    [
+     150.0,
+     -190.0,
+     0
+    ],
+    [
+     -150.0,
+     -190.0,
+     0
+    ]
+   ],
+   "caster_contacts_used": [
+    [
+     0,
+     160.0,
+     0
+    ],
+    [
+     150.0,
+     -170.0,
+     0
+    ],
+    [
+     -150.0,
+     -170.0,
+     0
+    ]
+   ]
+  },
+  "support_polygon": "PENTAGON of wheels + rear corner casters + front catch caster, casters at the INWARD trail position (worst case). Statically the robot stands on 4 points (wheels + 2 rear corner casters; ~1 mm of rock taken by the compliant tyres); the front caster is a catch wheel 11 mm off the floor (rock 3.93 deg).",
+  "edges": [
+   {
+    "edge": "R wheel - front caster",
+    "a": [
+     190.0,
+     0.0
+    ],
+    "b": [
+     0.0,
+     160.0
+    ]
+   },
+   {
+    "edge": "front caster - L wheel",
+    "a": [
+     0.0,
+     160.0
+    ],
+    "b": [
+     -190.0,
+     0.0
+    ]
+   },
+   {
+    "edge": "L wheel - L rear corner caster",
+    "a": [
+     -190.0,
+     0.0
+    ],
+    "b": [
+     -150.0,
+     -170.0
+    ]
+   },
+   {
+    "edge": "rear edge (corner casters)",
+    "a": [
+     -150.0,
+     -170.0
+    ],
+    "b": [
+     150.0,
+     -170.0
+    ]
+   },
+   {
+    "edge": "R rear corner caster - R wheel",
+    "a": [
+     150.0,
+     -170.0
+    ],
+    "b": [
+     190.0,
+     0.0
+    ]
+   }
+  ],
+  "base_only_cg_mm": [
+   9.4,
+   7.8,
+   96.2
+  ],
+  "base_mass_kg": 7.389,
+  "by_pose": {
+   "DEFAULT_POSE": {
+    "mass_kg": 12.729,
+    "cg_mm": [
+     13.4,
+     -40.9,
+     330.5
+    ],
+    "edge_margins": [
+     {
+      "edge": "R wheel - front caster",
+      "margin_mm": 145.0,
+      "lateral_accel_to_tip_g": 0.439,
+      "equiv_tilt_deg": 23.7
+     },
+     {
+      "edge": "front caster - L wheel",
+      "margin_mm": 162.3,
+      "lateral_accel_to_tip_g": 0.491,
+      "equiv_tilt_deg": 26.1
+     },
+     {
+      "edge": "L wheel - L rear corner caster",
+      "margin_mm": 188.6,
+      "lateral_accel_to_tip_g": 0.571,
+      "equiv_tilt_deg": 29.7
+     },
+     {
+      "edge": "rear edge (corner casters)",
+      "margin_mm": 129.1,
+      "lateral_accel_to_tip_g": 0.391,
+      "equiv_tilt_deg": 21.3
+     },
+     {
+      "edge": "R rear corner caster - R wheel",
+      "margin_mm": 162.6,
+      "lateral_accel_to_tip_g": 0.492,
+      "equiv_tilt_deg": 26.2
+     }
+    ],
+    "rock_forward": {
+     "decel_to_lift_rear_casters_g": 0.124,
+     "decel_to_lift_rear_casters_m_s2": 1.21,
+     "rock_angle_deg": 3.93,
+     "nav2_decel_cap_m_s2": 0.5,
+     "ok": true
+    },
+    "worst_edge": "rear edge (corner casters)",
+    "worst_margin_mm": 129.1,
+    "static_on_rear_casters": true,
+    "support_loads": {
+     "rear_caster_R_N": 16.1,
+     "rear_caster_L_N": 13.9,
+     "wheel_R_N": 50.9,
+     "wheel_L_N": 43.9,
+     "rear_caster_N": 16.1
+    },
+    "items": [
+     {
+      "name": "base (this report)",
+      "kg": 7.389319984416779,
+      "cg": [
+       9.4,
+       7.8,
+       96.2
+      ]
+     },
+     {
+      "name": "mast (2040 x 1000 + foot hardware + TR8 screw) 1.4 kg estimate",
+      "kg": 1.4,
+      "cg": [
+       -165.0,
+       -112.0,
+       560.0
+      ]
+     },
+     {
+      "name": "lift carriage 0.40 kg (decision_lift)",
+      "kg": 0.4,
+      "cg": [
+       -150.0,
+       -112.0,
+       600.0
+      ]
+     },
+     {
+      "name": "lift NEMA17 at the mast foot 0.28 kg (decision_lift)",
+      "kg": 0.28,
+      "cg": [
+       -148.0,
+       -157.0,
+       240.0
+      ]
+     },
+     {
+      "name": "arm (fixed + moving)",
+      "kg": 1.96,
+      "cg": [
+       180.7,
+       -110.0,
+       600.0
+      ]
+     },
+     {
+      "name": "payload 0.5 kg at TCP",
+      "kg": 0.5,
+      "cg": [
+       410.0,
+       -110.0,
+       600.0
+      ]
+     },
+     {
+      "name": "head",
+      "kg": 0.8,
+      "cg": [
+       -157.3,
+       -77.0,
+       1161.6
+      ]
+     }
+    ]
+   },
+   "POSE_STOW": {
+    "mass_kg": 12.729,
+    "cg_mm": [
+     -5.6,
+     -40.9,
+     274.4
+    ],
+    "edge_margins": [
+     {
+      "edge": "R wheel - front caster",
+      "margin_mm": 157.2,
+      "lateral_accel_to_tip_g": 0.573,
+      "equiv_tilt_deg": 29.8
+     },
+     {
+      "edge": "front caster - L wheel",
+      "margin_mm": 150.0,
+      "lateral_accel_to_tip_g": 0.547,
+      "equiv_tilt_deg": 28.7
+     },
+     {
+      "edge": "L wheel - L rear corner caster",
+      "margin_mm": 170.1,
+      "lateral_accel_to_tip_g": 0.62,
+      "equiv_tilt_deg": 31.8
+     },
+     {
+      "edge": "rear edge (corner casters)",
+      "margin_mm": 129.1,
+      "lateral_accel_to_tip_g": 0.471,
+      "equiv_tilt_deg": 25.2
+     },
+     {
+      "edge": "R rear corner caster - R wheel",
+      "margin_mm": 181.0,
+      "lateral_accel_to_tip_g": 0.66,
+      "equiv_tilt_deg": 33.4
+     }
+    ],
+    "rock_forward": {
+     "decel_to_lift_rear_casters_g": 0.149,
+     "decel_to_lift_rear_casters_m_s2": 1.46,
+     "rock_angle_deg": 3.93,
+     "nav2_decel_cap_m_s2": 0.5,
+     "ok": true
+    },
+    "worst_edge": "rear edge (corner casters)",
+    "worst_margin_mm": 129.1,
+    "static_on_rear_casters": true,
+    "support_loads": {
+     "rear_caster_R_N": 14.5,
+     "rear_caster_L_N": 15.5,
+     "wheel_R_N": 46.0,
+     "wheel_L_N": 48.9,
+     "rear_caster_N": 15.5
+    },
+    "items": [
+     {
+      "name": "base (this report)",
+      "kg": 7.389319984416779,
+      "cg": [
+       9.4,
+       7.8,
+       96.2
+      ]
+     },
+     {
+      "name": "mast (2040 x 1000 + foot hardware + TR8 screw) 1.4 kg estimate",
+      "kg": 1.4,
+      "cg": [
+       -165.0,
+       -112.0,
+       560.0
+      ]
+     },
+     {
+      "name": "lift carriage 0.40 kg (decision_lift)",
+      "kg": 0.4,
+      "cg": [
+       -150.0,
+       -112.0,
+       350.0
+      ]
+     },
+     {
+      "name": "lift NEMA17 at the mast foot 0.28 kg (decision_lift)",
+      "kg": 0.28,
+      "cg": [
+       -148.0,
+       -157.0,
+       240.0
+      ]
+     },
+     {
+      "name": "arm (fixed + moving)",
+      "kg": 1.96,
+      "cg": [
+       95.8,
+       -110.0,
+       350.0
+      ]
+     },
+     {
+      "name": "payload 0.5 kg at TCP",
+      "kg": 0.5,
+      "cg": [
+       260.0,
+       -110.0,
+       350.0
+      ]
+     },
+     {
+      "name": "head",
+      "kg": 0.8,
+      "cg": [
+       -157.3,
+       -77.0,
+       1161.6
+      ]
+     }
+    ]
+   },
+   "POSE_HIGH_REACH": {
+    "mass_kg": 12.729,
+    "cg_mm": [
+     20.8,
+     -40.9,
+     408.0
+    ],
+    "edge_margins": [
+     {
+      "edge": "R wheel - front caster",
+      "margin_mm": 140.2,
+      "lateral_accel_to_tip_g": 0.344,
+      "equiv_tilt_deg": 19.0
+     },
+     {
+      "edge": "front caster - L wheel",
+      "margin_mm": 167.1,
+      "lateral_accel_to_tip_g": 0.409,
+      "equiv_tilt_deg": 22.3
+     },
+     {
+      "edge": "L wheel - L rear corner caster",
+      "margin_mm": 195.9,
+      "lateral_accel_to_tip_g": 0.48,
+      "equiv_tilt_deg": 25.6
+     },
+     {
+      "edge": "rear edge (corner casters)",
+      "margin_mm": 129.1,
+      "lateral_accel_to_tip_g": 0.316,
+      "equiv_tilt_deg": 17.6
+     },
+     {
+      "edge": "R rear corner caster - R wheel",
+      "margin_mm": 155.3,
+      "lateral_accel_to_tip_g": 0.381,
+      "equiv_tilt_deg": 20.8
+     }
+    ],
+    "rock_forward": {
+     "decel_to_lift_rear_casters_g": 0.1,
+     "decel_to_lift_rear_casters_m_s2": 0.98,
+     "rock_angle_deg": 3.93,
+     "nav2_decel_cap_m_s2": 0.5,
+     "ok": true
+    },
+    "worst_edge": "rear edge (corner casters)",
+    "worst_margin_mm": 129.1,
+    "static_on_rear_casters": true,
+    "support_loads": {
+     "rear_caster_R_N": 16.7,
+     "rear_caster_L_N": 13.3,
+     "wheel_R_N": 52.9,
+     "wheel_L_N": 41.9,
+     "rear_caster_N": 16.7
+    },
+    "items": [
+     {
+      "name": "base (this report)",
+      "kg": 7.389319984416779,
+      "cg": [
+       9.4,
+       7.8,
+       96.2
+      ]
+     },
+     {
+      "name": "mast (2040 x 1000 + foot hardware + TR8 screw) 1.4 kg estimate",
+      "kg": 1.4,
+      "cg": [
+       -165.0,
+       -112.0,
+       560.0
+      ]
+     },
+     {
+      "name": "lift carriage 0.40 kg (decision_lift)",
+      "kg": 0.4,
+      "cg": [
+       -150.0,
+       -112.0,
+       945.0
+      ]
+     },
+     {
+      "name": "lift NEMA17 at the mast foot 0.28 kg (decision_lift)",
+      "kg": 0.28,
+      "cg": [
+       -148.0,
+       -157.0,
+       240.0
+      ]
+     },
+     {
+      "name": "arm (fixed + moving)",
+      "kg": 1.96,
+      "cg": [
+       214.1,
+       -110.0,
+       945.0
+      ]
+     },
+     {
+      "name": "payload 0.5 kg at TCP",
+      "kg": 0.5,
+      "cg": [
+       469.0,
+       -110.0,
+       945.0
+      ]
+     },
+     {
+      "name": "head",
+      "kg": 0.8,
+      "cg": [
+       -157.3,
+       -77.0,
+       1161.6
+      ]
+     }
+    ]
+   }
+  },
+  "note": "No counterweight, no skids (rev H): the rear corner casters ARE the rear support (sim_dynamics rev2: tip force 15.8 N empty / 18.0 N with 4 kg in the basket at high reach, 0/260 pushes tipped, same geometry as here). Mast 1.4 kg (estimate), lift per decision_lift, head/arm from their current reports.",
+  "tip_force_from_cad_masses": {
+   "by_pose": {
+    "DEFAULT_POSE": {
+     "worst_edge": "rear edge (corner casters)",
+     "margin_mm": 129.1,
+     "push_at_tcp_by_edge_N": {
+      "R wheel - front caster": 30.2,
+      "front caster - L wheel": 33.8,
+      "L wheel - L rear corner caster": 39.3,
+      "rear edge (corner casters)": 26.9,
+      "R rear corner caster - R wheel": 33.8
+     },
+     "push_at_tcp_min_N": 26.9,
+     "info_push_at_mast_top_N": 13.8
+    },
+    "POSE_STOW": {
+     "worst_edge": "rear edge (corner casters)",
+     "margin_mm": 129.1,
+     "push_at_tcp_by_edge_N": {
+      "R wheel - front caster": 56.1,
+      "front caster - L wheel": 53.5,
+      "L wheel - L rear corner caster": 60.7,
+      "rear edge (corner casters)": 46.1,
+      "R rear corner caster - R wheel": 64.6
+     },
+     "push_at_tcp_min_N": 46.1,
+     "info_push_at_mast_top_N": 13.8
+    },
+    "POSE_HIGH_REACH": {
+     "worst_edge": "rear edge (corner casters)",
+     "margin_mm": 129.1,
+     "push_at_tcp_by_edge_N": {
+      "R wheel - front caster": 18.5,
+      "front caster - L wheel": 22.1,
+      "L wheel - L rear corner caster": 25.9,
+      "rear edge (corner casters)": 17.1,
+      "R rear corner caster - R wheel": 20.5
+     },
+     "push_at_tcp_min_N": 17.1,
+     "info_push_at_mast_top_N": 13.8
+    }
+   },
+   "summary": {
+    "min_push_at_tcp_N": 17.1,
+    "required_N": 10.0,
+    "sim_design_value_N": 15.8,
+    "ok": true,
+    "arm_push_cap_N": 6.0
+   }
+  },
+  "corner_fallback": {
+   "cc_x": 134.0,
+   "worst_margin_mm": {
+    "DEFAULT_POSE": 129.1,
+    "POSE_STOW": 129.1,
+    "POSE_HIGH_REACH": 129.1
+   },
+   "side_edge_margins_mm": {
+    "DEFAULT_POSE": [
+     180.4,
+     155.0
+    ],
+    "POSE_STOW": [
+     162.4,
+     173.0
+    ],
+    "POSE_HIGH_REACH": [
+     187.5,
+     147.9
+    ]
+   },
+   "tip_force": {
+    "min_push_at_tcp_N": 17.1,
+    "required_N": 10.0,
+    "sim_design_value_N": 15.8,
+    "ok": true,
+    "arm_push_cap_N": 6.0
+   },
+   "note": "only if caster_mounts.corner_fit.ok is false; rev H values in by_pose / tip_force_from_cad_masses"
+  }
+ },
+ "robustness": {
+  "load_paths": [
+   {
+    "load_path": "wheel load -> motor bracket plate",
+    "load": "3 g x 53 N at 22 mm = 3.49 N*m",
+    "part": "motor_bracket_L/R",
+    "failure_mode": "plate bending where it leaves the gearbox footprint (printed face down: in-layer)",
+    "capacity": "10.2 MPa vs 45 MPa PETG in-layer",
+    "safety_factor": 4.4,
+    "basis": "calc (Z = 56.8 x 6^2 / 6)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "plate -> ears -> rail (BD-07)",
+    "load": "3.97 N*m",
+    "part": "motor_bracket ear roots (cross-layer)",
+    "failure_mode": "ear-root crack across layers",
+    "capacity": "~5 MPa x Kt 1.2 (R5 fillets, 6 mm gussets) vs 20 MPa cross-layer",
+    "safety_factor": 3.3,
+    "basis": "decision_base 1b (guide estimate 5 MPa); overnight loaded park (witness marks, camber) decides",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "gearbox face screws",
+    "load": "~25 N shear + 190 N tension each",
+    "part": "6x M3x8 + washer into FIT0185 face, 3.0 mm engagement (7.5 x 1.5 spot-face)",
+    "failure_mode": "thread strip in die-cast face / loosening",
+    "capacity": "~1.4 kN strip (ESTIMATE)",
+    "safety_factor": 7.0,
+    "basis": "decision_base 1b; threadlocker in the female thread (toothpick, kept off the PETG), snug ~0.5 N*m, witness marks, overnight loaded park",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "drive stall torque reaction (DRV8871 ILIM 2.99 A, crash into an obstacle)",
+    "load": "2.3 N*m per motor",
+    "part": "motor bracket ear bolts (2x M5 at y +-33)",
+    "failure_mode": "T-nut pull-out",
+    "capacity": "35 N per bolt vs ~1 kN",
+    "safety_factor": 28.7,
+    "basis": "calc; stall lasts <= 0.5 s (firmware stall watchdog)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "bracket to rail",
+    "load": "< 0.3 kN",
+    "part": "4x M5x12 + PRE-LOADED roll-in T-nuts per bracket",
+    "failure_mode": "T-nut pull-out",
+    "capacity": ">= 1 kN (ESTIMATE)",
+    "safety_factor": 3.3,
+    "basis": "decision_base 1b",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "rear corner caster vertical (3 g bump)",
+    "load": "3 x 17 N",
+    "part": "corner_caster_block (PETG) -> both rail bottoms",
+    "failure_mode": "PETG compression (load goes UP into the rails, bolts only locate)",
+    "capacity": "0.03 MPa on ~1440 mm2 vs ~40 MPa",
+    "safety_factor": 1149.7,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "rear corner caster pulled REARWARD (caster climbs a 10 mm step / leaves the sill gap, 3 g)",
+    "load": "67 N at the floor, 5.3 N*m about the block's rear edge",
+    "part": "2x M5x16 into the rear end-rail bottom slot (35 mm lever) + caster screw into the side rail",
+    "failure_mode": "prying T-nut pull-out",
+    "capacity": "76 N per bolt vs ~1 kN",
+    "safety_factor": 13.1,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "rear corner caster pushed FORWARD (reversing into a step, 3 g)",
+    "load": "67 N; block front face bears on both rail END faces",
+    "part": "corner_caster_block region C (~800 mm2 bearing) + 2x M5 (15 mm lever)",
+    "failure_mode": "bearing / prying",
+    "capacity": "bearing 0.08 MPa; 178 N per bolt vs ~1 kN",
+    "safety_factor": 5.6,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "front catch caster lands after a forward rock / hits a lip (3 x half the robot weight)",
+    "load": "187 N, 7.6 N*m prying",
+    "part": "caster_block_F saddle + 4x M5x16",
+    "failure_mode": "prying T-nut pull-out; outer wall only 4 mm tall (bearing on the rail face)",
+    "capacity": "190 N per bolt vs ~1 kN; wall bearing 0.47 MPa",
+    "safety_factor": 5.3,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "front crash into a wall at 0.39 m/s (foam 10 mm, x2 for bottoming)",
+    "load": "KE 0.97 J -> 97 N avg, 194 N peak at z 115",
+    "part": "lidar_stand L-foot: 2x M5 into the front end-rail face + 2x M5 into its top slot",
+    "failure_mode": "T-nut pull-out / plate bearing",
+    "capacity": "145 N per face bolt (top bolts not counted) vs ~1 kN",
+    "safety_factor": 6.9,
+    "basis": "calc; foot bears on the rail face",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "off-centre front hit on a laptop-clip horn (rev G)",
+    "load": "194 N peak at z 127 (17 mm above the rail top)",
+    "part": "laptop_clip_FR/FL horn + 2x M5x12 at y 140/180 (40 mm apart)",
+    "failure_mode": "clip prying off the rail / horn root",
+    "capacity": "82 N bolt tension vs ~1 kN (rev F 12 mm spacing: 274 N)",
+    "safety_factor": 12.2,
+    "basis": "calc; clips are sacrificial wear parts (2 spares)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "laptop inertia in a front crash",
+    "load": "14.8 N on one end lip at 7 mm",
+    "part": "laptop_clip end lip + horn (10 x 20, cross-layer)",
+    "failure_mode": "lip root crack",
+    "capacity": "0.31 MPa vs 25 MPa cross-layer",
+    "safety_factor": 80.3,
+    "basis": "calc (worst case: one lip takes it all)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "laptop hop over a bump (ballistic at 0.39 m/s)",
+    "load": "1.6-1.9 mm hop",
+    "part": "laptop_clip 14 mm lips",
+    "failure_mode": "laptop walks out",
+    "capacity": "14 mm lip height",
+    "safety_factor": 7.4,
+    "basis": "decision_base 1b; strap is extra",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "battery + cradle bump (3 g)",
+    "load": "11 N per ear",
+    "part": "battery_cradle ears + 4x M5 button into A/B T-nuts",
+    "failure_mode": "ear bending (in-layer) / T-nut pull-out",
+    "capacity": "0.78 MPa; T-nut ~1 kN",
+    "safety_factor": 30.2,
+    "basis": "calc, conservative (T-nut SF / 3)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "battery FORWARD (braking / front crash, 3 g) into the front stop wall",
+    "load": "35 N",
+    "part": "battery_cradle front wall 5 mm (cross-layer bending, 3 sides tied)",
+    "failure_mode": "wall root crack",
+    "capacity": "1.02 MPa vs 20 MPa cross-layer (as a cantilever strip, conservative)",
+    "safety_factor": 19.6,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "battery REARWARD (reversing stop / hit from behind, 3 g)",
+    "load": "35 N",
+    "part": "25 mm hook-and-loop strap round the front wall (2 runs)",
+    "failure_mode": "hook-and-loop shear in the 60 mm overlap",
+    "capacity": ">= 105 N (7 N/cm2 x 15 cm2, low end)",
+    "safety_factor": 3.0,
+    "basis": "calc; webbing itself >= 500 N",
+    "meets_sf3": false
+   },
+   {
+    "load_path": "battery SET DOWN on the runner ends (3 g, all 1.2 kg on the tips) during a swap (rev H2)",
+    "load": "1.78 N*m per runner (101 mm cantilever)",
+    "part": "battery_cradle runner L-section 17x3 + 3x15 (in-layer, printed floor down)",
+    "failure_mode": "runner bending",
+    "capacity": "10.9 MPa vs 45 MPa in-layer (20 cross-layer)",
+    "safety_factor": 4.1,
+    "basis": "calc (Z = 163 mm^3); rear tie bar makes it a frame (ignored)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "drawer detent: rearward inertia + 6.1 deg elevator tilt (empty / 4 kg scale together)",
+    "load": "1.05 N empty, 7.2 N with 4 kg",
+    "part": "2 rigid 90-deg ridges in the rear rail top-slot V (gravity detent, 1.5 mm lift)",
+    "failure_mode": "drawer creeps open",
+    "capacity": "hold 7.0 N empty / 48 N with 4 kg (45 deg flank, mu 0.3, pivot at the sled front)",
+    "safety_factor": 6.7,
+    "basis": "calc; FORWARD loads go into the rear lip on the rail end faces (positive stop); bench gate in assembly step 20",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "drawer fully OPEN, 4 kg inside + 50 N hand on the handle",
+    "load": "9.4 N*m about the rail end; key uplift 629 N",
+    "part": "T-key neck 5.6 x ~30 mm engaged (cross-layer tension) + sled plate 4 mm at the rail end",
+    "failure_mode": "key neck / plate bending",
+    "capacity": "neck 3.7 MPa vs 20 cross-layer; plate 14.4 MPa vs 45 in-layer",
+    "safety_factor": 3.1,
+    "basis": "calc; robot stationary when open",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "drawer yanked open at 0.5 m/s into the stop tab (4 kg inside)",
+    "load": "294 N peak (2 mm stop)",
+    "part": "drawer_stop_tab 16 x 12 x 14 + 2x M3 into captive nuts",
+    "failure_mode": "tab root (cross-layer) / nut pull-through",
+    "capacity": "5.4 MPa vs 20; 171 N per nut vs ~800 N",
+    "safety_factor": 3.7,
+    "basis": "calc; the tab is a 0.3 h spare part",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "braking with 4 kg in the drawer (3 g) into the closed-stop lip",
+    "load": "138 N",
+    "part": "sled rear lip 4 x 10 x 246 on the rail end faces",
+    "failure_mode": "lip root (cross-layer)",
+    "capacity": "1.05 MPa vs 20",
+    "safety_factor": 19.0,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "bin overhang outboard of the right rail (62 % of 4 kg + 50 N on the outer edge)",
+    "load": "9.3 N*m at the rail edge (x 175)",
+    "part": "drawer_sled plate 4 mm + 3 ribs 6 x 14 (in-layer) and the T-key against roll",
+    "failure_mode": "plate bending / key pull-out",
+    "capacity": "6.3 MPa vs 45 in-layer; key 932 N over 166 mm of neck",
+    "safety_factor": 7.1,
+    "basis": "calc (T-section: plate + 3 ribs 6 x 14)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "item (0.5 kg, 3 g) hits a divider",
+    "load": "15 N at 80 mm",
+    "part": "basket_divider 2.4 mm PLA, printed flat, 2x M3 + both bin walls",
+    "failure_mode": "divider bending (in-layer)",
+    "capacity": "7.6 MPa vs 50 (as a cantilever, ignores the bin walls)",
+    "safety_factor": 6.6,
+    "basis": "calc",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "tray unit on 4 studs, 3 g any direction",
+    "load": "19 N total",
+    "part": "4x M5 studs + M5 nylocs",
+    "failure_mode": "stud bending / nut back-off",
+    "capacity": ">> 100 N",
+    "safety_factor": 20.0,
+    "basis": "calc; threadlocker on studs, nylocs cannot back off (rev G)",
+    "meets_sf3": true
+   },
+   {
+    "load_path": "drive shaft radial load (wheel 25 mm from the face)",
+    "load": "53 N static, 159 N at 3 g",
+    "part": "FIT0185 output shaft/bearing",
+    "failure_mode": "bearing play / shaft bending",
+    "capacity": "no vendor rating",
+    "safety_factor": "UNVERIFIED",
+    "basis": "risk R1: watched in T2 and the overnight loaded park; the hub already sits at full engagement (shaft tip 0.5 mm from its outer face), so 20 mm needs a track change; fallback = outboard 608 (option D)",
+    "meets_sf3": null
+   },
+   {
+    "load_path": "drive traction vs obstacles",
+    "load": "56 N worst (32 mm gap + 10 mm up)",
+    "part": "drive (DRV8871 2.99 A, 75 kOhm fitted day 0)",
+    "failure_mode": "stall on an elevator sill",
+    "capacity": "66 N (traction-limited) at 2.99 A",
+    "safety_factor": 1.2,
+    "basis": "decision 1a: SF 3 is physically impossible (traction ceiling); T0 >= 60 N + T2 10/10 crossings are the acceptance",
+    "meets_sf3": false
+   }
+  ],
+  "crash_checks": [
+   {
+    "case": "front wall crash at the 0.39 m/s no-load speed",
+    "result": "foam pad on the lidar stand takes it; L-foot face bolts SF 7 (plus 2 top-slot bolts); laptop restrained by end lips (SF 80)"
+   },
+   {
+    "case": "off-centre / corner hit",
+    "result": "clip horn + foam (front face y 246.7) is hit before the laptop corner (y 225.2); clip bolts 40 mm apart SF 12.2"
+   },
+   {
+    "case": "low obstacle under the lidar's scan plane",
+    "result": "no ToF wedge any more (rev H); the stand foam and the front clip horns take it; re-check lidar FWD after any front bump"
+   },
+   {
+    "case": "drive stalled against an obstacle",
+    "result": "DRV8871 current limit (2.99 A) caps torque at <= 2.3 N*m; ear bolts SF 29; firmware stall watchdog cuts after 0.5 s"
+   },
+   {
+    "case": "rear corner caster hits a step at speed",
+    "result": "block bears on the rail end faces / bottoms; 2 end-rail bolts SF 13.1 (pulled rearward) / 5.6 (pushed forward) in prying"
+   },
+   {
+    "case": "forward rock onto the front catch caster (hard braking > rock threshold)",
+    "result": "same saddle design, 4 bolts SF 5.3; Nav2/firmware decel cap 0.5 m/s^2 keeps it from happening"
+   },
+   {
+    "case": "tip toward a rear corner",
+    "result": "the rear corner casters ARE the rear support (sim: 0/260 pushes tipped, tip force 15.8-18.0 N at high reach); firmware tilt interlock on top"
+   },
+   {
+    "case": "battery in a crash",
+    "result": "forward: front stop wall SF 20; rearward: strap SF 3.0"
+   },
+   {
+    "case": "drawer in a crash / yanked",
+    "result": "forward into the rail ends (positive); rearward: gravity detent SF 6.7; yank into the tab SF 3.7"
+   },
+   {
+    "case": "base hard stops",
+    "result": "the base has no actuated axis and no hard stop of its own; the lift/arm hard-stop crashes load the mast foot (mast stream)"
+   }
+  ],
+  "requirement": "ROBUSTNESS_REQ static_sf >= 3 on structure; drive force is traction-limited (see terrain_checks.drive_force)",
+  "no_printed_gears": true,
+  "no_threads_in_plastic": "all printed joints use captive/side-slot hex nuts or T-nuts; ToF/BNO/buck use self-tapping M2/M2.5 into pilots (never re-tightened)",
+  "self_aligning": "slotted/T-nut rail joints everywhere; saddle walls self-locate the rear block; motor bracket tab seats on the rail face"
+ },
+ "assembly_sequence": [
+  {
+   "step": 1,
+   "title": "Day 0: measure before printing",
+   "parts": [
+    "2in caster",
+    "FIT0185 x2",
+    "ThinkPad P1 Gen 7",
+    "EP1210",
+    "bin"
+   ],
+   "fasteners": [],
+   "tool": "calipers, 2.5 mm pin / drill shank as a depth gauge",
+   "direction": "-",
+   "warnings": [
+    "Caster hole pattern (30x30 assumed), plate (42x42) and height (63.5 assumed): the front caster block and the two corner caster blocks are printed after measuring. Nothing else depends on the caster.",
+    "Caster: fill CASTER_H / CASTER_PLATE_XY / CASTER_HOLE_PITCH in base.py from the listing drawing + calipers and re-run; report caster_mounts.corner_fit must say ok, else apply its fallback (corner casters inboard) BEFORE printing any caster block.",
+    "EP1210: thickness must be <= 67 mm (modelled 66 per the listing: 3 mm under the rear end rail when it slides out). Bin: <= 240 x 170 x 90 outside (height is a HARD limit: cross_subsystem.elbow_lift_sweep_summary), floor flat where the 4 M3 holes go.",
+    "Gauge the FIT0185 face-thread depth: engagement (3.0 mm) must be <= depth - 0.5 mm. Depth < 3.5 mm: STOP, tell the base owner (SPOTFACE_DEPTH is a parameter). There is no spare motor.",
+    "Laptop: locate the exhaust grille and ports. Exhaust blocked by the 56 mm lidar column 3.8 mm in front of the hinge edge: turn the laptop 180 deg. A port within 22 mm of a laptop end: print that corner clip with SIDE_LIP_L = 10.",
+    "Set up SSH / remote desktop to the laptop on day 0 so it rarely has to come out of the clips.",
+    "ELEC: fit the 75 kOhm resistor in parallel with ILIM on BOTH DRV8871s now (2.99 A), from lab stock."
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Frame rectangle",
+   "parts": [
+    "side_rail_L/R 2040x380",
+    "end_rail_F/B 2020x310",
+    "corner_bracket x6"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + kit T-nut",
+     "size": "M5",
+     "length_mm": 8,
+     "qty": 12
+    }
+   ],
+   "tool": "4 mm hex key, square, paint pen",
+   "direction": "brackets on the 4 inner corners + under the FRONT end rail (2); the rear under-rail joints are made by the corner caster blocks (step 7)",
+   "warnings": [
+    "BEFORE closing the rectangle slide ROLL-IN / hammer-head T-nuts into the load-bearing slots: side-rail BOTTOM slots (2 motor-bracket ears + 1 corner-caster screw at y -175 each side), side-rail inner faces (2 motor tab bolts each side), FRONT end-rail bottom slot (4 caster-block bolts), REAR end-rail bottom slot (2 corner-block bolts each side at x +-115 / +-147 + 1 root-plate bolt each side at x +-92), front end-rail +Y face (2 lidar) and top slot (2 lidar foot).",
+    "KEEP EMPTY: the RIGHT side rail TOP slot from y -190 to y -30 (drawer key runs in it) and the REAR end rail TOP slot for x 60..140 (drawer detent ridges drop into it). Tray studs S1/S2 (x -110 / -12) are outside that band.",
+    "Snug only; square the frame (diagonals within 1 mm), then tighten. Paint-mark every tightened bolt."
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Spine and mast stub",
+   "parts": [
+    "member_A/B 2020x190",
+    "member_X 2040x204",
+    "mast_stub 2020x53",
+    "corner_bracket x10",
+    "member_root_plate x2"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + kit T-nut",
+     "size": "M5",
+     "length_mm": 8,
+     "qty": 20
+    },
+    {
+     "type": "SHCS + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 6,
+     "note": "root plates, from below: 1 into the rear rail + 2 into the member"
+    }
+   ],
+   "tool": "4 mm hex key, paint pen",
+   "direction": "members drop in from above; root plates bolt up from below into the rear rail and member bottom slots",
+   "warnings": [
+    "Rev H root plates are 24 mm wide (x +-80..104): the battery slides out between them. Same STL for A and B.",
+    "Pre-load roll-in T-nuts into member A/B bottom slots for the battery-cradle ears (2 each) before fitting the members.",
+    "Mast stub top face z 110 is the mast's bolting face: keep its top slot free for the mast team."
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Motor brackets and drive motors",
+   "parts": [
+    "motor_bracket_L/R",
+    "FIT0185 x2"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + M3 washer",
+     "size": "M3",
+     "length_mm": 8,
+     "qty": 12,
+     "note": "bag 'MOTOR FACE ONLY'; threadlocker into the FEMALE thread with a toothpick (keep it off the PETG); snug ~0.5 N*m"
+    },
+    {
+     "type": "SHCS + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 8,
+     "note": "2 tab bolts + 2 ear bolts per side"
+    }
+   ],
+   "tool": "2.5 mm and 4 mm hex keys, toothpick, paint pen",
+   "direction": "M3 from +X (outboard) through the spot-faced plate into the gearbox face; tab bolts horizontal from inboard into the rail inner-face slot; ear bolts vertical from below into the rail bottom slot",
+   "warnings": [
+    "Tab bolts FIRST so the tab seats hard against the rail inner face, THEN the ear bolts.",
+    "A 0.5 mm M3 washer goes under each head in its 7.5 x 1.5 spot-face. Never use a longer M3 than 8 mm.",
+    "Encoder header pins face fore/aft. Witness-mark all heads."
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Hubs and wheels",
+   "parts": [
+    "Pololu #1999 hub x2",
+    "Pololu 90x10 wheel x2"
+   ],
+   "fasteners": [
+    {
+     "type": "set screw",
+     "size": "M3",
+     "length_mm": 3,
+     "qty": 4,
+     "note": "one seated ON the D flat, blue threadlocker on both"
+    },
+    {
+     "type": "hub screws",
+     "size": "M3",
+     "length_mm": null,
+     "qty": 8,
+     "note": "supplied with the hub"
+    }
+   ],
+   "tool": "1.5 mm hex key, 2.5 mm hex key, paint pen",
+   "direction": "hub slides outboard onto the 6 mm D shaft until the shaft tip is flush with its outer face (full ~9 mm engagement)",
+   "warnings": [
+    "Paint-pen witness marks across hub/shaft and wheel/hub; add 'hub set screws + witness marks' to the DAILY check list."
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Battery cradle (battery goes in at step 18)",
+   "parts": [
+    "battery_cradle"
+   ],
+   "fasteners": [
+    {
+     "type": "button head + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 4,
+     "note": "ears up into the A/B bottom slots"
+    }
+   ],
+   "tool": "4 mm hex key",
+   "direction": "cradle bolts up from below; open end REARWARD, front stop wall forward",
+   "warnings": [
+    "Print the cradle only after a real motor has been offered up beside the battery (encoder end to cradle wall modelled 12.4 mm, encoder exit UNVERIFIED). If connector + cable bend need > 10 mm: CONTINGENCY = battery turned 90 deg (94 across, 152 fore-aft, ~41 mm per side), a parameter swap in battery_parts() (see report decision_implementation).",
+    "Dry-run the battery once now: set it on the runner ends behind the robot, push it in under the rear end rail (3 mm headroom) until it seats against the front wall.",
+    "Motor and encoder leads: zip-tie them flat to the tray underside tie points (never loose in the 21 mm battery tunnel)."
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Rear corner caster blocks and corner casters",
+   "parts": [
+    "corner_caster_block_L/R",
+    "caster_RL/RR"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 16,
+     "qty": 4,
+     "note": "2 per block up into the rear end-rail bottom slot (x +-115, +-147), 10 mm grip"
+    },
+    {
+     "type": "SHCS + washer + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 16,
+     "qty": 2,
+     "note": "caster screw at (+-165, -175) straight through the 6.5 mm block into the side-rail bottom slot"
+    },
+    {
+     "type": "SHCS + washer + hex nut",
+     "size": "M5",
+     "length_mm": 16,
+     "qty": 6,
+     "note": "other 3 caster screws per side, nuts slid into the side slots, blue threadlocker"
+    }
+   ],
+   "tool": "4 mm hex key, 8 mm spanner to hold the nuts",
+   "direction": "block pushed rearward-up into the rail corner (its front face bears on both rail end faces), 2 bolts up; then the caster from below",
+   "warnings": [
+    "L and R blocks are mirror STLs and only fit their own corner (6.5 mm step under the side rail).",
+    "Block bolts FIRST (the x +-147 bolt is under the caster plate), caster second. Every caster screw tip must pass fully through its nut."
+   ]
+  },
+  {
+   "step": 8,
+   "title": "Front caster saddle block (catch wheel) and front caster",
+   "parts": [
+    "caster_block_F",
+    "caster_F"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 16,
+     "qty": 4,
+     "note": "rail bolts x +-28, +-42"
+    },
+    {
+     "type": "SHCS + washer + hex nut",
+     "size": "M5",
+     "length_mm": 16,
+     "qty": 4,
+     "note": "side-slot nuts, threadlocker"
+    }
+   ],
+   "tool": "4 mm hex key, 8 mm spanner",
+   "direction": "saddle under the front end rail; its LOW (4 mm) wall goes on the rail's +Y (front) face",
+   "warnings": [
+    "The front caster is a CATCH wheel: 11 mm off the floor on level ground (check with an 11 mm block). The 2 mm block (base__caster_block_F_lift2_FALLBACK.stl) is NOT printed unless T2 fails.",
+    "Fit this block BEFORE the lidar stand (the stand's rear plate sits above the low wall)."
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Lidar stand, lidar, foam",
+   "parts": [
+    "lidar_stand",
+    "RPLIDAR C1",
+    "crash_foam_10mm"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 2,
+     "note": "stand rear plate into the front end-rail +Y face slot"
+    },
+    {
+     "type": "button head + pre-loaded T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 2,
+     "note": "stand foot into the front end-rail TOP slot at x +-18"
+    },
+    {
+     "type": "screw",
+     "size": "M2.5",
+     "length_mm": 6,
+     "qty": 4,
+     "note": "lidar from below the stand plate (lidar's own threads)"
+    }
+   ],
+   "tool": "2.5 / 4 mm hex keys, long 4 mm ball-end key",
+   "direction": "face bolts from the FRONT (-Y) through the \u00d810 key tunnels; foot bolts down from above",
+   "warnings": [
+    "Face bolts first (seats the plate on the rail face), then the foot bolts.",
+    "Lidar to the stand BEFORE the laptop goes in; lidar USB out of the -X window; align lidar 0-deg with the FWD mark. After any front bump re-check FWD against a wall.",
+    "Foam on the stand front face only (z 95..135). No ToF (removed, rev H)."
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Tray support bracket and tray studs",
+   "parts": [
+    "tray_support_bracket",
+    "M5 studs x4"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + drop-in T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 1,
+     "note": "bracket to member A -X face"
+    },
+    {
+     "type": "set screw (stud)",
+     "size": "M5",
+     "length_mm": 16,
+     "qty": 4,
+     "note": "S1, S2 rear rail; S3 member B; S4 bracket captive nut; threadlocker"
+    }
+   ],
+   "tool": "2.5 mm hex key",
+   "direction": "studs vertical, screwed down into the T-nuts / captive nut",
+   "warnings": [
+    "Studs must stand 16 mm proud and not turn once the threadlocker cures."
+   ]
+  },
+  {
+   "step": 11,
+   "title": "Electronics tray unit (built on the bench in parallel)",
+   "parts": [
+    "electronics_tray",
+    "perfboard",
+    "ESP32",
+    "TMC2209 x2",
+    "DRV8871 x2",
+    "BNO085",
+    "DFR1015",
+    "relay + socket",
+    "fuse holders",
+    "J-connectors"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + hex nut",
+     "size": "M3",
+     "length_mm": 12,
+     "qty": 5,
+     "note": "perfboard bosses + relay ear, nuts in the underside pockets"
+    },
+    {
+     "type": "self-tapping",
+     "size": "M2.5",
+     "length_mm": 6,
+     "qty": 10,
+     "note": "BNO085, DRV8871, buck (never re-tightened)"
+    }
+   ],
+   "tool": "2.5 mm hex key, small Phillips",
+   "direction": "all from above",
+   "warnings": [
+    "Bench-test the whole tray from a current-limited supply into J1 before it goes on the robot.",
+    "Connectors per elec rev C2: J5 2x8 IDC, J6 polarized 4-pin, J14 2x2 Dupont, J4M/J4H/J2/J3 JST-XH, J12 XT30, J7 screw terminal; every cable zip-tied to the comb / tie-down slots.",
+    "The BNO085 board's +X must point to robot +X (right), +Y forward (imu_link)."
+   ]
+  },
+  {
+   "step": 12,
+   "title": "Tray onto the robot",
+   "parts": [
+    "electronics tray unit",
+    "M5 nyloc + washer x4"
+   ],
+   "fasteners": [
+    {
+     "type": "nyloc nut + washer",
+     "size": "M5",
+     "length_mm": null,
+     "qty": 4
+    }
+   ],
+   "tool": "8 mm nut driver",
+   "direction": "tray drops straight down over the 4 studs",
+   "warnings": [
+    "The J1 lead (F1 holder + XT60, part of the battery) is NOT fixed to the tray: it rises through the right-edge notch, the F1 holder drops into its open cradle and the XT60 plugs into J1 from +X.",
+    "Nylocs snug; they cannot vibrate off."
+   ]
+  },
+  {
+   "step": 13,
+   "title": "Base wiring",
+   "parts": [
+    "motor leads",
+    "J2/J3 encoders",
+    "J9 USB"
+   ],
+   "fasteners": [],
+   "tool": "small flat screwdriver",
+   "direction": "motor leads into the DRV8871 screw terminals; encoder JST-XH J2/J3",
+   "warnings": [
+    "100 nF across each motor's terminals.",
+    "J9 (ESP32) USB runs forward on the tray then along the RIGHT side rail INNER face lower slot (z 80) under the laptop (y > -16), clipped; nothing on the rail TOP (drawer key) and nothing behind y -30 on the right (drawer)."
+   ]
+  },
+  {
+   "step": 14,
+   "title": "Laptop corner clips",
+   "parts": [
+    "laptop_clip_FR/FL/RL/RR",
+    "clip foam x2",
+    "stick-on felt"
+   ],
+   "fasteners": [
+    {
+     "type": "SHCS + drop-in T-nut",
+     "size": "M5",
+     "length_mm": 12,
+     "qty": 8,
+     "note": "into the side-rail top slots x = +-165, 40 mm apart per clip"
+    }
+   ],
+   "tool": "4 mm hex key",
+   "direction": "bolts down through the \u00d810 counterbores",
+   "warnings": [
+    "R STL = FR and RL (rotated 180 deg); L STL = FL and RR. Front clips carry the crash horn forward; foam strip on the front horns only.",
+    "Right-rail top-slot T-nuts for the RR clip sit at y 29 / 69: in FRONT of the drawer key's travel (key front end at y -34 closed).",
+    "Stick ~0.75 mm felt on the lip inner faces (1.5 mm play per side). Heads below the plate top. 2 spare front clips."
+   ]
+  },
+  {
+   "step": 15,
+   "title": "Mast module joins the base (mast team)",
+   "parts": [
+    "mast + lift module"
+   ],
+   "fasteners": [],
+   "tool": "per decision_lift",
+   "direction": "mast foot onto the LEFT side rail top + stub top face",
+   "warnings": [
+    "Four spare cast brackets exist (rev H: 16 of 20 used)."
+   ]
+  },
+  {
+   "step": 16,
+   "title": "Drawer: sled in, stop tab on, bin",
+   "parts": [
+    "drawer_sled",
+    "drawer_stop_tab",
+    "owned bin"
+   ],
+   "fasteners": [
+    {
+     "type": "button head + hex nut",
+     "size": "M3",
+     "length_mm": 12,
+     "qty": 2,
+     "note": "stop tab: from the sled top into nuts slid into the tab"
+    },
+    {
+     "type": "button head + hex nut",
+     "size": "M3",
+     "length_mm": 8,
+     "qty": 4,
+     "note": "4x bin floor (with fender washers) into nuts dropped in the sled-top pockets (M3x8 ONLY: a longer screw scrapes the rail); no divider (CR-MECH8)"
+    }
+   ],
+   "tool": "2 mm hex key, drill 3.4 mm for the bin floor (drill through the sled pockets as a template)",
+   "direction": "sled key enters the RIGHT side rail top slot at its open rear end (y -190), slide forward until the rear lip touches the rail ends and the ridges click into the rear rail top slot; tab from the top through the bin area; then bin, screws",
+   "warnings": [
+    "The stop tab goes on AFTER the sled is in (it cannot pass the rear rail). To remove the drawer: bin out (4 screws), tab off (2 screws), slide out.",
+    "Check: closed, the drawer cannot be pushed further forward (lip on the rail ends) and needs a firm pull to start; open, it stops at 126 mm on the tab.",
+    "Open drawer = 30 mm of key engaged: never lean on it (SF 3.1 at a 50 N lean); robot stationary while open."
+   ]
+  },
+  {
+   "step": 17,
+   "title": "Mast harness plug-in",
+   "parts": [
+    "J4M",
+    "J4H",
+    "J5",
+    "J6",
+    "J14",
+    "J7",
+    "J12"
+   ],
+   "fasteners": [],
+   "tool": "small flat screwdriver",
+   "direction": "from ABOVE into the bulkhead column / tray front pocket; zip-tie each harness in its comb slot pair",
+   "warnings": [
+    "J1 unplugged and ESP32 USB unplugged before mating J4M/J5/J6/J14.",
+    "Never mate with VM live."
+   ]
+  },
+  {
+   "step": 18,
+   "title": "Battery in (and every battery swap)",
+   "parts": [
+    "EP1210 with F1 + J1 lead",
+    "25 mm hook-and-loop strap"
+   ],
+   "fasteners": [],
+   "tool": "hands",
+   "direction": "from BEHIND the robot: lay the strap in the floor channel and over the front wall, slide the battery in under the rear end rail (terminals to the rear) until it stops on the front wall, wrap the strap up the rear face (between the terminals) and over the top, close it; route the J1 lead up through the tray notch and plug J1",
+   "warnings": [
+    "SWAP = e-stop pressed, unplug J1 (top of the tray), open the strap at the battery's rear-top, slide the battery out rearward between the corner casters (pull the drawer first if it is in the way of your arm). ~1 minute, no tools.",
+    "The strap is the rearward retainer: never drive without it closed. Tab covers on both terminals.",
+    "Charge off the robot (elec rules)."
+   ]
+  },
+  {
+   "step": 19,
+   "title": "Laptop in, strap on",
+   "parts": [
+    "ThinkPad P1 Gen 7",
+    "25 mm strap"
+   ],
+   "fasteners": [],
+   "tool": "hands",
+   "direction": "tilt nose-down ~4 deg, set the nose on the front clip plates, slide forward under the lidar plate into the front pockets, lower the rear into the rear pockets; strap over the lid through the front clip ears",
+   "warnings": [
+    "Hinge/exhaust edge faces FRONT (+Y) unless the day-0 exhaust check says turn it. Lid closed (clamshell).",
+    "Run a 20-minute YOLO load lid-closed on the clips before committing to this mount.",
+    "Right-angle USB plugs; cables must not push the laptop."
+   ]
+  },
+  {
+   "step": 20,
+   "title": "Day-1 proof tests (order matters)",
+   "parts": [
+    "whole base"
+   ],
+   "fasteners": [],
+   "tool": "luggage scale, 13 mm bevel, 10 mm step, plywood sill mock-up (32 mm gap + 10 mm step), 11 mm gauge block, phone inclinometer",
+   "direction": "-",
+   "warnings": [
+    "T0: drawbar pull >= 60 N with the 75 kOhm resistors fitted (5 min).",
+    "T2: bare base ballasted to ~12 kg, 10/10 forward crossings of a 13 mm bevel and a 10 mm step at the frozen 0.30 m/s; then the elevator mock-up recipe (10 deg skew, 0.30 m/s, 10 each way) per elevator.md CR-E10 (30 min).",
+    "Battery: 3 swaps, each < 2 min, no tool; strap closed after each (10 min).",
+    "Drawer: closed, pull with a luggage scale on the finger lip: empty bin starts to move at >= 5 N (5 min).",
+    "Overnight: park the loaded base on its wheels; in the morning look at the witness marks and wheel camber (no separate gate)."
+   ]
+  }
+ ],
+ "fastener_summary": {
+  "drop_in_m5_tnuts": 9,
+  "preloaded_rollin_m5_tnuts": 32,
+  "total_m5_tnuts_with_spares": 49,
+  "m5_shcs_lengths_mm": [
+   8,
+   12,
+   16
+  ],
+  "m5_button_mm": [
+   12
+  ],
+  "m5_set_screw_mm": 16,
+  "m5_nyloc": 4,
+  "m3_lengths_mm": [
+   8,
+   12,
+   16
+  ],
+  "m3_washers": 12,
+  "m8": "none (rev G)",
+  "corner_brackets_used": 16,
+  "corner_brackets_spare": 4,
+  "note": "M3x8 bagged 'MOTOR FACE ONLY'. Pre-loaded roll-in/hammer T-nuts on every load-bearing joint (rev G)."
+ },
+ "print_list": [
+  {
+   "part": "motor_bracket_L",
+   "stl": "out/stl/base__motor_bracket_L.stl",
+   "material": "PETG",
+   "infill": 1.0,
+   "orientation": "plate face DOWN (spot-faces on the bed), 100 % infill, 6 perimeters; never on edge",
+   "qty": 1,
+   "spares": 1,
+   "est_hours_each": 1.6,
+   "est_hours_total": 3.2,
+   "print_bbox_mm": [
+    62.0,
+    80.0,
+    22.0
+   ],
+   "mass_each_kg": 0.0394,
+   "notes": "FIRST print (depends only on the 6x M3 / 31 PCD face pattern)"
+  },
+  {
+   "part": "motor_bracket_R",
+   "stl": "out/stl/base__motor_bracket_R.stl",
+   "material": "PETG",
+   "infill": 1.0,
+   "orientation": "plate face DOWN (spot-faces on the bed), 100 % infill, 6 perimeters; never on edge",
+   "qty": 1,
+   "spares": 1,
+   "est_hours_each": 1.6,
+   "est_hours_total": 3.2,
+   "print_bbox_mm": [
+    62.0,
+    80.0,
+    22.0
+   ],
+   "mass_each_kg": 0.0394,
+   "notes": "FIRST print (depends only on the 6x M3 / 31 PCD face pattern)"
+  },
+  {
+   "part": "member_root_plate_A",
+   "stl": "out/stl/base__member_root_plate_A.stl",
+   "material": "PETG",
+   "infill": 0.9,
+   "orientation": "flat",
+   "qty": 2,
+   "spares": 0,
+   "est_hours_each": 0.4,
+   "est_hours_total": 0.8,
+   "print_bbox_mm": [
+    24.0,
+    60.0,
+    8.0
+   ],
+   "mass_each_kg": 0.0102,
+   "notes": ""
+  },
+  {
+   "part": "electronics_tray",
+   "stl": "out/stl/base__electronics_tray.stl",
+   "material": "PETG",
+   "infill": 0.9,
+   "orientation": "floor down",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 3.5,
+   "est_hours_total": 3.5,
+   "print_bbox_mm": [
+    160.0,
+    168.0,
+    31.0
+   ],
+   "mass_each_kg": 0.124,
+   "notes": ""
+  },
+  {
+   "part": "tray_support_bracket",
+   "stl": "out/stl/base__tray_support_bracket.stl",
+   "material": "PETG",
+   "infill": 1.0,
+   "orientation": "flange down",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 0.3,
+   "est_hours_total": 0.3,
+   "print_bbox_mm": [
+    62.0,
+    21.5,
+    20.0
+   ],
+   "mass_each_kg": 0.0179,
+   "notes": ""
+  },
+  {
+   "part": "lidar_stand",
+   "stl": "out/stl/base__lidar_stand.stl",
+   "material": "PETG",
+   "infill": 0.6,
+   "orientation": "on its -X side face (column, foot and plate print in-layer for front-crash bending)",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 2.0,
+   "est_hours_total": 2.0,
+   "print_bbox_mm": [
+    65.2,
+    94.8,
+    55.6
+   ],
+   "mass_each_kg": 0.0835,
+   "notes": ""
+  },
+  {
+   "part": "laptop_clip_FL",
+   "stl": "out/stl/base__laptop_clip_FL.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "plate down (lips and horn up)",
+   "qty": 2,
+   "spares": 1,
+   "est_hours_each": 1.1,
+   "est_hours_total": 3.3,
+   "print_bbox_mm": [
+    46.7,
+    106.0,
+    24.0
+   ],
+   "mass_each_kg": 0.0369,
+   "notes": "after measuring the laptop (SIDE_LIP_L variant if a port is within 22 mm of an end)"
+  },
+  {
+   "part": "laptop_clip_FR",
+   "stl": "out/stl/base__laptop_clip_FR.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "plate down (lips and horn up)",
+   "qty": 2,
+   "spares": 1,
+   "est_hours_each": 1.1,
+   "est_hours_total": 3.3,
+   "print_bbox_mm": [
+    46.7,
+    106.0,
+    24.0
+   ],
+   "mass_each_kg": 0.0369,
+   "notes": "after measuring the laptop (SIDE_LIP_L variant if a port is within 22 mm of an end)"
+  },
+  {
+   "part": "battery_cradle",
+   "stl": "out/stl/base__battery_cradle.stl",
+   "material": "PETG",
+   "infill": 0.9,
+   "orientation": "floor down, 5 walls",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 5.0,
+   "est_hours_total": 5.0,
+   "print_bbox_mm": [
+    204.0,
+    204.5,
+    72.0
+   ],
+   "mass_each_kg": 0.14,
+   "notes": "after a real FIT0185 is offered up beside the battery"
+  },
+  {
+   "part": "corner_caster_block_L",
+   "stl": "out/stl/base__corner_caster_block_L.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "as installed (caster face down on the bed); nut slots bridge 8 mm; no supports",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 2.5,
+   "est_hours_total": 2.5,
+   "print_bbox_mm": [
+    67.0,
+    50.0,
+    34.5
+   ],
+   "mass_each_kg": 0.0734,
+   "notes": "after measuring the casters; L = mirror STL"
+  },
+  {
+   "part": "corner_caster_block_R",
+   "stl": "out/stl/base__corner_caster_block_R.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "as installed (caster face down on the bed); nut slots bridge 8 mm; no supports",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 2.5,
+   "est_hours_total": 2.5,
+   "print_bbox_mm": [
+    67.0,
+    50.0,
+    34.5
+   ],
+   "mass_each_kg": 0.0734,
+   "notes": "after measuring the casters; L = mirror STL"
+  },
+  {
+   "part": "caster_block_F",
+   "stl": "out/stl/base__caster_block_F.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "as installed, body down / saddle walls up (channel up); nut slots bridge 8 mm; no supports",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 2.0,
+   "est_hours_total": 2.0,
+   "print_bbox_mm": [
+    100.0,
+    42.0,
+    27.5
+   ],
+   "mass_each_kg": 0.0691,
+   "notes": "after measuring the casters (front = 11 mm lift catch wheel)"
+  },
+  {
+   "part": "drawer_sled",
+   "stl": "out/stl/base__drawer_sled.stl",
+   "material": "PETG",
+   "infill": 0.6,
+   "orientation": "UPSIDE DOWN: plate top face on the bed, key / lips / ridges grow up (45-deg key shoulders); no supports. FIRST print a 25 mm key coupon (slicer cut of the key end) and try it in a V-slot offcut; write 'DO NOT LEAN' on the sled lip",
+   "qty": 1,
+   "spares": 0,
+   "est_hours_each": 4.5,
+   "est_hours_total": 4.5,
+   "print_bbox_mm": [
+    246.0,
+    176.0,
+    18.0
+   ],
+   "mass_each_kg": 0.1792,
+   "notes": "after the bin is in hand (drill its floor through the sled pockets)"
+  },
+  {
+   "part": "drawer_stop_tab",
+   "stl": "out/stl/base__drawer_stop_tab.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "screw face down; no supports",
+   "qty": 1,
+   "spares": 1,
+   "est_hours_each": 0.3,
+   "est_hours_total": 0.6,
+   "print_bbox_mm": [
+    16.0,
+    12.0,
+    14.0
+   ],
+   "mass_each_kg": 0.0023,
+   "notes": ""
+  },
+  {
+   "part": "caster_block_F_lift2_FALLBACK",
+   "stl": "out/stl/base__caster_block_F_lift2_FALLBACK.stl",
+   "material": "PETG",
+   "infill": 0.8,
+   "orientation": "as installed, body down / saddle walls up (channel up); nut slots bridge 8 mm; no supports",
+   "qty": 0,
+   "spares": 0,
+   "est_hours_each": 2.3,
+   "est_hours_total": 0.0,
+   "notes": "NOT printed unless T2 shows the 11 mm catch wheel misbehaves (rev F 2 mm lift)."
+  }
+ ],
+ "print_hours_total_est": 36.7,
+ "terrain_checks": {
+  "high_centering": {
+   "method": "rigid chassis, hand calc (not simulated); contacts per caster trail; energy = W x wheel lift x CG share, KE = 0.5 m v^2",
+   "mass_kg": 12.73,
+   "cg_y_mm": -40.9,
+   "by_lift": {
+    "lift_2mm": {
+     "cases": {
+      "forward/front_caster_on_threshold_13": {
+       "wheel_lift_mm": 6.24,
+       "energy_to_coast_J": 0.628,
+       "min_coast_speed_m_s": 0.314
+      },
+      "forward/rear_caster_on_threshold_13": {
+       "wheel_lift_mm": 4.49,
+       "energy_to_coast_J": 0.703,
+       "min_coast_speed_m_s": 0.332
+      },
+      "forward/front_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 4.54,
+       "energy_to_coast_J": 0.457,
+       "min_coast_speed_m_s": 0.268
+      },
+      "forward/rear_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 3.19,
+       "energy_to_coast_J": 0.5,
+       "min_coast_speed_m_s": 0.28
+      },
+      "forward/front_caster_on_lip_6": {
+       "wheel_lift_mm": 2.27,
+       "energy_to_coast_J": 0.228,
+       "min_coast_speed_m_s": 0.189
+      },
+      "forward/rear_caster_on_lip_6": {
+       "wheel_lift_mm": 1.46,
+       "energy_to_coast_J": 0.229,
+       "min_coast_speed_m_s": 0.19
+      },
+      "reverse/front_caster_on_threshold_13": {
+       "wheel_lift_mm": 5.05,
+       "energy_to_coast_J": 0.479,
+       "min_coast_speed_m_s": 0.274
+      },
+      "reverse/rear_caster_on_threshold_13": {
+       "wheel_lift_mm": 6.11,
+       "energy_to_coast_J": 0.919,
+       "min_coast_speed_m_s": 0.38
+      },
+      "reverse/front_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 3.68,
+       "energy_to_coast_J": 0.349,
+       "min_coast_speed_m_s": 0.234
+      },
+      "reverse/rear_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 4.49,
+       "energy_to_coast_J": 0.675,
+       "min_coast_speed_m_s": 0.326
+      },
+      "reverse/front_caster_on_lip_6": {
+       "wheel_lift_mm": 1.84,
+       "energy_to_coast_J": 0.174,
+       "min_coast_speed_m_s": 0.165
+      },
+      "reverse/rear_caster_on_lip_6": {
+       "wheel_lift_mm": 2.32,
+       "energy_to_coast_J": 0.35,
+       "min_coast_speed_m_s": 0.234
+      }
+     },
+     "worst_forward_wheel_lift_mm": 6.24,
+     "rear_on_13_zero_lift_needs_lift_mm": 9.9
+    },
+    "lift_11mm": {
+     "cases": {
+      "forward/front_caster_on_threshold_13": {
+       "wheel_lift_mm": 1.14,
+       "energy_to_coast_J": 0.114,
+       "min_coast_speed_m_s": 0.134
+      },
+      "forward/rear_caster_on_threshold_13": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "forward/front_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "forward/rear_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "forward/front_caster_on_lip_6": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "forward/rear_caster_on_lip_6": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "reverse/front_caster_on_threshold_13": {
+       "wheel_lift_mm": 0.92,
+       "energy_to_coast_J": 0.087,
+       "min_coast_speed_m_s": 0.117
+      },
+      "reverse/rear_caster_on_threshold_13": {
+       "wheel_lift_mm": 1.97,
+       "energy_to_coast_J": 0.297,
+       "min_coast_speed_m_s": 0.216
+      },
+      "reverse/front_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "reverse/rear_caster_on_elevator_step_10": {
+       "wheel_lift_mm": 0.35,
+       "energy_to_coast_J": 0.053,
+       "min_coast_speed_m_s": 0.091
+      },
+      "reverse/front_caster_on_lip_6": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      },
+      "reverse/rear_caster_on_lip_6": {
+       "wheel_lift_mm": 0.0,
+       "energy_to_coast_J": 0.0,
+       "min_coast_speed_m_s": 0.0
+      }
+     },
+     "worst_forward_wheel_lift_mm": 1.14,
+     "rear_on_13_zero_lift_needs_lift_mm": 9.9
+    }
+   },
+   "verdict": "lift 11 mm: forward crossings leave at most 1.14 mm wheel lift (front caster on the 13 mm threshold), carried by momentum above 0.13 m/s; rear caster on 13 mm and every 10 / 6 mm case: wheels stay down. REVERSING over a threshold still lifts the wheels (see reverse/* cases): Nav2 must cross thresholds forward at the frozen 0.30 m/s (rev H2: one speed for thresholds, lips and the elevator), no turning within 0.3 m. Lift 2 mm (rev F) beached: see lift_2mm.",
+   "test": "T2 on day 1 with the bare ballasted base: 10/10 forward crossings of a 13 mm bevel and a 10 mm step at 0.30 m/s + the elevator mock-up recipe. Fail -> first the 2 mm front caster block (fallback STL, print only then), then the Stretch layout (axle back to y ~ -110, single front caster)."
+  },
+  "gap_32mm_sink_depth_mm": {
+   "drive_wheel_90": 2.9,
+   "caster_wheel_50": 5.8,
+   "note": "square-on crossing only: a skewed 18 mm caster wheel can drop into a 32 mm gap; no turning within 0.3 m"
+  },
+  "drive_force": {
+   "stock_ilim_2_13A_pair_N": 53,
+   "fitted_ilim_2_99A_pair_N_traction_limited": 66,
+   "worst_case_needed_N": 56,
+   "T0_pass_N": 60,
+   "note": "rev G: 75 kOhm fitted on day 0 (ELEC CR) -> 66 N vs 56 N (SF 1.18, traction ceiling); Nav2 square steps > 10 mm = obstacles"
+  },
+  "min_ground_clearance_mm": {
+   "required": 30.0,
+   "lowest_non_exempt": [
+    18.0,
+    "battery_cradle"
+   ],
+   "violations": [],
+   "battery_cradle_exception": {
+    "lowest_mm": 18.0,
+    "why": "rev H slide-out battery: its top must pass under the rear end rail (z 90)",
+    "clearance_over_worst_obstacle_mm": {
+     "threshold_13_all_contacts_on_floor": 5.0,
+     "elevator_cab_10_down_edge_behind_dropped_wheels": 9.5,
+     "elevator_cab_10_up_edge_behind_raised_wheels": 16.5,
+     "method": "rigid chassis on wheels (y 0) + corner casters (y -190); the step edge sits >= 28 mm behind the axle once the wheel is past it (r 45, 10 mm step)"
+    },
+    "simulated": "MuJoCo 3.3.7 (gpu-4090), cradle box lowered to z 20 + drawer mass: elevator recipe re-check 168/168 pass (96 single crossings + 72 full sequences, 0 and 4 kg); terrain set identical to the stock-cradle reference (see simulation)"
+   }
+  },
+  "rear_support": "two rear corner casters (+-150, -190); no skids (rev H)",
+  "front_caster_lowest_mm": 11.0,
+  "motor_body_z": [
+   31.6,
+   68.5
+  ],
+  "motor_encoder_end_x": 92.4,
+  "encoder_end_to_cradle_wall_mm": 12.4,
+  "nav2_footprint_mm": {
+   "x": [
+    -200.0,
+    328.0
+   ],
+   "y": [
+    -206.0,
+    274.8
+   ],
+   "y_floor_level": -235.0,
+   "note": "base only: above 60 mm the rear edge is the drawer lip y -206 (closed); at floor level the corner caster swivel circles reach y -235; front = crash foam; +X = drawer sled to 328 (the stowed arm spine reaches 407 anyway). Drawer open (+126 mm rearward) only when stationary."
+  }
+ },
+ "laptop_fit": {
+  "laptop_bbox": {
+   "x": [
+    -177.2,
+    177.2
+   ],
+   "y": [
+    -16.0,
+    225.2
+   ],
+   "z": [
+    120.0,
+    137.05
+   ]
+  },
+  "seated_top_z": 137.05,
+  "lidar_plate_underside_z": 150.2,
+  "vertical_clearance_seated_mm": 13.15,
+  "gap_laptop_front_to_stand_column_mm": 3.8,
+  "vent_gap_under_laptop_mm": 10.0,
+  "play_per_side_mm": 1.5,
+  "insertion": "tilt nose-down ~4 deg, nose on the front clip plates near y 200, slide forward under the lidar plate (underside z 150.2; laptop top <= ~139 during the slide, decision 4), drop the rear into the rear pockets, strap",
+  "overhang_past_rails_mm": 2.2,
+  "clear_of_wheels": "laptop bottom z 120 vs wheel top z 90",
+  "front_clips_cantilever_past_frame_mm": 40.7
+ },
+ "caster_mounts": {
+  "saddle": {
+   "design": "front: caster_block(+1) saddle (rev G); rear: corner_caster_block R/L (rev H)",
+   "rail_faces_y": {
+    "front": [
+     170.0,
+     190.0
+    ]
+   },
+   "clearance_mm": 0.2,
+   "wall_height_mm": {
+    "inner": 12.0,
+    "outer_rear": 12.0,
+    "outer_front": 4.0
+   },
+   "rail_bolts": "4x M5x16 at x +-28, +-42, 10 mm grip, counterbores from below to z 80",
+   "bolt_heads_outside_caster_plate": true,
+   "front_lift_mm": 11.0,
+   "front_caster_lowest_z": 11.0,
+   "fallback_stl": "out/stl/base__caster_block_F_lift2_FALLBACK.stl (rev F 2 mm lift; only if T2 says so)"
+  },
+  "screws": {
+   "F": {
+    "spacer_underside_z": 74.5,
+    "nut_pocket_z": [
+     79.5,
+     83.5
+    ],
+    "screw_tip_z": 86.5,
+    "tip_past_nut_mm": 3.0,
+    "tip_below_block_top_mm": 3.5,
+    "ok": true
+   },
+   "corner": {
+    "spacer_underside_z": 63.5,
+    "nut_pocket_z": [
+     68.5,
+     72.5
+    ],
+    "screw_tip_z": 75.5,
+    "tip_past_nut_mm": 3.0,
+    "tip_below_block_top_mm": 22.5,
+    "ok": true
+   },
+   "corner_side_rail_screw": {
+    "at": "(+-165, -175)",
+    "grip_mm": 10.5,
+    "into_slot_mm": 5.5,
+    "ok": true
+   }
+  },
+  "corner_fit": {
+   "caster_h": 63.5,
+   "plate_xy": [
+    42.0,
+    42.0
+   ],
+   "hole_pitch": [
+    30.0,
+    30.0
+   ],
+   "region_A_under_side_rail_mm": 6.5,
+   "min_required_mm": 3.0,
+   "side_rail_screw_into_tnut_mm": 5.5,
+   "holes_under_side_rail": [
+    [
+     165.0,
+     -175.0
+    ]
+   ],
+   "side_rail_holes_on_slot": true,
+   "block_outer_x": 175.0,
+   "ok": true,
+   "fallback": "if not ok (caster taller than ~67 mm, plate wider than 42 mm, or hole pitch not 30 mm in X): set CC_X = 134 (plate only under the end rail, x <= 155), re-run base.py and accept only if stability.corner_fallback tip margins stay >= the rev H values minus 15 %; elevator sim assumes contact (+-150, -170)"
+  }
+ },
+ "decision_implementation": [
+  {
+   "item": "9.1 laptop P1 Gen 7 + 4 corner clips",
+   "status": "DONE",
+   "detail": "laptop x +-177.2, y -16.0..225.2, z 120.0..137.05, 1.95 kg; clip plate 10 mm, 100 long, lips 14 x 4 x 20, play 1.5 (+felt), 6 mm crash horn + 10 mm foam on the front end lips, 2x M5x12 at y 140/180 in the x=165 top slot; 2 STLs (FR / FL), diagonals = rotated copies; strap ear (26 x 4 slot) outboard of the side lip."
+  },
+  {
+   "item": "9.2 lidar (0,234), stand to 264.8, ToF (0,252,68)",
+   "status": "DONE (rev G: stand on its own L-foot, ToF on its own wedge)",
+   "detail": "column y 229..264.8 (3.8 mm from the laptop), cable window 236..256, L-foot = rear plate (2 M5 into the rail face) + top flange y 170..196 z 110..118 (2 M5 button heads into the rail top slot), FWD 0-deg mark engraved on the column front, 10 mm foam pad z 95..135; tof_wedge with 2x M3x16 into side-slot nuts in the stand base plate."
+  },
+  {
+   "item": "9.3 member C deleted, brackets, front spacer",
+   "status": "DONE (rev G: front spacer replaced by caster_block_F)",
+   "detail": "brackets: 8 frame + 6 A/B + 4 stub = 16 (2 spares). Caster nuts in side-entry slots (re-capturable) at z [79.5, 83.5] (front) / [68.5, 72.5] (rear) so the M5x16 tip passes the nut."
+  },
+  {
+   "item": "9.4 rear caster saddle block at y -180",
+   "status": "DONE (rev G: same design now also used at the front)",
+   "detail": "body x -50..50, y -201..-159, z 63.5..90; walls 5 mm, z 90..102, 0.2 mm off both rail faces, 1.5 mm lead-in chamfers; 4 rail bolts x +-28/+-42; caster pocket nuts moved to z [68.5, 72.5] (tip must pass the nut: decision's z 80..84 left 0.5 mm with a washer)."
+  },
+  {
+   "item": "9.5 rollers rear only",
+   "status": "SUPERSEDED (rev G)",
+   "detail": "rollers replaced by fixed PETG skids at (+-165, -160), lowest z 20 (guide review)."
+  },
+  {
+   "item": "9.6 motor bracket spot-face, 6 mm gussets, R5 fillets",
+   "status": "DONE (fillet partial)",
+   "detail": "6.5 x 1.0 spot-faces on all 6 M3; gussets y +-(22.4..28.4); R5 fillets added at the ear-underside/plate corner (y 15.5..22.4) and at both ear-side/tab-underside corners. The ear-top/tab corner at (x155, z70) is the rail's own edge and cannot carry a fillet."
+  },
+  {
+   "item": "9.7 e-stop pedestal and base e-stop deleted",
+   "status": "DONE",
+   "detail": "J7 = 2-way screw terminal, mast e-stop NC loop only."
+  },
+  {
+   "item": "9.8 battery pocket +1 mm per side",
+   "status": "DONE",
+   "detail": "pocket 154 x 97 (1.5 mm play per side), walls 3 mm (x +-77..80)."
+  },
+  {
+   "item": "9.9 basket -> owned bin",
+   "status": "DONE",
+   "detail": "bin modelled 240 x 170 x 90 inside spec.BASKET; printed basket exported only as base__basket_FALLBACK.stl."
+  },
+  {
+   "item": "9.10 re-run checks",
+   "status": "DONE",
+   "detail": "interferences, 30 mm clearance, swivel envelopes, printability, lidar arc, SF table: see the sections of this report."
+  },
+  {
+   "item": "elec rev C tray (C4)",
+   "status": "DONE (rev G: J2/J3/J4M/J4H -> JST-XH per change request)",
+   "detail": "J2/J3 encoders, motor leads to DRV terminals, J4M/J4H Dupont, J5/J6 2x8, J7/J12/J13 screw terminals, 2 TMC2209."
+  }
+ ],
+ "interfaces": {
+  "provides": {
+   "frame": "2040 side rails x=+-165 (x +-155..175), y -190..190, z 70..110; 2020 end rails y=+-180, z 90..110; deck top z=110",
+   "spine": "members A/B 2020 at x=+-92 (y -170..20), 2040 cross-member x -102..102 y 20..60, all z 90..110; member C DELETED (rev F)",
+   "mast_foot_seat": "top face of LEFT side rail, x -175..-155, z=110; x(-215,-125) y(-190,-60) z>70 free EXCEPT the base's mast stub x -155..-102, y -120..-100, z 90..110 (top face z=110 is a mast bolting face, top slot y=-110)",
+   "mast_brace_anchor": "REAR end rail top slot y=-180 free for x <= -122 (tray stud S1 at x=-110 nearest; drawer ridges use x 62..138); rear end-rail BOTTOM slot carries the corner-block bolts (x +-115, +-147) and root-plate bolts (x +-92)",
+   "harness_drop_zone": "x(-155,-122) y(-104,-24) z(110,160) free of base parts (checked)",
+   "harness_bulkhead": "TOP-ENTRY column x=-109 (elec rev C2): J4M JST-XH 4 y~-128, J4H JST-XH 2 y~-117, J5 2x8 IDC y -112..-84, J14 2x2 Dupont y~-76, J6 polarized 4-pin y~-62, J7 2-way terminal y~-47; J12 XT30 pigtail in the tray front pocket (x -75..-65, y -35..-27). Free column above to z 240.",
+   "connectors": [
+    {
+     "id": "J1",
+     "label": "BATT",
+     "type": "XT60: female on the battery lead (after F1 on the + tab), male on the tray",
+     "centre_global_mm": [
+      5.0,
+      -92.25,
+      117.0
+     ],
+     "mated_size_mm": [
+      26.0,
+      15.5,
+      8.0
+     ],
+     "part": "base/conn_J1_BATT",
+     "on_tray_unit": true,
+     "where": "tray floor beside the right-edge battery notch; plug from +X"
+    },
+    {
+     "id": "J2",
+     "label": "ENC-L",
+     "type": "JST-XH 5-pin (latching, ELEC CR) on the tray: ENC_V, GND, A, B, NC",
+     "centre_global_mm": [
+      22.5,
+      -131.1,
+      119.2
+     ],
+     "mated_size_mm": [
+      14.9,
+      5.8,
+      12.4
+     ],
+     "part": "base/conn_J2_ENC-L",
+     "on_tray_unit": true,
+     "where": "drive bay; motor M+/M- go straight to the DRV8871 screw terminals (no plug)"
+    },
+    {
+     "id": "J3",
+     "label": "ENC-R",
+     "type": "JST-XH 5-pin (latching, ELEC CR) on the tray: ENC_V, GND, A, B, NC",
+     "centre_global_mm": [
+      22.5,
+      -113.1,
+      119.2
+     ],
+     "mated_size_mm": [
+      14.9,
+      5.8,
+      12.4
+     ],
+     "part": "base/conn_J3_ENC-R",
+     "on_tray_unit": true,
+     "where": "drive bay"
+    },
+    {
+     "id": "J4M",
+     "label": "LIFT-MOT",
+     "type": "JST-XH 4-pin (latching, ELEC CR) on the tray: 1A, 1B, 2A, 2B (lift NEMA17 at the mast foot)",
+     "centre_global_mm": [
+      -109.0,
+      -128.0,
+      128.6
+     ],
+     "mated_size_mm": [
+      5.8,
+      12.4,
+      16.0
+     ],
+     "part": "base/conn_J4M_LIFT-MOT",
+     "on_tray_unit": true,
+     "where": "bulkhead column x=-109, TOP ENTRY"
+    },
+    {
+     "id": "J4H",
+     "label": "LIFT-HOME",
+     "type": "JST-XH 2-pin (latching, ELEC CR) on the tray: HOME_C, HOME_NC",
+     "centre_global_mm": [
+      -109.0,
+      -117.0,
+      128.6
+     ],
+     "mated_size_mm": [
+      5.8,
+      7.4,
+      16.0
+     ],
+     "part": "base/conn_J4H_LIFT-HOME",
+     "on_tray_unit": true,
+     "where": "bulkhead column, TOP ENTRY"
+    },
+    {
+     "id": "J5",
+     "label": "ARM",
+     "type": "2x8 shrouded keyed box header + 16-way IDC, MAST-16 (arm column)",
+     "centre_global_mm": [
+      -109.0,
+      -98.05,
+      128.6
+     ],
+     "mated_size_mm": [
+      8.9,
+      27.9,
+      16.0
+     ],
+     "part": "base/conn_J5_ARM",
+     "on_tray_unit": true,
+     "where": "perfboard -X edge, TOP ENTRY"
+    },
+    {
+     "id": "J6",
+     "label": "HEAD",
+     "type": "polarized latching 4-pin (Micro-Fit 3.0 2x2 or GX12-4), female on the tray (elec rev C2): +5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB",
+     "centre_global_mm": [
+      -109.0,
+      -62.0,
+      128.6
+     ],
+     "mated_size_mm": [
+      10.0,
+      10.0,
+      16.0
+     ],
+     "part": "base/conn_J6_HEAD",
+     "on_tray_unit": true,
+     "where": "bulkhead column, TOP ENTRY"
+    },
+    {
+     "id": "J14",
+     "label": "ARM-MOT",
+     "type": "Dupont 2x2 female on the tray (elec rev C2): 1A, 1B / 2A, 2B (arm stepper phases)",
+     "centre_global_mm": [
+      -109.0,
+      -76.0,
+      128.6
+     ],
+     "mated_size_mm": [
+      5.8,
+      5.8,
+      16.0
+     ],
+     "part": "base/conn_J14_ARM-MOT",
+     "on_tray_unit": true,
+     "where": "bulkhead column, TOP ENTRY"
+    },
+    {
+     "id": "J7",
+     "label": "ESTOP",
+     "type": "2-way screw terminal: mast e-stop NC loop (the only e-stop) -> relay coil",
+     "centre_global_mm": [
+      -109.0,
+      -47.25,
+      125.6
+     ],
+     "mated_size_mm": [
+      7.6,
+      10.2,
+      10.0
+     ],
+     "part": "base/conn_J7_ESTOP",
+     "on_tray_unit": true,
+     "where": "bulkhead column, screw from above"
+    },
+    {
+     "id": "J12",
+     "label": "GRIP-PWR",
+     "type": "XT30 pigtail, female on the tray (elec rev C2): +5V_SERVO, GND_SERVO (20 AWG pair, gripper + elbow servos)",
+     "centre_global_mm": [
+      -70.0,
+      -31.0,
+      118.0
+     ],
+     "mated_size_mm": [
+      10.2,
+      7.6,
+      10.0
+     ],
+     "part": "base/conn_J12_GRIP-PWR",
+     "on_tray_unit": true,
+     "where": "tray front pocket, XT30 pigtail lies in it"
+    },
+    {
+     "id": "J9",
+     "label": "USB-ESP",
+     "type": "micro-USB on the ESP32-DevKitC -> laptop",
+     "centre_global_mm": [
+      -86.0,
+      -40.0,
+      136.0
+     ],
+     "part": null,
+     "on_tray_unit": true,
+     "where": "<= 0.5 m data cable, zip-tie anchor on the tray, routed along the RIGHT side rail to the laptop"
+    },
+    {
+     "id": "J10",
+     "label": "USB-LIDAR",
+     "type": "RPLIDAR C1 USB -> laptop (not via the tray)",
+     "centre_global_mm": [
+      -31.0,
+      234.0,
+      161.2
+     ],
+     "part": null,
+     "on_tray_unit": false,
+     "where": "lidar cable exits -X through the stand cable window, right-angle plug at the laptop"
+    },
+    {
+     "id": "J11",
+     "label": "USB-CAM",
+     "type": "head webcam USB -> laptop (not via the tray; down the mast +Y spine)",
+     "centre_global_mm": [
+      -150.0,
+      -40.0,
+      125.0
+     ],
+     "part": null,
+     "on_tray_unit": false,
+     "where": "passes through the harness drop zone"
+    }
+   ],
+   "electronics_tray_unit": {
+    "parts": [
+     "bno085",
+     "buck_dfr1015",
+     "conn_J12_GRIP-PWR",
+     "conn_J14_ARM-MOT",
+     "conn_J1_BATT",
+     "conn_J2_ENC-L",
+     "conn_J3_ENC-R",
+     "conn_J4H_LIFT-HOME",
+     "conn_J4M_LIFT-MOT",
+     "conn_J5_ARM",
+     "conn_J6_HEAD",
+     "conn_J7_ESTOP",
+     "drv8871_0",
+     "drv8871_1",
+     "electronics_tray",
+     "esp32_devkitc_v4",
+     "fuse_holder_acc",
+     "fuse_holder_main",
+     "perfboard_with_sockets",
+     "relay_iso_mini_40A",
+     "relay_socket",
+     "tmc2209_stepsticks_x2",
+     "tray_nut_S1",
+     "tray_nut_S2",
+     "tray_nut_S3",
+     "tray_nut_S4"
+    ],
+    "studs": {
+     "S1": {
+      "xy": [
+       -110.0,
+       -180.0
+      ],
+      "into": "rear end rail top slot (drop-in T-nut)",
+      "fastener": "M5x16 set screw (locked) + M5 nyloc + washer (8 mm nut driver)"
+     },
+     "S2": {
+      "xy": [
+       -12.0,
+       -180.0
+      ],
+      "into": "rear end rail top slot (drop-in T-nut)",
+      "fastener": "M5x16 set screw (locked) + M5 nyloc + washer (8 mm nut driver)"
+     },
+     "S3": {
+      "xy": [
+       -92.0,
+       -28.0
+      ],
+      "into": "member B top slot (drop-in T-nut)",
+      "fastener": "M5x16 set screw (locked) + M5 nyloc + washer (8 mm nut driver)"
+     },
+     "S4": {
+      "xy": [
+       29.0,
+       -98.0
+      ],
+      "into": "tray_support_bracket captive nut (member A)",
+      "fastener": "M5x16 set screw (locked) + M5 nyloc + washer (8 mm nut driver)"
+     }
+    },
+    "removal": "power OFF (unplug J1); unplug J2/J3, motor leads at the DRV terminals, J4M/J4H, J5/J6 (from above), J7/J12/J13 screws, J8, J9; lift the main fuse holder out and slide lead/fuse/XT60 out of the right-edge notch; remove 4 nylocs (8 mm nut driver); lift straight up.",
+    "mass_kg": 0.298
+   },
+   "laptop": "ThinkPad P1 Gen 7 at x +-177.2, y -16.0..225.2, z 120.0..137.05 (lid closed, hinge/exhaust +Y) on 4 corner clips; USB to ESP32 (J9), lidar (J10), webcam (J11)",
+   "basket": "owned bin x 85..325, y -200..-30, z 114..204 (<= 240x170x90) screwed to the PULL-OUT drawer sled (z 110..114) with 4 M3x8 (2 through the divider foot, 2 with fender washers); 1 divider at x 160 -> bays x 87.5-158.8 / 161.2-322.5; drop points x 130 / 190 / 250 (arm 0 / 0.06 / 0.12 at elbow 180), >= 42 mm from every wall. Drawer slides -Y 0..126 mm by hand, robot stationary.",
+   "lidar": "RPLIDAR C1 centre (0.0,234.0), mounting face z=155.2, scan plane z=185.0 level; software mask [[-126.2, -106.4], [-78.9, -39.1]] deg (from +X, CCW)",
+   "dropoff_tof": "REMOVED (rev H, team 2026-11-22): no sensor, no wedge, no nut slots, no cliff_tof frame",
+   "estop": "NONE on the base (rev F). J7 2-way screw terminal carries the mast e-stop NC loop; unplugged/open J7 drops the relay (fail-safe). Red-tagged bench jumper for wheels-off work only.",
+   "electronics": "tray x -122..38, y -188..-20, floor top z=113. Perfboard 60x100 x -114..-54, y -139..-39 (z 119). ESP32 (-86.0, -68.0), TMC2209 x2 x=-62.5 y (-58.0, -83.0). DRV8871 origins [(-50.0, -82.0), (-50.0, -112.0)]. Buck (-12.0, -125.0). Relay (-86.0, -155.0). Main fuse (-25.0, 35.0, -76.0, -54.0). Acc fuse (-60.0, 0.0, -164.0, -142.0). BNO085 (-5.0, -38.0).",
+   "imu": "BNO085 at (-5.0, -38.0), flat; board +X = robot +X, +Y = forward (imu_link in base_joints.json); chip axes vs silkscreen to confirm on day 0",
+   "wheel_axle": "z=45, wheel mid-planes x=+-190 (track 380), radius 45; 37D gearbox face x=+-165",
+   "casters": "2\" swivel: FRONT catch wheel axis (0,180.0) plate top z=74.5 (11 mm off the floor, caster_block_F); REAR CORNER casters axes (+-150,-190) plate top z=63.5 on corner_caster_block_L/R, contact (+-150, -170 inward .. -210 trailing) = the sim's 'cc' geometry; swivel envelopes r=45 kept free",
+   "anti_tip_skids": "NONE (rev H): the rear corner casters are the rear support",
+   "battery": "EP1210 at x +-75.5, y -82..12, z 23..88, terminals -Y; slides out REARWARD under the rear end rail (2 mm headroom) after J1 is unplugged and the strap opened; positive front stop wall; strap = rearward retainer",
+   "drawer": {
+    "slide": "T-key in the RIGHT side-rail TOP slot, y -200..-34 closed (slot must stay free of T-nuts for y -190..-30)",
+    "closed_stop": "rear lip on the rail end faces y -190",
+    "detent": "2 ridges at x 70 / 130 in the REAR end-rail TOP slot (y -180), keep x 62..138 free",
+    "open_stop": "tab on the rear end-rail front face at 126 mm"
+   },
+   "lidar_stand_foot": "front end rail: +Y face slot (2 M5 at x +-18, z 100) and TOP slot (2 M5 at x +-18, y 180), flange z 110..118 under the laptop (z 120)",
+   "nav2_footprint": {
+    "x": [
+     -200.0,
+     328.0
+    ],
+    "y": [
+     -206.0,
+     274.8
+    ],
+    "y_floor_level": -235.0,
+    "note": "base only: above 60 mm the rear edge is the drawer lip y -206 (closed); at floor level the corner caster swivel circles reach y -235; front = crash foam; +X = drawer sled to 328 (the stowed arm spine reaches 407 anyway). Drawer open (+126 mm rearward) only when stationary."
+   },
+   "power": "12.8 V LiFePO4 10 Ah. F1 on the + tab -> XT60 J1 -> relay (coil loop via J7, mast e-stop) -> DRV8871 x2 (ILIM 2.99 A: 75 kOhm fitted day 0, ELEC CR) screw terminals, TMC2209 x2 VM (EN cut by the e-stop), DFR1015 5 V -> J12/J13 servo pairs. Per elec rev C."
+  },
+  "consumes": {
+   "mast_harness": "lift J4M (1x4) + J4H (1x2) from the mast foot, J5 16-way IDC (arm/carriage loop), J6 16-way IDC (head), J7 e-stop pair, J12 gripper and J13 head servo pairs; all plug in from ABOVE at the bulkhead column / terminal pocket.",
+   "safety_interlocks": "Per spec SAFETY_INTERLOCKS (rev H2 text synced): BNO085 tilt guard 2 deg (zeroed at ARM, elevator CR-E6), 0.20 m/s cap whenever the lift is raised / arm extended, no lift-down with reach > 50 (except place routine), drive accel <= 0.4 m/s^2. DECEL cap 0.5 m/s^2 in Nav2 AND firmware (PWM ramp-down on software stops; only the e-stop cuts hard). Thresholds, lips and elevator sills: ONE frozen crossing speed 0.30 m/s (elevator rev B recipe, passes at 11.0 V / ILIM low tolerance), arm stowed + retracted, forward, no turning within 0.3 m; elevator at a 10 deg skew per the recipe."
+  }
+ },
+ "assumptions": [
+  "FIT0185 modelled by the Pololu 37D 131:1 STEP (gearmotor_37d_131): face-to-encoder 72.6 mm, 22 mm shaft, encoder exit UNVERIFIED.",
+  "2\" caster: 63.5 overall, 42x42 plate (3 mm), \u00d850 wheel, trail 20, 30x30 M5 holes: ESTIMATES, measure before printing the spacers.",
+  "ThinkPad P1 Gen 7 per spec.LAPTOP (PSREF 354.4 x 241.2 x 17.05, 1.95 kg as configured); modelled as a closed slab.",
+  "Laptop clip bolts at y 166/178 (12-24 mm inside the rail end, not the decision's >= 30 mm): the 69 mm front clip only overlaps the rail for y 161..190. Drop-in T-nuts make the end distance irrelevant; flagged for the reviewer.",
+  "Laptop clip counterbore 5.5 deep (decision: 4) so the M5x12 SHCS head sits 0.5 mm below the plate top under the laptop; grip 4.5 mm, 7.5 mm into the T-nut.",
+  "Owned bin assumed 240 x 170 x 90 mm outside, 2.5 mm walls/floor; any bin <= 240 x 170 x 90 with a flat floor fits the drawer (bin top z 204 < arm lowest point z 222 at the low stop).",
+  "Rev H V-slot detail (common.vslot models the slot as a plain 6.2 x 6 rectangle): real 20-series V-slot has a ~1.5 mm 45-deg entry chamfer and a T cavity under ~1.8 mm lips; the drawer T-key flange (9.6 wide, 2.0 thick, 2.0 vertical play) and the 1.5 mm detent ridges are sized to it. Print the key and test it in an offcut before the sled.",
+  "Team stock: ~9 M5 drop-in + ~32 roll-in/hammer T-nuts (+8 spares), 25 mm straps x2, 10 mm foam, stick-on felt, M5 nylocs x4, M3 washers x12, fender washers x4, 2x8 box headers + IDC, JST-XH 2/4/5 housings, 5.08 2-way terminals x3, 75 kOhm resistors x2.",
+  "Masses not given: caster 70 g, wheel 25 g, hub 6 g, RPLIDAR C1 110 g, relay 25 g + socket 15 g, fuse holder 15 g, XT60 8 g, terminal 4 g, Dupont/IDC 3 g, ESP32 10 g, perfboard 22 g, TMC2209 4 g each, bracket 10 g, bin 0.30 kg; fasteners 0.22 kg + wiring 0.17 kg lumped.",
+  "Stability: mast 1.4 kg (estimate), lift carriage 0.40 kg + lift motor 0.28 kg at the mast foot (decision_lift), arm and head from their current (rev2) reports; caster contacts 20 mm inboard of the swivel axes; rear stance = 2 corner casters (static split of the 4-point stance by moments, compliant tyres).",
+  "Renders: the base owns no joints, so DEFAULT_POSE, POSE_STOW and POSE_HIGH_REACH give identical base geometry; base_{iso,front,right,top,rear_iso}.png stand for all three poses (build() is exercised at all three).",
+  "Robustness numbers marked ESTIMATE come from decision_base 1b hand calculations; PETG in-layer 45 MPa, cross-layer 20-25 MPa; M5 drop-in T-nut pull-out ~1 kN."
+ ],
+ "interference_results": {
+  "checked_parts": 88,
+  "found": [],
+  "intended_contacts_skipped": [
+   [
+    "gearmotor_R",
+    "hub_R"
+   ],
+   [
+    "gearmotor_L",
+    "hub_L"
+   ],
+   [
+    "hub_R",
+    "wheel_R"
+   ],
+   [
+    "hub_L",
+    "wheel_L"
+   ],
+   [
+    "gearmotor_R",
+    "motor_bracket_R"
+   ],
+   [
+    "gearmotor_L",
+    "motor_bracket_L"
+   ],
+   [
+    "esp32_devkitc_v4",
+    "perfboard_with_sockets"
+   ],
+   [
+    "tmc2209_stepsticks_x2",
+    "perfboard_with_sockets"
+   ],
+   [
+    "relay_socket",
+    "relay_iso_mini_40A"
+   ],
+   [
+    "side_rail_R_2040x380",
+    "drawer_sled"
+   ],
+   [
+    "tray_stud_S1",
+    "tray_nut_S1"
+   ],
+   [
+    "tray_stud_S2",
+    "tray_nut_S2"
+   ],
+   [
+    "tray_stud_S3",
+    "tray_nut_S3"
+   ],
+   [
+    "tray_stud_S4",
+    "tray_nut_S4"
+   ],
+   [
+    "tray_stud_S4",
+    "tray_support_bracket"
+   ]
+  ],
+  "gearmotor_vs_bracket_overlap_mm3": {
+   "R": 13.7,
+   "L": 13.7,
+   "limit": 20.0,
+   "note": "explicit check (rev H2): the pair is on the skip list only for its face-contact sliver; rev H had 79.8 mm^3 (rear gusset 0.9 mm into the gearbox)"
+  },
+  "caster_swivel_envelope_hits": [],
+  "harness_drop_zone_hits": [],
+  "drawer_key_note": "side_rail_R x drawer_sled = the T-key flange inside the SIMPLIFIED rectangular slot model (expected, constant over the whole travel; see mechanisms.drawer)",
+  "header_access_column_hits": [],
+  "nut_driver_clearance_mm": {
+   "S1": 5.7,
+   "S2": 9.0,
+   "S3": 4.0,
+   "S4": 4.0
+  },
+  "note": "zero-volume face contacts (rails/brackets/clips/bin/tray on rails, cradle ears under members, spacers under rails, saddle walls 0.2 mm off the rail faces) are not reported by design"
+ },
+ "printability_results": {
+  "member_root_plate_A": {
+   "print_bbox": [
+    24.0,
+    60.0,
+    8.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0102,
+   "print_rotation": "[]"
+  },
+  "motor_bracket_R": {
+   "print_bbox": [
+    62.0,
+    80.0,
+    22.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0394,
+   "print_rotation": "[((0, 1, 0), 90)]"
+  },
+  "motor_bracket_L": {
+   "print_bbox": [
+    62.0,
+    80.0,
+    22.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0394,
+   "print_rotation": "[((0, 1, 0), -90)]"
+  },
+  "caster_block_F": {
+   "print_bbox": [
+    100.0,
+    42.0,
+    27.5
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0691,
+   "print_rotation": "[]"
+  },
+  "corner_caster_block_R": {
+   "print_bbox": [
+    67.0,
+    50.0,
+    34.5
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0734,
+   "print_rotation": "[]"
+  },
+  "corner_caster_block_L": {
+   "print_bbox": [
+    67.0,
+    50.0,
+    34.5
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0734,
+   "print_rotation": "[]"
+  },
+  "battery_cradle": {
+   "print_bbox": [
+    204.0,
+    204.5,
+    72.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.14,
+   "print_rotation": "[]"
+  },
+  "laptop_clip_FR": {
+   "print_bbox": [
+    46.7,
+    106.0,
+    24.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0369,
+   "print_rotation": "[]"
+  },
+  "laptop_clip_FL": {
+   "print_bbox": [
+    46.7,
+    106.0,
+    24.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0369,
+   "print_rotation": "[]"
+  },
+  "lidar_stand": {
+   "print_bbox": [
+    65.2,
+    94.8,
+    55.6
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0835,
+   "print_rotation": "[((0, 1, 0), 90)]"
+  },
+  "electronics_tray": {
+   "print_bbox": [
+    160.0,
+    168.0,
+    31.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.124,
+   "print_rotation": "[]"
+  },
+  "tray_support_bracket": {
+   "print_bbox": [
+    62.0,
+    21.5,
+    20.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0179,
+   "print_rotation": "[((1, 0, 0), 180)]"
+  },
+  "drawer_sled": {
+   "print_bbox": [
+    246.0,
+    176.0,
+    18.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.1792,
+   "print_rotation": "[((1, 0, 0), 180)]"
+  },
+  "drawer_stop_tab": {
+   "print_bbox": [
+    16.0,
+    12.0,
+    14.0
+   ],
+   "problems": [],
+   "material": "PETG",
+   "mass_kg": 0.0023,
+   "print_rotation": "[((1, 0, 0), 180)]"
+  }
+ },
+ "lidar_clear_arc": {
+  "scan_plane_z": 185.0,
+  "level": true,
+  "lidar_xy": [
+   0.0,
+   234.0
+  ],
+  "blockers_deg_from_plus_X": {
+   "storage bin (z 114-204, rev H x 85..325)": [
+    -78.9,
+    -39.1
+   ],
+   "mast keep-out x(-215,-125) y(-190,-60): mast, lift foot/motor, brace, carriage at its low stop": [
+    -126.2,
+    -106.4
+   ]
+  },
+  "merged_blocked_intervals_deg": [
+   [
+    -126.2,
+    -106.4
+   ],
+   [
+    -78.9,
+    -39.1
+   ]
+  ],
+  "blocked_deg": 59.6,
+  "clear_deg": 300.4,
+  "note": "Base e-stop removed. Mast uses its FULL keep-out rectangle (conservative); arm (z>=290) and head are outside the scan plane; laptop top z 137 is below it."
+ },
+ "interface_change_requests": [
+  "SPEC (rev H): CASTER_Y -> front only (0, 180); REAR_CORNER_CASTERS_RECOMMENDED -> REAR_CORNER_CASTERS (now in CAD, swivel (+-150, -190), contact -170..-210); DELETE ANTI_TIP_SKIDS; BASE_ENVELOPE y -> (-235 at floor / -206 above 60 mm, 275); MASS_EST base -> 7.4 kg.",
+  "SPEC TERRAIN_REQ (rev H): min_ground_clearance 30 mm keeps for everything EXCEPT the slide-out battery cradle (20 mm, strap 21.5 mm): needed so the battery passes under the rear end rail. Checked: 7 mm over a 13 mm threshold with all contacts on the floor, >= 11.5 mm over a 10 mm elevator step edge; MuJoCo elevator recipe 168/168 with the lowered cradle.",
+  "SPEC BASKET (rev H): x (40, 290) z (110, 200) -> drawer sled x 82..328 z 110..114 + bin x 85..325 z 114..204 (moved 40 mm toward the arm side; footprint +X still set by the arm spine at 407); drawer travel 126 mm rearward (robot stationary); 1 divider at x 160; drop points x 130 / 190 / 250.",
+  "MISSION / SW (e2e CR follow-up): drop the 3 items at arm 0 / 0.06 / 0.12 m with the elbow at 180 deg (TCP x 130 / 190 / 250), never two items at one spot; release at the stow height (z_arm 300). basket_sim (MuJoCo, 300 orders, +-10 mm drop error, drives + elevator + 1.5 m/s^2 stop): 0 items lost with this layout, 17 lost with the rev G bin position, 114/200 with one drop spot. Re-run the e2e Monte Carlo with the new basket (sim owner).",
+  "SIM (dynamics/e2e twin): MJCF base -> battery box z 0.023..0.088 (cradle 0.020), storage_bin z +4 mm, + drawer sled 0.30 kg at (-0.115, -0.165, 0.112) ROS frame; corner casters already = 'cc'. The 'lowcrd' edit used for this check is in the base report (simulation).",
+  "SW (Nav2 / footprint): rear edge -0.206 m above 60 mm, corner caster swivel circles to -0.235 m at the floor; drawer closed before any base motion (mission step, no sensor).",
+  "ELEC (rev H): J1 lead from the battery (F1 on the + tab, 14 AWG, XT60) ~220 mm, NOT fixed to the tray: it must follow the battery out (unplug J1 first). Tray connector register in this report follows rev C2 (J6 4-pin, J12 XT30, J14 2x2); the base CAD no longer carries J8/J13.",
+  "MAST: 4 spare cast corner brackets in the base's 20-pack (rev H uses 16). The rear end-rail TOP slot x 62..138 is used by the drawer detent ridges; the RIGHT side-rail TOP slot y -190..-30 by the drawer key.",
+  "ARM: basket_top_z in arm_report is 200 -> 204 (bin raised 4 mm by the drawer sled); arm lowest point z 222 at the low stop leaves 18 mm."
+ ],
+ "open_questions": [
+  "Measured FIT0185: face-thread depth (sets the spot-face), shaft length, encoder exit, stall current; T0 pull result.",
+  "Real 2\" caster hole pattern / height (all 3 caster blocks printed after measuring).",
+  "Real EP1210 height <= 66 mm (2 mm headroom under the rear end rail) and the owned bin's outside size / flat floor.",
+  "Real V-slot entry chamfer depth (1.5 mm assumed) sets the drawer detent hold; bench gate: empty drawer needs >= 5 N to start opening.",
+  "P1 Gen 7 exhaust and port positions (laptop orientation; SIDE_LIP_L = 10 variant).",
+  "FIT0185 output bearing under 44 N at 25 mm overhang (R1): watched in T2 and the overnight loaded park; fallback outboard 608 (option D).",
+  "e2e Monte Carlo with the 3-bay basket (sim owner) to confirm >= 90 % full-order reliability."
+ ],
+ "mechanisms": {
+  "drawer": {
+   "positions": [
+    {
+     "travel_mm": 0.0,
+     "hits": [],
+     "key_flange_in_simplified_slot_mm3": 445.1
+    },
+    {
+     "travel_mm": 31.5,
+     "hits": [],
+     "key_flange_in_simplified_slot_mm3": 354.0
+    },
+    {
+     "travel_mm": 63.0,
+     "hits": [],
+     "key_flange_in_simplified_slot_mm3": 263.0
+    },
+    {
+     "travel_mm": 94.5,
+     "hits": [],
+     "key_flange_in_simplified_slot_mm3": 172.0
+    },
+    {
+     "travel_mm": 126.0,
+     "hits": [],
+     "key_flange_in_simplified_slot_mm3": 80.9
+    }
+   ],
+   "travel_mm": 126.0,
+   "open_stop": "tab rear face y -44.0 meets the rear end rail front face y -170.0 at travel 126",
+   "closed_stop": "sled lip y -194..-190 bears on the rail end faces at y -190 (x 82..175)",
+   "bin_front_when_open_y": -156.0,
+   "arm_rear_edge_y_over_basket": -150.0,
+   "unload_note": "open, the whole bin (y -326..-156) is behind the arm and gripper (y >= -150): items are picked straight up",
+   "ok": true
+  },
+  "battery_removal": {
+   "path": "slide -Y in 20 mm steps from seated to fully behind the robot (340 mm)",
+   "hits": [],
+   "headroom_under_rear_end_rail_mm": 3.0,
+   "side_clear_to_root_plates_mm": 4.0,
+   "side_clear_to_corner_blocks_mm": 32.0,
+   "ok": true
+  },
+  "caster_swivels": {
+   "radius_mm": 45.0,
+   "hits": [],
+   "ok": true,
+   "rear_reach_y_at_floor": -235.0,
+   "note": "corner casters flip during the elevator back-off: the swivel circles reach y -235 at floor level (outside the frame, below z 60)"
+  }
+ },
+ "cross_subsystem": {
+  "mast": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": null
+  },
+  "arm_stow": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 62.5
+  },
+  "arm_z290_elbow0_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow30_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow60_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow90_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow120_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow150_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow180_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow180_r60": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 2.5
+  },
+  "arm_z290_elbow180_r120": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 10.8
+  },
+  "arm_z300_elbow0_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow30_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow60_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow90_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow120_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow150_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow180_r0": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow180_r60": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 12.5
+  },
+  "arm_z300_elbow180_r120": {
+   "hits": [],
+   "min_vertical_gap_bin_to_part_above_mm": 20.8
+  },
+  "elbow_lift_sweep_summary": {
+   "cases": 18,
+   "clashes": 0,
+   "min_bin_to_arm_gap_mm": 2.5,
+   "bin_height_limit_mm": 92.5,
+   "note": "gap = bin (or divider) top to the lowest arm part above it at the lift LOW HARD STOP; the owned bin must be <= bin_height_limit_mm tall (day-0 measurement)"
+  }
+ },
+ "review_resolution": [
+  {
+   "priority": "high",
+   "item": "motor bracket rear gusset 0.9 mm inside the gearbox (66 mm^3), hidden by the skip list",
+   "status": "FIXED",
+   "detail": "motor_bracket_R() cuts a \u00d838.4 clearance cylinder on the gearbox axis (y BODY_DY, z AXLE_Z + BODY_DZ) for x 148..165 (gusset NOT moved outward: M5 ear-bolt head at y -33). The pair stays on the skip list only for its face sliver; a new explicit check asserts gearmotor x bracket < 20 mm^3 (now 13.7 mm^3 = the 0.01 mm face-coincidence sliver, both sides). Plate bending row unchanged (the cut is inboard of the face)."
+  },
+  {
+   "priority": "high",
+   "item": "integration report stale (rev G) / bin-to-arm 2.5 mm at the low stop",
+   "status": "DONE for the base side; CR for the integration owner",
+   "detail": "cross_subsystem_check() now sweeps the arm through elbow 0/30/60/90/120/150/180 at lift 290 (hard stop) and 300 (soft stop), plus reach 60/120 at elbow 180, against the rev H2 base (bin, divider, drawer closed AND open, cradle, corner blocks): see cross_subsystem.elbow_lift_sweep_summary (clashes, min gap, bin height limit). Tip force from the CAD masses: stability_for_integrator.tip_force_from_cad_masses (push at the mast top). assembly.py / integration_report_final.md / URDF+MJCF are not base-owned -> CR-H2-1."
+  },
+  {
+   "priority": "high",
+   "item": "caster dimensions are estimates; corner block hard-coded",
+   "status": "FIXED",
+   "detail": "CASTER_H, CASTER_PLATE_XY, CASTER_HOLE_PITCH drive caster_2in(), caster_block() and corner_caster_block() (extents = plate + 4 mm rim; holes under the side rail go straight into its T-nut, others get side-entry nut slots). corner_caster_fit() reports region-A thickness (>= 3 mm), slot alignment and screw engagement with ok/fallback; fallback decided now: CC_X = 134 (plate only under the end rail), its tip margins precomputed in stability_for_integrator.corner_fallback. Nominal geometry is byte-identical to rev H (volume diff 0)."
+  },
+  {
+   "priority": "medium",
+   "item": "battery swap: blind 100 mm carry, 1 mm headroom with the 66 mm battery",
+   "status": "FIXED",
+   "detail": "BATT_DIM = 152 x 94 x 66 (parts.json); CRADLE_FLOOR_Z 20 -> 18 (battery z 21..87, 3 mm under the rear end rail); BATT_PLAY 1.0 keeps the 77 mm wall line (1 mm per side, BD-02). Cradle floor strips continue as L-section runners (17 x 3 + 3 x 12 upstand) to y -185 with a rear tie bar and a 45 deg x 3 ramp: set the battery on the runner ends, push. Runner SF in robustness. Cradle 204 x 204 mm fits the 250 bed. Elevator recipe re-run on the 18 mm cradle: 168/168 nominal and 168/168 at 11.0 V / ILIM low / 1 s overload. Motor + encoder leads: 4 zip-tie slot pairs (MOTOR_LEAD_TIES) under the tray, bundle flat to the underside."
+  },
+  {
+   "priority": "medium",
+   "item": "motor-to-cradle 12.4 mm, encoder connector exit unverified",
+   "status": "DECIDED",
+   "detail": "gate kept (cradle printed only after a real motor is offered up). Contingency checked in CAD now: battery turned 90 deg (BATT_DIM (94, 152, 66), centre y -64, front stop wall unchanged) gives 41.4 mm per side, zero interferences with every base part, slide-out path unchanged, CG shift ~3 mm rearward; terminal tabs then sit on the 94 mm face (BATT_POS_TAB_X from the real battery)."
+  },
+  {
+   "priority": "medium",
+   "item": "crossing speed given as 0.20 / 0.20-0.25 / 0.25 / 0.30 m/s",
+   "status": "FROZEN at 0.30 m/s (base text) + CR-H2-2",
+   "detail": "see crossing_speed; low-voltage set passed so 0.30 stands. Base T2, terrain verdict and interface text updated; spec / Nav2 / actuators.md / elevator behaviour are other owners -> CR-H2-2. interfaces.consumes interlock text now quotes spec: 2 deg tilt guard, 0.20 m/s when raised."
+  },
+  {
+   "priority": "medium",
+   "item": "trim the base bench gates to ~1 h",
+   "status": "DONE",
+   "detail": "see bench_gates (65 min hands-on); assembly_sequence step 7 feeler removed, step 20 rewritten, T8 folded into an overnight park."
+  },
+  {
+   "priority": "low",
+   "item": "drawer T-key 30 mm engaged when open",
+   "status": "NOT CHANGED (sacrificial sled)",
+   "detail": "SF 3.1 cross-layer with a 50 N lean; the sled is labelled 'do not lean' and a short key coupon is printed and tried in a V-slot offcut before the 4.5 h sled (print_list note). Moving the stop tab would shorten the 126 mm open travel that puts the whole bin behind the arm."
+  },
+  {
+   "priority": "low",
+   "item": "no spare wheels / hubs / FIT0185",
+   "status": "CR",
+   "detail": "CR-H2-3: add one Pololu wheel pair + hub pack to the team's out-of-budget order with the spare FIT0185 and DRV8871 (actuators.md R-E0)."
+  }
+ ],
+ "bench_gates": {
+  "total_hands_on_min": 65,
+  "keep": [
+   {
+    "gate": "day-0 measurements",
+    "what": "FIT0185 face-thread depth (>= 3.5 mm), caster height / plate / hole pitch into base.py (corner_fit ok), battery thickness <= 67 mm, bin height <= the sweep limit (cross_subsystem.elbow_lift_sweep_summary), real motor offered up beside the cradle (connector exit, >= 10 mm or rotate the battery)",
+    "min": 15
+   },
+   {
+    "gate": "T0",
+    "what": "drawbar pull >= 60 N with the 75 kOhm ILIM resistors",
+    "min": 5
+   },
+   {
+    "gate": "T2",
+    "what": "ballasted bare base: 10/10 forward crossings of a 13 mm bevel and a 10 mm step at 0.30 m/s + elevator mock-up recipe (10 deg skew, 0.30 m/s, 10 each way)",
+    "min": 30
+   },
+   {
+    "gate": "battery swaps",
+    "what": "3 swaps, each < 2 min, no tool, strap closed",
+    "min": 10
+   },
+   {
+    "gate": "drawer pull",
+    "what": "closed drawer starts to move at >= 5 N on the finger lip (luggage scale)",
+    "min": 5
+   }
+  ],
+  "folded_in": [
+   "T8 creep: no separate gate; park the loaded base on its wheels overnight and look at witness marks + camber in the morning"
+  ],
+  "dropped": [
+   "0.5 mm feeler under each corner caster (T2 shows any rock)",
+   "printing the 2 mm front caster block before T2 (only if T2 fails)",
+   "drawer 4 kg / 6 deg ramp hold (sim: 86 N hold vs 7 N demand, SF 12; T2 sill crossings with the drawer closed cover it)"
+  ]
+ },
+ "crossing_speed": {
+  "frozen_m_s": 0.3,
+  "applies_to": "every doorway threshold (<= 13 mm bevel), 6 mm lip and elevator sill (32 mm gap, <= 10 mm step); elevator at the 10 deg recipe skew, thresholds forward",
+  "why": "the only speed every sim set passed at: elevator rev B 736/736 incl. 11.0 V sag + ILIM low tolerance + 1 s overload; base rev H2 re-run 168/168 nominal AND 168/168 at 11.0 V / 1.60 N*m / 1 s on the 18 mm cradle; 0.15-0.20 m/s is stuck on mu 0.5 (elevator.md)",
+  "low_voltage_check": "ELEV_VEFF=11.0, ELEV_TAU=1.60, ELEV_OVL_S=1.0: 168/168, longest time at ILIM 0.73 s (< 1 s DRIVE_OVERLOAD)",
+  "replaces": [
+   "spec TERRAIN_REQ '0.20-0.25 m/s'",
+   "plan/actuators.md R-D3 '0.20 m/s (+-0.02)'",
+   "Nav2 0.25 m/s on threshold segments",
+   "base rev G '>= 0.25 m/s'"
+  ],
+  "travel_max_vel_x": "unchanged 0.25 m/s elsewhere; 0.20 m/s cap whenever the lift is raised / arm extended (spec interlock); crossings only in the stowed, retracted pose"
+ },
+ "change_requests": [
+  {
+   "id": "CR-H2-1",
+   "to": "integration (cad/src/assembly.py, cad/out/integration_report_final.md, sw URDF / sim MJCF)",
+   "request": "re-run assembly.py on base rev H2 once (checks, lift sweep, URDF/MJCF regeneration; no renders). assembly.py still reads rev G names (caster_B, antitip_skid, skid_contact_points_mm) and must use stability_for_integrator.contacts_mm (2 rear corner casters, no skids). MJCF: corner casters at (+-150, -190) swivel / 20 mm trail, battery cradle box bottom z 18, battery 152 x 94 x 66 at z 21..87, drawer sled 0.30 kg + bin top z 204."
+  },
+  {
+   "id": "CR-H2-2",
+   "to": "spec.py TERRAIN_REQ / SAFETY_INTERLOCKS, sw nav2.yaml, plan/actuators.md R-D3, sim elevator behaviour (CR-E1)",
+   "request": "one crossing speed 0.30 m/s for thresholds, lips and elevator sills (elevator: 10 deg recipe skew); delete '0.20-0.25' and '0.20 +-0.02' for crossings; travel max_vel_x stays 0.25."
+  },
+  {
+   "id": "CR-H2-3",
+   "to": "sheet/parts.json (team out-of-budget order)",
+   "request": "add 1 Pololu 90x10 wheel pair + 1 Pololu 6 mm hub pack as spares next to the spare FIT0185 / DRV8871."
+  },
+  {
+   "id": "CR-H2-4",
+   "to": "spec.py TERRAIN_REQ",
+   "request": "battery cradle ground-clearance exception 20 -> 18 mm (base rev H2), sim-checked; and caster data (CASTER_H / plate / hole pitch) recorded from the real part on day 0."
+  }
+ ],
+ "cable_paths": [
+  {
+   "cable": "battery + lead (F1 15 A on the + tab -> 14 AWG -> J1 XT60)",
+   "moves_with": "battery (removal only)",
+   "path": "+ tab (x 55, y -90, z 54) up the rear face, forward over the cradle wall, up through the tray notch (x 31, y -85), across to J1 (x 5, y -92)",
+   "length_mm": 220,
+   "slack_rule": "no slack loop near the drive: zip-tie to the cradle side-wall slot and the tray notch",
+   "at_extremes": "seated: plugged, no tension (lead length = path + 40 mm); battery removal: J1 UNPLUGGED first, the F1 holder lifted out of its open tray cradle, lead + F1 + XT60 drop through the notch into the 22 mm gap between tray (z 110) and battery top (z 88) and leave with the battery"
+  },
+  {
+   "cable": "drive motor leads M+/M- (x2) and encoders J2/J3 (x2)",
+   "moves_with": "nothing (motors are fixed)",
+   "path": "motor terminals (x +-92..165, y ~0, z 50) up the motor bracket inner face to the DRV8871 / J2/J3 on the tray (x 15..30, y -135..-110)",
+   "length_mm": 300,
+   "at_extremes": "static; P-clip at the motor bracket, then zip-tied FLAT to the tray underside at MOTOR_LEAD_TIES (rev H2) so the bundle stays >= 15 mm above the battery top (z 87) in the slide-out tunnel; battery swap never touches it"
+  },
+  {
+   "cable": "J9 ESP32 USB -> laptop",
+   "moves_with": "nothing",
+   "path": "tray -> right side rail INNER face, lower slot (z 80), forward to y > -16 under the laptop",
+   "length_mm": 500,
+   "at_extremes": "static; stays below the drawer (z >= 96 only between x 106..122 and the key in the TOP slot) and in front of it (y > -30)"
+  },
+  {
+   "cable": "J10 lidar USB",
+   "moves_with": "nothing",
+   "path": "stand cable window (-X) under the laptop to its left ports",
+   "length_mm": 400,
+   "at_extremes": "static"
+  },
+  {
+   "cable": "mast harness J4M/J4H/J5/J6/J14/J7/J12",
+   "moves_with": "lift/arm/elbow/pan (MAST + ARM streams own the moving loops)",
+   "path": "harness drop zone x(-155,-122) y(-104,-24) z 110..160, top-entry at the tray bulkhead column x -109",
+   "length_mm": null,
+   "at_extremes": "base end is fixed (comb zip-ties); the moving loops' lengths across 290-985 / 0-339 / 0-180 / +-135 are checked by the mast/arm/head reports"
+  },
+  {
+   "cable": "drawer",
+   "moves_with": "drawer 0..126 mm",
+   "path": "NONE: no cable is attached to or passes under the drawer",
+   "length_mm": 0,
+   "at_extremes": "n/a (checked: the drawer sweep hits nothing)"
+  }
+ ],
+ "simulation": {
+  "where": "gpu-4090, MuJoCo 3.3.7 (conda env autocart), nice 10, <= 8 workers; scripts copied to cad/out/base_sim_*.py, run dirs ~/autocart/runs/base_h/",
+  "elevator_recipe_recheck": {
+   "model": "sim/model/autocart.xml + 'cc+elbow180+soft+nocblk' (the elevator study's corner-caster base = this CAD's casters) + 'lowcrd' (rev H: battery box z 23..88, cradle bottom z 20, bin +4 mm, drawer sled 0.30 kg)",
+   "set": "elevator.md rev B 'recheck' + 'seq': 0.30 m/s, skew +-5/10/15, 4 directions, mu 0.5 / 1.0, 0 and 4 kg, retry on; full in -> turn -> out sequences",
+   "result": "168 / 168 pass (96 single crossings + 72 full sequences); min crossing speed 0.047 m/s; max tilt 5.8 deg; longest time at ILIM 0.41 s (< 1 s DRIVE_OVERLOAD)",
+   "command": "ELEV_VARDIR=... python base_sim_elev_lowcrd.py run --set recheck,seq --out ~/autocart/runs/base_h/elev"
+  },
+  "elevator_recipe_recheck_H2": {
+   "model": "as elevator_recipe_recheck, 'lowcrd' with CRADLE_FLOOR_Z=18 (cradle box bottom z 18, 66 mm battery mass moved with it); scripts cad/out/base_sim_elev_lowcrd.py + base_sim_mkvar.py, runs ~/autocart/runs/base_h/elev18*, terrain18_*, diag18",
+   "nominal": "168 / 168 pass (96 single + 72 full sequences), max tilt 5.8 deg, longest time at ILIM 0.39 s, every sequence reached its goal",
+   "low_voltage": "ELEV_VEFF 11.0 V + ELEV_TAU 1.60 N*m (ILIM low tolerance) + ELEV_OVL_S 1.0 s: 168 / 168 pass, max tilt 5.82 deg, longest at ILIM 0.73 s (< 1 s DRIVE_OVERLOAD) -> 0.30 m/s frozen",
+   "terrain_set": "dynamics 'terrain' at 18 mm: 61/64 empty (identical to 20 mm and to the stock-cradle reference), 53/64 with 4 kg (20 mm: 54/64). The one extra failure, elev_enter_yaw30_v0.39_mu0.5 (30 deg / 0.39 m/s / stock ILIM, outside the recipe), ALSO fails with the cradle made non-colliding and at 16 / 19 mm: it is the 4 kg + battery mass position on a marginal case (20 mm run: 0.89 s at ILIM), not ground clearance.",
+   "verdict": "18 mm cradle floor changes no in-recipe outcome; the cradle never decides a crossing"
+  },
+  "terrain_A_B": {
+   "set": "dynamics_study 'terrain' (13 mm threshold, 6 mm lip, elevator in/out; yaw 0/30; 0.15-0.39 m/s; mu default/0.5; stock ILIM)",
+   "lowered_cradle": "61/64 empty, 54/64 with 4 kg",
+   "stock_cradle_reference": "60/64 empty, 54/64 with 4 kg (identical failures: the known 0.15 m/s crawls and 30-deg elevator entries outside the recipe)",
+   "verdict": "the 20 mm battery cradle changes no outcome (one contact-chaotic case passed with it, failed without)"
+  },
+  "basket_and_drawer": {
+   "script": "cad/out/base_sim_basket.py (results cad/out/base_sim_basket_results.json)",
+   "model": "bin + divider on a drawer sled (slide joint, 2 mm key play) with the real detent geometry (90-deg ridges in a 45-deg V flank); 3 e2e items (tea box 50x70x80 0.15 kg, soup can 50x100 0.40 kg, juice can 50x100 0.50 kg) dropped from the stow gripper height (item bottom z 255-275) at x 130 / 190 / 250 +-10 mm, y -110 +-10, tilt +-4.6 deg, spin +-0.5 rad/s; after each drop a 2 m drive at 0.3 m/s / 0.4 m/s^2 + 0.6 m reverse; then elevator pitch +6.1 / -6.1 deg with a 10 mm drop jolt, a 0.39 m/s stop at 1.5 m/s^2 (abuse), a 0.3 m lateral swerve. Contacts: multiccd on (a cylinder-box wedge artefact without it).",
+   "detent_hold_N": {
+    "sim_empty": 15.2,
+    "sim_4kg": 86.4,
+    "hand_calc_conservative_empty": 7.2,
+    "worst_rearward_demand_empty_N": 1.05,
+    "worst_rearward_demand_4kg_N": 7.0
+   },
+   "drawer_opened_in_any_run_mm": 0.0,
+   "final_layout": "bin x 85..325, 1 divider x 160: 0 / 300 orders lost an item (no-divider: 8 / 300, 2 dividers: 9 / 300)",
+   "rev_G_position": "bin x 45..285: 17 / 300 lost with 1 divider (juice can bounces over the right wall 32 mm from its drop point); single drop spot (rev G mission): 114 / 200",
+   "not_modelled": "foam floor (MuJoCo soft contact is not a foam model; tried and discarded), item-item stacking from a fourth item, bin wall flex"
+  }
+ }
+}

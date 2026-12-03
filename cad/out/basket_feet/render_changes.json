@@ -1,0 +1,282 @@
+{
+ "status": "PROPOSED 2026-11-23 (cad/out/basket_feet/REPORT.md), pending user approval; film may use it",
+ "frame": "CAD robot frame (robot_b / choreo_chains.json): X right = shelf side, Y forward, Z up, mm; origin = base_footprint",
+ "basket": {
+  "raise_mm": 116.0,
+  "bin_floor_top_z": 230.0,
+  "bin_floor_top_z_today": 114.0,
+  "bin_bottom_z": 226.0,
+  "bin_bottom_z_today": 110.0,
+  "rim_z": 270.0,
+  "rim_z_today": 204.0,
+  "wall_height_over_floor": 40.0,
+  "wall_height_today": 90.0,
+  "wall_cut_mm": 50.0,
+  "how": "owned bin translated +116 mm in Z on 4 printed corner feet; its walls cut down to 40 mm over the floor (saw / hot knife, sanded)",
+  "inner_xy": {
+   "x": [
+    85.0,
+    325.0
+   ],
+   "y": [
+    -200.0,
+    -30.0
+   ]
+  },
+  "outer_xy": {
+   "x": [
+    82.0,
+    328.0
+   ],
+   "y": [
+    -203.0,
+    -27.0
+   ]
+  },
+  "render_bin_floor_surface_z": 232.5,
+  "render_note": "choreo.BIN_FLOOR_Z = robot_b 114 + 2.5 liner today (116.5) -> 232.5",
+  "funnel_lip": "DELETE (bin_funnel_clip_a/b): items are PLACED into the bin now, not dropped",
+  "drawer_sled": "unchanged (z <= 110); the feet stand on the sled corners, 2x M3 each into the sled",
+  "feet": {
+   "count": 4,
+   "stl": "one STL printed 4x (PETG, ~1.2 h each)",
+   "section": "30 x 30 mm post under each bin corner + an L lip 4 mm thick, 15 mm tall outside the bin corner",
+   "parts": [
+    {
+     "name": "bin_foot_LR",
+     "post_box": {
+      "x": [
+       78.0,
+       112.0
+      ],
+      "y": [
+       -207.0,
+       -173.0
+      ],
+      "z": [
+       110.0,
+       226.0
+      ]
+     },
+     "lip_boxes": [
+      {
+       "x": [
+        78.0,
+        82.0
+       ],
+       "y": [
+        -207.0,
+        -173.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      },
+      {
+       "x": [
+        78.0,
+        112.0
+       ],
+       "y": [
+        -207.0,
+        -203.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bin_foot_LF",
+     "post_box": {
+      "x": [
+       78.0,
+       112.0
+      ],
+      "y": [
+       -57.0,
+       -23.0
+      ],
+      "z": [
+       110.0,
+       226.0
+      ]
+     },
+     "lip_boxes": [
+      {
+       "x": [
+        78.0,
+        82.0
+       ],
+       "y": [
+        -57.0,
+        -23.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      },
+      {
+       "x": [
+        78.0,
+        112.0
+       ],
+       "y": [
+        -27.0,
+        -23.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bin_foot_RR",
+     "post_box": {
+      "x": [
+       298.0,
+       332.0
+      ],
+      "y": [
+       -207.0,
+       -173.0
+      ],
+      "z": [
+       110.0,
+       226.0
+      ]
+     },
+     "lip_boxes": [
+      {
+       "x": [
+        328.0,
+        332.0
+       ],
+       "y": [
+        -207.0,
+        -173.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      },
+      {
+       "x": [
+        298.0,
+        332.0
+       ],
+       "y": [
+        -207.0,
+        -203.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bin_foot_RF",
+     "post_box": {
+      "x": [
+       298.0,
+       332.0
+      ],
+      "y": [
+       -57.0,
+       -23.0
+      ],
+      "z": [
+       110.0,
+       226.0
+      ]
+     },
+     "lip_boxes": [
+      {
+       "x": [
+        328.0,
+        332.0
+       ],
+       "y": [
+        -57.0,
+        -23.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      },
+      {
+       "x": [
+        298.0,
+        332.0
+       ],
+       "y": [
+        -27.0,
+        -23.0
+       ],
+       "z": [
+        226.0,
+        241.0
+       ]
+      }
+     ]
+    }
+   ],
+   "colour": "same as the other white printed parts"
+  }
+ },
+ "arm": {
+  "so100_base_yaw_deg": 0.0,
+  "change": "none: pan-zero already points +X, i.e. at the basket AND the shelf (see REPORT.md section 2)",
+  "mount": {
+   "PAN_X0": 41.0,
+   "Y0": -110.0,
+   "ZB_OFF": 132.0,
+   "PAN_IN_BASE": [
+    0.0,
+    -45.2,
+    0.0
+   ],
+   "rpy_deg": [
+    0,
+    0,
+    90
+   ]
+  }
+ },
+ "stage_cable_loop": {
+  "change": "free-hanging service loop moved from the -Y face (plane y -158.5) to the +Y side, plane y +12; same x, same heights, same 330 mm length",
+  "LEAD_FIX_rel_z_arm": [
+   -17.0,
+   12.0,
+   74.0
+  ],
+  "LEAD_MOV0_rel_z_arm_at_r0": [
+   -88.0,
+   12.0,
+   112.0
+  ],
+  "LEAD_L": 330.0,
+  "LEAD_FIX_today": [
+   -17.0,
+   -157.0,
+   74.0
+  ],
+  "LEAD_MOV0_today": [
+   -88.0,
+   -160.0,
+   112.0
+  ],
+  "why": "with the bin raised, the old loop sags into the bin (lowest z 268 at r 240, z_arm 300) and drapes over its -X wall",
+  "parts": "pclip_fixed + loop_anchor move to a printed outrigger on the stage bracket +Y face; pclip_moving to an outrigger under the deck +Y edge"
+ }
+}

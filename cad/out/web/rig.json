@@ -1,0 +1,2488 @@
+{
+ "robot": "AutoCart",
+ "revision": "integration v4 (base H2, mast 3d, arm REV5.1 elbow, head 3.3)",
+ "frame": "CAD global frame (spec.py): X right (shelf/arm side), Y forward, Z up, millimetres. Meshes are stored in this frame (NOT glTF Y-up metres): in three.js put everything under one root with rotation.x = -PI/2 and scale 0.001.",
+ "exported_at_pose": {
+  "z_arm": 600.0,
+  "reach": 150.0,
+  "elbow_deg": 0.0,
+  "pan_deg": 0.0,
+  "tilt_deg": -40.0,
+  "grip_open": 0.7
+ },
+ "reach_used_at_export": 150.0,
+ "how_to_pose": "Every mesh is already placed at exported_at_pose. For a joint value v apply (v - value_at_export) about/along `axis` through `origin` (origin at the exported pose), parent first (child origins move with the parent). Angles in degrees, + = right-hand rule about the axis.",
+ "groups": {
+  "static": {
+   "type": "fixed",
+   "file": "static.glb",
+   "note": "base frame/tray/laptop/battery/lidar, mast + lift motor + foot/top, head cradle + servo"
+  },
+  "wheel_L": {
+   "type": "continuous",
+   "joint": "left_wheel_joint",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "origin": [
+    -190.0,
+    0.0,
+    45.0
+   ],
+   "file": "wheel_L.glb"
+  },
+  "wheel_R": {
+   "type": "continuous",
+   "joint": "right_wheel_joint",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "origin": [
+    190.0,
+    0.0,
+    45.0
+   ],
+   "file": "wheel_R.glb"
+  },
+  "caster_F": {
+   "type": "passive swivel",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "file": "caster_F.glb",
+   "note": "front catch caster, 11 mm off the floor"
+  },
+  "caster_RR": {
+   "type": "passive swivel",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    150.0,
+    -190.0,
+    0.0
+   ],
+   "file": "caster_RR.glb"
+  },
+  "caster_RL": {
+   "type": "passive swivel",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -150.0,
+    -190.0,
+    0.0
+   ],
+   "file": "caster_RL.glb"
+  },
+  "drawer": {
+   "type": "prismatic (hand)",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "origin": [
+    165.0,
+    -190.0,
+    110.0
+   ],
+   "range": [
+    0.0,
+    126.0
+   ],
+   "value_at_export": 0.0,
+   "file": "drawer.glb",
+   "note": "pull-out basket: sled + bin + divider + stop tab; robot stationary only"
+  },
+  "lift_carriage": {
+   "type": "prismatic",
+   "joint": "z_arm",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -125.0,
+    -110.0,
+    600.0
+   ],
+   "range": [
+    300.0,
+    960.0
+   ],
+   "hard_range": [
+    290.0,
+    971.6
+   ],
+   "value_at_export": 600.0,
+   "parent": null,
+   "file": "lift_carriage.glb",
+   "note": "V-wheel carriage + lead nut + the arm's fixed stage (500 spine, stage bracket, arm motor, end cap, ribbon floor)"
+  },
+  "lead_screw": {
+   "type": "rotation coupled to z_arm",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -148.0,
+    -159.0,
+    0.0
+   ],
+   "deg_per_mm": 180.0,
+   "file": "lead_screw.glb",
+   "note": "Tr8x2 screw + coupler; cosmetic"
+  },
+  "lift_flex": {
+   "type": "stretch (optional)",
+   "joint": "z_arm",
+   "file": "lift_flex.glb",
+   "stretch_parts": [
+    {
+     "part": "mast/ribbon_fixed_run",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "fixed_end_z": 690.0,
+     "moving_end_z_at_ref": 454.0,
+     "moving_end_follows": "z_arm / 2 (rolling loop)"
+    },
+    {
+     "part": "mast/ribbon_moving_run",
+     "note": "rigid with z_arm at its top; its bottom follows the bend (z_arm/2)",
+     "top_follows": "z_arm",
+     "bottom_follows": "z_arm / 2"
+    }
+   ],
+   "half_speed_parts": [
+    "mast/ribbon_bend"
+   ],
+   "note": "nested rolling loops (sig + pwr)"
+  },
+  "arm_moving": {
+   "type": "prismatic",
+   "joint": "reach",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "origin": [
+    410.0,
+    -110.0,
+    600.0
+   ],
+   "range": [
+    0.0,
+    339.0
+   ],
+   "hard_stops": [
+    -3.0,
+    342.0
+   ],
+   "cap_when_elbow_below_90": 209.0,
+   "value_at_export": 150.0,
+   "parent": "lift_carriage",
+   "file": "arm_moving.glb",
+   "note": "carrier + 215 bar + elbow yoke / elbow servo / gripper board (stationary side of the elbow); origin = elbow axis"
+  },
+  "forearm": {
+   "type": "revolute",
+   "joint": "elbow_deg",
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "origin": [
+    410.0,
+    -110.0,
+    600.0
+   ],
+   "range": [
+    0.0,
+    180.0
+   ],
+   "value_at_export": 0.0,
+   "parent": "arm_moving",
+   "file": "forearm.glb",
+   "note": "130 mm forearm + hub + gripper + wrist cam + FIXED fin-ray; 0 = shelf (+X), 180 = basket (-X), clockwise from above"
+  },
+  "elbow_loop": {
+   "type": "deforming (cosmetic)",
+   "joint": "elbow_deg",
+   "parent": "arm_moving",
+   "file": "elbow_loop.glb",
+   "note": "140 mm cable arch; shape is solved per angle in arm.py - show at elbow 0 or hide while the forearm turns"
+  },
+  "gripper_driven": {
+   "type": "revolute",
+   "joint": "grip_open",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    512.0,
+    -73.0,
+    555.0
+   ],
+   "angle_deg": "theta(g) = -45 + 94.5*g (0 = closed stop, 0.476 = parallel 55 mm, 1 = open stop)",
+   "range_deg": [
+    -45.0,
+    49.5
+   ],
+   "value_at_export": 0.7,
+   "angle_at_export_deg": 21.15,
+   "parent": "forearm",
+   "file": "gripper_driven.glb",
+   "note": "single-acting jaw: only the driven finger moves"
+  },
+  "head_pan": {
+   "type": "revolute",
+   "joint": "pan_deg",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -165.0,
+    -85.0,
+    1166.5
+   ],
+   "range": [
+    -117.0,
+    117.0
+   ],
+   "mech_range": [
+    -120.0,
+    120.0
+   ],
+   "value_at_export": 0.0,
+   "parent": null,
+   "file": "head_pan.glb",
+   "note": "SER0044 direct, external yaw stop +-120; tilt FIXED -40 deg"
+  }
+ },
+ "mesh_bytes": {
+  "static.glb": 2923588,
+  "wheel_R.glb": 330380,
+  "wheel_L.glb": 330276,
+  "caster_F.glb": 16164,
+  "caster_RR.glb": 16168,
+  "caster_RL.glb": 16172,
+  "drawer.glb": 39312,
+  "lift_carriage.glb": 836544,
+  "lead_screw.glb": 9548,
+  "lift_flex.glb": 8332,
+  "arm_moving.glb": 495988,
+  "forearm.glb": 318320,
+  "gripper_driven.glb": 32508,
+  "elbow_loop.glb": 36028,
+  "head_pan.glb": 62304
+ },
+ "parts": [
+  {
+   "name": "base/side_rail_R_2040x380",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.323,
+   "source": "V-slot 2040, 0.85 kg/m",
+   "triangles": 284,
+   "colour": "alu"
+  },
+  {
+   "name": "base/side_rail_L_2040x380",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.323,
+   "source": "V-slot 2040, 0.85 kg/m",
+   "triangles": 284,
+   "colour": "alu"
+  },
+  {
+   "name": "base/end_rail_F_2020x310",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.155,
+   "source": "V-slot 2020, 0.50 kg/m",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "base/end_rail_B_2020x310",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.155,
+   "source": "V-slot 2020, 0.50 kg/m",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "base/member_A_2020x190_offcut",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.095,
+   "source": "team 2020 offcut cut to 190",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "base/member_B_2020x190_offcut",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.095,
+   "source": "team 2020 offcut 190",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "base/member_X_2040x204_offcut",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.1734,
+   "source": "team 2040x240 offcut cut to 204 (spine cross-member)",
+   "triangles": 284,
+   "colour": "alu"
+  },
+  {
+   "name": "base/mast_stub_2020x53_offcut",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.0265,
+   "source": "rest of the 2020x170 offcut (mast-foot moment stub)",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_0",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_1",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_2",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_3",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_4",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_5",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_6",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_7",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_8",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_9",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_10",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_11",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_12",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_13",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_14",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/corner_bracket_15",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "2020 cast corner bracket 20x20x20 (generic)",
+   "triangles": 228,
+   "colour": "alu"
+  },
+  {
+   "name": "base/member_root_plate_A",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0102,
+   "source": "designed (PETG)",
+   "triangles": 544,
+   "colour": "printed"
+  },
+  {
+   "name": "base/member_root_plate_B",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0102,
+   "source": "designed (PETG)",
+   "triangles": 544,
+   "colour": "printed"
+  },
+  {
+   "name": "base/gearmotor_R",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "static",
+   "mass_kg": 0.22,
+   "source": "vendor/37d-gearmotor-100-131-150-encoder.step (stand-in for DFRobot FIT0185 131:1, spec TERRAIN_REQ)",
+   "triangles": 7952,
+   "colour": "dark"
+  },
+  {
+   "name": "base/hub_R",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "wheel_R",
+   "mass_kg": 0.006,
+   "source": "vendor/pololu_hub_6mm_m3.step (Pololu #1999, 6 mm bore, M3 holes)",
+   "triangles": 3016,
+   "colour": "dark"
+  },
+  {
+   "name": "base/wheel_R",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "wheel_R",
+   "mass_kg": 0.025,
+   "source": "vendor/pololu-wheel-90x10mm-white.step (Pololu #1435)",
+   "triangles": 10352,
+   "colour": "dark"
+  },
+  {
+   "name": "base/motor_bracket_R",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0394,
+   "source": "designed (PETG, 6 mm, 100 %)",
+   "triangles": 1648,
+   "colour": "printed"
+  },
+  {
+   "name": "base/gearmotor_L",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "static",
+   "mass_kg": 0.22,
+   "source": "vendor/37d-gearmotor-100-131-150-encoder.step (stand-in for DFRobot FIT0185 131:1, spec TERRAIN_REQ)",
+   "triangles": 7952,
+   "colour": "dark"
+  },
+  {
+   "name": "base/hub_L",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "wheel_L",
+   "mass_kg": 0.006,
+   "source": "vendor/pololu_hub_6mm_m3.step (Pololu #1999, 6 mm bore, M3 holes)",
+   "triangles": 3016,
+   "colour": "dark"
+  },
+  {
+   "name": "base/wheel_L",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "wheel_L",
+   "mass_kg": 0.025,
+   "source": "vendor/pololu-wheel-90x10mm-white.step (Pololu #1435)",
+   "triangles": 10346,
+   "colour": "dark"
+  },
+  {
+   "name": "base/motor_bracket_L",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0394,
+   "source": "designed (PETG, 6 mm, 100 %)",
+   "triangles": 1648,
+   "colour": "printed"
+  },
+  {
+   "name": "base/caster_F",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "caster_F",
+   "mass_kg": 0.07,
+   "source": "2-inch top-plate swivel caster (spec TERRAIN_REQ: 63.5 overall, 42x42 plate, swivel r~45); hole pattern ESTIMATED 30x30 M5; FRONT = catch wheel, 11 mm off the floor",
+   "triangles": 606,
+   "colour": "bought"
+  },
+  {
+   "name": "base/caster_block_F",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0691,
+   "source": "designed (PETG saddle block, lift 11)",
+   "triangles": 1556,
+   "colour": "printed"
+  },
+  {
+   "name": "base/caster_RR",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "caster_RR",
+   "mass_kg": 0.07,
+   "source": "2-inch top-plate swivel caster (spec TERRAIN_REQ: 63.5 overall, 42x42 plate, swivel r~45); hole pattern ESTIMATED 30x30 M5; REAR CORNER (rev H, 4-pack: 3 used + 1 spare)",
+   "triangles": 606,
+   "colour": "bought"
+  },
+  {
+   "name": "base/corner_caster_block_R",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0734,
+   "source": "designed (PETG corner block, rev H; L is the mirror STL)",
+   "triangles": 1078,
+   "colour": "printed"
+  },
+  {
+   "name": "base/caster_RL",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "caster_RL",
+   "mass_kg": 0.07,
+   "source": "2-inch top-plate swivel caster (spec TERRAIN_REQ: 63.5 overall, 42x42 plate, swivel r~45); hole pattern ESTIMATED 30x30 M5; REAR CORNER (rev H, 4-pack: 3 used + 1 spare)",
+   "triangles": 606,
+   "colour": "bought"
+  },
+  {
+   "name": "base/corner_caster_block_L",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0734,
+   "source": "designed (PETG corner block, rev H; L is the mirror STL)",
+   "triangles": 1078,
+   "colour": "printed"
+  },
+  {
+   "name": "base/battery_EP1210",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 1.2,
+   "source": "ExpertPower EP1210 12V 10Ah LiFePO4, 152x66x94 (sheet/parts.json), 1.2 kg",
+   "triangles": 44,
+   "colour": "bought"
+  },
+  {
+   "name": "base/battery_cradle",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.14,
+   "source": "designed (PETG, 5 walls; rev H2 open-rear slide-out cradle with rear runners)",
+   "triangles": 1108,
+   "colour": "printed"
+  },
+  {
+   "name": "base/battery_strap",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "25 mm hook-and-loop strap ~450 mm, front-to-back wrap over the front wall and back through its low slot (team stock)",
+   "triangles": 44,
+   "colour": "owned"
+  },
+  {
+   "name": "base/laptop_P1_gen7",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 1.95,
+   "source": "Lenovo ThinkPad P1 Gen 7 354.4x241.2x17.05 (PSREF), lid closed, hinge/exhaust edge +Y",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "base/laptop_clip_FR",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0369,
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "triangles": 464,
+   "colour": "printed"
+  },
+  {
+   "name": "base/laptop_clip_FL",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0369,
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "triangles": 464,
+   "colour": "printed"
+  },
+  {
+   "name": "base/laptop_clip_RL",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0369,
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "triangles": 464,
+   "colour": "printed"
+  },
+  {
+   "name": "base/laptop_clip_RR",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0369,
+   "source": "designed (PETG corner pocket clip, 10 mm plate; R = FR/RL, L = FL/RR)",
+   "triangles": 464,
+   "colour": "printed"
+  },
+  {
+   "name": "base/clip_foam_FR",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.001,
+   "source": "10 mm closed-cell foam, adhesive-backed, on the front clip horn (team stock)",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "base/clip_foam_FL",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.001,
+   "source": "10 mm closed-cell foam, adhesive-backed, on the front clip horn (team stock)",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "base/laptop_strap",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "25 mm hook-and-loop strap over the lid through the front clip ears (team stock)",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "base/rplidar_c1",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.11,
+   "source": "Slamtec RPLIDAR C1 datasheet (55.6x55.6x41.3, 110 g)",
+   "triangles": 112,
+   "colour": "lidar"
+  },
+  {
+   "name": "base/lidar_stand",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0835,
+   "source": "designed (PETG, L-foot on the front end rail, rev G; ToF slots removed rev H)",
+   "triangles": 2032,
+   "colour": "printed"
+  },
+  {
+   "name": "base/crash_foam_10mm",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.004,
+   "source": "10 mm closed-cell foam strip, adhesive-backed (team stock)",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "base/electronics_tray",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.124,
+   "source": "designed (tray + strain-relief comb; no e-stop pedestal, rev F)",
+   "triangles": 12694,
+   "colour": "printed"
+  },
+  {
+   "name": "base/tray_support_bracket",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0179,
+   "source": "designed (PETG, frame side, stays on the robot)",
+   "triangles": 300,
+   "colour": "printed"
+  },
+  {
+   "name": "base/perfboard_with_sockets",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.022,
+   "source": "FR4 perfboard 2.54 pitch cut to 60x100 + 2x19 and 6x 1x8 female headers (generic)",
+   "triangles": 460,
+   "colour": "bought"
+  },
+  {
+   "name": "base/esp32_devkitc_v4",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "Espressif ESP32-DevKitC V4 27.94x54.3 (docs.espressif.com)",
+   "triangles": 112,
+   "colour": "bought"
+  },
+  {
+   "name": "base/tmc2209_stepsticks_x2",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.008,
+   "source": "TMC2209 StepStick 15.24x20.32 + heatsink (lift, arm)",
+   "triangles": 152,
+   "colour": "bought"
+  },
+  {
+   "name": "base/drv8871_0",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "static",
+   "mass_kg": 0.004,
+   "source": "vendor/adafruit_3190_drv8871.step (rev G / ELEC CR: 75 kOhm fitted in parallel with ILIM on day 0 -> 2.99 A)",
+   "triangles": 11294,
+   "colour": "dark"
+  },
+  {
+   "name": "base/drv8871_1",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "static",
+   "mass_kg": 0.004,
+   "source": "vendor/adafruit_3190_drv8871.step (rev G / ELEC CR: 75 kOhm fitted in parallel with ILIM on day 0 -> 2.99 A)",
+   "triangles": 11282,
+   "colour": "dark"
+  },
+  {
+   "name": "base/bno085",
+   "subsystem": "base",
+   "provenance": "vendor-model",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "vendor/adafruit_4754_bno085.step",
+   "triangles": 10434,
+   "colour": "dark"
+  },
+  {
+   "name": "base/buck_dfr1015",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.005,
+   "source": "DFRobot DFR1015 buck 27.3x20, 2x \u00d82 holes",
+   "triangles": 204,
+   "colour": "bought"
+  },
+  {
+   "name": "base/relay_socket",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.015,
+   "source": "ISO mini relay socket with side mounting ear ~31x31x20 (estimate)",
+   "triangles": 116,
+   "colour": "bought"
+  },
+  {
+   "name": "base/relay_iso_mini_40A",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.025,
+   "source": "ISO mini 40 A relay 28.5x28.5x25.5",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/fuse_holder_acc",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.015,
+   "source": "inline ATC blade fuse holder ~60x22x14 (accessory branch, 5 A)",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/fuse_holder_main",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.015,
+   "source": "inline ATC blade fuse holder ~60x22x14, 15 A main (in the battery + lead, sits in the tray cradle)",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J1_BATT",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.008,
+   "source": "XT60: female on the battery lead (after F1 on the + tab), male on the tray (mated pair; team stock ASSUMED) - tray floor beside the right-edge battery notch; plug from +X",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J2_ENC-L",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "JST-XH 5-pin (latching, ELEC CR) on the tray: ENC_V, GND, A, B, NC (mated pair; team stock ASSUMED) - drive bay; motor M+/M- go straight to the DRV8871 screw terminals (no plug)",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J3_ENC-R",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "JST-XH 5-pin (latching, ELEC CR) on the tray: ENC_V, GND, A, B, NC (mated pair; team stock ASSUMED) - drive bay",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J4M_LIFT-MOT",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "JST-XH 4-pin (latching, ELEC CR) on the tray: 1A, 1B, 2A, 2B (lift NEMA17 at the mast foot) (mated pair; team stock ASSUMED) - bulkhead column x=-109, TOP ENTRY",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J4H_LIFT-HOME",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "JST-XH 2-pin (latching, ELEC CR) on the tray: HOME_C, HOME_NC (mated pair; team stock ASSUMED) - bulkhead column, TOP ENTRY",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J5_ARM",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "2x8 shrouded keyed box header + 16-way IDC, MAST-16 (arm column) (mated pair; team stock ASSUMED) - perfboard -X edge, TOP ENTRY",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J6_HEAD",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "polarized latching 4-pin (Micro-Fit 3.0 2x2 or GX12-4), female on the tray (elec rev C2): +5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB (mated pair; team stock ASSUMED) - bulkhead column, TOP ENTRY",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J14_ARM-MOT",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "Dupont 2x2 female on the tray (elec rev C2): 1A, 1B / 2A, 2B (arm stepper phases) (mated pair; team stock ASSUMED) - bulkhead column, TOP ENTRY",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J7_ESTOP",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.004,
+   "source": "2-way screw terminal: mast e-stop NC loop (the only e-stop) -> relay coil (mated pair; team stock ASSUMED) - bulkhead column, screw from above",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/conn_J12_GRIP-PWR",
+   "subsystem": "base",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "XT30 pigtail, female on the tray (elec rev C2): +5V_SERVO, GND_SERVO (20 AWG pair, gripper + elbow servos) (mated pair; team stock ASSUMED) - tray front pocket, XT30 pigtail lies in it",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "base/tray_stud_S1",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5x16 set screw locked (threadlocker) into rear end rail top slot (drop-in T-nut)",
+   "triangles": 80,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_nut_S1",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "triangles": 108,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_stud_S2",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5x16 set screw locked (threadlocker) into rear end rail top slot (drop-in T-nut)",
+   "triangles": 80,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_nut_S2",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "triangles": 108,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_stud_S3",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5x16 set screw locked (threadlocker) into member B top slot (drop-in T-nut)",
+   "triangles": 80,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_nut_S3",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "triangles": 108,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_stud_S4",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5x16 set screw locked (threadlocker) into tray_support_bracket captive nut (member A)",
+   "triangles": 80,
+   "colour": "owned"
+  },
+  {
+   "name": "base/tray_nut_S4",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "M5 nyloc nut (8 mm AF) + M5 washer, 8 mm nut driver (rev G: vibration-locked, no finger clearance needed)",
+   "triangles": 108,
+   "colour": "owned"
+  },
+  {
+   "name": "base/drawer_sled",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "drawer",
+   "mass_kg": 0.1792,
+   "source": "designed (PETG sled: T-key, rigid detent ridges, stop + finger lips, rev H)",
+   "triangles": 652,
+   "colour": "printed"
+  },
+  {
+   "name": "base/drawer_stop_tab",
+   "subsystem": "base",
+   "provenance": "printed",
+   "group": "drawer",
+   "mass_kg": 0.0023,
+   "source": "designed (PETG, 2x M3x12 from the sled top, rev H)",
+   "triangles": 420,
+   "colour": "printed"
+  },
+  {
+   "name": "base/storage_bin",
+   "subsystem": "base",
+   "provenance": "owned",
+   "group": "drawer",
+   "mass_kg": 0.3,
+   "source": "owned plastic bin <= 240x170x90 (ASSUMED), 4 M3 holes drilled (2 via the divider foot, 2 with fender washers); NOT printed",
+   "triangles": 380,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/mast_2040x1000",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.85,
+   "source": "V-slot 2040 x 1000 (bought), 0.85 kg/m",
+   "triangles": 284,
+   "colour": "alu"
+  },
+  {
+   "name": "mast/brace_2020",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.095,
+   "source": "2020 offcut B (base-reserved 2020x190) used FULL LENGTH (190.0 mm): 2 drop-in T-nuts in the -X slot at the top, bottom end tapped M5",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "mast/v_wheels",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.024,
+   "source": "4x OpenBuilds mini V-wheel (15.23 x 8.8, 5 mm bore, Delrin) - team-owned",
+   "triangles": 1184,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/wheel_hardware",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.056,
+   "source": "4x M5x30 SHCS + DIN125 + nyloc; concentric pair: 6 mm Al spacer + 1 mm shim + 6 mm Al spacer as compression sleeve (4 N*m); eccentric pair: OpenBuilds eccentric spacer + 3 mm Al spacer (or 3x M5 DIN125 steel washers) floating in a dia 12.5 bore (1.5 N*m) - all clamps metal-to-metal",
+   "triangles": 2312,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/nema17_lift",
+   "subsystem": "mast",
+   "provenance": "vendor-model",
+   "group": "static",
+   "mass_kg": 0.28,
+   "source": "MT-1704HS168A (team-owned; 40 mm body) - modelled with vendor/adafruit_324_nema17.step + 6 mm body extension",
+   "triangles": 12987,
+   "colour": "dark"
+  },
+  {
+   "name": "mast/coupler",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "lead_screw",
+   "mass_kg": 0.02,
+   "source": "5->8 mm flexible (helical) coupler D19 L25 (bought 2-pack; the other one is the hanging collar; carriage relief clears up to D25) - motor-side set screw on the shaft flat, screw-side on a filed flat, Loctite 243",
+   "triangles": 252,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/lead_screw",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "lead_screw",
+   "mass_kg": 0.2631,
+   "source": "Tr8x2 (LEAD 2, single start) 304 SS lead screw, bought 1000 mm, cut to 780 mm +-2 (no drilling; the collar sets the hang length)",
+   "triangles": 80,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/lead_nut",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "lift_carriage",
+   "mass_kg": 0.022,
+   "source": "brass Tr8x2 flange nut (comes with the screw): flange 22 x 3.5, body 10.2 x 11.5, 4x 3.5 on 16 PCD",
+   "triangles": 604,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/capture_pins",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.007,
+   "source": "2x M3x25 8.8 SHCS + 4x M3 DIN125 washer + 2x M3 nyloc + 2x 1 mm EVA cushions (5 mm lost motion, set with a 5 mm spacer block)",
+   "triangles": 1048,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/eva_washer",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.0005,
+   "source": "1 mm EVA / craft-foam washer 22 OD x 12 ID with 2 pin holes punched (under the nut flange; spares)",
+   "triangles": 520,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/bearing_608",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.012,
+   "source": "608ZZ 8x22x7 (skate / shop stock)",
+   "triangles": 168,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/bearing_608_lower",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.012,
+   "source": "608ZZ 8x22x7 (team stock, 2nd one on the lift): takes the upward screw thrust of a lowering stall into the block floor",
+   "triangles": 168,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/top_hw",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.023,
+   "source": "M8 DIN 433 washer 8.4x14x1.6 + hanging COLLAR = 2nd coupler of the 2-pack (8 mm end down, 2 set screws on a filed flat + Loctite 243, paint mark). Fallback: commercial 8 mm shaft collar (~$3) or the old dia 3 cross-pin",
+   "triangles": 420,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/lower_lock",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.012,
+   "source": "M8 DIN 433 washer + 8 mm bore set-screw shaft collar D16 x 8 (BUY ~$2-3; pushed up by hand, set screw on a filed flat + Loctite 243)",
+   "triangles": 336,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/top_pad",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.001,
+   "source": "5 mm EVA / rubber, dia 30 with dia 12 hole, glued under the rev3c stop boss (2 spares); contact z_arm 966.6, crushed bound 971.6",
+   "triangles": 168,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/nut_flag",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0012,
+   "source": "designed, printed PETG (1.00 x 1.27 g/cc)",
+   "triangles": 492,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/flag_hw",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.003,
+   "source": "2x M3x10 SHCS + 2x M3 nyloc (nut_flag to the nut flange, free +-Y holes)",
+   "triangles": 376,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/nut_switch",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.006,
+   "source": "V-15 class roller-lever microswitch (team stock, M3 holes on 22.2), wired COM + NC (closed while the nut is seated), 2x M3x16 countersunk + nuts",
+   "triangles": 414,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/nut_switch_lead",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.003,
+   "source": "24 AWG twisted pair ~0.3 m to J5 pins 1-2 at the carriage end (3 zip ties)",
+   "triangles": 426,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/arm_static_sig",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.035,
+   "source": "static run of the sig loop: folded J5 16-way ribbon + USB-A extension in the spine channel (foot exit z 140 -> bracket), U-turn over the R 10.75 saddle into the loop",
+   "triangles": 3004,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/arm_static_pwr",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.025,
+   "source": "static run of the pwr loop: J14 4x22 + J12 2x16 + J16 4x18 AWG (elec REV C4.1, both modules) on the clip hooks (mast -X face) from z 160 -> bracket, U-turn into the loop",
+   "triangles": 290,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/limit_switch_home",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.003,
+   "source": "Pololu #1404 snap-action, 16.3 mm roller lever, wired NC; 2x M2x10 + nuts in +-3 mm slots",
+   "triangles": 124,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/foam_stop_low",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.004,
+   "source": "1 mm EVA 18 x 18 (same sheet as the nut washer / pin cushions), glued on the stop block",
+   "triangles": 12,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/ribbon_fixed_run",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "lift_flex",
+   "mass_kg": 0.0,
+   "source": "arm umbilical: 10-way 1.27 mm ribbon (arm NEMA 4 + HOME + I2C/3V3/GND) + separate 22 AWG servo pair",
+   "triangles": 24,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/ribbon_moving_run",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "lift_flex",
+   "mass_kg": 0.0,
+   "source": "same ribbon",
+   "triangles": 24,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/ribbon_bend",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "lift_flex",
+   "mass_kg": 0.1039,
+   "source": "same ribbon (rolling bend, backed by a 0.3-0.5 mm PETG strip / tape-measure blade)",
+   "triangles": 184,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/estop_mast",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.09,
+   "source": "22 mm mushroom e-stop with NC block (the one bought), faces -Y",
+   "triangles": 176,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/estop_harness",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.025,
+   "source": "22 AWG twisted pair ~1.4 m: NC block -> zip tie on the bracket -> +Y spine channel -> foot -> J7 (tray)",
+   "triangles": 216,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/fasteners_fixed",
+   "subsystem": "mast",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.08,
+   "source": "M5/M3 heads of the fixed hardware (modelled heads)",
+   "triangles": 2720,
+   "colour": "bought"
+  },
+  {
+   "name": "mast/carriage_adapter",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.1315,
+   "source": "designed, printed PETG (0.50 x 1.27 g/cc)",
+   "triangles": 3494,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/lift_foot",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0357,
+   "source": "designed, printed PETG (0.50 x 1.27 g/cc)",
+   "triangles": 1012,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/lift_top_block",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0328,
+   "source": "designed, printed PETG (0.80 x 1.27 g/cc)",
+   "triangles": 1368,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/lift_top_cap",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0088,
+   "source": "designed, printed PETG (0.50 x 1.27 g/cc)",
+   "triangles": 470,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/stop_bottom",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0113,
+   "source": "designed, printed PETG (0.60 x 1.27 g/cc)",
+   "triangles": 372,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/foot_tie_mx",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0272,
+   "source": "designed, printed PETG (1.00 x 1.27 g/cc)",
+   "triangles": 708,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/foot_cheek_px",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0116,
+   "source": "designed, printed PETG (1.00 x 1.27 g/cc)",
+   "triangles": 468,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/foot_angle_front",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.016,
+   "source": "25x25x3 aluminium angle x 40 mm (shop stock; ~$0, else ~$6 for 1 m at a hardware store), 3x M5x10 + drop-in T-nuts",
+   "triangles": 284,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/foot_angle_rear",
+   "subsystem": "mast",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.016,
+   "source": "25x25x3 aluminium angle x 40 mm (same bar), 3x M5x10 + drop-in T-nuts",
+   "triangles": 284,
+   "colour": "owned"
+  },
+  {
+   "name": "mast/brace_foot",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0264,
+   "source": "designed, printed PETG (0.60 x 1.27 g/cc)",
+   "triangles": 570,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/brace_top",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0502,
+   "source": "designed, printed PETG (0.60 x 1.27 g/cc)",
+   "triangles": 748,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/ribbon_bracket",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0122,
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "triangles": 576,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/estop_bracket",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0204,
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "triangles": 508,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/spine_clip_0",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0011,
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "triangles": 160,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/spine_clip_1",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0011,
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "triangles": 160,
+   "colour": "printed"
+  },
+  {
+   "name": "mast/spine_clip_2",
+   "subsystem": "mast",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0011,
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "triangles": 160,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/spine_2020",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "lift_carriage",
+   "mass_kg": 0.25,
+   "source": "2020 V-slot 500 mm bar 3 UNCUT (team override; BOM 4-pack), 0.50 kg/m - tap M5 in both end bores",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "arm/stage_bracket",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0907,
+   "source": "designed (PETG)",
+   "triangles": 2738,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/motor_plate",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0116,
+   "source": "designed (PETG, flat 5 mm, +-3 mm motor slots = belt tensioner, pulley guard lip)",
+   "triangles": 732,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/pad_rear",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0013,
+   "source": "designed (TPU 95A) - part 'pad' (same as pad_front)",
+   "triangles": 12,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/nema17",
+   "subsystem": "arm",
+   "provenance": "vendor-model",
+   "group": "lift_carriage",
+   "mass_kg": 0.28,
+   "source": "vendor/adafruit_324_nema17.step (33 mm body) + 7 mm extension = MT-1704HS168A 40 mm body (team-owned)",
+   "triangles": 12971,
+   "colour": "dark"
+  },
+  {
+   "name": "arm/gt2_pulley_20t",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.01,
+   "source": "GT2 20T 5 mm bore (common.gt2_pulley) - GT2 kit / team stock",
+   "triangles": 420,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/gt2_idler",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.01,
+   "source": "GT2 toothless idler 5 mm bore (common.gt2_idler)",
+   "triangles": 336,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/gt2_belt_6mm",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.0082,
+   "source": "GT2 6 mm open belt ~904 mm loop + 2x ~30 mm tails in the clamp (cut 1.0 m)",
+   "triangles": 192,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/end_cap",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0251,
+   "source": "designed (PETG)",
+   "triangles": 550,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/pad_front",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0013,
+   "source": "designed (TPU 95A) - part 'pad' (same as pad_rear)",
+   "triangles": 12,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/bumper_nose",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0174,
+   "source": "designed (TPU 95A, 15 mm hollow, BRIGHT colour)",
+   "triangles": 580,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/ribbon_floor_1",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0159,
+   "source": "designed (PETG) - part 'ribbon_floor' x3 (identical)",
+   "triangles": 308,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/ribbon_floor_2",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0159,
+   "source": "designed (PETG) - part 'ribbon_floor' x3 (identical)",
+   "triangles": 308,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/ribbon_floor_3",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "lift_carriage",
+   "mass_kg": 0.0159,
+   "source": "designed (PETG) - part 'ribbon_floor' x3 (identical)",
+   "triangles": 308,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/idc_fixed",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.004,
+   "source": "2x5 IDC socket (1.27 ribbon) + 2x5 box header on the cheek = arm module connector",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/limit_switch",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.002,
+   "source": "Pololu #1404 snap-action switch https://www.pololu.com/product/1404 (dims est.), body flush in the flange",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/limit_switch_lever",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.0,
+   "source": "Pololu #1404 lever (part of limit_switch; trips at r = -1, 2 mm over-travel at the hard stop)",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/ribbon_10way",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.022,
+   "source": "10-way 1.27 mm flat ribbon ~934 mm on the arm (loop 450 + fixed tail 38 + moving tail 446), 2x5 IDC both ends",
+   "triangles": 218,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/usb_loop",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "lift_carriage",
+   "mass_kg": 0.008,
+   "source": "wrist-cam USB in the rolling loop (beside the ribbon, R15)",
+   "triangles": 1203,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/bar_2020",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "arm_moving",
+   "mass_kg": 0.1075,
+   "source": "2020 V-slot cut to 215 from 500 mm bar 4 (BOM 4-pack), 0.50 kg/m - tap M5 in the front bore",
+   "triangles": 164,
+   "colour": "alu"
+  },
+  {
+   "name": "arm/carrier",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.104,
+   "source": "designed (PETG wheel plate, 12 mm bosses, C-pocket for the bar) - CARRIER=printed",
+   "triangles": 2622,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/axle_strip_top",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.026,
+   "source": "3 x 25 x 140 aluminium flat (team stock), drilled 5.5 + 7.2 (eccentric seat), notch 42 x 16 for the bridge",
+   "triangles": 204,
+   "colour": "alu"
+  },
+  {
+   "name": "arm/axle_strip_bottom",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.028,
+   "source": "3 x 25 x 140 aluminium flat (team stock), drilled 5.5 + 7.2 (eccentric seat)",
+   "triangles": 188,
+   "colour": "alu"
+  },
+  {
+   "name": "arm/wheel_front_top",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "triangles": 298,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/wheel_rear_bottom",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "triangles": 298,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/wheel_front_bottom",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "triangles": 298,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/wheel_rear_top",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "team-owned solid_V V-wheel (OpenBuilds-style, 2x 625 bearings)",
+   "triangles": 298,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/axle_front_top",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.014,
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + 6 mm spacer + nyloc, 4 N.m metal-to-metal",
+   "triangles": 524,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/axle_rear_bottom",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.014,
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + 6 mm spacer + nyloc, 4 N.m metal-to-metal",
+   "triangles": 524,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/axle_front_bottom",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.013,
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + eccentric spacer (stem in the strip, hex between strip and wheel) + nyloc, 4 N.m metal-to-metal",
+   "triangles": 632,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/axle_rear_top",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.013,
+   "source": "M5x40 ISO 7380 + fender washer + 12.2 mm alu compression sleeve (2x 6 mm spacer + 0.2 shim) + alu strip + eccentric spacer (stem in the strip, hex between strip and wheel) + nyloc, 4 N.m metal-to-metal",
+   "triangles": 632,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/belt_clamp",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.0021,
+   "source": "designed (PETG, toothed upper jaw)",
+   "triangles": 364,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/ribbon_bridge_tray",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.0163,
+   "source": "designed (PETG)",
+   "triangles": 492,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/elbow_yoke",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.1197,
+   "source": "designed (PETG, prints on its +Y face, no supports but the bar-pocket bridge)",
+   "triangles": 2426,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/elbow_strip",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.017,
+   "source": "3 x 25 x 82 aluminium flat (team stock), drilled 8.4 + 2x 5.5",
+   "triangles": 276,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/servo_elbow",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "arm_moving",
+   "mass_kg": 0.06,
+   "source": "DFRobot SER0044 DSS-M15S 270 deg w/ feedback #2 - TEAM-BOUGHT outside the Build18 budget (R-E0), parts_lib model",
+   "triangles": 1550,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/bearing_608_upper",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "608-2RS 8x22x7 (team stock, spec ELBOW)",
+   "triangles": 1008,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/bearing_608_lower",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "608-2RS 8x22x7 (team stock, spec ELBOW)",
+   "triangles": 1008,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/elbow_axle",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.036,
+   "source": "M8x60 8.8 hex bolt ISO 4014 + 3 M8 washers + M8 nyloc + 6061 tube 12x2 inner-race spacer cut 18.3 (shoulder + 0.3)",
+   "triangles": 692,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/stop_0deg",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.005,
+   "source": "M5x30 SHCS + nyloc through plate + alu strip (R-E1)",
+   "triangles": 272,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/stop_180deg",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.005,
+   "source": "M5x30 SHCS + nyloc through plate + alu strip (R-E1)",
+   "triangles": 272,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/stop_sleeve_0deg",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.0005,
+   "source": "designed (TPU 95A sleeve 5.2 x 9 x 10) - part 'stop_sleeve'",
+   "triangles": 168,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/stop_sleeve_180deg",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.0005,
+   "source": "designed (TPU 95A sleeve 5.2 x 9 x 10) - part 'stop_sleeve'",
+   "triangles": 168,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/switch_block",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "arm_moving",
+   "mass_kg": 0.0011,
+   "source": "designed (PETG)",
+   "triangles": 236,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/elbow_switch",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.002,
+   "source": "subminiature roller-lever microswitch (team stock, e.g. SS-5GL2 class), COM+NO -> J5:14 GPIO21 ELBOW_STOWED",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/elbow_switch_lever",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.0,
+   "source": "lever + roller of elbow_switch (pressed by the hub lug from theta ~175.6)",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/gripper_board",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.014,
+   "source": "perfboard 40x30 on the yoke: 2x5 box header, 470 uF, 2x 4-pin servo headers, 2-pin ELBOW_STOWED",
+   "triangles": 144,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/yoke_cables",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.012,
+   "source": "stationary leads: gripper 4-way extension A->board, wrist USB A->bar, elbow servo lead, ELBOW_STOWED pair",
+   "triangles": 2903,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/elbow_hub",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "forearm",
+   "mass_kg": 0.0481,
+   "source": "designed (PETG, upright, bore vertical; support under the lug tip only)",
+   "triangles": 882,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/elbow_horn",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.008,
+   "source": "25T aluminium CLAMPING disc horn (team order, R-E0 c) + 2x M2x10 PA66 fuse pins at r 8 (0/165 deg)",
+   "triangles": 588,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/striker_m5",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "forearm",
+   "mass_kg": 0.005,
+   "source": "M5x20 SHCS + captive M5 nut in the lug (R-E1 striker at r 36)",
+   "triangles": 164,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/forearm_2020",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.0405,
+   "source": "2020 V-slot offcut 81 mm (from the bar-4 remainder), tap M5 in the front bore",
+   "triangles": 164,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/gripper_frame",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "forearm",
+   "mass_kg": 0.0502,
+   "source": "designed (PETG)",
+   "triangles": 1892,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/servo_ser0044",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.06,
+   "source": "DFRobot SER0044 DSS-M15S 270 deg w/ analog feedback https://www.dfrobot.com/product-1971.html (datasheet dims)",
+   "triangles": 564,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/wristcam",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.022,
+   "source": "38 x 38 mm UVC USB board camera + M12 ~100 deg lens (spec CAMERAS 2026-11-22), parts_lib usb_cam_38mm",
+   "triangles": 3056,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/cam_spacers",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "forearm",
+   "mass_kg": 0.001,
+   "source": "2x M2 x 16 + 5.2 mm nylon spacers + M2 nuts",
+   "triangles": 336,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/servo_lead",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.004,
+   "source": "SER0044 lead: GND / +5V / PWM conductors to P-clip B, then the 4-way servo extension (wear part)",
+   "triangles": 1577,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/servo_feedback_lead",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.001,
+   "source": "SER0044 4th wire: analog position FEEDBACK -> extension -> board -> ribbon -> J5:10 GRIP_FB (GPIO36)",
+   "triangles": 571,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/usb_wrist_local",
+   "subsystem": "arm",
+   "provenance": "bought",
+   "group": "forearm",
+   "mass_kg": 0.002,
+   "source": "wrist-cam USB (high-flex, OD 3.5) cam -> P-clip B",
+   "triangles": 761,
+   "colour": "bought"
+  },
+  {
+   "name": "arm/finger_root_fixed",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "forearm",
+   "mass_kg": 0.0038,
+   "source": "designed (PETG)",
+   "triangles": 544,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/finray_fixed",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "forearm",
+   "mass_kg": 0.0059,
+   "source": "designed (TPU 95A fin-ray, same part number as finray_driven, flipped)",
+   "triangles": 236,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/finger_root_driven",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "gripper_driven",
+   "mass_kg": 0.0079,
+   "source": "designed (PETG, on the SER0044 aluminium horn)",
+   "triangles": 1004,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/finray_driven",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "gripper_driven",
+   "mass_kg": 0.0059,
+   "source": "designed (TPU 95A fin-ray)",
+   "triangles": 236,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/elbow_loop",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "elbow_loop",
+   "mass_kg": 0.004,
+   "source": "elbow service loop A->B: gripper 4-way extension + wrist USB, cut 140 mm",
+   "triangles": 1457,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/fasteners_fixed",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "lift_carriage",
+   "mass_kg": 0.0,
+   "source": "fastener heads/nuts (keep-out solids; mass in the fasteners row)",
+   "triangles": 1760,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/fasteners_moving",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "arm_moving",
+   "mass_kg": 0.0,
+   "source": "fastener heads/nuts (keep-out solids; mass in the fasteners row)",
+   "triangles": 1680,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/fasteners_elbow",
+   "subsystem": "arm",
+   "provenance": "owned",
+   "group": "forearm",
+   "mass_kg": 0.0,
+   "source": "fastener heads/nuts (keep-out solids; mass in the fasteners row)",
+   "triangles": 1360,
+   "colour": "owned"
+  },
+  {
+   "name": "arm/bin_funnel_clip_a",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": null,
+   "source": null,
+   "triangles": 396,
+   "colour": "printed"
+  },
+  {
+   "name": "arm/bin_funnel_clip_b",
+   "subsystem": "arm",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": null,
+   "source": null,
+   "triangles": 396,
+   "colour": "printed"
+  },
+  {
+   "name": "head/head_cradle",
+   "subsystem": "head",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.073,
+   "source": "designed (PETG, 4 walls, 30 % gyroid)",
+   "triangles": 2650,
+   "colour": "printed"
+  },
+  {
+   "name": "head/pan_servo_SER0044",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.06,
+   "source": "DFRobot SER0044 DSS-M15S 270 deg + analog feedback (BOM line qty 2: #2 = head pan) incl. \u00d820 metal disc horn",
+   "triangles": 564,
+   "colour": "bought"
+  },
+  {
+   "name": "head/head_xh4_connector",
+   "subsystem": "head",
+   "provenance": "owned",
+   "group": "static",
+   "mass_kg": 0.004,
+   "source": "JST-XH 4-way plug (servo lead, crimped) + housing (mast cable), mated BELOW the floor notch, zip-tied to the USB lead; 1 +5V_SERVO 2 GND_SERVO 3 PWM_PAN 4 PAN_FB",
+   "triangles": 12,
+   "colour": "owned"
+  },
+  {
+   "name": "head/m5x20_shcs_mast_0",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.006,
+   "source": "ISO 4762 M5x20 + DIN 125 washer into the team-tapped 2040 top bore, 3 N.m + medium threadlocker",
+   "triangles": 332,
+   "colour": "bought"
+  },
+  {
+   "name": "head/mast_sleeve_8x5x8_0",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.0007,
+   "source": "alu round spacer 8 OD x 5 ID x 8, pressed into the pad",
+   "triangles": 168,
+   "colour": "bought"
+  },
+  {
+   "name": "head/m5x20_shcs_mast_1",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.006,
+   "source": "ISO 4762 M5x20 + DIN 125 washer into the team-tapped 2040 top bore, 3 N.m + medium threadlocker",
+   "triangles": 332,
+   "colour": "bought"
+  },
+  {
+   "name": "head/mast_sleeve_8x5x8_1",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.0007,
+   "source": "alu round spacer 8 OD x 5 ID x 8, pressed into the pad",
+   "triangles": 168,
+   "colour": "bought"
+  },
+  {
+   "name": "head/yaw_stop_bolt_M5x35_p",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "ISO 4762 M5x35 12.9 head up + M5 nyloc (DIN 985, 5.0 high) in the lug side slot (CR-MECH1 stop bolt, R-E1 design)",
+   "triangles": 272,
+   "colour": "bought"
+  },
+  {
+   "name": "head/stop_sleeve_tpu_p",
+   "subsystem": "head",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0006,
+   "source": "TPU 95A sleeve 5.2 x 9 x 10 captured under the stop-bolt head - same part as the elbow stop sleeves (R-E1)",
+   "triangles": 168,
+   "colour": "printed"
+  },
+  {
+   "name": "head/yaw_stop_bolt_M5x35_n",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "static",
+   "mass_kg": 0.01,
+   "source": "ISO 4762 M5x35 12.9 head up + M5 nyloc (DIN 985, 5.0 high) in the lug side slot (CR-MECH1 stop bolt, R-E1 design)",
+   "triangles": 272,
+   "colour": "bought"
+  },
+  {
+   "name": "head/stop_sleeve_tpu_n",
+   "subsystem": "head",
+   "provenance": "printed",
+   "group": "static",
+   "mass_kg": 0.0006,
+   "source": "TPU 95A sleeve 5.2 x 9 x 10 captured under the stop-bolt head - same part as the elbow stop sleeves (R-E1)",
+   "triangles": 168,
+   "colour": "printed"
+  },
+  {
+   "name": "head/cam_bracket",
+   "subsystem": "head",
+   "provenance": "printed",
+   "group": "head_pan",
+   "mass_kg": 0.0542,
+   "source": "designed (PETG, 4 walls, 30 % gyroid)",
+   "triangles": 1524,
+   "colour": "printed"
+  },
+  {
+   "name": "head/yaw_striker_M5x35",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "head_pan",
+   "mass_kg": 0.009,
+   "source": "ISO 4762 M5x35 12.9 HEAD DOWN + DIN 125 + M5 nyloc (DIN 985) on the lobe top, pan-frame 180 deg, r 45 (CR-MECH1 striker; same bolt as the stop bolts)",
+   "triangles": 416,
+   "colour": "bought"
+  },
+  {
+   "name": "head/striker_sleeve_tpu",
+   "subsystem": "head",
+   "provenance": "printed",
+   "group": "head_pan",
+   "mass_kg": 0.0006,
+   "source": "TPU 95A sleeve 5.2 x 9 x 10 captured under the striker head - same part as the elbow stop sleeves (R-E1)",
+   "triangles": 168,
+   "colour": "printed"
+  },
+  {
+   "name": "head/webcam_C270_PLACEHOLDER",
+   "subsystem": "head",
+   "provenance": "bought",
+   "group": "head_pan",
+   "mass_kg": 0.07,
+   "source": "Logitech C270 (BOM line), shell on, clip removed - PLACEHOLDER body until T0 calipers it",
+   "triangles": 276,
+   "colour": "bought"
+  }
+ ],
+ "colours": {
+  "alu": "#c6ccd1",
+  "printed": "#2d8e82",
+  "bought": "#e2701e",
+  "owned": "#8c939e",
+  "dark": "#26262b",
+  "lidar": "#19191c"
+ }
+}

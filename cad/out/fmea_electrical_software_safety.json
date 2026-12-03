@@ -1,0 +1,506 @@
+{
+ "status": "SUPERSEDED 2026-11-22 (close-out): reviews the rev2 design (printed worm, omega belt, slide shoes, 163 mm arm, tilt head). Items that still apply are carried in plan/robustness_power.md and plan/crosscheck.md.",
+ "module": "electrical_software_safety",
+ "sources_read": [
+  "src/spec.py",
+  "src/base.py (tray, connectors, e-stop, power)",
+  "src/mast.py (e-stop bracket, umbilical)",
+  "out/base_report.json",
+  "out/mast_report.json",
+  "out/arm_report.json",
+  "out/head_report.json",
+  "out/integration_report.md",
+  "../sheet/parts.json",
+  "renders: base_tray_unit_iso.png, AutoCart_default_iso.png"
+ ],
+ "notes": [
+  "spec.ROS_DISTRO = humble conflicts with parts.json (Ubuntu 24.04 + Jazzy) and the task brief (Jazzy): see ESS-22",
+  "GPIO map and the e-stop ENN override are recommendations for the team to confirm; deviation from 'steppers hold' is deliberate (ESS-03)"
+ ],
+ "failure_modes": [
+  {
+   "id": "ESS-01",
+   "phase": "integration",
+   "mode": "Two e-stops in CAD, one bought: base tray still models a 22 mm mushroom + pedestal and J7 is labelled 'series with base e-stop'",
+   "cause": "spec DECISIONS 2026-11-21 (late) removed the base e-stop, but src/base.py still builds estop() on the tray pedestal (ESTOP_XY (19,-167), panel z 170) and the J7 text still says series loop; mast.py also builds estop_mast at z 1070",
+   "effect": "Harness built from the base CAD leaves the mast mushroom unwired or a jumper in J7 that defeats the loop; the pedestal also shadows lidar -90.2..-83.8 deg for nothing",
+   "likelihood": 4,
+   "impact": 4,
+   "detection": "Desk check before wiring: J7 wiring diagram has exactly one NC contact in the relay-coil loop. Bench: unplug J7 -> relay must drop (switched 12 V < 0.5 V); press mast mushroom -> relay drops",
+   "mitigation": "Delete the base e-stop and pedestal; J7 carries only the mast mushroom. Reuse the freed pedestal pocket as a top-entry J1 master power disconnect reachable without removing the basket",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py: remove estop() from tray_unit()/TRAY_UNIT and the pedestal block in tray() (PED_X/PED_Y/ESTOP_PANEL_Z). In the same footprint x 0..38, y -188..-146 add an XT60 top-entry holder: 2.4 mm walls around a 16.2 x 8.4 mm pocket, 18 mm tall, centred (19,-167), zip-tie slot pair at y -158; move J1 there (centre (19,-167,124), plug from +Z) and route the battery lead (fuse holder unchanged) to it. Change J7 text to 'JST-XH 6: mast e-stop NC loop (pins 1-2), NO contact (3-4, stepper ENN override), LIFT HOME (5), GND (6)'. Re-run base + integration lidar arc (expected clear arc +6 deg)"
+  },
+  {
+   "id": "ESS-02",
+   "phase": "demo",
+   "mode": "Pressing the mast e-stop rocks or tips the robot",
+   "cause": "Mushroom at z 1070 faces -Y (src/mast.py ESTOP, estop_bracket()); a latching 22 mm mushroom needs ~15-30 N horizontal push. Integration stability table: +Y push to start rocking is ~23 N at TCP height 0.88 m at HIGH_REACH (= ~19 N at 1.07 m), and after rocking onto the front-left roller only ~13-17 N at 1.07 m carries it over at STOW/DEFAULT",
+   "effect": "A bystander's e-stop press tips an 11.8 kg robot with an extended arm into the crowd - the safety device creates the hazard",
+   "likelihood": 3,
+   "impact": 5,
+   "detection": "Bench (after mast is on the base, HIGH_REACH and STOW): press the mushroom with a luggage/force gauge until it latches; record force; feeler gauge under the rear caster and the rollers. Pass: latch force recorded, no wheel/caster lift > 1 mm, no roller contact",
+   "mitigation": "Turn the mushroom to face UP (slap-down), keep it at ~1.05-1.09 m: a 30 N downward press 34 mm outside the L-wheel/rear-caster edge is ~1 N*m vs ~6 N*m restoring, versus ~32 N*m for a horizontal push at 1.07 m",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py estop_bracket(): keep the web x -191..-185, y -118..-102, z 1050..1100 with the 2x M5 at z 1060/1080 into the -X slot; replace the vertical -Y panel with a horizontal shelf x -222..-191, y -118..-8, z 1050..1058 (8 mm, 100 % PETG) with a \u00d822.5 hole at (x -206, y -30) and the 3.2 x 1.6 anti-rotation slot on its +Y side; two 4 mm gussets under the shelf at y -80 and -40 from z 1025 to 1050 (stay at y > -89 so they clear the lift NEMA, which reaches z 1018 at y -131..-89). Mushroom top ~z 1088, outside the head base footprint (y > -51) and the head IDC plug zone (x -202..-187, y -113..-78). Update ESTOP = dict(x=-206, y=-30, z=1058, axis='+Z') and re-run mast + integration interference and lidar checks"
+  },
+  {
+   "id": "ESS-03",
+   "phase": "demo",
+   "mode": "E-stop does not stop the steppers: lift, arm and head pan keep moving if firmware keeps stepping",
+   "cause": "By design the relay cuts only the 12 V drive-motor branch (and the servo); TMC2209 VM stays live so 'steppers hold'",
+   "effect": "A person hits the e-stop because the arm/lift is closing on a hand and the motion continues (arm belt force up to 22 N, lift self-locking worm cannot be back-driven by a trapped hand)",
+   "likelihood": 3,
+   "impact": 5,
+   "detection": "Bench: command a slow continuous lift/arm move, press e-stop. Pass: all three steppers stop within 50 ms (no further rotation of a tape flag), drive wheels coast",
+   "mitigation": "Holding torque is not needed at e-stop: the worm self-locks the lift, the arm stage is horizontal (friction holds it) and pan has no gravity load. Wire the mushroom's spare NO contact between the shared TMC2209 ENN net and 3V3 (ESP32 drives ENN through 1 kOhm, 10 kOhm pull-up to 3V3) so pressing the button hardware-disables all three drivers. Firmware reads the e-stop state from TMC2209 IOIN.ENN over UART (no extra GPIO), latches 'estopped', and on release re-homes the arm (lift and pan keep position) before accepting commands. Record the spec deviation ('steppers hold' -> 'steppers de-energised, worm holds')",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py CONNECTORS J7: JST-XH 2 -> JST-XH 6 (mated ~17.5 x 5.75 x 12.4); header column y -51..-36 (was -51..-43.5), comb slot pair moves with it (comb ends y -22.4, still clear). Mast harness gains 2 wires (NO pair) + lift home pair"
+  },
+  {
+   "id": "ESS-04",
+   "phase": "bench_test",
+   "mode": "Gripper servo is not actually cut by the e-stop, or e-stop browns out the sensors",
+   "cause": "The relay contact switches 12 V; SER0044 runs from the DFR1015 5 V rail (J14). If DFR1015 is put after the relay the 3V3/5V sensors, AMG8833 and tilt servo drop at every e-stop; if before it, the servo is never cut",
+   "effect": "Either the spec requirement (servo cut) is silently unmet, or every e-stop power-cycles VL53L5CX (10 s firmware re-upload at 100 kHz), hangs the I2C bus via back-powered SDA/SCL and drops the tilt servo",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench: with relay dropped measure J14 V+ (pass < 0.2 V) and AMG/ToF 3V3 (pass 3.3 +- 0.1 V, I2C scan still finds all devices)",
+   "mitigation": "DFR1015 on the UNSWITCHED accessory branch (FUSE_ACC 5 A). Use a second relay from the 5-pack, coil in parallel with relay 1 (same e-stop NC loop), its 87 contact in series with J14 V+ only. Relay ear: add a second M3 ear next to RELAY_C",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py: add RELAY2_C = (-86.0, -124.0) socket footprint 31 x 31 with ear M3 + 5.7 AF nut pocket underneath at (-65.75,-124); check against PERF_X (-114..-54) - if it collides with the perfboard, mount relay 2 standing on its socket outside the tray on the rear end rail with a printed clip (M5 T-nut) at x -60, y -180"
+  },
+  {
+   "id": "ESS-05",
+   "phase": "bench_test",
+   "mode": "Relay coil kickback arcs the e-stop contact and resets the ESP32 / glitches I2C",
+   "cause": "Pre-wired automotive relay sockets have no flyback diode; 12 V coil ~150 mA switched by the mushroom NC contact through ~2 m of mast harness",
+   "effect": "Random ESP32 resets or I2C lockups exactly when the e-stop is used; pitting of the 3 A button contact",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Bench: 50 e-stop press/release cycles while micro-ROS streams. Pass: zero ESP32 resets (uptime counter), zero I2C errors, no visible arc",
+   "mitigation": "1N4007 across coil pins 85/86 of both relays (cathode to +), heat-shrunk at the socket",
+   "mitigation_type": "procedure"
+  },
+  {
+   "id": "ESS-06",
+   "phase": "bench_test",
+   "mode": "DFR1015 output at the wrong voltage feeds servos/sensors",
+   "cause": "Multi-output buck module with selectable/adjustable outputs; untested out of the bag or knocked selector",
+   "effect": "9-12 V into the SER0044, MG90S tilt servo, AMG8833 or ESP32 -> destroyed parts on day 2",
+   "likelihood": 2,
+   "impact": 5,
+   "detection": "Before connecting any load: DMM each DFR1015 output at no load and with a 10 Ohm/5 W resistor on 5 V. Pass: 5.0 +- 0.25 V, 3.3 +- 0.1 V; ripple < 100 mV p-p on a scope if available",
+   "mitigation": "Measure, then cover any selector with Kapton + hot glue and write the voltage on the board; first power-on of every rail through a current-limited bench supply (12.8 V, 0.5 A)",
+   "mitigation_type": "test"
+  },
+  {
+   "id": "ESS-07",
+   "phase": "integration",
+   "mode": "ESP32 5 V pin back-feeds the laptop USB port (or fights the DFR1015)",
+   "cause": "Wiring the DFR1015 5 V to the DevKitC 5V/VIN pin while J9 USB is connected",
+   "effect": "Laptop USB port shuts down mid-demo (micro-ROS lost), or reverse current into the buck",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Continuity check: DevKitC 5V pin is not connected to any perfboard net. Pass: open circuit to DFR1015 5 V",
+   "mitigation": "ESP32 powered only by the laptop USB (J9); share GND only. ESP32 3V3 LDO feeds only logic (TMC VIO, pull-ups); all sensor 3V3 from the DFR1015 3.3 V output",
+   "mitigation_type": "procedure"
+  },
+  {
+   "id": "ESS-08",
+   "phase": "demo",
+   "mode": "BMS 10 A trip or VM sag resets the TMC2209s and positions are silently lost",
+   "cause": "Peak demand: 2x DRV8871 at the ~2.5 A limit (threshold climb), SER0044 stall ~2.5 A at 5 V (~1.2 A at 12 V), three steppers ~1.5 A, laptop not on the battery: ~9 A peak against a 10 A BMS; LiFePO4 near empty sags further",
+   "effect": "All 12 V drops (including the relay, so drives stop) and the steppers reset to defaults; the lift keeps position thanks to the worm but the arm/pan counters are wrong",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Bench: stall both drive motors (wheels blocked) for 2 s while the gripper stalls closed. Pass: battery current < 8 A on a clamp meter, no BMS trip, TMC GSTAT.reset/uv_cp clear afterwards",
+   "mitigation": "Firmware never moves lift/arm while the drive is accelerating hard; poll GSTAT at 5 Hz and on reset/uv_cp mark the axis 'unhomed' and re-send the UART config; charge the battery to >= 13.2 V rest before each demo slot",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-09",
+   "phase": "bench_test",
+   "mode": "DRV8871 thermal shutdown during threshold climbs or when pushing against a wall",
+   "cause": "DRV8871 total Rds(on) ~0.57 Ohm: at the ~2.5 A ILIM that is ~3.5 W in a breakout with no heatsink; ILIM resistor rework (I_trip ~ 64 kOhm*A / R) on the Adafruit board is unverified",
+   "effect": "Motor stutters/cuts out on the 13 mm threshold or elevator lip; one wheel stops and the robot yaws",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Bench: wheel blocked, 100 % PWM for 3 s per side; ramp test on a 13 mm wooden threshold at 0.3 m/s. Pass: no thermal cut-out (encoder speed never drops to 0 while PWM is on, apart from the blocked case), board < 90 C by IR thermometer",
+   "mitigation": "Measure the stock ILIM first (blocked-rotor current); rework the resistor only if threshold climbing fails. Firmware stall guard: if |encoder speed| < 10 % of command for 1.5 s -> PWM 0 for 2 s and publish a diagnostic. Stick a small heatsink on the DRV8871 pad side",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-10",
+   "phase": "bench_test",
+   "mode": "ESP32 GPIO over budget; strapping pins cause boot failures or motor twitches",
+   "cause": "Needed: 3 STEP + 3 DIR + EN + TMC UART 2 + 4 DRV IN + 4 encoder + 3 home + 2 servo PWM + servo FB + I2C = 28 vs 24 usable pins on a DevKitC V4 (WROOM-32, GPIO1/3 reserved for micro-ROS serial, 6-11 flash). GPIO0/2/5/12/15 are strapping pins; 5/14/15 output signals at boot",
+   "effect": "Board will not boot when a home switch holds GPIO0/12, wheels twitch at reset, or a feature is dropped late in the week",
+   "likelihood": 5,
+   "impact": 4,
+   "detection": "Day 0 desk check of a frozen pin table; bench: power-cycle the ESP32 20x with all harnesses plugged. Pass: 20/20 boots, zero encoder counts and zero stepper motion during boot",
+   "mitigation": "Freeze this map: STEP lift/arm/pan = 5/14/15 (boot glitches harmless because ENN is pulled up = disabled during boot); DIR = 0/2/4; ENN shared = 18 (1 kOhm series, 10 kOhm pull-up to 3V3); TMC UART TX17/RX16 with 1 kOhm, addresses 0/1/2 via MS1/MS2; DRV8871 L = 12/13, R = 19/23 (GPIO12 held low by the DRV8871 input pull-down); servo PWM gripper 25, tilt 26; I2C-A 21/22; I2C-B 32/33; HOME lift 27 (internal pull-up); input-only: ENC-L A 34, ENC-R A 35, HOME arm 36 (external 10 kOhm pull-up), servo FB 39 (ADC1). Cuts: encoders single-channel (direction from commanded PWM sign; ~4200 edges/wheel rev is ample), head pan homes against its negative hard stop at low current (the head's lost-motion shuttle already makes that repeatable), e-stop state read from TMC IOIN.ENN. If the team's ESP32 is an S3 DevKit, use it instead and restore both encoder channels",
+   "mitigation_type": "procedure"
+  },
+  {
+   "id": "ESS-11",
+   "phase": "bench_test",
+   "mode": "I2C address clash and BNO085 clock-stretch hangs",
+   "cause": "VL53L5CX and VL53L4CD both boot at 0x29; BNO085 (0x4A) clock-stretches, which the ESP32 I2C driver handles poorly on a long, noisy bus",
+   "effect": "Cliff sensor and gripper ToF answer together (garbage ranges) or the bus locks up and every I2C sensor stops",
+   "likelihood": 5,
+   "impact": 3,
+   "detection": "Bench I2C scan per bus with the production harness lengths. Pass: bus A shows exactly 0x29 + 0x69; bus B shows 0x29 + 0x4A; 30 min of reads with zero lockups",
+   "mitigation": "Two hardware buses: bus A (GPIO21/22, 100 kHz, 2.2 kOhm pull-ups at the ESP32) = ribbons to VL53L5CX (arm, via J5) and AMG8833 (head, via J6); bus B (GPIO32/33, 100-400 kHz, 4.7 kOhm) = BNO085 + VL53L4CD via its STEMMA daisy chain J8 on the tray. Set the I2C timeout to >= 50 ms for the BNO085, or run the BNO085 in UART-RVC mode if bus B still hangs",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-12",
+   "phase": "integration",
+   "mode": "Long-ribbon I2C corrupted by stepper chopper noise",
+   "cause": "SDA/SCL share 1.4-2 m of 28 AWG ribbon with chopping stepper phases (head J6) and sit beside the arm/lift motors through the carriage umbilical",
+   "effect": "NACK storms, VL53L5CX/AMG drop-outs or full bus lockup while the lift or pan moves",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench with production ribbons: run all three steppers continuously while reading VL53L5CX at 10 Hz and AMG at 10 Hz for 10 min. Pass: < 1 failed transaction per 1000, any lockup auto-recovered within 100 ms, no ESP32 reset",
+   "mitigation": "Keep GND either side of SDA and SCL in every ribbon (already in the head/mast pin maps); 100 kHz; firmware bus recovery (9 SCL clocks + STOP, re-init) on any timeout; publish per-sensor error counters. If it still fails, drop the AMG8833 from the bus (crowd safety falls back to the lidar collision monitor) before touching the ToF",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-13",
+   "phase": "bench_test",
+   "mode": "5 V encoder outputs drive ESP32 3.3 V input pins",
+   "cause": "J12/J13 supply the FIT0185 Hall encoders with 5 V (base CONNECTORS); their push-pull/pull-up outputs then swing to 5 V into GPIO34/35",
+   "effect": "Slow damage to the ESP32 input pins, erratic counts, dead pins mid-week",
+   "likelihood": 4,
+   "impact": 4,
+   "detection": "Bench: scope or DMM the encoder A output while turning the wheel slowly. Pass: high level <= 3.4 V",
+   "mitigation": "First try powering the encoder at 3.3 V (pin 1 of J12/J13 to the DFR1015 3.3 V) and check that it still counts; if not, 10 kOhm / 20 kOhm divider on each used channel at the perfboard",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py CONNECTORS J12/J13 text 'JST-XH 4: 5V, GND, A, B' -> 'JST-XH 4: 3V3 (or 5V + divider), GND, A, B'; label only"
+  },
+  {
+   "id": "ESS-14",
+   "phase": "bench_test",
+   "mode": "SER0044 feedback voltage exceeds the 3.3 V ADC range",
+   "cause": "Feedback pot may be referenced to the servo's 5 V supply rather than 3.3 V",
+   "effect": "ADC pin damaged; grip state detection fails",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Before wiring to the ESP32: DMM the feedback wire at both mechanical ends powered at 5 V. Pass: span within 0.1-3.2 V",
+   "mitigation": "If the span exceeds 3.2 V, add a 10 kOhm/20 kOhm divider ahead of the arm's 1 kOhm/1 uF RC filter; clamp servo commands in firmware to the gripper's 27 deg stroke so it never stalls against the gear sectors at full current",
+   "mitigation_type": "test"
+  },
+  {
+   "id": "ESS-15",
+   "phase": "assembly",
+   "mode": "Harness conductor count does not match between base headers and mast umbilical",
+   "cause": "Base expects J4 = 2x5 IDC with LIFT phases doubled and J5 = 2x8 16-way for the ARM; mast umbilical is 2x 10-way ribbons (A = lift 4 + arm 4 + 2 spare, B = signals); the arm provides a 2x5 at its trough. The lift home switch is on the fixed mast (switch_bracket) and has no assigned pin",
+   "effect": "Harness can't be crimped as drawn; improvised splices on day 3-4 with swapped phases or I2C lines",
+   "likelihood": 5,
+   "impact": 4,
+   "detection": "Day 0: one-page harness ICD with every pin from sensor to ESP32 pin; continuity test each finished harness with a pin-to-pin table. Pass: 100 % of pins match the ICD, no shorts between adjacent conductors",
+   "mitigation": "Single (not doubled) 28 AWG conductors are fine at <= 0.8 A RMS (2 m loop drop ~0.7 V on 12 V). Ribbon A (J4, 2x5): LIFT A1 A2 B1 B2, ARM A1 A2 B1 B2, GND, GND. Ribbon B (J5, 2x5): HOME_ARM, SERVO_PWM, SERVO_FB, GND, SDA, GND, SCL, GND, 3V3, spare. A small carriage junction perfboard on the carriage adapter breaks out the arm's 2x5 and the lift motor into A/B, with SER0044 V+/GND going to the separate 18-22 AWG pair (J14). Lift home + e-stop pairs go via J7 (XH-6)",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py CONNECTORS: J4 -> '2x5 box header, umbilical ribbon A (motors)', J5 -> '2x5 box header, umbilical ribbon B (signals)', J5 mated size (8.9, 20.3, 16.0) (column frees 7.6 mm). src/mast.py carriage_adapter(): add 2x M3 bosses \u00d86.5 x 5 at 30 mm pitch for a 30 x 40 mm junction perfboard on the -Y lug face beside the umbilical moving-end tab (-128,-73,z_arm+42), keeping x <= -125; re-run mast interference"
+  },
+  {
+   "id": "ESS-16",
+   "phase": "bench_test",
+   "mode": "TMC2209 destroyed by plugging/unplugging a stepper ribbon with VM live",
+   "cause": "IDC connectors J4/J5/J6 are unplugged often to bench-test modules; the e-stop does not remove stepper VM and there is no power switch, only the XT60",
+   "effect": "Dead driver(s) mid-week; possibly a dead ESP32 pin via the UART line",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Procedure audit: 'POWER OFF BEFORE / UNPLUG J4 J5 J6' is engraved; check the J1 master disconnect is reachable. Pass: anyone on the team can pull J1 in < 5 s with the basket installed",
+   "mitigation": "Rule: e-stop pressed (now disables ENN, ESS-03) AND J1 pulled before touching J4-J7; use the relocated top-entry J1 (ESS-01). Keep 2 spare TMC2209 sticks with Vref pre-set and labelled lift/arm/pan",
+   "mitigation_type": "spare"
+  },
+  {
+   "id": "ESS-17",
+   "phase": "bench_test",
+   "mode": "Stepper drivers run at the wrong current or microstep (UART config not applied)",
+   "cause": "All three TMC2209s left at UART address 0 (MS1/MS2 not strapped), UART written before VM is present (driver ignores it), or module Rsense differs from the assumed 0.11 Ohm",
+   "effect": "Drivers fall back to Vref current (the arm's CS31 hardware cap) and 1/8 step: lift motor overheats the 7 mm PETG motor plate (mast report: ~8 W without idle reduction), arm force limits for tip-over safety are not applied, positions scale wrong",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench: read back IFCNT, GCONF, CHOPCONF, IHOLD_IRUN from each address after VM is applied. Pass: each driver answers on its own address and IFCNT increments on each write; motor face < 50 C after 10 min holding at the configured hold current",
+   "mitigation": "Strap MS1/MS2 to give addresses 0/1/2 on the perfboard; firmware writes config only after reading GSTAT with VM present and re-verifies every 1 s (IFCNT/CRC); IHOLD 0-20 % on the lift (worm holds); arm: transport CS and approach CS as per arm_report, and <= 10 N belt-force CS whenever z_arm > 700 (integration finding)",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-18",
+   "phase": "integration",
+   "mode": "Drive keeps running after a laptop, agent or firmware crash",
+   "cause": "ESP32 LEDC hardware keeps outputting the last PWM to the DRV8871 even if the task hangs or the micro-ROS agent dies",
+   "effect": "Runaway robot in a crowd until someone reaches the e-stop",
+   "likelihood": 3,
+   "impact": 5,
+   "detection": "Bench (wheels off the floor): (a) kill the micro_ros_agent while cmd_vel = 0.3 m/s; (b) trigger a test 'hang' command (infinite loop in the control task). Pass: (a) PWM 0 within 300 ms; (b) watchdog reset and DRV inputs low within 1 s, wheels stop",
+   "mitigation": "Firmware: cmd_vel timeout 300 ms -> PWM 0; micro-ROS ping every 200 ms, PWM 0 if the agent is lost; ESP-IDF task watchdog with panic reset on the control task (reset puts pins in input mode, DRV8871 pull-downs = coast). Laptop side: Nav2 collision_monitor publishes 0 when its sources go stale",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-19",
+   "phase": "integration",
+   "mode": "micro-ROS will not start or drops out",
+   "cause": "Default micro-ROS static limits (publishers/subscriptions/services) exceeded by odom ticks, IMU, joint_states, cliff ToF, 8x8 ToF, thermal 8x8, e-stop, gripper + command subs; XRCE MTU too small for the 64-zone arrays; agent opening the port toggles DTR/RTS; distro of the library != distro of the agent",
+   "effect": "rclc init fails silently (nothing published) or the link drops after an ESP reset and never comes back",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench: cold boot, then unplug/replug USB 10x and restart the agent 10x. Pass: all topics back within 5 s each time; topic rates over 30 min: joint_states 50 Hz, imu 100 Hz, tof_grid 10 Hz, thermal 10 Hz, zero serial framing errors",
+   "mitigation": "Custom colcon.meta (e.g. 12 publishers, 6 subscriptions, MTU 1024, history 4); pack the 8x8 arrays as int16; 921600 baud; standard reconnect state machine (WAITING_AGENT/AVAILABLE/CONNECTED/DISCONNECTED) that destroys and re-creates entities; ESP time-synced with rmw_uros_sync_session so joint_states stamps are laptop time. Fallback by day 3: a plain COBS-framed serial protocol + a 150-line Python bridge node",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-20",
+   "phase": "integration",
+   "mode": "USB device names swap and devices drop out",
+   "cause": "The RPLIDAR C1 USB adapter and the ESP32-DevKitC both use Silicon Labs CP210x (same VID:PID), so /dev/ttyUSB0/1 swap on boot; USB autosuspend; the P1 Gen 7 has 1 USB-A + 3 USB-C, so adapters/hub are needed; cable pull while driving",
+   "effect": "sllidar_ros2 opens the ESP32 (or vice versa), no scan, Nav2 refuses to move; random lidar drop mid-demo",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench: plug the three devices in random order 5x and reboot 2x. Pass: /dev/autocart/lidar, /dev/autocart/esp32 and the camera always resolve correctly; 30 min drive with no USB disconnect in dmesg",
+   "mitigation": "udev rules by CP210x serial number (or by-path per laptop port) -> /dev/autocart/*; usbcore.autosuspend=-1; launch nodes with respawn=True; strain-relieve each cable at the laptop with a zip-tie clip on the laptop clips; label which laptop port each cable uses",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-21",
+   "phase": "integration",
+   "mode": "Stereo camera has no working Linux/ROS driver",
+   "cause": "Team-owned Unitree Go1-type stereo module may not be a plain UVC device or may need its vendor SDK",
+   "effect": "No depth for picking on day 4-5",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Day 1: plug into the laptop, v4l2-ctl --list-devices and guvcview. Pass: frames at >= 15 fps at a known resolution",
+   "mitigation": "If UVC: usb_cam/v4l2_camera + split the side-by-side image. If not: fall back (parts list) to YOLO/AprilTags on one RGB stream + VL53L5CX 8x8 for the final approach distance",
+   "mitigation_type": "test"
+  },
+  {
+   "id": "ESS-22",
+   "phase": "integration",
+   "mode": "ROS distro / OS mismatch across the team",
+   "cause": "spec.py says Ubuntu 22.04 + ROS 2 Humble (decided 2026-11-21); parts.json notes and the task brief say Ubuntu 24.04 + Jazzy. Meteor Lake P1 Gen 7 on 22.04 needs the HWE kernel",
+   "effect": "Configs/launch files written for one distro, micro-ROS library built for another; last-day reinstall",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Day 0: 'lsb_release -a; echo $ROS_DISTRO' on the robot laptop and every dev laptop. Pass: all identical; micro-ROS lib and agent built for the same distro",
+   "mitigation": "Freeze on spec.py (Humble on 22.04 with the HWE kernel) unless the robot laptop already runs 24.04 + Jazzy well; then change spec.ROS_DISTRO once and tell everyone. Nav2 collision_monitor, slam_toolbox and sllidar_ros2 exist for both",
+   "mitigation_type": "procedure"
+  },
+  {
+   "id": "ESS-23",
+   "phase": "integration",
+   "mode": "TF tree wrong: CAD frame copied into the URDF",
+   "cause": "CAD is X right / Y forward; ROS REP-103 base_link is x forward / y left. Copying lidar (0, 212, 185) mm straight into the URDF puts the lidar 212 mm to the left; lift/arm/pan/tilt joint axes and zero offsets copied the same way are rotated 90 deg",
+   "effect": "slam_toolbox map smears when the robot rotates; Nav2 footprint and arm targets offset; gripper misses",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench/integration: generate the URDF from out/web/rig.json through one documented transform (ros_x = cad_y, ros_y = -cad_x, ros_z = cad_z); rotate in place 360 deg in front of a flat wall. Pass: the wall in rviz stays put within 2 cm; arm at reach 150 shows the TCP at base_link x -0.11, y -0.41, z 0.60 (CAD (410,-110,600))",
+   "mitigation": "One script makes the URDF from rig.json and is the only source; ros2 run tf2_tools view_frames checked into the repo; robot_state_publisher fed by ESP32 joint_states (lift z, arm reach, pan, tilt, gripper) stamped with synced time",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-24",
+   "phase": "integration",
+   "mode": "Robot's own mast and basket appear in the lidar scan and block navigation",
+   "cause": "Integration lidar arc: blocked -120.7..-110.3 deg (mast) and -90.2..-38.7 deg (e-stop + basket), measured from CAD +X CCW, 0.3-0.4 m from the lidar; RPLIDAR angle convention/zero differs from the CAD convention",
+   "effect": "Costmap marks obstacles inside the footprint -> Nav2 'robot in collision', or the mask is applied to the wrong sector and real obstacles behind-right are erased",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench: place a box at a known CAD angle (e.g. +X, 0.5 m) and read which scan index sees it. Pass: mask covers only the two self-hit sectors (+-2 deg margin) and a test object in the open arc still appears",
+   "mitigation": "laser_filters angular-bounds (in-place) filter on the two sectors converted to the laser frame; range_min 0.15 m; Nav2 footprint as the real polygon (base 400 x 450 + basket to CAD x 290)",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-25",
+   "phase": "demo",
+   "mode": "Reversing or turning into the blind rear-right sector hits someone",
+   "cause": "Basket blocks ~51 deg of the scan rear-right; the only cliff ToF looks forward; AMG8833 points wherever the head points",
+   "effect": "Collision with a person or a drop at the rear",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Integration: command a 0.2 m reverse in Nav2 and teleop. Pass: controller never produces negative x velocity; teleop reverse limited to 0.1 m/s",
+   "mitigation": "Nav2 controller with reversing disabled (RPP allow_reversing false / DWB min_vel_x 0), rotate-in-place only when the collision_monitor stop zone is clear; teleop reverse capped in the ESP32 firmware too",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-26",
+   "phase": "demo",
+   "mode": "Crowd: people not detected early enough / arm and lift move next to bystanders",
+   "cause": "AMG8833 is 8x8 at 60 deg on the pan head (7.5 deg per pixel, weak contrast in a warm hall) and looks at the shelf during picks; the lidar plane at 185 mm sees legs but not a hand at the arm; gripper gear ~68 N tooth force, lift belt pinch",
+   "effect": "Robot drives into a child or pinches a hand during a pick",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Demo rehearsal: walk across the path at 1 m/s from both sides and reach toward the gripper during a pick. Pass: slowdown starts at >= 0.8 m, stop at >= 0.3 m from the lidar; arm/lift pause within 200 ms when a person enters the +X 0.8 m zone",
+   "mitigation": "Primary: Nav2 collision_monitor on the lidar (slowdown polygon 0.8 m to 0.15 m/s, stop polygon 0.3 m). AMG is advisory (extra slowdown when a > 30 C blob is in view). Arm/lift motion interlock on the lidar +X sector; belt force limited (ESS-17); crawl (<= 0.1 g, <= 0.15 m/s) whenever z_arm > 450, enforced in ESP32 firmware, not only in Nav2. Tape a 1 m keep-back line at the demo shelf",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-27",
+   "phase": "integration",
+   "mode": "IMU heading corrupted by motors and battery current",
+   "cause": "BNO085 at (-5,-38) on the tray, within ~100-200 mm of the gearmotor magnets, the 15 A battery lead and the steel fasteners",
+   "effect": "Rotation-vector yaw jumps when the motors run; EKF fights slam_toolbox, map rotates",
+   "likelihood": 4,
+   "impact": 2,
+   "detection": "Bench: compare BNO085 rotation vector vs game rotation vector yaw while spinning the wheels in place (robot stationary). Pass: game rotation vector yaw drift < 1 deg/min and no step when motors start",
+   "mitigation": "Use the game rotation vector (gyro + accel, no magnetometer) in robot_localization; let slam_toolbox own absolute heading",
+   "mitigation_type": "software"
+  },
+  {
+   "id": "ESS-28",
+   "phase": "printing",
+   "mode": "Electronics tray warps; studs and headers do not line up",
+   "cause": "electronics_tray is 160 x 168 x 60 mm, thin walls at ~0.9 fill, PETG on an A1 bed; 4 locked M5 studs (S1-S4) on two different rails/brackets",
+   "effect": "Tray rocks or needs force to drop over the studs; perfboard bosses misaligned, cracked bosses",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "After printing: put the tray on glass, feeler gauge under each corner (pass < 0.5 mm); drop it over the 4 studs on the frame before any electronics go in (pass: drops by gravity)",
+   "mitigation": "Print with brim, 0.2 mm layers, bed 80 C, let cool on the plate. Slot the stud holes",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py tray(): stud holes at TRAY_STUDS S1-S4 from \u00d85.5 round to 5.5 x 8.0 slots along X (S3, S4) and along Y (S1, S2), so the tray takes +-1.25 mm of rail-position error"
+  },
+  {
+   "id": "ESS-29",
+   "phase": "assembly",
+   "mode": "Wiring mistakes on the perfboard (12 V onto 3V3/I2C, swapped stepper phases, reversed relay coil diode)",
+   "cause": "Hand-wired perfboard, 4 people, 1 week, no PCB",
+   "effect": "Smoke on first power-up: ESP32, sensors or drivers lost on day 2-3",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Before any modules are socketed: continuity matrix (12V, 5V, 3V3, GND pairwise > 1 kOhm after the caps charge), then power with a 12.8 V / 0.3 A current-limited supply with no modules (pass: < 100 mA), then add modules one at a time (ESP32 -> TMC -> DRV -> sensors), checking the current each time",
+   "mitigation": "Use socketed modules only (female headers for the ESP32, StepSticks and DRV8871 screw terminals); colour code red 12V, orange 5V, yellow 3V3, black GND; second person checks every net against the ICD before power",
+   "mitigation_type": "procedure"
+  },
+  {
+   "id": "ESS-30",
+   "phase": "integration",
+   "mode": "Laptop does not fit the CAD and its ports end up blocked or the cables strained",
+   "cause": "base.py still models the 313 x 221 placeholder at LAPTOP_Y (-16, 205); spec LAPTOP is 354.4 x 241.2 x 17.05: front edge would be at y 225, inside the lidar stand / lidar body zone (y ~184-243)",
+   "effect": "Laptop hits the lidar stand, or lidar moves and the clear arc changes; USB cables to the lidar/ESP32 kinked against the clips",
+   "likelihood": 5,
+   "impact": 3,
+   "detection": "Desk: re-run base.py with the spec laptop. Pass: zero interference between laptop and lidar stand/body; port-side gap >= 40 mm for USB plugs",
+   "mitigation": "Base owner: keep the laptop at z 116 and move the lidar forward; lidar USB and ESP32 USB on the laptop side facing the tray",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/base.py: laptop_parts() box from spec.LAPTOP (w 354.4, d 241.2, h 17.05) at LAPTOP_Y (-16, 225.2); move LIDAR_XY (0, 212) -> (0, 250) (lidar body y ~222-278, mount z 155 sits 22 mm above the laptop top at z 133) and extend lidar_stand / caster_spacer_F tongue 38 mm forward; re-run the lidar clear arc and BASE_ENVELOPE y (becomes ~280)"
+  },
+  {
+   "id": "ESS-31",
+   "phase": "demo",
+   "mode": "Laptop sleeps, throttles or runs flat in clamshell mode",
+   "cause": "Lid closed on the robot (spec), no 12 V-to-USB-PD charger in the BOM, Nav2 + slam_toolbox + perception load",
+   "effect": "Whole stack stops mid-demo; ESP32 times out and stops the drive (safe but a dead demo)",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Integration: 60 min run with lid closed on battery doing the demo loop. Pass: no suspend, CPU temp < 95 C, laptop battery remaining > 40 %",
+   "mitigation": "logind HandleLidSwitch=ignore (and on dock/external power); power profile 'performance' only while demoing; demo slots <= 45 min with charging between; robot LiFePO4 (128 Wh) is not the limit",
+   "mitigation_type": "procedure"
+  }
+ ],
+ "module_test": {
+  "standalone_setup": "Electronics tray unit on the bench (lifted off its 4 studs, same unit that goes in the robot) powered at J1 from a 12.8-13.2 V bench supply with a current limit (0.3 A for smoke test, 5 A for motor tests) or from the EP1210 through the 15 A main fuse. Loads on bench leads: the mast e-stop mushroom on a 1 m JST-XH6 pigtail (J7) plus a spare Pololu #1404 switch for LIFT HOME; one FIT0185 + wheel on J2/J12 clamped to the bench; one spare MT-1704HS168A on a short 2x5 test ribbon (J4) with a tape flag on the shaft; SER0044 on J14 + a 2x5 test ribbon (J5) with the VL53L5CX and a home switch; the head's 16-way bench ribbon (J6) to the head on its printed bench_stand (or an AMG8833 + MG90S on Dupont); VL53L4CD on J8; laptop with micro_ros_agent, sllidar_ros2 (RPLIDAR on J10) and rviz. Instruments: DMM, clamp meter, IR thermometer, luggage/force gauge, optional USB logic analyser for I2C/UART.",
+  "connectors_at_boundary": [
+   "J1 BATT - XT60 (female on battery side, after 15 A main fuse); proposed relocation to a top-entry holder in the freed e-stop pedestal pocket (19,-167) as master disconnect",
+   "J2 / J3 MOTOR-L / MOTOR-R - XT30, 18 AWG, switched 12 V via relay 1 and DRV8871",
+   "J12 / J13 ENC-L / ENC-R - JST-XH4: 3V3 (or 5 V + divider), GND, A, B (only A used)",
+   "J4 CARRIAGE-A - 2x5 shrouded box header, umbilical ribbon A: LIFT A1 A2 B1 B2, ARM A1 A2 B1 B2, GND, GND (proposed; currently LIFT-only doubled)",
+   "J5 CARRIAGE-B - 2x5 shrouded box header, umbilical ribbon B: HOME_ARM, SERVO_PWM, SERVO_FB, GND, SDA_A, GND, SCL_A, GND, 3V3, spare (proposed; currently 2x8)",
+   "J6 HEAD - 2x8 box header/16-way IDC per head pin map: pan phases, HOME (unused if hard-stop homing), TILT PWM, 5V x2, GND x2, AMG SDA_A/SCL_A, 3V3",
+   "J7 MAST-FIXED - JST-XH6 (proposed; currently XH2): e-stop NC loop x2, e-stop NO pair (ENN override), LIFT HOME, GND",
+   "J14 SERVO-ARM - XT30, 18 AWG: SER0044 V+ (via relay 2 contact) / GND",
+   "J8 TOF-CLIFF - STEMMA QT from the BNO085 second port, I2C bus B",
+   "J9 USB-ESP - micro-USB DevKitC -> laptop (power + micro-ROS)",
+   "J10 USB-LIDAR - RPLIDAR C1 adapter -> laptop (not via tray)",
+   "J11 USB-CAM - stereo camera -> laptop (down the mast spine, not via tray)"
+  ],
+  "tests": [
+   {
+    "name": "T1 Continuity and isolation",
+    "procedure": "Unpowered, modules out: beep every harness pin-to-pin against the ICD; measure 12V-GND, 5V-GND, 3V3-GND, 12V-3V3.",
+    "pass_criteria": "100 % of pins match the ICD; no short (> 1 kOhm after caps charge) between any two rails; ESP32 5V pin not connected to any perfboard net"
+   },
+   {
+    "name": "T2 Smoke / rail check",
+    "procedure": "12.8 V at 0.3 A limit, no modules socketed, relay released then energised; then DFR1015 outputs at no load and with a 10 Ohm/5 W load on 5 V.",
+    "pass_criteria": "Idle < 100 mA (relay off), < 300 mA (relay on); 5.0 +- 0.25 V and 3.3 +- 0.1 V under load; selector taped and labelled"
+   },
+   {
+    "name": "T3 E-stop chain",
+    "procedure": "Press/release the mushroom 50x while micro-ROS streams and steppers move slowly; unplug J7; measure switched 12 V, J14 V+, ENN.",
+    "pass_criteria": "Relay drops on every press and on J7 unplugged; switched 12 V < 0.5 V and J14 V+ < 0.2 V within 100 ms; all steppers stop within 50 ms (ENN high, IOIN.ENN reads 1); zero ESP32 resets; sensors stay powered; no motion after release until firmware re-arms"
+   },
+   {
+    "name": "T4 Boot behaviour",
+    "procedure": "Power-cycle the ESP32 20x via USB with all harnesses plugged and 12 V on; also 12 V applied after the ESP32 is up.",
+    "pass_criteria": "20/20 boots; zero encoder counts and no stepper motion during boot; TMC config re-applied after VM appears (IFCNT increments)"
+   },
+   {
+    "name": "T5 Drive motors",
+    "procedure": "Each wheel forward/back at 30/60/100 % PWM; count encoder edges for 10 marked wheel turns; blocked-rotor 3 s each side; both blocked + gripper stall together.",
+    "pass_criteria": "Direction sign matches command; counts/turn within 2 % of each other and of the computed value; no DRV8871 thermal cut-out except in the blocked case, board < 90 C; battery current < 8 A combined, no BMS trip"
+   },
+   {
+    "name": "T6 Steppers and UART",
+    "procedure": "Read GSTAT/IFCNT/IOIN from addresses 0/1/2; command 200 full steps; 10 min hold at configured IHOLD; check Vref cap with UART unplugged (arm: spring scale belt force).",
+    "pass_criteria": "Each driver answers on its own address; shaft returns to the tape mark within 1.8 deg; motor face < 50 C, driver heatsink < 70 C; arm belt force with UART lost <= the Vref cap (15 N taped / 25 N untaped)"
+   },
+   {
+    "name": "T7 I2C buses",
+    "procedure": "Scan bus A with the production 2 m arm path and 1.4 m head ribbon, bus B on the tray; then 10 min of 10 Hz VL53L5CX + AMG + BNO + cliff reads with all steppers running.",
+    "pass_criteria": "Bus A = {0x29, 0x69}, bus B = {0x29, 0x4A}; < 1 failed transaction per 1000; any lockup auto-recovered < 100 ms; VL53L5CX firmware upload < 15 s"
+   },
+   {
+    "name": "T8 Servo and feedback",
+    "procedure": "SER0044: open/close, stall on a 40 mm dowel; measure the 5 V rail and the feedback span; MG90S tilt sweep.",
+    "pass_criteria": "5 V rail > 4.6 V at stall, no ESP32 reset; feedback 0.1-3.2 V; HOLDING state detected within 300 ms; commands clamped to the gripper stroke"
+   },
+   {
+    "name": "T9 micro-ROS link",
+    "procedure": "Cold boot; restart agent 10x; unplug/replug USB 10x; 30 min soak at 921600 baud.",
+    "pass_criteria": "Topics back < 5 s each time; joint_states 50 Hz, imu 100 Hz, odom ticks 50 Hz, tof_grid 10 Hz, thermal 10 Hz, estop on change; cmd_vel to PWM latency < 30 ms; zero framing errors"
+   },
+   {
+    "name": "T10 Watchdogs",
+    "procedure": "Wheels off the floor at 0.3 m/s: kill the agent; unplug USB; trigger the firmware test hang.",
+    "pass_criteria": "PWM 0 within 300 ms for agent/USB loss; watchdog reset and wheels stopped within 1 s for a hang"
+   },
+   {
+    "name": "T11 USB enumeration",
+    "procedure": "Plug lidar, ESP32, camera in random order 5x and reboot the laptop 2x.",
+    "pass_criteria": "/dev/autocart/lidar, /dev/autocart/esp32 and the camera always resolve; no autosuspend disconnects in dmesg over 30 min"
+   },
+   {
+    "name": "T12 ROS bring-up",
+    "procedure": "URDF from rig.json, view_frames, lidar mask check with a box at a known CAD angle, 360 deg spin in front of a wall, Nav2 reverse command, collision_monitor walk-in.",
+    "pass_criteria": "Complete TF tree with lift/arm/pan/tilt/gripper joints; wall stays within 2 cm while spinning; self-hit sectors masked, test box in the open arc visible; no negative x velocity; slowdown from 0.8 m, stop at 0.3 m"
+   }
+  ]
+ },
+ "assembly_steps": [
+  "Day 0 (before build week): freeze the harness ICD (J1-J14 pin maps above), the GPIO table (ESS-10), the two I2C buses, the ROS distro and the e-stop scheme; apply the base/mast CAD changes (e-stop shelf, J1 relocation, J4/J5/J7 connectors) and print the electronics tray, the new estop_bracket and the carriage junction bosses.",
+  "Power section on the tray (tray off the robot): relay 1 + 2 sockets (M3 + nut from underneath BEFORE anything else covers the nut pockets), 1N4007 on each coil, main 15 A fuse holder in its cradle, 5 A accessory fuse, DFR1015 on its stand-offs; set and verify DFR1015 outputs (T2) before anything is connected to them.",
+  "Perfboard: solder female headers for the ESP32 and 3 StepSticks, DRV8871 terminals, 2x5/2x5/2x8 box headers and the XH6 at the -X edge (top entry), pull-ups (2.2 kOhm bus A, 4.7 kOhm bus B, 10 kOhm ENN, 10 kOhm HOME arm), 1 kOhm UART and ENN series resistors, MS1/MS2 address straps, 470 uF on TMC VM. Second person checks against the ICD; run T1.",
+  "Mount the perfboard on its 4 bosses (M3, captive nuts), wire 12 V/5 V/3V3/GND with the colour code; run T2 with no modules, then socket ESP32 only, flash the GPIO self-test firmware (T4 partial).",
+  "Set each TMC2209 Vref (driver powered, no motor), label it lift/arm/pan, power off, socket it, connect the bench stepper (power OFF when plugging); run T6. Add DRV8871s and the bench gearmotor; run T5 single-motor.",
+  "Bench sensors: VL53L4CD + BNO085 on bus B, VL53L5CX/AMG via test ribbons on bus A; run T7 and T8. Flash micro-ROS firmware; run T9, T10, T3 with the e-stop on its pigtail.",
+  "Crimp production harnesses (ribbon A/B through the mast umbilical, head 16-way, J7 XH6 mast pigtail, J14 servo pair) and continuity-test each against the ICD before it goes on the robot.",
+  "Install the tray: battery lead + fuse + J1 through the right-edge notch first, drop the tray over studs S1-S4, thumb nuts by hand; plug J2/J3/J12/J13 and J14, then the top-entry ribbons J4/J5/J6/J7 with J1 unplugged and the e-stop pressed; zip-tie each harness in its comb slot; J1 last.",
+  "Laptop: install udev rules, logind lid setting, autosuspend off; route lidar/ESP32/camera USB to the labelled ports with strain relief; run T11.",
+  "ROS: URDF from rig.json, robot_state_publisher + joint_states, lidar mask, slam_toolbox mapping run, Nav2 with collision_monitor; run T12; then full-robot e-stop press/tip test (ESS-02) and the 60 min clamshell soak (ESS-31).",
+  "Demo rehearsal in a crowd-like setting (walk-ins, hand near the gripper, threshold crossing, e-stop slap) with the pass criteria of ESS-25/26; freeze firmware and parameters, tag the repo."
+ ],
+ "spares_to_print_or_keep": [
+  "Printed: 1x estop_bracket (new horizontal shelf, ~1 h), 1x tray_support_bracket, 2x laptop clips, 1x J1 XT60 holder insert; keep the electronics_tray STL sliced and ready (not pre-printed, ~6 h) in case of a crack",
+  "2x TMC2209 StepSticks (team stock) with Vref pre-set and labelled; 1x spare ESP32 DevKit (same model) flashed with the current firmware",
+  "1x DRV8871 (Adafruit 3190, $7.50 - worth adding to the DigiKey order) or the Pololu replacement listed in parts.json",
+  "Relays: the 5-pack leaves 3 spares after relay 1 + relay 2; 4x 1N4007",
+  "ATC blade fuses: 3x 15 A, 4x 5 A (the 6-pack only includes 15 A fuses)",
+  "Connectors: 2x XT30 pairs, 1x XT60 pair (2nd pair already in the order), 4x 2x5 and 2x 2x8 IDC sockets + 1 m 10-way and 1 m 16-way ribbon, 10x JST-XH crimp pins + 2x XH6 housings, 2x Qwiic/STEMMA QT cables",
+  "1x spare Pololu #1404 / limit switch, 2x 470 uF 25 V caps, assorted 1k/2.2k/4.7k/10k/20k resistors",
+  "USB: one spare cable of each type (micro-USB data cable for the ESP32 - check it is not charge-only; lidar adapter cable), one USB-C to USB-A adapter/hub",
+  "Software: micro-ROS firmware binary + agent build tarball for the frozen distro; the plain-serial bridge fallback branch"
+ ],
+ "fallback_if_module_fails": "If micro-ROS is not stable by end of day 3: switch to the plain COBS-framed serial protocol + Python bridge node (same topics, same ESP32 pin map). If the I2C long bus misbehaves: drop the AMG8833 first (crowd safety stays on the lidar collision_monitor), then the VL53L5CX (use the stereo/AprilTag range for the final approach). If an ESP32/TMC/DRV dies: swap the pre-flashed/pre-set spare from the spares box (tray lifts out after unplugging J1 + J4-J7, < 10 min). If Nav2/slam_toolbox is not ready by day 5: demo with joystick teleop through the same cmd_vel path (keeping collision_monitor and the firmware crawl/timeout limits) plus a scripted lift/arm/gripper pick at a marked spot. Whatever else fails, the e-stop relay chain and the firmware watchdogs are never bypassed: if the relay chain fails, the robot does not drive in the crowd and the demo runs from a table/stand with the drive XT30s unplugged."
+}

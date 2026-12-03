@@ -1,0 +1,24 @@
+# autocart_sim defaults (node `sim`). Launch args override mode/world/camera/depth/stereo/firmware_cmd.
+sim:
+  ros__parameters:
+    world: store_mock
+    mode: emulator             # emulator | fil
+    port: /tmp/autocart_esp32_sim
+    realtime_factor: 1.0
+    x0: 0.0
+    y0: 0.0
+    yaw0: 0.0
+    tilt_fitted: false         # spec 2026-11-21 head override: fixed tilt (true = contract v1.1 MG90S tilt)
+    pan_servo: true            # spec head override: SER0044 pan, +-135 deg (false = NEMA 17 pan with home switch)
+    arm_max: 0.339             # spec 2026-11-21: uncut 500 mm spine, reach ~339 mm
+    camera: true
+    camera_width: 640
+    camera_height: 480
+    camera_fps: 15.0
+    camera_fovy: 34.7          # C270 portrait: = head_camera_info.yaml fx 767 over the 480 px axis (E2E fix, was 43)
+    stereo: false              # spec 2026-11-21: mono C270 baseline (E2E fix, was true = Go1 side-by-side)
+    stereo_baseline: 0.06
+    depth: false               # /head_camera/depth/* (sim extra beyond the hardware interface; off for parity)
+    person_x: 1.5
+    person_y: 1.5
+    seed: 0

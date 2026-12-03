@@ -1,0 +1,103 @@
+{
+ "tool": "MuJoCo 3.3.7",
+ "servo": {
+  "hot_stall_Nm": 0.77,
+  "kp": 20.0,
+  "kv": 0.25
+ },
+ "joint": {
+  "damping": 0.2,
+  "frictionloss": 0.05
+ },
+ "stop": {
+  "deg": 120.0,
+  "soft_deg": 117.0,
+  "k_tpu_Nm_rad": 1185.0,
+  "design_torque_Nm": 2.5
+ },
+ "cases": [
+  {
+   "case": "sweep +-117 at contract limits 90 deg/s, 3 rad/s2 (C270)",
+   "I_kgm2": 0.0002118,
+   "peak_servo_Nm": 0.364,
+   "servo_SF_hot": 2.11,
+   "peak_track_err_deg": 2.12,
+   "peak_stop_torque_Nm": 0.05,
+   "peak_stop_force_N_at_r45": 1.1,
+   "max_abs_pan_deg": 117.0
+  },
+  {
+   "case": "sweep +-117 at 120 deg/s, 10 rad/s2 (misconfigured, info)",
+   "I_kgm2": 0.0002118,
+   "peak_servo_Nm": 0.469,
+   "servo_SF_hot": 1.64,
+   "peak_track_err_deg": 2.78,
+   "peak_stop_torque_Nm": 0.05,
+   "peak_stop_force_N_at_r45": 1.1,
+   "max_abs_pan_deg": 117.0
+  },
+  {
+   "case": "sweep +-117 contract limits, C270 + iPhone (CG 11 mm)",
+   "I_kgm2": 0.0007677999999999999,
+   "peak_servo_Nm": 0.364,
+   "servo_SF_hot": 2.11,
+   "peak_track_err_deg": 2.12,
+   "peak_stop_torque_Nm": 0.05,
+   "peak_stop_force_N_at_r45": 1.1,
+   "max_abs_pan_deg": 117.0
+  },
+  {
+   "case": "calibration error: commanded to 127 deg (drives into the stop)",
+   "I_kgm2": 0.0002118,
+   "peak_servo_Nm": 0.77,
+   "servo_SF_hot": 1.0,
+   "peak_track_err_deg": 7.0,
+   "peak_stop_torque_Nm": 1.091,
+   "peak_stop_force_N_at_r45": 24.2,
+   "max_abs_pan_deg": 120.02
+  },
+  {
+   "case": "yaw shove 2.5 N.m step for 0.4 s, head parked at the soft end 117 (backdrives onto the stop)",
+   "I_kgm2": 0.0002118,
+   "peak_servo_Nm": 0.77,
+   "servo_SF_hot": 1.0,
+   "peak_track_err_deg": 0.0,
+   "peak_stop_torque_Nm": 6.197,
+   "peak_stop_force_N_at_r45": 137.7,
+   "max_abs_pan_deg": 120.21
+  },
+  {
+   "case": "yaw shove 2.5 N.m step at 117, C270 + iPhone",
+   "I_kgm2": 0.0007677999999999999,
+   "peak_servo_Nm": 0.77,
+   "servo_SF_hot": 1.0,
+   "peak_track_err_deg": 0.0,
+   "peak_stop_torque_Nm": 7.907,
+   "peak_stop_force_N_at_r45": 175.7,
+   "max_abs_pan_deg": 120.24
+  },
+  {
+   "case": "base yaw jerk 10 rad/s2 to 1 rad/s and stop (pan held at 0)",
+   "I_kgm2": 0.0002118,
+   "peak_servo_Nm": 0.002,
+   "servo_SF_hot": 396.46,
+   "peak_track_err_deg": 0.01,
+   "peak_stop_torque_Nm": 0.001,
+   "peak_stop_force_N_at_r45": 0.0,
+   "max_abs_pan_deg": 0.01
+  }
+ ],
+ "shove_energy_bound": {
+  "work_J": 0.091,
+  "peak_stop_torque_Nm": 14.65,
+  "peak_force_N_at_r45": 326.0,
+  "note": "ignores the servo gear-train backdrive friction and the hand's own compliance: an upper bound"
+ },
+ "verdict": {
+  "pan_dynamic_SF_min": 2.11,
+  "dynamic_SF_ok": true,
+  "stop_holds": true,
+  "peak_stop_force_N_sim": 175.7,
+  "peak_stop_force_N_bound": 326.0
+ }
+}

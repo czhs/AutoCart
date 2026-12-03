@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>autocart_sim_bridge</name>
+  <version>1.1.0</version>
+  <description>AutoCart MuJoCo simulator behind the SAME ROS interface as the hardware: real-time physics, ESP32
+    emulator (or firmware-in-the-loop over a sim HAL) on a pty for the unmodified bridge, ray-cast RPLIDAR C1 with the
+    real blocked sectors, GPU-rendered stereo/depth head camera, IMU, encoders, ToFs, thermal from a person mask.</description>
+  <maintainer email="autocart@example.com">AutoCart team</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>autocart_hw_bridge</depend>
+  <depend>autocart_interfaces</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>builtin_interfaces</depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- mujoco 3.3.x is a pip dependency (not a rosdep key) -->
+
+  <test_depend>python3-pytest</test_depend>
+  <test_depend>launch_testing</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

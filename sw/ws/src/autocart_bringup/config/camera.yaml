@@ -1,0 +1,13 @@
+# v4l2_camera (hardware only: sudo apt install ros-humble-v4l2-camera). Node name head_camera (CONTRACT 2.3).
+# /dev/autocart_cam = udev symlink (autocart_bringup/udev/99-autocart.rules, by-path: labelled laptop USB port).
+# 640x480 YUYV is the C270's full-FOV binned mode; only the 80-100 mm SHELF tags are detected (about 59 x 35 px at
+# ~1 m), so no 1280-wide mode is needed. If item tags are ever brought back, use 1280x960 MJPG and recalibrate.
+# PORTRAIT mount: the driver does NOT rotate the image; the URDF optical frame has the roll.
+head_camera:
+  ros__parameters:
+    video_device: /dev/autocart_cam
+    image_size: [640, 480]
+    pixel_format: YUYV
+    output_encoding: rgb8
+    camera_frame_id: head_camera_optical_frame
+    # camera_info_url is set by hardware_sensors.launch.py to config/head_camera_info.yaml

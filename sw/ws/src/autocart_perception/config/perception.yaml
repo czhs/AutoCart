@@ -1,0 +1,60 @@
+# autocart_perception node parameters (perception.launch.py). Day-1 calibration items are marked MEASURE.
+tag_targets:
+  ros__parameters:
+    family: "36h11"
+    output_frame: base_footprint
+    map_frame: map
+    max_hz: 10.0
+    max_reproj_px: 3.0
+    require_calibration: true     # placeholder camera_info (D = 0) -> no poses (launch sets false in sim)
+    default_normal: [0.0, 1.0, 0.0]   # shelf front normal in base_footprint when no map yaw: shelf on the RIGHT (arm side)
+    pan_joint: head_pan_joint
+    pan_still_s: 0.3              # pan must be still this long (servo backlash + analog pot); grasp views use ONE fixed
+                                  # pan angle (+pi/2 detent toward the shelf), where the extrinsic is calibrated
+    avg_frames: 5
+    min_samples: 3
+    avg_window_s: 1.0
+    reject_m: 0.02
+    tf_frame_fmt: "tag36h11:{id}" # = autocart_mission tag_frame_fmt
+    publish_tf: true
+    image_topic: /head_camera/image_raw
+    camera_info_topic: /head_camera/camera_info
+
+tof_align:
+  ros__parameters:
+    fov_deg: 45.0
+    near_band: 0.03
+    min_zones: 3
+    flip_x: false              # MEASURE (card on the left of the sensor must give lateral > 0)
+    flip_y: false              # MEASURE
+    sensor_to_tcp: 0.040       # gripper_tof_link is 40 mm behind gripper_tcp (CONTRACT 2.4)
+    tol_xy: 0.006
+    tol_yaw: 0.14
+    grasp_range: [-0.010, 0.030]
+
+cliff_guard:
+  ros__parameters:
+    floor_m: 0.067             # = bridge config.cliff_floor_mm (MEASURE on the demo floor)
+    drop_m: 0.080              # = bridge config.cliff_drop_mm
+    n_consec: 3
+    n_clear: 5
+    stale_s: 0.15              # STALE is only logged now
+    debounce_s: 0.5            # a CLIFF must persist this long before Nav2 is cancelled
+    cancel_nav: true
+
+speed_governor:
+  ros__parameters:
+    lift_crawl_z: 0.45         # integration_report: <= 0.1 g when z_arm > 0.45
+    lift_crawl_v: 0.10
+    arm_crawl_reach: 0.02      # arm not stowed -> crawl too
+    people_zone_dist: [1.0, 2.0]   # only if something publishes /perception/people (nothing in the baseline)
+    people_zone_speed: [0.10, 0.20]
+    hold_s: 2.0
+    # lidar corridor ahead of the bumper = PRIMARY person SLOW/HOLD without a detector (e2e 2c; sw/constants.yaml safety)
+    scan_topic: /scan_filtered
+    corridor_front_x: 0.245
+    corridor_half_width: 0.25
+    corridor_slow: 1.5
+    corridor_hold: 0.0          # CR-MECH4: governor SLOWs only; the mission owns the corridor HOLD (it knows the shelf goal)
+    corridor_slow_v: 0.14       # = mission slow_fraction 0.4 x 0.35 m/s
+    laser_xy: [0.234, 0.0]

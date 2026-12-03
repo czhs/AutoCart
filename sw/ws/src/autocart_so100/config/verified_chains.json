@@ -1,0 +1,6706 @@
+{
+ "source": "cad/so100/B_final/paths_results.json (paths_b.py REV2/rev3 run); stow_q = spec SO100_STOW_Q_RAD",
+ "z_high": 800.0,
+ "thresholds": {
+  "link_mm": 5.0,
+  "item_mm": 10.0,
+  "stage_shelf_mm": 10.0,
+  "cable_swing_margin_mm": 25.0
+ },
+ "stow_q": [
+  0.0,
+  0.1,
+  0.0,
+  0.96,
+  0.0
+ ],
+ "stow_q_b_final_results": [
+  0.0,
+  0.25,
+  0.0,
+  0.46,
+  0.0
+ ],
+ "chains": [
+  {
+   "name": "low_d50_x150_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 50.0,
+   "x_drop": 150.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 29.0,
+    "x": 150.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      530.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      289.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      289.0,
+      300.0
+     ],
+     "to": [
+      29.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      210.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      29.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d50_x220_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 50.0,
+   "x_drop": 220.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      530.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      289.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      289.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d50_x290_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 50.0,
+   "x_drop": 290.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.5949,
+     2.4676,
+     -0.6088,
+     -0.6296,
+     2.166
+    ],
+    "r": 150.0,
+    "x": 290.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      530.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      289.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      289.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      331.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.5949,
+      1.2543,
+      -0.5697,
+      0.5447,
+      2.166
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d100_x150_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 100.0,
+   "x_drop": 150.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 29.0,
+    "x": 150.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      29.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      210.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      29.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d100_x220_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 100.0,
+   "x_drop": 220.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d100_x290_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 100.0,
+   "x_drop": 290.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.5949,
+     2.4676,
+     -0.6088,
+     -0.6296,
+     2.166
+    ],
+    "r": 150.0,
+    "x": 290.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      331.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.5949,
+      1.2543,
+      -0.5697,
+      0.5447,
+      2.166
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d150_x150_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 150.0,
+   "x_drop": 150.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 29.0,
+    "x": 150.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      29.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      260.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      29.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d150_x220_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 150.0,
+   "x_drop": 220.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      330.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d150_x290_s0_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 150.0,
+   "x_drop": 290.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.5949,
+     2.4676,
+     -0.6088,
+     -0.6296,
+     2.166
+    ],
+    "r": 150.0,
+    "x": 290.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 31.8,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      381.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.5949,
+      1.2543,
+      -0.5697,
+      0.5447,
+      2.166
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d50_x150_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 50.0,
+   "x_drop": 150.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 29.0,
+    "x": 150.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      1030.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      289.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      289.0,
+      800.0
+     ],
+     "to": [
+      0.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      0.0,
+      800.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      29.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      210.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      29.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d50_x220_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 50.0,
+   "x_drop": 220.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      1030.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      289.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      289.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d50_x290_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 50.0,
+   "x_drop": 290.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.5949,
+     2.4676,
+     -0.6088,
+     -0.6296,
+     2.166
+    ],
+    "r": 150.0,
+    "x": 290.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      1030.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      289.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      470.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      470.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      289.0,
+      800.0
+     ],
+     "to": [
+      109.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      109.0,
+      800.0
+     ],
+     "to": [
+      109.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      109.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      331.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.5949,
+      1.2543,
+      -0.5697,
+      0.5447,
+      2.166
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d100_x150_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 100.0,
+   "x_drop": 150.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 29.0,
+    "x": 150.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      0.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      0.0,
+      800.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      29.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      210.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      29.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d100_x220_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 100.0,
+   "x_drop": 220.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d100_x290_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 100.0,
+   "x_drop": 290.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.5949,
+     2.4676,
+     -0.6088,
+     -0.6296,
+     2.166
+    ],
+    "r": 150.0,
+    "x": 290.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      520.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      520.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      109.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      109.0,
+      800.0
+     ],
+     "to": [
+      109.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      109.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      331.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.5949,
+      1.2543,
+      -0.5697,
+      0.5447,
+      2.166
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d150_x150_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 150.0,
+   "x_drop": 150.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 29.0,
+    "x": 150.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      0.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      0.0,
+      800.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      29.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      260.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      150.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      150.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      150.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      29.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d150_x220_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 150.0,
+   "x_drop": 220.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      330.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d150_x290_s0_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 150.0,
+   "x_drop": 290.0,
+   "shift": 0.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.5949,
+     2.4676,
+     -0.6088,
+     -0.6296,
+     2.166
+    ],
+    "r": 150.0,
+    "x": 290.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 23.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      570.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      570.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      109.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      109.0,
+      800.0
+     ],
+     "to": [
+      109.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      109.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      381.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      290.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      290.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.5949,
+      1.2543,
+      -0.5697,
+      0.5447,
+      2.166
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d50_x220_s-10_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 50.0,
+   "x_drop": 220.0,
+   "shift": -10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 25.6,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      329.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      460.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      460.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      460.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      460.0,
+      -122.0,
+      530.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      329.0,
+      300.0
+     ],
+     "to": [
+      279.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      460.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      460.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      279.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d50_x220_s10_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 50.0,
+   "x_drop": 220.0,
+   "shift": 10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 39.7,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2822,
+      1.0253,
+      -0.9594,
+      1.1633,
+      1.8532
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      480.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      480.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      480.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      480.0,
+      -122.0,
+      530.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      299.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      480.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      480.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      299.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d100_x220_s-10_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 100.0,
+   "x_drop": 220.0,
+   "shift": -10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 25.6,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      329.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      510.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      510.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      510.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      510.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      329.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d100_x220_s10_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 100.0,
+   "x_drop": 220.0,
+   "shift": 10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 39.7,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.191,
+      1.4499,
+      -1.2694,
+      1.0487,
+      1.7619
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      530.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      530.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      530.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      530.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d150_x220_s-10_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 150.0,
+   "x_drop": 220.0,
+   "shift": -10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 25.6,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      329.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      560.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      560.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      560.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      560.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      329.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      330.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "low_d150_x220_s10_z300",
+   "ok": true,
+   "shelf": "low",
+   "depth": 150.0,
+   "x_drop": 220.0,
+   "shift": 10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 39.7,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.144,
+      1.8865,
+      -1.7477,
+      1.0905,
+      1.7149
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      339.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      580.0,
+      -122.0,
+      530.0
+     ],
+     "to": [
+      580.0,
+      -122.0,
+      450.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      580.0,
+      -122.0,
+      450.0
+     ],
+     "to": [
+      580.0,
+      -122.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_c",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      340.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d50_x220_s-10_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 50.0,
+   "x_drop": 220.0,
+   "shift": -10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 13.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.3084,
+      0.9476,
+      -0.9184,
+      1.2,
+      1.9344
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      329.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      460.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      460.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      460.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      460.0,
+      -122.0,
+      1030.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      329.0,
+      800.0
+     ],
+     "to": [
+      279.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      460.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      460.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      279.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d50_x220_s10_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 50.0,
+   "x_drop": 220.0,
+   "shift": 10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 33.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2822,
+      1.0253,
+      -0.9594,
+      1.1633,
+      1.8532
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      480.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      480.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1a lift item 80",
+     "kind": "cartesian",
+     "frm": [
+      480.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      480.0,
+      -122.0,
+      1030.0
+     ]
+    },
+    {
+     "seg": "L1b stage back, item held still",
+     "kind": "stage, TCP held",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      299.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L1c lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      480.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      480.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      299.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d100_x220_s-10_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 100.0,
+   "x_drop": 220.0,
+   "shift": -10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 13.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.2043,
+      1.3656,
+      -1.1958,
+      1.0594,
+      1.7752
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      329.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      510.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      510.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      510.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      510.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      329.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      280.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d100_x220_s10_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 100.0,
+   "x_drop": 220.0,
+   "shift": 10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 33.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.191,
+      1.4499,
+      -1.2694,
+      1.0487,
+      1.7619
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      530.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      530.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      530.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      530.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      290.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d150_x220_s-10_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 150.0,
+   "x_drop": 220.0,
+   "shift": -10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 13.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.1515,
+      1.7944,
+      -1.6334,
+      1.0682,
+      1.7224
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      329.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      560.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      560.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      560.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      560.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      329.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      330.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "high_d150_x220_s10_z800",
+   "ok": true,
+   "shelf": "high",
+   "depth": 150.0,
+   "x_drop": 220.0,
+   "shift": 10.0,
+   "roll_family": "pos",
+   "release": {
+    "q": [
+     -0.6972,
+     2.4817,
+     -0.5026,
+     -0.7499,
+     2.2683
+    ],
+    "r": 99.0,
+    "x": 220.0
+   },
+   "min_link": 19.3,
+   "min_item": 20.0,
+   "min_stage_shelf": 33.0,
+   "segments": [
+    {
+     "seg": "start"
+    },
+    {
+     "seg": "IN1 extend r 0->150 (stowed)",
+     "kind": "stage",
+     "frm": [
+      0.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "IN2 lift 300->Z (stowed, r 150)",
+     "kind": "lift",
+     "frm": [
+      150.0,
+      300.0
+     ],
+     "to": [
+      150.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN3a joint move stow->pre-grasp joints (r 150)",
+     "kind": "joint",
+     "frm": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ],
+     "to": [
+      -0.144,
+      1.8865,
+      -1.7477,
+      1.0905,
+      1.7149
+     ]
+    },
+    {
+     "seg": "IN3b extend r 150->r_g (339) at hover height",
+     "kind": "stage",
+     "frm": [
+      150.0,
+      800.0
+     ],
+     "to": [
+      339.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "IN4 descend 80 to grasp",
+     "kind": "cartesian",
+     "frm": [
+      580.0,
+      -122.0,
+      1030.0
+     ],
+     "to": [
+      580.0,
+      -122.0,
+      950.0
+     ]
+    },
+    {
+     "seg": "L1 lift item clear of the nose top",
+     "kind": "cartesian",
+     "frm": [
+      580.0,
+      -122.0,
+      950.0
+     ],
+     "to": [
+      580.0,
+      -122.0,
+      1038.0
+     ]
+    },
+    {
+     "seg": "L2 retract r -> r_l",
+     "kind": "stage",
+     "frm": [
+      339.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      800.0
+     ]
+    },
+    {
+     "seg": "L3 lower lift Z->300",
+     "kind": "lift",
+     "frm": [
+      39.0,
+      800.0
+     ],
+     "to": [
+      39.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L3b stage out r -> r_c (z 300)",
+     "kind": "stage",
+     "frm": [
+      39.0,
+      300.0
+     ],
+     "to": [
+      99.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "L4 out to y -200 (x -> drop x)",
+     "kind": "cartesian",
+     "frm": [
+      340.0,
+      -122.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      538.0
+     ]
+    },
+    {
+     "seg": "L5 lower outboard to TCP z 339",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      538.0
+     ],
+     "to": [
+      220.0,
+      -200.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "L6 slide in to y -160 (release)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -200.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      339.0
+     ]
+    },
+    {
+     "seg": "U1 up 120 (empty, jaws open)",
+     "kind": "cartesian",
+     "frm": [
+      220.0,
+      -160.0,
+      339.0
+     ],
+     "to": [
+      220.0,
+      -160.0,
+      459.0
+     ]
+    },
+    {
+     "seg": "U2 retract r->0",
+     "kind": "stage",
+     "frm": [
+      99.0,
+      300.0
+     ],
+     "to": [
+      0.0,
+      300.0
+     ]
+    },
+    {
+     "seg": "U3 joint move to stow",
+     "kind": "joint",
+     "frm": [
+      -0.6972,
+      1.0845,
+      -0.4593,
+      0.6041,
+      2.2683
+     ],
+     "to": [
+      0.0,
+      0.25,
+      0.0,
+      0.46,
+      0.0
+     ]
+    }
+   ]
+  }
+ ]
+}

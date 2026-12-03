@@ -1,0 +1,10 @@
+# sllidar_ros2 for the RPLIDAR C1 (hardware only: build sllidar_ros2 from source / apt on the laptop). Node name lidar.
+lidar:
+  ros__parameters:
+    channel_type: serial
+    serial_port: /dev/autocart_lidar
+    serial_baudrate: 460800
+    frame_id: laser
+    inverted: false
+    angle_compensate: true
+    scan_mode: Standard

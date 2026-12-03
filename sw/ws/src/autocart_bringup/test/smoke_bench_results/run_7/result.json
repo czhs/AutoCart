@@ -1,0 +1,60 @@
+{
+ "checks": {
+  "stack_ready": true,
+  "scan_filtered_has_nan_sectors": true,
+  "succeeded": true,
+  "zero_recoveries": true,
+  "nav_time_lt_max": true,
+  "final_xy_within_tol": true,
+  "final_yaw_within_tol": true
+ },
+ "pass": true,
+ "lifecycle": {
+  "controller_server": "active",
+  "planner_server": "active",
+  "behavior_server": "active",
+  "bt_navigator": "active",
+  "velocity_smoother": "active",
+  "collision_monitor": "active"
+ },
+ "scan_filtered_nan": 81,
+ "status": 4,
+ "nav_time_s": 7.46,
+ "recoveries": 0,
+ "final_pose": [
+  0.9403893674695648,
+  0.5407951814272062,
+  -0.08325483933608427
+ ],
+ "err_xy": 0.084,
+ "err_yaw": 0.083,
+ "cmd": {
+  "/cmd_vel_nav": {
+   "n": 150,
+   "vx_max": 0.3,
+   "vx_min": 0.0,
+   "vx_last": 0.0,
+   "n_zero": 1,
+   "n_creep_lt_0.05": 0,
+   "creep_first_s": null
+  },
+  "/cmd_vel_smoothed": {
+   "n": 168,
+   "vx_max": 0.3,
+   "vx_min": 0.0,
+   "vx_last": 0.0,
+   "n_zero": 12,
+   "n_creep_lt_0.05": 1,
+   "creep_first_s": 5.85
+  },
+  "/cmd_vel": {
+   "n": 168,
+   "vx_max": 0.3,
+   "vx_min": 0.0,
+   "vx_last": 0.0,
+   "n_zero": 12,
+   "n_creep_lt_0.05": 1,
+   "creep_first_s": 5.86
+  }
+ }
+}

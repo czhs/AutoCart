@@ -1,0 +1,78 @@
+# autocart bridge parameters (CONTRACT 1.3 CONFIG keys + 2.3/2.7). Calibration lives HERE only (no NVS):
+# shimming a mechanism never needs a reflash. Every config.* key is sent to the ESP32 after each HELLO;
+# the firmware refuses ARM until it has keys 1-19 (health.bit6 config_ok); 20-25 are optional calibrations.
+# Limits / speeds / CONFIG defaults marked by sw/constants.yaml are GENERATED (sw/tools/gen_constants.py): edit the YAML.
+# This is the ONLY bridge.yaml (bringup's robot.launch.py and sim.launch.py load it from this package's share dir).
+# Params marked LIVE apply immediately with `ros2 param set /bridge <name> <value>` (day-2 calibration);
+# changing any other non-config param is refused with "restart the bridge".
+# Limits and speeds below are the single source on the laptop side; test/test_spec_consistency.py checks them against
+# cad/src/spec.py. The firmware keeps its own soft limits / speed caps as the last line of defence.
+bridge:
+  ros__parameters:
+    port: /dev/autocart_esp32
+    baud: 921600
+    odom_frame: odom
+    base_frame: base_footprint
+    publish_odom_tf: true
+    odom_yaw_source: imu          # imu | wheels
+    imu_yaw_sign: 1.0             # LIVE             # flip to -1.0 if the BNO085 is mounted upside down (check on day 2)
+    wheel_radius: 0.045           # LIVE. measure on day 2 (3 m straight line)
+    track: 0.38                   # LIVE. measure on day 2 (10 spins)
+    counts_per_wheel_rev: 8384.0  # LIVE. 16 PPR x 4 x 131, measure (10 turns by hand)
+    max_lin: 0.35                 # LIVE
+    max_ang: 1.5                  # LIVE
+    teleop_latch_s: 3.0
+    twist_timeout_s: 0.5
+    cliff_override_s: 5.0
+    cliff_override_cooldown_s: 10.0   # one override enable per 10 s (an app loop cannot hold it on)
+    link_timeout_s: 0.2
+    hello_timeout_s: 3.0          # no HELLO this long after opening the port -> loud error, ARM refused
+    # elec rev C8: no SO100_STOWED switch. With END_EFFECTOR so100 the bridge holds the wheels and withholds TCP_CLEAR
+    # (R9: no upward lift) unless /so100/status says stowed (encoders) and is fresher than so100_status_stale_s.
+    # false = bench / SIL with no so100 driver: assume seated (wheels pass, TCP_CLEAR set). Never false on the robot.
+    so100_seated_interlock: true
+    so100_status_stale_s: 0.5
+    # ---- joint limits (LIVE). lift_joint = arm centreline height (m); spec Z_ARM_MIN 300, Z_ARM_MAX 975 accepted
+    lift_min: 0.3
+    lift_max: 0.96                # close-out 2026-11-22: = fw LIFT_MAX until the top stop is re-placed (videos#11)
+    arm_max_fallback: 0.339       # spec 2026-11-21: uncut 500 mm spine, reach ~339 mm; HELLO arm_max overrides
+    hello_limit_tol: 0.002        # ARM refused while HELLO arm_max differs from arm_max_fallback by more (0 = off)
+    gripper_gap_max: 0.107        # close-out 2026-11-22: CAD hard range = fw GRIP_GAP_MAX
+    pan_limit: 2.967              # NEMA 17 pan (HELLO bit2 = 0); soft limit +-170 deg (contract v1.1 head)
+    pan_servo_limit: 2.042        # SER0044 pan (HELLO bit2 = 1): +-130 deg soft = fw PAN_LIMIT (mech +-135)
+    elbow_min: 0.0                # elbow_joint (PROTO 1.2, HELLO bit0): 0 = forearm along the reach (picking)
+    elbow_max: 3.14159            #   pi = forearm back over the basket (stowed; base may move only stowed)
+    # ---- default = maximum joint speeds (LIVE). MoveJoints max_velocities can only go slower. Always sent in CMD.
+    vmax_lift: 0.048              # sw/constants.yaml lift_screws[lift_screw] ship speed (TR8x8; fw cap 0.050; no faster on 12 V (sim/reports/lift_tr8x8.md))
+    vmax_arm: 0.05
+    vmax_pan: 1.57
+    vmax_elbow: 2.618             # timeout estimate only (firmware ramp: config.elbow_rate, 10 rad/s^2)
+    vmax_grip: 0.15               # timeout estimate only
+    config:
+      wheel_kp: 0.08
+      wheel_ki: 0.8
+      wheel_accel: 12.0
+      lift_accel: 0.1
+      arm_accel: 0.2
+      pan_accel: 3.0
+      heartbeat_timeout_ms: 250.0
+      grip_hold_squeeze: 0.003
+      cliff_drop_mm: 80.0
+      cliff_floor_mm: 67.0        # MEASURE: cliff ToF reading on flat floor
+      elbow_rate: 2.618           # CONFIG 11 (PROTO 1.2; was tilt_rate): elbow slew, <= 150 deg/s (actuators R-E4)
+      lift_home_pos: 0.297
+      arm_home_pos: -0.003
+      pan_home_pos: 3.02          # unused with the SER0044 pan servo (no homing); still sent
+      grip_us_open: 2000.0        # MEASURE (two-point gripper calibration)
+      grip_us_closed: 1000.0      # MEASURE
+      grip_fb_open_mV: 2500.0     # MEASURE
+      grip_fb_closed_mV: 500.0    # MEASURE
+      lift_steps_per_m: 200000.0  # lift_screw (TR8x8: 200 steps/mm; TR8x2: 800), 1/8 step
+      # optional keys 20-25 (sent when present; firmware keeps its compiled defaults otherwise)
+      pan_us_neg90: 833.0         # MEASURE (two-point pan calibration)
+      pan_us_pos90: 2167.0
+      pan_fb_neg90_mV: 275.0
+      pan_fb_pos90_mV: 1375.0
+      elbow_us_0: 855.0           # MEASURE: feeler calibration at the 0 deg stop (actuators R-E3)
+      elbow_us_180: 2145.0        # MEASURE: feeler calibration at the 180 deg stop
+      end_effector: 0.0           # CONFIG 26 (PROTO 1.3, REQUIRED): GENERATED from sw/constants.yaml end_effector (0 so100, 1 elbow)

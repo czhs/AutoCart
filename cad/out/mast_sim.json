@@ -1,0 +1,706 @@
+{
+ "simulation": {
+  "model": "m 2.53 kg = carriage + adapter 0.40 + arm 1.48 + elbow 0.15 + payload 0.5 (plan/actuators.md section 2); drag 5 N Coulomb; seat = 1 mm EVA washer (1.3 N/um to 0.6 mm, then PETG 20 N/um); pins: 1 mm EVA cushion, same law as the seat; top pad 5 mm EVA E 1-5 MPa on 593 mm2 (densifies above 60 % strain); bottom pad 1 mm EVA E 1 MPa on 18x18 then the printed stop (rev3d); shelf board / arm 100 N/mm; contact damping zeta 0.3",
+  "method": "semi-implicit Euler, dt 20 us (S1 200 us), contact damping zeta 0.3",
+  "scenarios": {
+   "S1_full_stroke_300_to_960_at_12mm_s_0p6A_low_bracket": {
+    "ceiling_N": 107.4,
+    "z_max": 959.98,
+    "z_min": 299.98,
+    "F_seat_max": 30.1,
+    "F_pin_max": 0.0,
+    "F_pad_max": 0.0,
+    "F_obs_max": 0.0,
+    "F_foam_max": 0.0,
+    "drop_max": 0.0,
+    "seat_min_N": 24.4,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 0.0,
+    "z_final": 959.98,
+    "nut_final": 960.0,
+    "switch_trip_t_s": null,
+    "t_contact_s": null,
+    "thrust_SF": 3.57,
+    "verdict": "PASS",
+    "criterion": "no lost steps; ceiling / peak seat force >= 3 (pull-out at 360 rpm, eta 0.30)"
+   },
+   "S2_top_crash_lost_count_E1MPa": {
+    "ceiling_N": 317.3,
+    "z_max": 969.06,
+    "z_min": 949.98,
+    "F_seat_max": 317.6,
+    "F_pin_max": 0.0,
+    "F_pad_max": 292.5,
+    "F_obs_max": 0.0,
+    "F_foam_max": 0.0,
+    "drop_max": 0.0,
+    "seat_min_N": null,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 27.97,
+    "z_final": 969.06,
+    "nut_final": 969.31,
+    "switch_trip_t_s": null,
+    "t_contact_s": null,
+    "verdict": "PASS",
+    "criterion": "carriage z_max <= 971.6 (arm never reaches the cap); pad/loop force <= 950 N rating"
+   },
+   "S2_top_crash_lost_count_E5MPa": {
+    "ceiling_N": 317.3,
+    "z_max": 967.09,
+    "z_min": 949.98,
+    "F_seat_max": 317.8,
+    "F_pin_max": 0.0,
+    "F_pad_max": 294.3,
+    "F_obs_max": 0.0,
+    "F_foam_max": 0.0,
+    "drop_max": 0.0,
+    "seat_min_N": null,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 29.94,
+    "z_final": 967.09,
+    "nut_final": 967.34,
+    "switch_trip_t_s": null,
+    "t_contact_s": null,
+    "verdict": "PASS",
+    "criterion": "carriage z_max <= 971.6 (arm never reaches the cap); pad/loop force <= 950 N rating"
+   },
+   "S3_lower_onto_shelf_board_switch_active": {
+    "ceiling_N": 317.3,
+    "z_max": 650.0,
+    "z_min": 599.75,
+    "F_seat_max": 28.5,
+    "F_pin_max": 0.0,
+    "F_pad_max": 0.0,
+    "F_obs_max": 24.8,
+    "F_foam_max": 0.0,
+    "drop_max": 3.8,
+    "seat_min_N": 0.0,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 0.0,
+    "z_final": 599.75,
+    "nut_final": 595.95,
+    "switch_trip_t_s": 4.564,
+    "t_contact_s": 4.226,
+    "verdict": "PASS",
+    "criterion": "switch trips before the pins engage; force on the board <= carriage weight x 1.5 (no stall pinch)"
+   },
+   "S4_lower_onto_shelf_board_switch_FAILED": {
+    "ceiling_N": 317.3,
+    "z_max": 650.0,
+    "z_min": 596.58,
+    "F_seat_max": 28.5,
+    "F_pin_max": 317.6,
+    "F_pad_max": 0.0,
+    "F_obs_max": 342.1,
+    "F_foam_max": 0.0,
+    "drop_max": 5.24,
+    "seat_min_N": null,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 60.61,
+    "z_final": 596.58,
+    "nut_final": 591.33,
+    "switch_trip_t_s": null,
+    "t_contact_s": 4.226,
+    "screw_upward_thrust_into_top_lock_N": 317.6,
+    "coupler_axial_N": 0.0,
+    "dynamic_SF_vs_rated_loop": 2.99,
+    "SF_top_block_Tnut_slip": 4.41,
+    "verdict": "PASS (structure)",
+    "criterion": "double fault: screw thrust goes to the top lock with dynamic SF >= 2 on the 950 N rating; coupler/motor axial = 0 by construction; the board / arm see the stall pinch -> switch + planner rule"
+   },
+   "S5_bottom_landing_lost_count_switch_active": {
+    "ceiling_N": 317.3,
+    "z_max": 315.0,
+    "z_min": 289.92,
+    "F_seat_max": 28.5,
+    "F_pin_max": 0.0,
+    "F_pad_max": 0.0,
+    "F_obs_max": 0.0,
+    "F_foam_max": 26.7,
+    "drop_max": 3.8,
+    "seat_min_N": 0.0,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 0.0,
+    "z_final": 289.92,
+    "nut_final": 286.12,
+    "switch_trip_t_s": 2.466,
+    "t_contact_s": null,
+    "verdict": "PASS",
+    "criterion": "switch trips on the foam before the pins engage"
+   },
+   "S6_bottom_landing_switch_FAILED": {
+    "ceiling_N": 317.3,
+    "z_max": 315.0,
+    "z_min": 289.39,
+    "F_seat_max": 28.5,
+    "F_pin_max": 317.7,
+    "F_pad_max": 0.0,
+    "F_obs_max": 0.0,
+    "F_foam_max": 344.7,
+    "drop_max": 5.24,
+    "seat_min_N": null,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 64.43,
+    "z_final": 289.39,
+    "nut_final": 284.15,
+    "switch_trip_t_s": null,
+    "t_contact_s": null,
+    "dynamic_SF_vs_rated_loop": 2.99,
+    "SF_top_block_Tnut_slip": 4.41,
+    "verdict": "PASS (structure)",
+    "criterion": "pins pull the carriage onto the bottom stop; z_min >= 289.0 (bound, interference-checked in CAD); screw thrust into the top lock with dynamic SF >= 2 on the rating"
+   },
+   "S7_travel_shocks_parked_z600_synthetic": {
+    "base_pulses": "half-sine 20 ms: +1.5 g, -1.5 g, -3 g, +3 g; 100 ms -1 g",
+    "z_max": 603.0,
+    "z_min": 599.79,
+    "F_seat_max": 330.2,
+    "F_pin_max": 0.0,
+    "F_pad_max": 0.0,
+    "F_obs_max": 0.0,
+    "F_foam_max": 0.0,
+    "drop_max": 3.0,
+    "seat_min_N": 0.0,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.038,
+    "lost_motion_steps_mm": 0.0,
+    "z_final": 599.98,
+    "nut_final": 600.0,
+    "switch_trip_t_s": null,
+    "t_contact_s": null,
+    "verdict": "PASS",
+    "switch_first_contact_drop_mm": 1.25,
+    "criterion": "seat re-landing / pin-cushion impact <= rating / 2 (dynamic SF >= 2); the switch may chatter while parked - firmware acts on it only during LOWERING moves (R-L3)"
+   },
+   "S9_robot_sim_replay_parked_carriage": {
+    "source": "plan/robustness_power_data/sim_autocart/*/timeseries.csv (MuJoCo 3.3.7 robot runs, rigid tyres, 10 ms samples)",
+    "runs": {
+     "threshold_13mm_yaw15": {
+      "a_z_min_g": -2.52,
+      "a_z_max_g": 1.35,
+      "drop_max_mm": 2.62,
+      "time_above_switch_first_contact_s": 0.156,
+      "seat_max_N": 334.2,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 2.84,
+      "verdict": "PASS"
+     },
+     "threshold_13mm_yaw30": {
+      "a_z_min_g": -1.7,
+      "a_z_max_g": 1.84,
+      "drop_max_mm": 5.15,
+      "time_above_switch_first_contact_s": 0.077,
+      "seat_max_N": 120.1,
+      "pin_max_N": 233.0,
+      "pins_touched": true,
+      "dynamic_SF": 4.08,
+      "verdict": "PASS"
+     },
+     "threshold_13mm_fast": {
+      "a_z_min_g": -0.42,
+      "a_z_max_g": 0.97,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 46.6,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 20.39,
+      "verdict": "PASS"
+     },
+     "lip_6mm_yaw30": {
+      "a_z_min_g": -0.84,
+      "a_z_max_g": 1.92,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 72.5,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 13.1,
+      "verdict": "PASS"
+     },
+     "lip_6mm_fast": {
+      "a_z_min_g": -0.4,
+      "a_z_max_g": 1.38,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 55.6,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 17.09,
+      "verdict": "PASS"
+     },
+     "elevator_enter": {
+      "a_z_min_g": -0.13,
+      "a_z_max_g": 1.66,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 62.5,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 15.2,
+      "verdict": "PASS"
+     },
+     "elevator_enter_fast": {
+      "a_z_min_g": -0.36,
+      "a_z_max_g": 0.53,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 35.9,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 26.46,
+      "verdict": "PASS"
+     },
+     "elevator_exit": {
+      "a_z_min_g": -0.45,
+      "a_z_max_g": 1.12,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 49.7,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 19.11,
+      "verdict": "PASS"
+     },
+     "drive_estop_raised": {
+      "a_z_min_g": -0.03,
+      "a_z_max_g": 0.16,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 28.8,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 32.99,
+      "verdict": "PASS"
+     },
+     "turn_high_reach": {
+      "a_z_min_g": -0.0,
+      "a_z_max_g": 0.0,
+      "drop_max_mm": 0.0,
+      "time_above_switch_first_contact_s": 0.0,
+      "seat_max_N": 28.8,
+      "pin_max_N": 0.0,
+      "pins_touched": false,
+      "dynamic_SF": 32.99,
+      "verdict": "PASS"
+     }
+    },
+    "verdict": "PASS",
+    "criterion": "re-landing on the seat and any pin (cushion) impact <= rating / 2 (dynamic SF >= 2) in every recorded crossing; yaw-30 crossings are outside the approach rule (<= 15 deg) and still pass; the nut switch may chatter while parked (ignored outside lowering moves)"
+   },
+   "S8_raise_into_board_above_arm_extended": {
+    "ceiling_N": 317.3,
+    "z_max": 702.92,
+    "z_min": 649.98,
+    "F_seat_max": 317.6,
+    "F_pin_max": 0.0,
+    "F_pad_max": 0.0,
+    "F_obs_max": 292.5,
+    "F_foam_max": 0.0,
+    "drop_max": 0.0,
+    "seat_min_N": null,
+    "F_drive_max": 0.0,
+    "t_drop_over": 0.0,
+    "lost_motion_steps_mm": 42.11,
+    "z_final": 702.92,
+    "nut_final": 703.17,
+    "switch_trip_t_s": null,
+    "t_contact_s": 4.229,
+    "verdict": "KNOWN LIMIT (planner rule)",
+    "criterion": "the stall pushes the board with up to the bracket: held by the planner rule (no Z move with reach > 100 mm within 150 mm of a board) - unchanged open item"
+   }
+  },
+  "summary": {
+   "all_pass": true
+  }
+ },
+ "cables": {
+  "per_z": [
+   {
+    "z_arm": 290.0,
+    "z_tab": 328.0,
+    "zb": 299.0,
+    "fixed_run": 391.0,
+    "moving_run": 29.0,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 280.25,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 264.0,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 300.0,
+    "z_tab": 338.0,
+    "zb": 304.0,
+    "fixed_run": 386.0,
+    "moving_run": 34.0,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 285.25,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 269.0,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 450.0,
+    "z_tab": 488.0,
+    "zb": 379.0,
+    "fixed_run": 311.0,
+    "moving_run": 109.0,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 360.25,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 344.0,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 600.0,
+    "z_tab": 638.0,
+    "zb": 454.0,
+    "fixed_run": 236.0,
+    "moving_run": 184.0,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 435.25,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 419.0,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 800.0,
+    "z_tab": 838.0,
+    "zb": 554.0,
+    "fixed_run": 136.0,
+    "moving_run": 284.0,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 535.25,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 519.0,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 960.0,
+    "z_tab": 998.0,
+    "zb": 634.0,
+    "fixed_run": 56.0,
+    "moving_run": 364.0,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 615.25,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 599.0,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 966.6,
+    "z_tab": 1004.6,
+    "zb": 637.3,
+    "fixed_run": 52.7,
+    "moving_run": 367.3,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 618.55,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 602.3,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "z_tab": 1009.6,
+    "zb": 639.8,
+    "fixed_run": 50.2,
+    "moving_run": 369.8,
+    "loops": {
+     "sig": {
+      "bend_bottom_z": 621.05,
+      "cable_lengths_mm": {
+       "J5 ribbon 16-way": 463.2,
+       "USB-A extension (J17)": 471.84
+      }
+     },
+     "pwr": {
+      "bend_bottom_z": 604.8,
+      "cable_lengths_mm": {
+       "J14 arm motor 4x22AWG (layer 1)": 516.29,
+       "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+       "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+      }
+     }
+    }
+   }
+  ],
+  "loop_lengths": {
+   "J5 ribbon 16-way": {
+    "loop_length_mm": 463.2,
+    "spread_over_range_mm": 0.0,
+    "bend_radius_mm": 13.75
+   },
+   "USB-A extension (J17)": {
+    "loop_length_mm": 471.84,
+    "spread_over_range_mm": 0.0,
+    "bend_radius_mm": 16.5
+   },
+   "J14 arm motor 4x22AWG (layer 1)": {
+    "loop_length_mm": 516.29,
+    "spread_over_range_mm": 0.0,
+    "bend_radius_mm": 30.65
+   },
+   "J12 ARM-12V 2x16AWG (layer 1)": {
+    "loop_length_mm": 516.29,
+    "spread_over_range_mm": 0.0,
+    "bend_radius_mm": 30.65
+   },
+   "J16 ARM-5V 4x18AWG (layer 2)": {
+    "loop_length_mm": 524.77,
+    "spread_over_range_mm": 0.0,
+    "bend_radius_mm": 33.35
+   }
+  },
+  "static_runs_mm": {
+   "sig (J5 ribbon + USB extension)": 684.0,
+   "pwr (J14 + J12 + J16)": 594.0
+  },
+  "totals_mm": {
+   "J5 ribbon (foot exit z 140 -> tab)": 1147.0,
+   "USB-A extension (foot exit z 140 -> tab)": 1156.0,
+   "J14 (foot exit z 160 -> tab)": 1110.0,
+   "J12 (foot exit z 160 -> tab)": 1110.0,
+   "J16 (foot exit z 160 -> tab)": 1119.0,
+   "note": "rev3f: sig static run now goes over the R 10.75 saddle (+~45 mm vs rev3e); pwr loop R 32, layer 2 (J16) +8.5 mm vs layer 1 - cut lengths +15 mm, confirm on the jog test"
+  },
+  "checks": {
+   "constant_length": true,
+   "min_fixed_run_mm": 50.2,
+   "min_moving_run_mm": 29.0,
+   "straight_runs_ge_20": true,
+   "lowest_bend_z": 264.0,
+   "bend_above_foot_parts": true,
+   "ribbon_usb_to_motor_lead_mm": 10.25,
+   "separation_ge_10": true,
+   "usb_dynamic_bend_R_mm": 16.5,
+   "usb_bend_ge_15": true,
+   "static_U_turn_R_mm": {
+    "sig_usb_top_arc": 15.0,
+    "sig_usb_reverse_bends": 15.0,
+    "ribbon_on_saddle": 11.75,
+    "saddle_R": 10.75,
+    "pwr": 17.7
+   },
+   "usb_static_bend_ge_15": true,
+   "static_sig_to_pwr_min_mm": 10.25,
+   "static_separation_ge_10": true,
+   "loops_to_screw_axis_min_mm": 76.0,
+   "screw_clear_ge_40": true,
+   "loops_inside_mast_keepout": {
+    "x": [
+     -198.5,
+     -128.5
+    ],
+    "y": [
+     -83.0,
+     -62.7
+    ],
+    "ok": true
+   },
+   "pwr_band_layers": {
+    "layer1_mm": 12.8,
+    "layer2_mm": 9.6,
+    "blade_mm": 13.0,
+    "fits_blade": true,
+    "thickness_mm": 6.0,
+    "note": "elec REV C4.1: J14 4x22 (6.8) + J12 2x16 (6.0) on the blade, J16 4x18 (9.6) on top; one band for both modules"
+   },
+   "pwr_band_to_arm_interface_plane_mm": 3.5,
+   "band_to_interface_ge_3": true
+  },
+  "verdict": "PASS",
+  "other_cables": {
+   "nut_switch_lead": "rigid with the carriage (switch and J5 carriage end both on the carriage): 195 mm + 50 mm slack, 3 zip ties",
+   "lift_motor_and_home": "fixed at the foot (no joint): J4M / J4H ~0.5 m from the lift_foot comb",
+   "estop_pair_head_J6_head_usb": "static, spine channel foot -> top (~1.0 m above the foot exit); the pan loop belongs to the head",
+   "arm_reach_elbow_pan": "owned by arm / head (their own loops)"
+  },
+  "note": "rolling loop: cable length = fixed run + moving run + pi*r = RIB_LP + pi*r for every z_arm (the bend moves at half speed), so no tension and no slack change at any lift position; both straight runs stay >= 20 mm so the bend never reaches a clamp"
+ },
+ "nut_switch": {
+  "table_drop_mm_vs_push_mm": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.25,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.75,
+    0.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    1.25,
+    0.094
+   ],
+   [
+    1.5,
+    0.344
+   ],
+   [
+    1.75,
+    0.594
+   ],
+   [
+    2.0,
+    0.843
+   ],
+   [
+    2.25,
+    1.049
+   ],
+   [
+    2.5,
+    1.207
+   ],
+   [
+    2.75,
+    1.325
+   ],
+   [
+    3.0,
+    1.41
+   ],
+   [
+    3.25,
+    1.466
+   ],
+   [
+    3.5,
+    1.495
+   ],
+   [
+    3.75,
+    1.5
+   ],
+   [
+    4.0,
+    1.5
+   ],
+   [
+    4.25,
+    1.5
+   ],
+   [
+    4.5,
+    1.5
+   ],
+   [
+    4.75,
+    1.5
+   ],
+   [
+    5.0,
+    1.5
+   ]
+  ],
+  "first_contact_drop_mm": 1.25,
+  "full_press_drop_mm": 3.5,
+  "press_mm": 1.5,
+  "tongue_bottom_dz": 15.65,
+  "roller_dz": 14.0
+ }
+}

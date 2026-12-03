@@ -1,0 +1,250 @@
+[
+{
+"mount": "sidef40x0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 60.0,
+"target": [
+480.0,
+-110.0,
+830.0
+],
+"secs": 97.7,
+"n_ik": 93,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"shoulder vs stage/spine_2020"
+],
+54
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+15
+],
+[
+[
+"robot",
+"shoulder vs stage/bumper_nose_5"
+],
+11
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+11
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+1
+],
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+1
+]
+]
+},
+{
+"mount": "sidef40x0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 100.0,
+"target": [
+520.0,
+-110.0,
+900.0
+],
+"secs": 84.0,
+"n_ik": 77,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"shoulder vs stage/spine_2020"
+],
+39
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+19
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+18
+],
+[
+[
+"robot",
+"shoulder vs stage/bumper_nose_5"
+],
+1
+]
+]
+},
+{
+"mount": "side30x0",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 60.0,
+"target": [
+480.0,
+-110.0,
+830.0
+],
+"secs": 99.7,
+"n_ik": 171,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+79
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+51
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+29
+],
+[
+[
+"robot",
+"upper_arm vs stage/bumper_nose_5"
+],
+4
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+4
+],
+[
+[
+"env",
+"gripper vs high board"
+],
+3
+]
+]
+},
+{
+"mount": "side30x0",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 100.0,
+"target": [
+520.0,
+-110.0,
+900.0
+],
+"secs": 94.6,
+"n_ik": 123,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+59
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+54
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+7
+],
+[
+[
+"robot",
+"upper_arm vs stage/bumper_nose_5"
+],
+3
+]
+]
+},
+{
+"mount": "inv",
+"task": "shelf",
+"board": 800.0,
+"h": 50.0,
+"d": 60.0,
+"target": [
+480.0,
+-110.0,
+830.0
+],
+"secs": 91.6,
+"n_ik": 7,
+"ok": false,
+"reject": [
+[
+[
+"pregrasp/liftout",
+null
+],
+7
+]
+]
+},
+{
+"mount": "inv",
+"task": "shelf",
+"board": 800.0,
+"h": 120.0,
+"d": 100.0,
+"target": [
+520.0,
+-110.0,
+900.0
+],
+"secs": 61.9,
+"n_ik": 0,
+"ok": false,
+"reject": []
+}
+]

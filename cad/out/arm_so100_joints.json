@@ -1,0 +1,515 @@
+{
+ "subsystem": "arm_so100",
+ "revision": "rev 3 (2026-11-23): SO-100 WRIST CAMERA back (user decision: user-owned USB hub frees a laptop port) - printed cup on the fixed jaw (-z face, 25 deg tilt), in every clearance / chain check as part of the gripper link, cable length over every SO-100 joint's full range, real mass in the servo SF. rev 2 (2026-11-22 late): review fixes - M4 countersunk base bolts (one constant), deck seats off the axle strip, raised M3 seats, 5.0 mm M5 nut slots, knuckle-on-pad stow (3 mm lever overtravel), honest kit swap + extended swap check, rev-3 item caps / dock band, -Y tipping case, close-fit skirt holes, recessed adapter tie. rev 1: SO-ARM100 module on the universal carrier",
+ "end_effector_switch": "spec.END_EFFECTOR (this module when 'so100')",
+ "exported_at_pose": {
+  "z_arm": 600.0,
+  "reach": 150.0,
+  "so100_q_rad": [
+   0.0,
+   0.1,
+   0.0,
+   0.96,
+   0.0,
+   0.0
+  ]
+ },
+ "frame": "global (spec.py), mm; parts in out/arm_so100.step are at exported_at_pose",
+ "joints": {
+  "z_arm": {
+   "type": "prismatic",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "parts": "every part of this module except bin_funnel_clip_* (base frame)",
+   "range": [
+    300.0,
+    960.0
+   ],
+   "delta": "translate by (z_arm - 600) along +Z",
+   "rule": "the lift moves only with reach <= 150 (SO100_LIFT_ONLY_AT_R_MAX)"
+  },
+  "reach": {
+   "type": "prismatic",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "carrier_u",
+    "axle_strip_top",
+    "axle_strip_bottom",
+    "wheel_front_top",
+    "wheel_rear_bottom",
+    "wheel_front_bottom",
+    "wheel_rear_top",
+    "axle_front_top",
+    "axle_rear_bottom",
+    "axle_front_bottom",
+    "axle_rear_top",
+    "belt_clamp",
+    "so100_deck",
+    "so100_rest",
+    "so100_stowed_switch",
+    "so100_stowed_lever",
+    "bus_adapter",
+    "pclip_moving",
+    "fasteners_so100",
+    "stage_service_loop (regenerated per reach)",
+    "so100_link_* (all)"
+   ],
+   "delta": "translate by (reach - 150) along +X",
+   "range": [
+    0.0,
+    339.0
+   ],
+   "hard_stops": [
+    -3.0,
+    342.0
+   ],
+   "home_switch_trip_reach": -1.0,
+   "urdf": {
+    "name": "arm_joint",
+    "type": "prismatic",
+    "lower": 0.0,
+    "upper": 0.339,
+    "units": "m"
+   },
+   "coupled": [
+    {
+     "part": "stage_service_loop",
+     "note": "free-hanging 330 mm catenary between pclip_fixed [-17.0, -157.0, 74.0] and pclip_moving [-88.0, -160.0, 112.0] + reach"
+    }
+   ],
+   "rule": "stowed arm only for reach <= 150"
+  },
+  "so100_mount": {
+   "type": "fixed",
+   "parent": "arm_link (reach origin = carrier at r 0)",
+   "child": "so100_base",
+   "xyz_mm": [
+    -4.2,
+    -110.0,
+    132.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    1.5708
+   ],
+   "parts": [
+    "so100_link_base",
+    "so100_link_base_motor"
+   ],
+   "note": "SO-100 base frame: its -Y = world +X; base bottom = deck top = z_arm + 132"
+  },
+  "so100_shoulder_pan": {
+   "type": "revolute",
+   "urdf_joint": "shoulder_pan",
+   "parent": "base",
+   "child": "shoulder",
+   "origin_at_exported_pose_mm": [
+    191.0,
+    -110.0,
+    748.5
+   ],
+   "axis_at_exported_pose": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "origin_in_parent_urdf_m": [
+    0.0,
+    -0.0452,
+    0.0165
+   ],
+   "rpy_in_parent_urdf": [
+    1.57079,
+    0.0,
+    0.0
+   ],
+   "axis_urdf": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_rad": [
+    -2.0,
+    2.0
+   ],
+   "value_at_export_rad": 0.0,
+   "parts": [
+    "so100_link_shoulder",
+    "so100_link_shoulder_motor",
+    "so100_link_upper_arm",
+    "so100_link_upper_arm_motor",
+    "so100_link_lower_arm",
+    "so100_link_lower_arm_motor",
+    "so100_link_wrist",
+    "so100_link_wrist_motor",
+    "so100_link_gripper",
+    "so100_link_gripper_motor",
+    "so100_link_jaw"
+   ],
+   "actuator": "Feetech STS3215 12 V (ID 1)",
+   "delta": "rotate the listed parts about axis_at_exported_pose through origin_at_exported_pose by (q - value_at_export); apply joints base->tip"
+  },
+  "so100_shoulder_lift": {
+   "type": "revolute",
+   "urdf_joint": "shoulder_lift",
+   "parent": "shoulder",
+   "child": "upper_arm",
+   "origin_at_exported_pose_mm": [
+    221.6,
+    -110.0,
+    851.0
+   ],
+   "axis_at_exported_pose": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin_in_parent_urdf_m": [
+    0.0,
+    0.1025,
+    0.0306
+   ],
+   "rpy_in_parent_urdf": [
+    -1.8,
+    0.0,
+    0.0
+   ],
+   "axis_urdf": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_rad": [
+    0.0,
+    3.5
+   ],
+   "value_at_export_rad": 0.1,
+   "parts": [
+    "so100_link_upper_arm",
+    "so100_link_upper_arm_motor",
+    "so100_link_lower_arm",
+    "so100_link_lower_arm_motor",
+    "so100_link_wrist",
+    "so100_link_wrist_motor",
+    "so100_link_gripper",
+    "so100_link_gripper_motor",
+    "so100_link_jaw"
+   ],
+   "actuator": "Feetech STS3215 12 V (ID 2)",
+   "delta": "rotate the listed parts about axis_at_exported_pose through origin_at_exported_pose by (q - value_at_export); apply joints base->tip"
+  },
+  "so100_elbow_flex": {
+   "type": "revolute",
+   "urdf_joint": "elbow_flex",
+   "parent": "upper_arm",
+   "child": "lower_arm",
+   "origin_at_exported_pose_mm": [
+    106.36,
+    -110.0,
+    864.26
+   ],
+   "axis_at_exported_pose": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin_in_parent_urdf_m": [
+    0.0,
+    0.11257,
+    0.028
+   ],
+   "rpy_in_parent_urdf": [
+    1.57079,
+    0.0,
+    0.0
+   ],
+   "axis_urdf": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_rad": [
+    -3.14158,
+    0.0
+   ],
+   "value_at_export_rad": 0.0,
+   "parts": [
+    "so100_link_lower_arm",
+    "so100_link_lower_arm_motor",
+    "so100_link_wrist",
+    "so100_link_wrist_motor",
+    "so100_link_gripper",
+    "so100_link_gripper_motor",
+    "so100_link_jaw"
+   ],
+   "actuator": "Feetech STS3215 12 V (ID 3)",
+   "delta": "rotate the listed parts about axis_at_exported_pose through origin_at_exported_pose by (q - value_at_export); apply joints base->tip"
+  },
+  "so100_wrist_flex": {
+   "type": "revolute",
+   "urdf_joint": "wrist_flex",
+   "parent": "lower_arm",
+   "child": "wrist",
+   "origin_at_exported_pose_mm": [
+    239.47,
+    -110.0,
+    886.8
+   ],
+   "axis_at_exported_pose": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "origin_in_parent_urdf_m": [
+    0.0,
+    0.0052,
+    0.1349
+   ],
+   "rpy_in_parent_urdf": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "axis_urdf": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "range_rad": [
+    -2.5,
+    1.2
+   ],
+   "value_at_export_rad": 0.96,
+   "parts": [
+    "so100_link_wrist",
+    "so100_link_wrist_motor",
+    "so100_link_gripper",
+    "so100_link_gripper_motor",
+    "so100_link_jaw"
+   ],
+   "actuator": "Feetech STS3215 12 V (ID 4)",
+   "delta": "rotate the listed parts about axis_at_exported_pose through origin_at_exported_pose by (q - value_at_export); apply joints base->tip"
+  },
+  "so100_wrist_roll": {
+   "type": "revolute",
+   "urdf_joint": "wrist_roll",
+   "parent": "wrist",
+   "child": "gripper",
+   "origin_at_exported_pose_mm": [
+    249.59,
+    -110.0,
+    827.56
+   ],
+   "axis_at_exported_pose": [
+    -0.1684,
+    0.0,
+    0.9857
+   ],
+   "origin_in_parent_urdf_m": [
+    0.0,
+    -0.0601,
+    0.0
+   ],
+   "rpy_in_parent_urdf": [
+    0.0,
+    1.57079,
+    0.0
+   ],
+   "axis_urdf": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "range_rad": [
+    -3.14158,
+    3.14158
+   ],
+   "value_at_export_rad": 0.0,
+   "parts": [
+    "so100_link_gripper",
+    "so100_link_gripper_motor",
+    "so100_link_jaw"
+   ],
+   "actuator": "Feetech STS3215 12 V (ID 5)",
+   "delta": "rotate the listed parts about axis_at_exported_pose through origin_at_exported_pose by (q - value_at_export); apply joints base->tip"
+  },
+  "so100_gripper": {
+   "type": "revolute",
+   "urdf_joint": "gripper",
+   "parent": "gripper",
+   "child": "jaw",
+   "origin_at_exported_pose_mm": [
+    273.61,
+    -110.0,
+    806.91
+   ],
+   "axis_at_exported_pose": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "origin_in_parent_urdf_m": [
+    -0.0202,
+    -0.0244,
+    0.0
+   ],
+   "rpy_in_parent_urdf": [
+    0.0,
+    3.14158,
+    0.0
+   ],
+   "axis_urdf": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "range_rad": [
+    -0.2,
+    2.0
+   ],
+   "value_at_export_rad": 0.0,
+   "parts": [
+    "so100_link_jaw"
+   ],
+   "actuator": "Feetech STS3215 12 V (ID 6)",
+   "delta": "rotate the listed parts about axis_at_exported_pose through origin_at_exported_pose by (q - value_at_export); apply joints base->tip"
+  },
+  "pan_deg": {
+   "type": "none",
+   "parts": [],
+   "note": "head subsystem"
+  }
+ },
+ "tcp": {
+  "definition": "so100_kin.TCP_IN_GRIPPER: (-17, -88, 0) mm in the URDF 'gripper' frame (88 mm along the fingers)",
+  "at_export": [
+   281.2,
+   -110.0,
+   743.7
+  ]
+ },
+ "poses": {
+  "stow": {
+   "reach": 0.0,
+   "z_arm": 300.0,
+   "q": [
+    0.0,
+    0.1,
+    0.0,
+    0.96,
+    0.0,
+    0.0
+   ],
+   "cmd_q": [
+    0.0,
+    0.09,
+    0.0,
+    0.96,
+    0.0,
+    0.0
+   ]
+  },
+  "pick_low": {
+   "reach": 339.0,
+   "z_arm": 300.0,
+   "q": [
+    0.0,
+    1.6581,
+    -0.4594,
+    0.0305,
+    0.0,
+    0.0
+   ],
+   "tcp": [
+    520.0,
+    -110.0,
+    410.0
+   ]
+  },
+  "pick_high": {
+   "reach": 339.0,
+   "z_arm": 800.0,
+   "q": [
+    0.0,
+    1.6581,
+    -0.4594,
+    0.0305,
+    0.0,
+    0.0
+   ],
+   "tcp": [
+    520.0,
+    -110.0,
+    910.0
+   ]
+  },
+  "place_basket": {
+   "reach": 50.0,
+   "z_arm": 300.0,
+   "q": [
+    -0.5511,
+    2.4685,
+    -0.6715,
+    -0.5678,
+    2.1222,
+    0.0
+   ],
+   "tcp": [
+    200.0,
+    -160.0,
+    339.0
+   ]
+  }
+ },
+ "sensors": {
+  "so100_stowed": {
+   "part": "so100_stowed_switch",
+   "closes": "roller lever free 5.0 mm over the pad, operates ~3.5 mm; the stowed knuckle rests ON the pad (>= 3 mm overtravel)",
+   "input": "SO100_STOWED (ladder B 4.7k, ex ELBOW_STOWED)",
+   "debounce_ms": 150
+  },
+  "wrist_camera": {
+   "part": "so100_wristcam (38 x 38 UVC + M12) in so100_wristcam_housing",
+   "ros_frame": "wrist_camera_link / wrist_camera_optical_frame",
+   "parent": "so100_gripper",
+   "xyz_m": [
+    -0.004,
+    -0.0384,
+    -0.044
+   ],
+   "rpy": [
+    3.1416,
+    -0.4363,
+    -1.5708
+   ],
+   "optical_axis_in_gripper": [
+    0.0,
+    -0.9063,
+    0.4226
+   ],
+   "optical_frame_rpy_from_link": [
+    -1.5708,
+    0.0,
+    -1.5708
+   ],
+   "lens": "M12 ~100 deg (diagonal)",
+   "tcp_off_axis_deg": 19.9
+  }
+ },
+ "mesh_source": {
+  "path": "so100/vendor/so100_sim",
+  "license": "Apache-2.0 (TheRobotStudio/SO-ARM100)",
+  "license_files": [
+   "so100/vendor/LICENSE.txt",
+   "so100/vendor/LICENSE_SO-ARM100.txt"
+  ]
+ }
+}

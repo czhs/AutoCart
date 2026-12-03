@@ -1,0 +1,359 @@
+{
+ "sections": [
+  {
+   "title": "— DigiKey order —",
+   "items": [
+    {
+     "name": "Slamtec RPLIDAR C1 360° 2D lidar (DFRobot DFR1138)",
+     "qty": 1,
+     "unit": 70,
+     "link": "https://www.digikey.com/en/products/detail/dfrobot/DFR1138/23028657",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 79.99,
+     "rlink": "https://www.amazon.com/dp/B0CT31PH8S",
+     "note": "DigiKey. SLAM/Nav2 sensor, 12 m range, 10 Hz, USB adapter included; ROS 2 driver sllidar_ros2. 76 in stock. Verified on vendor page 2026-11-20"
+    },
+    {
+     "name": "DFRobot FIT0185 12V 83RPM metal gearmotor w/ encoder, 131:1 (6mm shaft)",
+     "qty": 2,
+     "unit": 16.5,
+     "link": "https://www.digikey.com/en/products/detail/dfrobot/FIT0185/6588527",
+     "who": "Build18",
+     "rqty": 2,
+     "runit": 16.5,
+     "rlink": "https://www.digikey.com/en/products/detail/dfrobot/FIT0186/6588528",
+     "note": "DigiKey. Drive motors; 131:1 gives ~3x wheel torque vs the 251 rpm FIT0186 so the robot can climb doorway thresholds / elevator lips (~0.39 m/s top speed, Nav2 runs ~0.3-0.4). 39 in stock. Verified on vendor page 2026-11-21. Replacement = FIT0186 (faster, weaker).",
+     "change": "CHANGED 11/21: drive motors FIT0186 (251 rpm) -> FIT0185 (83 rpm, 131:1) for bump/threshold climbing; same price."
+    },
+    {
+     "name": "Adafruit DRV8871 DC motor driver breakout (#3190)",
+     "qty": 2,
+     "unit": 7.5,
+     "link": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/3190/6138098",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 31.95,
+     "rlink": "https://www.pololu.com/product/2520",
+     "note": "DigiKey. One per FIT0185 drive motor. FINAL: fit a 75 kOhm resistor across ILIM on BOTH boards from day 0 (30k || 75k = 21.4 kOhm -> 2.99 A, 1.75 N*m at the wheel; the elevator needs it) with F2 = 10 A. Never a lower resistance: ILIM is the gearbox fuse (actuators R-D1). 1,903 in stock. Verified on vendor page 2026-11-20",
+     "change": "CHANGED 11/22 (final close-out): ILIM 2.99 A (75 kOhm) from day 0, not the stock 2.13 A. No price/qty change."
+    },
+    {
+     "name": "DFRobot DSS-M15S 270° 15 kg·cm metal servo WITH analog position feedback (SER0044) — gripper + head pan",
+     "qty": 2,
+     "unit": 15.9,
+     "link": "https://www.digikey.com/en/products/result?keywords=SER0044",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 14.9,
+     "rlink": "https://www.digikey.com/en/products/detail/dfrobot/SER0038/7087149",
+     "note": "DigiKey. Gripper actuator; 0-3.3 V feedback to an ESP32 ADC pin detects fully-closed / stalled-on-object. $15.90 shown on DigiKey 2026-11-20 (stock not confirmed; DFRobot and Arrow list it in stock). Replacement = SER0038 (same servo, no feedback; only 5 in stock). QTY 2: #1 gripper, #2 head pan (±135°, direct drive, carries the C270 webcam; looks ahead while driving). Design with ~9-10 kg·cm and ~1.2 A stall at 5 V; feedback on ESP32 ADC1 (gripper GPIO36, pan GPIO34). FINAL 11/22: the elbow is a 3rd SER0044 bought by the TEAM (not Build18) plus a spare; datasheet torque is 11.5 kg*cm at 6 V (about 0.9 N*m at our 5 V rail), which the actuator audit checked: elbow SF 3.3-3.9, pan 2.4, gripper >= 2 with items <= 0.35 kg.",
+     "change": "CHANGED 11/22 (final close-out): note - elbow = team-bought 3rd SER0044; real torque 0.9 N*m at 5 V used in every check. No price/qty change."
+    },
+    {
+     "name": "Adafruit BNO085 9-DoF IMU with onboard sensor fusion (#4754)",
+     "qty": 1,
+     "unit": 29.5,
+     "link": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4754/13426653",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 29.5,
+     "rlink": "https://www.adafruit.com/product/4754",
+     "note": "DigiKey. Heading/orientation for odometry fusion (robot_localization EKF); reusable on any robot. 7,864 in stock. Verified on vendor page 2026-11-20"
+    },
+    {
+     "name": "DFRobot DFR1015 multi-output buck: 3.3V/5V 5A, 9V/12V 3.5A, 30V in",
+     "qty": 1,
+     "unit": 5.3,
+     "link": "https://www.digikey.com/en/products/detail/dfrobot/DFR1015/18069278",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 16,
+     "rlink": "https://www.amazon.com/DROK-Adjustable-Converter-Transformer-Protective/dp/B07JZ2GQJF",
+     "note": "DigiKey. ONE output, pads left at 5 V: feeds only the two SER0044 servos (gripper + head pan) through a 5 A fuse; sensors run from the ESP32/laptop USB. 3,167 in stock. Verified on vendor page 2026-11-20",
+     "change": "CHANGED 11/21 (elec rev C): note corrected - 5 V output for both servos only (no 3.3 V sensor rail). No price/qty change."
+    },
+    {
+     "name": "DigiKey shipping (USPS Ground Advantage)",
+     "qty": 1,
+     "unit": 4.99,
+     "link": "https://www.digikey.com/en/help/same-day-shipping",
+     "who": "Build18",
+     "rqty": null,
+     "runit": null,
+     "rlink": null,
+     "note": "DigiKey lists $4.99 ground. DFRobot items may add a small US tariff at checkout."
+    }
+   ]
+  },
+  {
+   "title": "— Pololu order —",
+   "items": [
+    {
+     "name": "Pololu 90×10mm wheel pair, white (#1439)",
+     "qty": 1,
+     "unit": 9.49,
+     "link": "https://www.pololu.com/product/1439",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 9.49,
+     "rlink": "https://www.digikey.com/en/products/detail/pololu/1439/10449827",
+     "note": "Pololu. Drive wheels. Verified on vendor page 2026-11-20 (via agent + DigiKey Marketplace)"
+    },
+    {
+     "name": "Pololu universal aluminum mounting hub 6mm shaft, M3 holes, 2-pack (#1999)",
+     "qty": 1,
+     "unit": 12.95,
+     "link": "https://www.pololu.com/product/1999",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 12.95,
+     "rlink": "https://www.pololu.com/product/1083",
+     "note": "Pololu. Couples the FIT0185 6 mm shaft to #1439 wheels (hole pattern matches). Verified on vendor page 2026-11-20"
+    },
+    {
+     "name": "Pololu XT60 connector pair (#2175)",
+     "qty": 2,
+     "unit": 2.95,
+     "link": "https://www.pololu.com/product/2175",
+     "who": "Build18",
+     "rqty": 2,
+     "runit": 2.5,
+     "rlink": "https://www.sparkfun.com/xt60-connectors-male-female-pair.html",
+     "note": "Pololu. Battery disconnect / charging. Verified on vendor page 2026-11-20"
+    },
+    {
+     "name": "Pololu shipping (ground, estimate)",
+     "qty": 1,
+     "unit": 8,
+     "link": "https://www.pololu.com/docs/0J8",
+     "who": "Build18",
+     "rqty": null,
+     "runit": null,
+     "rlink": null,
+     "note": "Estimated; Pololu ground typically $6-10."
+    }
+   ]
+  },
+  {
+   "title": "— Amazon order (Prime, free shipping) —",
+   "items": [
+    {
+     "name": "Logitech C270 720p USB webcam (head camera, on the pan servo)",
+     "qty": 1,
+     "unit": 22.0,
+     "link": "https://www.amazon.com/Logitech-Desktop-Widescreen-Calling-Recording/dp/B004FHO5Y6",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 45.0,
+     "rlink": "https://www.amazon.com/Arducam-Camera-Computer-Microphone-Windows/dp/B07ZRJDTBQ",
+     "note": "Amazon. Head camera: UVC (works with ROS 2 usb_cam), mounted shell-off on the pan servo; AprilTag 6-DoF pose for grasping, YOLO for people. The Go1 stereo module is an optional upgrade if it can be salvaged. Replacement = Arducam IMX291 100° wide USB board. Amazon price is an ESTIMATE - confirm at checkout.",
+     "change": "ADDED 11/21: USB webcam as the baseline head camera (Go1 stereo module can't be counted on)."
+    },
+    {
+     "name": "Mini USB UVC camera board, 1080p, wide (~100°) M12 lens, 38x38 mm (wrist camera)",
+     "qty": 1,
+     "unit": 35.0,
+     "link": "https://www.amazon.com/Webcamera-Autofocus-Cameras-1920X1080-Compliant/dp/B07PMJY6Q4",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 22.0,
+     "rlink": "https://www.amazon.com/Logitech-Desktop-Widescreen-Calling-Recording/dp/B004FHO5Y6",
+     "note": "Amazon. Wrist/forearm camera (SO-ARM100 style): close-up view for final alignment + grasp check; replaces the VL53L5CX ToF and its long I2C run. Small 38x38 board, adjustable-focus M12 lens set for ~10-30 cm. Replacement = 2nd Logitech C270 (shell off; fixed focus is soft below ~40 cm). Amazon price is an ESTIMATE - confirm at checkout.",
+     "change": "ADDED 11/22: wrist webcam replaces the VL53L5CX gripper ToF (simpler: USB instead of a long I2C run)."
+    },
+    {
+     "name": "2\" (50 mm) top-plate swivel casters, rubber, 4 pack (3 used + 1 spare)",
+     "qty": 1,
+     "unit": 13.0,
+     "link": "https://www.amazon.com/Plate-Swivel-Caster-Wheels-4-Pack/dp/B09XXGX75Q",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 13.0,
+     "rlink": "https://www.amazon.com/Swivel-Caster-Wheels-Rubber-Bearing/dp/B01LXFRFB6",
+     "note": "Amazon. Replaces the 1\" Pololu ball casters, which stop dead on ~5 mm lips; 50 mm wheels roll over thresholds and bridge elevator gaps (<=32 mm). 63.5 mm tall, 42 mm plate. Amazon price is an ESTIMATE - confirm at checkout. FINAL (base H2): 3 used = front catch caster + 2 rear CORNER casters (tip force at high reach 17.7 N, 18.2 N with 4 kg in the bin; >= 15 N required), 1 spare.",
+     "change": "CHANGED 11/22 (final close-out): 3 used (rear corner casters now in CAD), 1 spare. No price change."
+    },
+    {
+     "name": "T8 lead screw 1000 mm, Tr8x2 (LEAD 2 mm, single start) + brass nut",
+     "qty": 1,
+     "unit": 13.0,
+     "link": "https://www.amazon.com/CHUANGNENG-Screw-Pitch-1000mm-Printer/dp/B079G5RJJ2",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 13.0,
+     "rlink": "https://www.amazon.com/YYPTT-Printer-Coupling-D19L25-Support/dp/B0D87L55LB",
+     "note": "Amazon. Lift drive: self-locking (2 mm lead) so the arm cannot fall on power loss; replaces the printed worm + fixed belt. MUST be lead 2 mm, NOT the common 8 mm lead (not self-locking). Amazon price is an ESTIMATE - confirm at checkout",
+     "change": "ADDED 11/21: TR8x2 lead screw lift (simplest self-locking mechanism; no printed gears)."
+    },
+    {
+     "name": "Flexible shaft coupler 5 mm to 8 mm (D19 L25), 2 pack",
+     "qty": 1,
+     "unit": 6.0,
+     "link": "https://www.amazon.com/s?k=flexible+coupler+5mm+to+8mm+D19L25",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 6.0,
+     "rlink": "https://www.amazon.com/Professional-100-1000mm-Housing-D19L25-Coupling/dp/B0BLSB6SFB",
+     "note": "Amazon. NEMA 17 (5 mm) to lead screw (8 mm). Coupler #2 is used as the UPPER axial-lock collar on the screw at the top block (mast rev3d), so there is no spare coupler: the lower D16x8 collar is on the team order. Amazon price is an ESTIMATE - confirm at checkout",
+     "change": "CHANGED 11/22 (final close-out): 2nd coupler = upper lock collar (mast rev3d top axial lock)."
+    },
+    {
+     "name": "ExpertPower 12V 10Ah LiFePO4 battery + 14.4V 5A charger bundle",
+     "qty": 1,
+     "unit": 63.94,
+     "link": "https://www.amazon.com/ExpertPower-Battery-Charger-Bundle-charger/dp/B08J4FH68R",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 97.98,
+     "rlink": "https://expertpower.us/products/ep1210-10ah",
+     "note": "Amazon. 128 Wh, 10 A BMS, 152×66×94 mm. Price from search snippet. Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "GT2 6mm belt 5 m + 20T 5mm pulleys + idlers kit (ANQUORA)",
+     "qty": 1,
+     "unit": 14,
+     "link": "https://www.amazon.com/ANQUORA-Timing-Pulley-Tensioner-Torsion/dp/B0D2XXF6H7",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 14,
+     "rlink": "https://www.amazon.com/Zifmodmac-Timing-Belt-Pulleys-Printer/dp/B0H6BTT9ZS",
+     "note": "Amazon. ARM belt drive only (NEMA 17 + 20T pulley + idler on the arm stage); the lift is now the Tr8x2 lead screw, so the belt is no longer used on the mast. Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout",
+     "change": "CHANGED 11/22 (close-out): note - belt kit now serves the arm only (lift = lead screw). No price/qty change."
+    },
+    {
+     "name": "uxcell 22mm latching mushroom e-stop, 1NO+1NC",
+     "qty": 1,
+     "unit": 9,
+     "link": "https://www.amazon.com/uxcell-Mounting-Latching-Emergency-Button/dp/B07FS1Y3VQ",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 12,
+     "rlink": "https://us.amazon.com/uxcell-Mushroom-Latching-Emergency-Button/dp/B07FRZ117M",
+     "note": "Amazon. NC contact drives relay coil (button contacts only 3 A). Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "12V 40A automotive relay with pre-wired socket (5-pack)",
+     "qty": 1,
+     "unit": 10,
+     "link": "https://www.amazon.com/MOCOST-Automotive-Harness-Interlocking-Harness-2/dp/B089M2C8DV",
+     "who": "Build18",
+     "rqty": null,
+     "runit": null,
+     "rlink": null,
+     "note": "Amazon. E-stop power relay; spares included. Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "Inline ATC blade fuse holders, 14 AWG, with 15A fuses (6-pack)",
+     "qty": 1,
+     "unit": 10,
+     "link": "https://www.amazon.com/Gaoekoius-Waterproof-Inline-kits-6pcs-connectors/dp/B0CYV2JV3S",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 15,
+     "rlink": "https://www.amazon.com/Electop-Negative-Waterproof-Protection-Automotive/dp/B0838TZ2Z2",
+     "note": "Amazon. 15 A main fuse + branch fuses. Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "2040 V-slot aluminum extrusion, 1000 mm, black, 2-pack (Coavoo)",
+     "qty": 1,
+     "unit": 30,
+     "link": "https://www.amazon.com/Coavoo-Aluminum-Extrusion-Extruded-Profiles/dp/B0B1B2T8V5",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 30,
+     "rlink": "https://www.amazon.com/2040-aluminum-extrusion-1000mm/s?k=2040+aluminum+extrusion+1000mm",
+     "note": "Amazon. #1 = lift mast; #2 cut into 2x 380 mm base side rails. Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "2020 V-slot aluminum extrusion, 500 mm, 4-pack (Antrader)",
+     "qty": 1,
+     "unit": 22,
+     "link": "https://www.amazon.com/Antrader-Aluminum-Extrusion-European-Standard/dp/B0CP8NV4VK",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 22,
+     "rlink": "https://amazon.com/Aluminum-Aluminium-Extrusion-Anodized-Standard/dp/B0DPSFB3BQ",
+     "note": "Amazon. Base front/back rails (2x 310 mm) + arm fixed and sliding stages (2x 330 mm). Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "2020 corner brackets, 20 sets w/ M5 T-nuts + bolts (BLCCLOY)",
+     "qty": 1,
+     "unit": 12,
+     "link": "https://www.amazon.com/Aluminum-Profile-Connector-Bracket-Accessories/dp/B0855V2JV3",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 13,
+     "rlink": "https://www.amazon.com/Extrusion-Connector-Aluminum-Interior-Brackets/dp/B0BHQDGKRK",
+     "note": "Amazon. Frame corners + mast-to-base gussets. Amazon price is an ESTIMATE (Amazon blocks automated checks) - confirm at checkout"
+    },
+    {
+     "name": "M5 roll-in (spring-ball / drop-in) T-nuts for 2020/2040 V-slot, 50 pack",
+     "qty": 1,
+     "unit": 9.0,
+     "link": "https://www.amazon.com/s?k=m5+roll+in+spring+ball+t+nut+2020+50pcs",
+     "who": "Build18",
+     "rqty": 1,
+     "runit": 8.0,
+     "rlink": "https://www.amazon.com/s?k=m5+drop+in+t+nut+2020+v+slot",
+     "note": "Amazon. Drop in from the slot face after the frame is closed: removes the 23 T-nuts that otherwise must be pre-loaded before base steps 2-3 (videos/checks/tnut_manifest.md) and lets modules be re-bolted without disassembly. Amazon price is an ESTIMATE - confirm at checkout.",
+     "change": "ADDED 11/22 (close-out): roll-in M5 T-nuts (simplicity/robustness directive: no pre-load traps, any bolt re-fittable)."
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "- Compute is a team member's laptop (ThinkPad P1 Gen 7, Ubuntu 22.04 + ROS 2 Humble) riding on the robot; no Raspberry Pi is purchased (Pi 5 8GB is now $175).",
+   "change": "CHANGED 11/22 (close-out): Ubuntu 22.04 + ROS 2 Humble (was 24.04 + Jazzy)."
+  },
+  {
+   "text": "- Cameras: head = Logitech C270 on the pan servo (AprilTag pose + YOLO people), wrist = 38x38 UVC board on the arm. The team-owned Go1 stereo module and an iPhone (Record3D) are optional depth upgrades, not baseline.",
+   "change": "CHANGED 11/22 (close-out): stereo camera is no longer the baseline (webcams are)."
+  },
+  {
+   "text": "- Team already owns: ESP32, 3x NEMA 17 (Motech MT-1704HS168A) + 3 TMC2209 stepper drivers (lift + arm used; the 3rd NEMA/driver are now SPARES since head pan is a servo), MG90S servo (now a SPARE: fixed head tilt), V-slot gantry/wheels for the lift carriage, limit switches, M3 hardware, wire, laptop (ThinkPad P1 Gen 7) - NOT on this list.",
+   "change": "CHANGED 11/21 (elec rev C): head-pan NEMA17, TMC2209 #3 and the MG90S tilt servo are no longer used (pan = SER0044 servo, fixed tilt): kept as spares."
+  },
+  {
+   "text": "- Please order first: RPLIDAR C1 (76 in stock at DigiKey), SER0044 servos x2 (stock not shown on DigiKey; DFRobot/Arrow list stock).",
+   "change": "CHANGED 11/21: low-stock list updated (thermal camera removed, 2 servos)."
+  },
+  "- Amazon prices are estimates; any item may be substituted with its listed replacement if price/stock changes.",
+  {
+   "text": "- No TechSpark 3D printing: all printed parts (basket, gripper fingers, mounts, brackets) are made on Software/head lead's own Bambu A1 with team-owned filament, at no cost to Build18.",
+   "change": "CHANGED 11/21: no TechSpark printing; all parts printed on Software/head lead's own Bambu A1 (per the Build18 contact's email)."
+  },
+  {
+   "text": "- Team-owned parts the final design relies on (NOT on this list): 4x 608 bearings (2 at the lift top block axial lock, 2 at the elbow on an M8 axle), V-wheel kits (lift carriage, arm carrier), V-15 roller-lever switch (lift nut switch) + subminiature roller switch (ELBOW_STOWED), 2020 offcut (81 mm forearm), 3x25 aluminium flat offcut, M8x60 8.8 bolt + nyloc, resistors/capacitors (incl. 2x 75 kOhm ILIM), XT30 pair, polarized 4-pin pair, ferrules, foam/EVA, TPU filament (stop sleeves, pads). The MG90S is now only a spare (it is NOT strong enough for the elbow).",
+   "change": "CHANGED 11/22 (final close-out): elbow = SER0044 (not MG90S); CR-M1 plate/angle removed (mast rev3d top axial lock); switches + offcuts listed."
+  },
+  {
+   "text": "- If prices at checkout push the total over $500, cut in this order (no sensor the team asked for is dropped): (1) wrist camera -> 2nd Logitech C270 shell-off ($22 instead of ~$35, -$13); (2) roll-in T-nuts -> pre-load standard T-nuts from the bracket kit per the T-nut manifest (-$9). The caster 4-pack can no longer be cut (3 of 4 are used).",
+   "change": "CHANGED 11/22 (final close-out): caster cut option removed (3 casters used); spare SER0044 moved to the team order."
+  },
+  {
+   "text": "- Team order (NOT on the Build18 budget, team's own Amazon/hardware order): 2x DFRobot SER0044 / DSS-M15S (#3 = elbow, + 1 spare; any substitute must give >= 9.6 kg*cm at 5.0 V, 25T spline, metal gear - MG90S and '15 kg*cm at 7.4 V' listings do not qualify), 3x 25T aluminium clamping servo horns, M2x10 PA66 nylon screws (elbow fuse pins), 1x D16 x 8 mm bore set-screw shaft collar (lead-screw lower lock), spares: 1x FIT0185 + 1x Pololu 6 mm hub pack + 1x Pololu 90x10 wheel pair, 1x Adafruit DRV8871 (75 kOhm fitted). Optional: 2nd DFR1015 buck. About $75-95 total.",
+   "change": "CHANGED 11/22 (final close-out): elbow servo spec corrected (SER0044 x2, >= 9.6 kg*cm at 5 V), plus horns, fuse pins, lead-screw collar and drive spares (actuators CR-ACT8, mast rev3d, base CR-H2-3)."
+  }
+ ],
+ "shirts": [
+  [
+   "(team names kept private)",
+   ""
+  ]
+ ],
+ "printing": {
+  "use": "No",
+  "qty": "0 - printed on the team's own printer",
+  "andrew": "n/a"
+ },
+ "change_log_extra": [
+  "Previous total sent to Build18: $492.27.",
+  "REMOVED 11/21: Adafruit AMG8833 thermal camera (-$44.95); people detection moves to YOLO on the panning stereo camera.",
+  "REMOVED 11/22: Adafruit VL53L4CD downward drop-off ToF (-$14.95), team decision; drop-off safety relies on keeping the demo area free of edges (head camera looks ahead while driving).",
+  "REMOVED 11/22: SparkFun VL53L5CX 8x8 ToF (-$32.50), replaced by a wrist webcam.",
+  "CLOSE-OUT 11/22: total reconciled to $494.87 = sum(qty x unit) incl. shipping. The $505.37 / $498.32 / $483.37 figures quoted in some reports are stale (they predate the VL53L5CX -> wrist cam swap and the ToF removals). Spec buffer note updated.",
+  "FINAL CLOSE-OUT 11/22 (evening): Build18 total unchanged at $494.87 (buffer $5.13). Elbow servo, its spare, horns, fuse pins, the lead-screw D16x8 lower collar and drive spares are on the TEAM order (notes), not Build18 - the collar's Amazon multipacks ($6-8) would exceed the buffer."
+ ]
+}

@@ -1,0 +1,487 @@
+{
+ "status": "SUPERSEDED 2026-11-22 (close-out): reviews the rev2 design (printed worm, omega belt, slide shoes, 163 mm arm, tilt head). Items that still apply are carried in plan/robustness_power.md and plan/crosscheck.md.",
+ "module": "lift_mast (src/mast.py rev2b): 2040x1000 mast, foot/gussets/knee brace, V-wheel gantry carriage + printed adapter, omega GT2 belt drive, printed self-locking m1.5 15:1 worm, hard stops, homing, lift cable path",
+ "sources_read": [
+  "src/spec.py",
+  "src/mast.py",
+  "out/mast_report.json",
+  "out/mast_joints.json",
+  "out/integration_report.md",
+  "out/mast_carriage_capoff_iso.png",
+  "out/mast_foot_z290_rear_iso.png",
+  "out/mast_top_z1010_iso.png",
+  "../sheet/parts.json"
+ ],
+ "decisions_taken": [
+  "Lift motor = team MT-1704HS168A (spec STEPPER, 1.68 A, 40 mm body), NOT the Adafruit #324 the mast report still assumes: run at 5 motor rev/s (13.3 mm/s, 720 mm in 54 s), run current = 1.5x the measured minimum that lifts 2.7 kg, capped at 1.0 A RMS (doubled 28 AWG ribbon), IHOLD 10-20 %.",
+  "Keep the fixed-belt omega + printed single-start worm (self-locking margin 2.8-4.1x dry); the drive housing is a removable cartridge: any cap/worm-wheel service = cartridge off the carriage.",
+  "Keep the team gantry plate if it measures within the eccentric range; otherwise print the adapter plateless (CAD flag below) rather than redesigning around a different plate.",
+  "Harness through the rolling loop = exactly two stacked 10-way 1.27 mm ribbons (the CAD loop band is 12.7 mm): A = J4 lift (4 phases doubled + HOME + GND), B = arm (4 phases + GND + HOME + 3V3 + SDA + GND + SCL); servo PWM/FB ride with the separate 18 AWG servo power pair. J5 becomes 10-way, not 16-way."
+ ],
+ "failure_modes": [
+  {
+   "id": "LM-P1",
+   "phase": "printing",
+   "mode": "Worm thread flanks print rough/sagged on the downward-facing side",
+   "cause": "Worm printed axis-vertical (PRINT_NOTES); with a 20 deg pressure angle every thread has a downward-facing flank only ~20 deg above horizontal (70 deg overhang) that sags in PETG. If the worm hand / print orientation puts the gravity load on that flank, the loaded surface is the bad one.",
+   "effect": "High friction and wear on the loaded flank, fast backlash growth, possible thread shear under the 16 N axial load (realistic tooth stress already 9.1 MPa vs 10-15 MPa allowable).",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Before build week: inspect each worm with a loupe, mark the good (upward-facing) flank. Winch bench test (LM test T2): gravity thrust must push the worm INTO the motor (report motor_bearing_thrust_note); with the motor end printed on the bed that means the loaded flank is the upward-facing, clean one. Pass: shaft-axial thrust direction confirmed toward the motor by pushing the hanging load and feeling the worm seat against the boss; flank surface on the loaded side has no visible droop.",
+   "mitigation": "Print all worms motor-end-down at 0.12 mm, 100 %, slow outer walls (<=40 mm/s), fan 30-50 %; if the bench test shows thrust away from the motor, mirror the worm and wheel hand in CAD rather than flipping the print.",
+   "mitigation_type": "test",
+   "cad_change": "Only if the thrust test fails: src/mast.py worm_local() twistExtrude(L, -360.0*L/p) -> +360.0*L/p and worm_wheel_local() twist -> -twist (opposite hand pair); re-export STL."
+  },
+  {
+   "id": "LM-P2",
+   "phase": "printing",
+   "mode": "Horizontal bores in lift_drive_housing print oval/undersize; worm-wheel centre distance off",
+   "cause": "Bushing (5.2), idler axle (5.3) and cap-post holes print as horizontal holes (motor face down); top of each bore sags 0.1-0.3 mm. Motor sits on 3 fixed M3 holes, so the 21.25 mm worm-wheel centre distance has no adjustment.",
+   "effect": "Shaft binds in the bushing vs the 625ZZ in the cap (misaligned), or the mesh is too tight (extra friction, motor stalls) / too loose (tip contact, backlash at the arm).",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Bench, cartridge only: shaft through bushing + cap bearing with cap screwed down; pass = turns freely with two fingers, no tight spot over 3 revs, radial play <0.1 mm. With worm fitted: pass = worm knob turns the pulley with <=0.05 N*m (a 5 mm hex key turned with fingertips), backlash at the pulley rim <=0.5 mm.",
+   "mitigation": "Ream the bushing with a 5.0 mm drill by hand; print bores with teardrop/0.2 mm bridge; set mesh with motor slots (CAD change) using a strip of printer paper (0.1 mm) between worm and wheel as a feeler, then tighten.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py lift_drive_housing(): replace the 3 motor-screw hole_x(..., spec.M3_CLEAR) cuts with Z-slots 3.4 wide x 4.4 long (centre +-0.5 mm along Z, the centre-distance direction): cut hole_x at zw+dzz-0.5 and zw+dzz+0.5 plus box(X_F-0.1, P1_X[1]+0.1, Y_W+dy-1.7, Y_W+dy+1.7, zw+dzz-0.5, zw+dzz+0.5). The 25 mm boss bore already clears +-1.5 mm."
+  },
+  {
+   "id": "LM-P3",
+   "phase": "printing",
+   "mode": "Carriage adapter does not fit the real wheels/plate (wheel pitch across, plate hole grid)",
+   "cause": "Gantry plate is a modelled PLACEHOLDER (64x110, M5 grid y -133/-87, z +-15) and the 5.7 mm wheel-centre-to-profile-face offset is an estimate; eccentric range is only +-0.8 mm. The adapter is a ~6 h, 142x115x18.6 mm print.",
+   "effect": "Wheels either do not reach the V or cannot be preloaded; plate bolts miss; one full day lost reprinting the largest mast part.",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Day 0: measure plate (outline, thickness, hole grid, which holes are eccentric) and the real mast (V-groove depth). Print a 16 mm-tall wheel-pitch coupon (CAD change) and fit it with 2 wheels + eccentric on the mast. Pass: with the eccentric at mid-range the wheels contact both V's with zero rattle and the coupon still has +-0.4 mm of eccentric left both ways.",
+   "mitigation": "Adjust WH_FACE_OFF / PLMT in mast.py from the coupon result before printing the adapter. If the plate is a standard-wheel/40 mm plate or its grid does not fit, print the adapter plateless (LM-P4).",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py: add def wheel_pitch_coupon(): return carriage_adapter(600).intersect(box(-170, -120, -140, -80, 600+62.5-8, 600+62.5+8)) and add it to _printed() as 'wheel_pitch_coupon' (lug slice with both wheel bores, eccentric bore and nyloc pockets; ~20 min print)."
+  },
+  {
+   "id": "LM-P4",
+   "phase": "printing",
+   "mode": "Team plate mismatch forces a carriage redesign mid-week",
+   "cause": "In rev2b the wheels already sit on printed adapter lugs (plate wheel holes unused), so the plate is only a stiffener; but the adapter has a plate seat pocket and the arm M3 nut pockets are closed by the plate.",
+   "effect": "If the plate is missing/wrong, no carriage.",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "Day 0 measurement (LM-P3).",
+   "mitigation": "Plateless adapter: same lugs/wheels/drive interfaces, solid PETG from x -143.6 to -125 (18.6 mm), 75 % gyroid, 6 walls. Arm M3 nuts become press-fit so they stay when the carriage is off the mast.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py: add PLATELESS = False flag. In carriage_adapter(): if PLATELESS, main body box x from PL_X0 (-143.6) instead of AD_X[0]; skip the plate-seat cut and the 4x PLMT M5 holes/c'bores; arm-M3 hex pockets cut from x -143.7 to FACE_X-6.0 at 5.5 AF (press fit) instead of 5.7. In parts()/CARRIAGE drop gantry_plate and plate_mount_hw when PLATELESS."
+  },
+  {
+   "id": "LM-P5",
+   "phase": "printing",
+   "mode": "Sacrificial bridge layers left in adapter counterbores / PETG strings in nut pockets",
+   "cause": "Adapter is printed arm-face down; the plate-M5 and link-M3 counterbores open on the bed face and need a 0.2 mm bridge layer that must be drilled through (PRINT_NOTES).",
+   "effect": "Bolts will not pass or nuts do not seat during assembly; someone forces it and cracks a lug.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Post-print checklist: pass every hole with the matching screw and drop every nut into its pocket (8x M5 lug pockets, 4x M3 arm, 4x M3 link, 2x M3 cap posts, 4x M3 L1 slots) before the part leaves the printer table.",
+   "mitigation": "Drill through bridges with 3.4/5.5 mm drills by hand; clean pockets with a hot nut on a screw.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A1",
+   "phase": "assembly",
+   "mode": "Belt bight cannot be fitted after the cartridge is on the mast (report assembly step 4 is not doable)",
+   "cause": "The drive_cap's +Y face (y -122.5) is 2.5 mm from the mast -Y face (y -120); the 2x M5x35 idler axles and 2x M3x20 cap screws go in from +Y, so with the carriage on the mast the cap cannot be removed or refitted.",
+   "effect": "Builder strips the cartridge back off at integration; any later cap/worm-wheel/idler service also needs the cartridge off.",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Dry-fit the cartridge to the adapter on the mast before the belt is cut; confirm the cap screws cannot be reached.",
+   "mitigation": "Fit the belt bight around pulley + idlers on the BENCH with the cap off (or thread the free end through with the worm knob feeding it), cap on, then bolt the cartridge to the adapter wing with belt tails hanging. Service = lower carriage onto the bottom stop, open the lower clamp, remove 4x M3x20 link screws, cartridge out in -X.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A2",
+   "phase": "assembly",
+   "mode": "Top belt-clamp screws unreachable once the e-stop bracket is fitted",
+   "cause": "estop_bracket shelf box(x -207..-191, y -191..-102, z 1087..1098) sits on the straight -X key path of the top_clamp_cover screws at (y -150.5, z 1088) and (y -137.5, z 1095); the key bores are 18 mm deep so a short-arm key cannot reach.",
+   "effect": "Cannot clamp/re-clamp the top belt end without removing the e-stop bracket (and its NC wiring).",
+   "likelihood": 4,
+   "impact": 2,
+   "detection": "Assembly checklist step order.",
+   "mitigation": "Clamp the top belt end (fold + zip tie + 3x M3) before the e-stop bracket goes on; do all tensioning at the lower clamp only.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A3",
+   "phase": "assembly",
+   "mode": "Brace-foot axial M5 cannot be driven once the foot is on the base",
+   "cause": "The axial M5x16 c'bore in brace_foot runs down along the brace axis (23.7 deg from vertical) into the left 2040 side rail: path at x -167, y -182..-190, z 108..90 hits the rail top slot lips and core.",
+   "effect": "Brace left loose or foot reprinted; mast fore-aft stiffness lost.",
+   "likelihood": 4,
+   "impact": 2,
+   "detection": "Dry-fit foot on the rail and look for the key path.",
+   "mitigation": "Bench sub-assembly: brace end tapped M5, brace_foot + M5x16 driven from below with the foot off the robot, then brace top into the lower_anchor pocket (2x M5 cross bolts into T-nuts in the brace -X slot), then the whole triangle onto the base (2x M5 skirt into the rail outer face at z 80/100, 1x M5 down into the rear end rail at x -139).",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A4",
+   "phase": "assembly",
+   "mode": "Carriage blocked by fixed mast parts during installation; T-nuts missing in closed slots",
+   "cause": "The adapter (x -143.6..-125, y -179.5..-80) and cartridge overlap top_anchor (x -180.5..-139, y -158..-120), stop_top and the lower_anchor footprint; the carriage can only go on from the open top end before those are fitted.",
+   "effect": "Disassembly of the top end mid-integration; T-nuts that should be under the carriage zone forgotten.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Follow the assembly step order; count T-nuts per slot before closing each end (list in assembly steps).",
+   "mitigation": "Order: mast feet/foot tie + lower_anchor + switch tower + stop_bottom first; carriage slides on from the top; then stop_top, top_anchor, top clamp, e-stop bracket, head last. Use drop-in T-nuts everywhere so a forgotten one can still be added.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A5",
+   "phase": "assembly",
+   "mode": "Wheel preload lost (eccentric turns, PETG lug creeps under the M5 clamp)",
+   "cause": "Each M5x30 clamps wheel + spacer + only 6.6 mm of printed PETG lug against a nyloc with no washer (8 mm hex pocket); PETG creeps and the clamp relaxes, so the eccentric spacer can rotate under the ~21 N wheel loads. The eccentric spanner path from +Y is also blocked by the ribbon fixed run/guide below z 700.",
+   "effect": "Carriage rattles, TCP droop and z-repeatability degrade; Delrin wheels flat-spot when loose and slamming.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Paint-pen mark across each eccentric/lug after preload. Rock test (T6): pass = <0.2 mm movement at the arm face under +-20 N in X and Y, marks unmoved after the 10-min cycling test and again after 24 h.",
+   "mitigation": "Set preload with the carriage above z_arm 800 (ribbon not in the spanner path) or before the ribbon is installed; washer under each nyloc (CAD change); re-check after first hour of running.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py: WB_NUT (-137.0,-132.0) -> (-136.0,-131.0); in carriage_adapter() add a washer seat a = a.cut(hole_x(-137.0, -136.0, y, z+dz, 10.6)) at each of the 4 wheel bolts (M5 DIN125 washer 10 OD x 1); bolt still protrudes 1.6 mm past the nyloc."
+  },
+  {
+   "id": "LM-A6",
+   "phase": "assembly",
+   "mode": "Worm-wheel hub or pulley slips on the 5 mm shaft -> carriage free fall",
+   "cause": "The free-fall path is wheel->shaft->pulley (a worm slipping on the motor shaft is safe: the worm still self-locks). The shaft is a drill blank/smooth rod 'filed flat': HSS blanks and linear rods are hardened and cannot be filed, so the flats end up shallow or missing and the PETG D-bore + M3 grub carries 0.18 N*m alone. Hub grub is inside the gear box and cannot be re-tightened once the cartridge is mounted.",
+   "effect": "Carriage + arm (~2 kg, 17.6 J) drops onto the 20 mm EVA stop; arm/basket damage, injury risk at the basket.",
+   "likelihood": 3,
+   "impact": 5,
+   "detection": "Day 0: file-test the shaft stock. Bench winch test T2: paint line across hub/shaft and pulley/shaft; pass = no line offset after 10 min up/down at 2.7 kg and after 20 hard starts.",
+   "mitigation": "Grind both flats with a Dremel cut-off wheel (0.5 mm deep, 15 mm long, same angular position) or use a 5 mm D-shaft from a printer spare; medium threadlocker on the hub grub and both pulley grubs (one on the flat); never lube the D-bores.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A7",
+   "phase": "assembly",
+   "mode": "Worm set lubricated -> no longer self-locking",
+   "cause": "A teammate greases the squeaky printed worm; locking needs mu > 0.070 (gamma 4.29 deg) and grease runs mu ~0.05-0.08.",
+   "effect": "Back-drive with power off or at e-stop: carriage + arm creep or fall.",
+   "likelihood": 2,
+   "impact": 5,
+   "detection": "Self-lock test T3 after any maintenance: pass = drift <=0.5 mm in 5 min with driver disabled, 2.7 kg, 20 taps on the housing.",
+   "mitigation": "Label the housing 'DRY - NO GREASE'; dry PTFE spray only (mu ~0.12-0.15 keeps 1.7-2x margin).",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A8",
+   "phase": "assembly",
+   "mode": "Mast out of plumb (end cut not square, printed feet creep)",
+   "cause": "The mast stands on its cut end on the side-rail top; a 0.5 deg end-cut error is 9 mm at the top; the foot tie/cheek/feet are printed PETG carrying the ~5.8 N*m arm moment continuously.",
+   "effect": "Arm z/x errors grow with height, carriage reach to shelf shifts, droop budget (10 mm at TCP) eaten.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Stand the bare mast on a flat table: pass = top offset from a square <=1 mm. After mounting: plumb bob/level at z 1100, pass <=2 mm in X and Y; re-check after 24 h with the carriage + arm dummy at z 880, pass = change <=1 mm.",
+   "mitigation": "Face the end square (file/sand on a flat sheet) or shim under the foot with 0.2 mm brass/tape; torque foot M5s in a cross pattern; 100 % infill on foot_tie_mx/foot_cheek_px (already in INFILL).",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-A9",
+   "phase": "assembly",
+   "mode": "Tap breaks / crooked thread in the mast-top centre bores (no spare mast)",
+   "cause": "Head bolts into two team-tapped M5 bores at (-175/-155, -110), z 1110; the second 2040 of the 2-pack is cut into the base side rails, so there is no spare 1000 mm mast.",
+   "effect": "Head cannot mount; worst case the mast is unusable.",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "Practice tap on the 2040 offcut scrap first; check thread with an M5 screw to >=13 mm depth.",
+   "mitigation": "Spiral-point M5 tap, cutting oil, tap guide/drill-press square, tap BEFORE anything is mounted. Fallback: 2x M5 drop-in T-nuts in the top of the +Y/-Y slots with a printed head adapter plate (head ICR).",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-B1",
+   "phase": "bench_test",
+   "mode": "Real lift motor (MT-1704HS168A) does not match the CAD motor",
+   "cause": "mast.py models the Adafruit #324 (33 mm body, 22 mm shaft); spec STEPPER says 40 mm body; the worm bore is blind at 20.5 mm (shaft_end = 22 - 2.5 + 1), and the shaft flat/length is unknown.",
+   "effect": "Worm cannot seat (shaft bottoms out) or sits proud; motor end reaches x -221.5, 6.5 mm past the -215 mast keep-out (side-snag on door frames); current table in the report is wrong (conservative).",
+   "likelihood": 4,
+   "impact": 2,
+   "detection": "Day 0: measure body length, shaft length, flat (D or round), confirm 31 mm screw pattern.",
+   "mitigation": "Update CAD from measurements before printing the worm; record envelope ICR to base/integration.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py: add MOTOR_SHAFT_L (measured, e.g. 24.0) and MOTOR_BODY_L (40.0); in worm_local() shaft_end = (X_F + MOTOR_SHAFT_L) - WORM_X0 + 1.0 (must stay < WORM_TH + WORM_KNOB[1] - 6.5 = 30.5); if the shaft is round use a 5.0 round bore and 2x M3 grubs at 90 deg; scale the nema17_lift model to the 40 mm body and re-run interferences (estop_bracket, base)."
+  },
+  {
+   "id": "LM-B2",
+   "phase": "bench_test",
+   "mode": "Worm-wheel teeth strip when the carriage is driven into a hard stop or jam under power",
+   "cause": "Normal wheel tangential load is 16 N, but a stalled 0.25-0.4 N*m motor pushes 85-135 N through a single-start worm (F = 2*pi*T*eta/lead, eta 0.25, lead 4.71 mm): 5-8x the design load on PETG teeth already at ~9 MPa.",
+   "effect": "Wheel stripped (lift dead) or cracked hub; with a stripped wheel the carriage can drop.",
+   "likelihood": 3,
+   "impact": 5,
+   "detection": "Bench test T5: at the final run/homing settings drive into the bottom foam 5x; pass = no tooth deformation under a loupe, stop block not moved, motor stalls (skips) instead of the wheel failing.",
+   "mitigation": "Firmware: soft limits 300..1000 from home, homing at 2 rev/s and 50 % run current, run current = 1.5x the measured minimum lift current (cap 1.0 A RMS), TMC2209 StallGuard/stall timeout as a second cut-out, max-travel timeout 60 s on homing. Keep 3 spare wheels (already planned).",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-B3",
+   "phase": "bench_test",
+   "mode": "Worm/wheel wear and heating at speed",
+   "cause": "Dry PETG-on-PETG sliding: 0.31 m/s at 5 rev/s, 0.63 m/s at 10 rev/s on a d20 worm; non-throated wheel gives line/point contact. With the stronger MT-1704 motor it is tempting to run 10-15 rev/s.",
+   "effect": "Flank wear -> backlash (z error at the gripper), PETG dust, softening near Tg, thread shear late in the week.",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "T2: 10 min continuous up/down at 5 rev/s with 2.7 kg. Pass: worm/housing <=45 C (IR thermometer), no visible dust ring, vertical play at the arm face <=0.5 mm before and after (dial/ruler), no lost steps (returns to mark +-0.5 mm).",
+   "mitigation": "Cap lift at 5 rev/s (13 mm/s); only try 8 rev/s after T2 passes at 8; dry PTFE run-in; swap worm+wheel as a pair if play >1 mm.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-B4",
+   "phase": "bench_test",
+   "mode": "Motor heat softens the 7 mm PETG motor plate that sets the mesh",
+   "cause": "Driver left at full hold current; ~8 W into a motor bolted to PETG (report motor_heat_note); the worm already holds the load, so hold current is wasted.",
+   "effect": "Plate creeps, centre distance drifts, mesh loosens; motor/drive cartridge distorted.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "T7: 30 min idle at the chosen IHOLD with the load hanging. Pass: motor case <=45 C, plate not warm to the touch beyond 40 C.",
+   "mitigation": "TMC2209 IHOLD 10-20 % (or disable after 2 s idle; worm holds), TPOWERDOWN short.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-B5",
+   "phase": "bench_test",
+   "mode": "Lower belt run rubs the homing switch",
+   "cause": "Switch body x0 -145.6 vs belt +X edge -146.1 (belt centreline x -146.8): only 0.5 mm, inside print + slot tolerance of switch_bracket.",
+   "effect": "Belt teeth wear the switch body, switch gets knocked off its trip point, false/late home, belt fraying.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "T8 full-travel cycling: watch/listen at z 226; pass = visible gap >=1 mm (feeler) between belt and switch over the full travel, no witness marks on the switch after 20 cycles.",
+   "mitigation": "Shift switch and cam +1.0 mm in X so the gap becomes 1.5 mm while keeping 1.5 mm roller press.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py: SW x (-145.6,-135.4) -> (-144.6,-134.4), roller_free_x -131.6 -> -130.6; CAM x (-133.1, FACE_X) -> (-132.1, FACE_X); switch_bracket(): M2 holes hole_z(..., -140.5, y, 2.2) -> -139.5. Re-run interference check (cam vs switch body gap stays 2.3 mm)."
+  },
+  {
+   "id": "LM-B6",
+   "phase": "bench_test",
+   "mode": "Homing never triggers (broken lead, NO wiring, switch moved)",
+   "cause": "Home switch wired NO through the ribbon; an open circuit looks like 'not pressed'.",
+   "effect": "Homing drives into the bottom stop at full force (-> LM-B2).",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "T9: unplug J4 / pull the switch lead during homing; pass = firmware reports HOME FAULT and stops within 1 s.",
+   "mitigation": "Wire NC (open = triggered), homing timeout, home-check on every return to stow (switch must toggle within +-1 mm of the expected step count).",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-B7",
+   "phase": "bench_test",
+   "mode": "Belt slack/creep at the fixed clamps",
+   "cause": "Both ends are fixed 12-tooth printed clamps, hand tensioned (20-30 N), no tensioner; PETG clamp creep and belt settling in the first hours.",
+   "effect": "Backlash/z error, tooth jump at the omega under shock (drive over thresholds), carriage drops a few mm.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Press the middle of the lower run with 5 N (spring scale): pass = 3-6 mm deflection; repeat after 1 h of running and after 24 h.",
+   "mitigation": "Re-tension at the lower clamp only (carriage resting on the bottom stop first); tails folded tooth-in-tooth + zip tie at both ends.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-I1",
+   "phase": "integration",
+   "mode": "Harness through the rolling loop does not match the CAD loop or the integration pin maps",
+   "cause": "mast.py loop is 2x 10-way ribbon stacked (12.7 mm band, y -77.5..-64.8) with 'ribbon A = lift + arm motors'; integration_report asks for J4 10-way (lift) + J5 16-way (arm, 20.3 mm wide), which does not fit the loop guide or the clearance to the +Y wheel lugs (8 mm).",
+   "effect": "Ribbons cut/crimped to the wrong map, 16-way rubs the lugs/guide, intermittent arm signals, rework on integration day.",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Harness review before any ribbon is crimped: one pin-map table signed off by mast, arm and electronics owners; continuity test of each crimped ribbon end-to-end.",
+   "mitigation": "Freeze: A (J4, 10-way) = lift A+,A+,A-,A-,B+,B+,B-,B-, HOME, GND; B (J5, 10-way) = arm A+,A-,B+,B-, GND, HOME, 3V3, SDA, GND, SCL (I2C 100 kHz); servo PWM+FB travel with the separate 18 AWG servo power pair (J14). Send ICR to arm/integration: J5 becomes 10-way.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-I2",
+   "phase": "integration",
+   "mode": "Cable spine clips too small for the cables that must run down the mast",
+   "cause": "spine_clip channel is 12.5 (X) x 10 (Y) mm; it must carry ribbons A+B from the z 700 fixed end, the head's 16-way ribbon, the e-stop NC pair and the 18 AWG servo pair.",
+   "effect": "Cables bulge out of the clips toward the +Y wheel bolts/lugs, clips snap, harness chafes during lift motion.",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Dry-route the real cables through one printed clip before printing four.",
+   "mitigation": "Enlarge the clips (stays clear of the +Y wheel heads at x >= -164.4 and inside the head's free zone).",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py spine_clip(): body box(-188.0, -168.5, MY1, -96.0); side walls box(-188.0,-186.0,-96.0,-76.0) and box(-170.5,-168.5,-96.0,-76.0); lip box(-188.0,-180.0,-78.0,-76.0) -> channel 15.5 x 18 mm; same change in the ribbon_bracket's clip; re-run cross_check vs arm/head."
+  },
+  {
+   "id": "LM-I3",
+   "phase": "integration",
+   "mode": "Drive cartridge hits the e-stop bracket at top over-travel",
+   "cause": "Motor plate P1 (x -181.5..-174.5, y -190.5..-149) top at z_arm+30 vs estop_bracket panel (x -214..-176, y -191..-187) bottom at z 1046: 6 mm clearance at z_arm 1010, 1 mm with the 5 mm top foam fully crushed; the top stop block is held by a single M5 T-nut.",
+   "effect": "Over-travel (lost steps upward, stop slips in the slot) cracks the e-stop bracket or the housing roof; stall load on the worm wheel (LM-B2).",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Jog to z_arm 1010 and push the carriage up by hand: pass = >=10 mm visible gap between housing roof and bracket panel after the CAD change.",
+   "mitigation": "Raise the panel bottom; firmware soft limit 1000.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/mast.py estop_bracket(): panel box(-214.0, -176.0, -191.0, -187.0, 1046.0, 1098.0) -> z 1054.0..1098.0 (e-stop hole 22.5 at z 1070 keeps a 4.7 mm web below it) -> 14 mm clearance at z_arm 1010, 9 mm with foam crushed."
+  },
+  {
+   "id": "LM-I4",
+   "phase": "integration",
+   "mode": "Robot rocks/tips when driving or pushing with the lift high",
+   "cause": "Integration: rearward margin at HIGH_REACH 64.6 mm at CG z 395 -> ~0.16 g starts rocking; rocking about the L wheel at ~14 N push at the TCP.",
+   "effect": "Robot rocks onto an anti-tip roller, arm misses the item, worst case tips.",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Integrated test: drive at the Nav2 max accel with z_arm 880 + 0.5 kg; pass = no caster/wheel lift (paper under each caster stays pinned).",
+   "mitigation": "Nav2 speed/accel limit <=0.1 g when z_arm > 450 (lift publishes z_arm); lower the lift to 450 before driving between shelves.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-D1",
+   "phase": "demo",
+   "mode": "Lift position lost during the demo (steps lost, worm creep from vibration)",
+   "cause": "Open-loop stepper, no encoder; shocks from 13 mm thresholds and elevator gaps; a lost step is a lost position.",
+   "effect": "Gripper arrives at the wrong height, hits the shelf board edge.",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "T10: carriage at 880 + 0.5 kg, drive over a 13 mm threshold 10x; pass = home check error <=1 mm. In the demo: home-switch toggle check on every return to stow.",
+   "mitigation": "Re-home automatically if the toggle check is off by >1 mm or after any e-stop/power cycle; approach shelves from 20 mm below and rely on the ToF for final alignment.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-D2",
+   "phase": "demo",
+   "mode": "Crowd presses / leans on the mast e-stop at z 1070",
+   "cause": "Mushroom at the top of a 1 m mast is the natural thing to push; 30 N there is ~25 N*m vs ~14 N*m restoring (report fore_aft).",
+   "effect": "Robot rocks or tips; mast sways into the shelf.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "T12: 30 N horizontal push (spring scale) at the e-stop in -Y and +-X with the lift at 880: pass = no wheel or caster lifts.",
+   "mitigation": "If it fails, move the e-stop to ~z 500 on the mast -X face (bracket reprint, same 2x M5 into the y -110 slot); keep a team member next to the robot.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "LM-D3",
+   "phase": "demo",
+   "mode": "Mini V-wheels flat-spot after sitting loaded overnight",
+   "cause": "Delrin wheels at ~21 N each (30 N flank normal) parked for hours; spec warns about creep above 30 N.",
+   "effect": "Bumpy motion, periodic stall at 5 rev/s, step loss.",
+   "likelihood": 2,
+   "impact": 2,
+   "detection": "Push the carriage by hand with the belt unclamped (T6): pass = smooth, no periodic bump.",
+   "mitigation": "Park at z_arm 300 with reach 0 overnight and between demo runs; keep 2 spare wheels.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  }
+ ],
+ "module_test": {
+  "standalone_setup": "Two stages, both without base/arm/head. Stage A (drive cartridge, day 1-2, before the mast exists): lift_drive_housing + cap + MT-1704 + worm/wheel/shaft/pulley/idlers screwed to a scrap board edge with the pulley axis horizontal; a 400 mm belt offcut wrapped over the omega as a winch: one end carries a 2.7 kg hanging weight (water bottles in a bag = carriage+arm+payload), the free tail carries ~100 g to keep the wrap. Electronics = 12 V bench supply (2 A limit), TMC2209 on a breadboard, the team ESP32 with the real lift firmware (STEP/DIR/EN + UART for current), home switch on a GPIO. Stage B (full module, day 3-4): mast with feet, lower/top anchors, stops, carriage and cartridge, clamped vertical to a sturdy bench leg or door frame with 2 bar clamps on the -X face (around z 300 and z 900, clear of the e-stop bracket and the carriage path), belt clamped and tensioned, ribbon loop installed. An arm dummy bolted to the carriage face with the real 4x M3x16 on 40x60: a 330 mm 2020 offcut carrying 1.1 kg at ~190 mm and 0.5 kg at 400 mm from the face (~5.8 N*m, the achieved-reach case). Same ESP32 + TMC2209 through the real J4 ribbon and connector.",
+  "connectors_at_boundary": [
+   "Mechanical -> arm: carriage face plane x=-125, 4x M3x16 from the arm side into captive nuts on a 40 (Y) x 60 (Z) rectangle centred (y -110, z_arm); no M5 through the adapter",
+   "Mechanical -> head: mast top face z 1110, 2x M5x20 into team-tapped bores at (-175,-110) and (-155,-110); nothing of the mast above z 1103",
+   "Mechanical -> base: foot_tie_mx 2x M5 into the left rail outer face (y -110, z 80/100); foot_cheek_px 1x M5 into the base stub top slot (x -129.5, y -110); mast_foot_front 2x M5 into the rail top slot (y -84/-70); mast_foot_rear 1x M5 (y -137); brace_foot 2x M5 outer face (y -176, z 80/100) + 1x M5 into the rear end-rail top (x -139, y -180)",
+   "Electrical J4: 10-way 1.27 mm IDC (ribbon A) - lift motor phases doubled + HOME + GND, drops into the base header column x -109",
+   "Electrical J5: 10-way 1.27 mm IDC (ribbon B, arm) - passes through the mast rolling loop and spine; mast only provides the path",
+   "Electrical J7: JST-XH 2-pin - mast e-stop NC loop to the electronics tray relay",
+   "Electrical J14: XT30 - servo power 18 AWG pair (+ servo PWM/FB pair) routed along the loop, not in the ribbon",
+   "Head J6 16-way ribbon: mast provides the +Y slot x=-175 spine above z 1000 only"
+  ],
+  "tests": [
+   {
+    "name": "T1 Wheel-pitch coupon fit (before printing the adapter)",
+    "procedure": "Print wheel_pitch_coupon, fit 2 mini V-wheels (fixed + eccentric spacer, M5x30, nyloc) on the real 2040 mast; slide along 300 mm; adjust eccentric.",
+    "pass_criteria": "Zero rattle at mid eccentric range with >=+-0.4 mm eccentric left both ways; slides by hand with 2-8 N, no binding over 300 mm."
+   },
+   {
+    "name": "T2 Drive cartridge winch endurance",
+    "procedure": "Stage A, 2.7 kg hanging; find the minimum run current that lifts at 5 rev/s, set run current = 1.5x that (<=1.0 A RMS); run 10 min continuous 150 mm up/down at 5 rev/s; paint marks across hub/shaft, pulley/shaft, worm/motor shaft.",
+    "pass_criteria": "No missed steps (returns to start mark +-0.5 mm), worm/housing <=45 C, marks unmoved, no PETG dust ring, backlash at pulley rim <=0.5 mm; gravity thrust pushes the worm toward the motor."
+   },
+   {
+    "name": "T3 Self-lock hold",
+    "procedure": "Stage A then Stage B: driver disabled (EN high) with 2.7 kg (A) / arm dummy at z 880 (B); 20 taps on the housing with a screwdriver handle; wait 5 min. Repeat after any maintenance.",
+    "pass_criteria": "Drift <=0.5 mm (mark on belt vs housing / carriage vs mast)."
+   },
+   {
+    "name": "T4 Cartridge shaft/mesh free-running",
+    "procedure": "Cartridge without motor power: turn the worm knob with a 5 mm hex key through one full carriage-equivalent rev of the pulley; then cap on/off check.",
+    "pass_criteria": "Pulley turns smoothly with fingertip torque on the key (<=0.05 N*m), no tight spot over 3 pulley revs, shaft radial play <0.1 mm."
+   },
+   {
+    "name": "T5 Hard-stop stall survival",
+    "procedure": "Stage B at homing settings (2 rev/s, 50 % run current) and at run settings with soft limits disabled: drive into the bottom foam 5x each; inspect the worm wheel with a loupe.",
+    "pass_criteria": "Motor skips/stalls before any tooth damage; stop block not moved in its slot; stall detection/timeout stops the motor within 1 s."
+   },
+   {
+    "name": "T6 Carriage preload and rock",
+    "procedure": "Stage B, belt unclamped at the bottom and carriage supported: push the carriage by hand over full travel (spring scale); then belt clamped, apply +-20 N in X and Y at the arm dummy face and measure movement with a dial gauge or calipers against the mast.",
+    "pass_criteria": "Push force 5-15 N and even over the full 720 mm (no bump); <=0.2 mm movement at the arm face; eccentric paint marks unmoved after T8."
+   },
+   {
+    "name": "T7 Hold-current heat",
+    "procedure": "Stage B, carriage parked at z 880 with the arm dummy, IHOLD set (10-20 %), 30 min; IR thermometer on motor case and motor plate.",
+    "pass_criteria": "Motor case <=45 C, PETG plate <=40 C, z unchanged."
+   },
+   {
+    "name": "T8 Full-travel cycling",
+    "procedure": "Stage B, 20 cycles z 300 <-> 1000 at 5 rev/s with the arm dummy; home at start and end; watch the belt at the home switch and the ribbon loop.",
+    "pass_criteria": "Home repeatability +-0.5 mm (step count at switch trip), >=1 mm belt-to-switch gap everywhere, no belt tooth jump, ribbon rolls in plane without touching the lugs/wheels, 720 mm in <=60 s."
+   },
+   {
+    "name": "T9 Homing logic and fault handling",
+    "procedure": "Home from 5 random heights, from a start with the switch already pressed (z 290-295), and once with J4 HOME lead unplugged mid-homing.",
+    "pass_criteria": "10/10 homes trip at z_arm 295 +-1 mm; pressed-at-start case backs off then re-approaches; unplugged lead -> HOME FAULT and motion stops within 1 s (NC wiring)."
+   },
+   {
+    "name": "T10 Droop at high reach",
+    "procedure": "Stage B then on the robot: carriage at z 880, arm dummy (or real arm at reach 163) + 0.5 kg at the TCP; measure TCP height unloaded vs loaded with a ruler on a fixed stand.",
+    "pass_criteria": "Total TCP droop <=10 mm (spec LOAD_REQ), carriage + mast contribution <=3 mm."
+   },
+   {
+    "name": "T11 Ribbon loop continuity under motion",
+    "procedure": "200 full-travel cycles at 5 rev/s while the ESP32 logs the HOME line and a continuity check on spare/GND conductors of both ribbons.",
+    "pass_criteria": "No glitches/opens logged; no visible ribbon creasing at the bend; backing strip still in place."
+   },
+   {
+    "name": "T12 Mast plumb and stability on the robot",
+    "procedure": "After mounting on the base: plumb bob at z 1100 in X and Y; repeat after 24 h with the arm loaded at z 880. Then 30 N push at the e-stop (z 1070) in -Y and +-X; then drive over a 13 mm threshold 10x with the carriage at 880 + 0.5 kg and re-check home.",
+    "pass_criteria": "Plumb <=2 mm, 24 h change <=1 mm; no wheel or caster lifts at 30 N; home-check error after thresholds <=1 mm."
+   }
+  ]
+ },
+ "assembly_steps": [
+  "Day 0 (blocking, 1 h): measure the team gantry plate, V-wheels/eccentric spacers, the real 2040 mast V-groove, the MT-1704HS168A (body/shaft length, flat), the belt-kit pulley and idlers (OD, flange, width, hub length); file-test the 5 mm shaft stock. Update mast.py (WH_FACE_OFF, PLMT, MOTOR_SHAFT_L, idler sizes) and apply the CAD changes in this FMEA before printing.",
+  "Print order: wheel_pitch_coupon -> worm x4 + worm_wheel x4 + drive_cap x2 + lift_drive_housing x2 (start the cartridge) -> carriage_adapter (after T1 passes) -> lower_anchor, switch_bracket, stops, feet, foot tie/cheek, brace_foot -> top_anchor, clamp covers, e-stop bracket, ribbon bracket, spine clips. Drill all bridge layers and test every hole/pocket at the printer.",
+  "Mast prep (bench): face/check the bottom end square; tap the 2 top M5 centre bores >=13 mm (practice on scrap first); cut the 2020 brace to 85.2 mm and tap its bottom end M5.",
+  "Drive cartridge (bench): nylocs into W1 (lower from the gear cavity, upper from the roof slot), cap-post nuts from the motor face, link-block nuts into L1; worm on the motor shaft (grub on the flat, captive nut, no glue); motor into P1 (3x M3x10, slots at mid); worm wheel in through the open +X side, shaft in from +Y through the reamed bushing with 0.5 mm washers both sides of W1, hub grub on the flat + medium threadlocker; pulley (2 grubs, one on the flat, threadlocker); idlers on M5x35; set mesh with a paper feeler; label DRY - NO GREASE. Run T4, T2, T3, then fit the belt bight around pulley + idlers and close the cap (it cannot be opened once on the mast).",
+  "Carriage (bench): arm M3 nuts into the adapter back pockets; adapter onto the plate (4x M5x20 from the arm face, nuts behind the plate); nylocs + washers into the lug pockets; wheels + spacers/eccentrics on M5x30 from the wheel side.",
+  "Mast lower end (bench, mast horizontal): drop-in T-nuts for foot tie, feet, cheek, lower_anchor (-Y face x=-175 z 214, x=-155 z 172), stop_bottom (+X slot), spine clips/ribbon bracket (+Y x=-175 slot); fit lower_anchor with the switch bracket + switch (wired NC), stop_bottom with 20 mm EVA; brace + brace_foot sub-assembly (axial M5x16 driven now - it is unreachable later), brace top into the lower_anchor pocket with 2x M5 cross bolts.",
+  "Carriage on: slide the carriage onto the mast from the open top end, eccentrics loose, down to the bottom stop; set preload (4 mm key on the head, spanner on the eccentric) before the ribbon is fitted; paint-mark eccentrics.",
+  "Mast upper end: stop_top + 5 mm EVA (+X slot), top_anchor (2x M5 on the -Y x=-175 slot); bolt the drive cartridge to the adapter wing (4x M3x20 from the arm face) with the belt tails hanging; thread the upper tail into the top clamp, fold tooth-in-tooth + zip tie, 3x M3 cover - BEFORE the e-stop bracket; then pull the lower tail firm (20-30 N), clamp, fold + zip tie.",
+  "E-stop bracket + mushroom (2x M5, -X slot, z 1060/1080), NC pair into the spine to J7. Ribbon loop: fixed end in the ribbon bracket at z 700 with the backing strip, moving end strapped to the adapter tab (2x M3), lift motor lead tied in the rear-wall slot and run along the adapter top edge to the tab; ribbons down the spine clips to J4/J5.",
+  "Stage B bench tests on the clamped mast with the arm dummy (T5-T9, T11), then mount on the base: foot tie, cheek (stub top), front/rear feet, brace foot bolts; check plumb (T12); then T10 with the real arm and integrated T12 tests.",
+  "Integration handover: arm bolts on with 4x M3x16 (nothing else crosses the face); head on the 2 tapped bores last. Re-check belt tension and eccentric marks after the first hour of running and every morning of the week."
+ ],
+ "spares_to_print_or_keep": [
+  "Print: worm x3 spares (4 total) and worm_wheel x3 spares, as a matched set, all from the same filament/settings",
+  "Print: second lift_drive_housing + drive_cap (pre-assembled spare cartridge minus motor -> 20 min swap instead of a rebuild)",
+  "Print: carriage_adapter x1 spare only after T1 passes (6 h part; print overnight mid-week)",
+  "Print: switch_bracket x2, lower/top clamp covers x1 each, stop_bottom + stop_top x1 each, spine_clip x2, wheel_pitch_coupon (keep as a gauge)",
+  "Keep: 2x 5 mm shaft (55 mm) with ground flats, 2x 625ZZ, 10x M3 grub screws + M3 nuts, 10x M5 drop-in T-nuts, 6x M5 nyloc + DIN125 washers, 4x M3x16 for the arm joint",
+  "Keep: 1.5 m of the GT2 6 mm belt kit for a replacement lift belt (1.01 m used incl. tails), zip ties",
+  "Keep: 2 mini V-wheels + 1 eccentric spacer if the team stock allows",
+  "Keep: 1 spare roller-lever limit switch, 1 m 10-way ribbon + 4 IDC sockets, EVA foam sheet, dry PTFE spray, medium threadlocker, paint pen",
+  "Keep: one team NEMA17 (head-pan or arm spare) identified as the emergency lift motor swap"
+ ],
+ "fallback_if_module_fails": "Lift drive fails (worm/wheel stripped, motor dead, cartridge cannot be fixed in ~1 h): switch to FIXED-HEIGHT mode - lower or hand-crank the carriage (worm knob) to the demo shelf height (e.g. z_arm 600-650), then lock it mechanically with the existing stop blocks re-mounted directly under the lower lugs and over the upper lugs on the +X face slot (stop_bottom/stop_top + M5 T-nuts, plus a spare stop block printed for the top), unclamp nothing else; firmware sets z_arm = constant and Nav2 drives to shelves at that height while the arm reach/gripper and head still work. Carriage/guidance fails (plate mismatch, lug cracked): print the plateless adapter (PLATELESS flag) overnight and re-use the same wheels and cartridge. Belt/clamp fails: re-clamp with a spare belt from the kit at the lower anchor (carriage resting on the bottom stop). Mast leans/foot cracks: reprint the 100 % foot tie/cheek and add a second knee brace from the remaining 2020 offcut. Electrical: if the ribbon loop gives trouble, run J4/J5 as a loose service loop zip-tied to the mast +Y slot for the demo with the lift travel limited to z 300-900."
+}

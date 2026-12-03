@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>autocart_perception</name>
+  <version>0.1.0</version>
+  <description>AutoCart perception: AprilTag shelf/item poses on the head camera, optional YOLO hook, VL53L5CX final
+    grasp alignment, people speed-limit zones (Nav2 /speed_limit), drop-off ToF stop, optional depth->points.</description>
+  <maintainer email="autocart@example.com">AutoCart team</maintainer>
+  <license>MIT</license>
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>action_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>autocart_interfaces</depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- optional at runtime: apriltag_ros + apriltag_msgs (tag backend:=apriltag_ros), ultralytics (pip, yolo_hook) -->
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

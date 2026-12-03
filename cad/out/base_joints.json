@@ -1,0 +1,352 @@
+{
+ "subsystem": "base",
+ "frame": "global (spec.py): X right/arm side, Y forward, Z up, mm, origin on the floor under the axle",
+ "joints": {
+  "z_arm": {
+   "type": "prismatic",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -125.0,
+    -110.0,
+    0.0
+   ],
+   "range": [
+    300.0,
+    960.0
+   ],
+   "parts": []
+  },
+  "reach": {
+   "type": "prismatic",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "origin": [
+    260.0,
+    -110.0,
+    "z_arm"
+   ],
+   "range": [
+    0.0,
+    339.0
+   ],
+   "parent": "z_arm",
+   "parts": []
+  },
+  "pan_deg": {
+   "type": "revolute",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -165.0,
+    -110.0,
+    1110.0
+   ],
+   "range": [
+    -117.0,
+    117.0
+   ],
+   "parts": []
+  },
+  "tilt_deg": {
+   "type": "revolute",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin": "head subsystem (fixed tilt in the current head decision)",
+   "parent": "pan_deg",
+   "range": [
+    -40.0,
+    -40.0
+   ],
+   "parts": []
+  },
+  "grip_open": {
+   "type": "scalar 0..1",
+   "origin": "arm subsystem",
+   "parent": "reach",
+   "parts": []
+  }
+ },
+ "wheel_joints": {
+  "wheel_left_joint": {
+   "type": "continuous",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "origin": [
+    -190.0,
+    0.0,
+    45.0
+   ],
+   "radius_mm": 45.0,
+   "parts": [
+    "base/wheel_L",
+    "base/hub_L"
+   ]
+  },
+  "wheel_right_joint": {
+   "type": "continuous",
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "origin": [
+    190.0,
+    0.0,
+    45.0
+   ],
+   "radius_mm": 45.0,
+   "parts": [
+    "base/wheel_R",
+    "base/hub_R"
+   ]
+  },
+  "note": "driven wheels (CONTRACT: 2 wheel joints); separation 380 mm, radius 45 mm"
+ },
+ "passive_joints": {
+  "caster_swivel_F": {
+   "type": "revolute (free)",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "parts": [
+    "base/caster_F"
+   ]
+  },
+  "caster_swivel_RR": {
+   "type": "revolute (free)",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    150.0,
+    -190.0,
+    0.0
+   ],
+   "parts": [
+    "base/caster_RR"
+   ]
+  },
+  "caster_swivel_RL": {
+   "type": "revolute (free)",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -150.0,
+    -190.0,
+    0.0
+   ],
+   "parts": [
+    "base/caster_RL"
+   ]
+  },
+  "drawer_slide": {
+   "type": "prismatic (hand, passive)",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "origin": [
+    165.0,
+    -190.0,
+    110.0
+   ],
+   "range": [
+    0.0,
+    126.0
+   ],
+   "parts": [
+    "base/drawer_sled",
+    "base/drawer_stop_tab",
+    "base/storage_bin"
+   ],
+   "note": "0 = closed (lip on the rail ends, ridges in the rear rail top slot), 126 = open stop (tab on the rail front face). Robot stationary only."
+  },
+  "note": "not driven; listed so the explorer can spin/slide them. Rev H: no skids; rear corner casters (+-150, -190). Sim/URDF: the FRONT caster is NOT in contact on level ground (11 mm up) - model it as a contact that only touches when pitched forward (forward rock mode, 3.9 deg)."
+ },
+ "sensor_frames": {
+  "laser": {
+   "origin": [
+    0.0,
+    234.0,
+    185.0
+   ],
+   "rpy_deg": [
+    0,
+    0,
+    0
+   ],
+   "note": "RPLIDAR C1 scan plane; cable exits -X; 'FWD' mark on the stand front = +Y. laser_yaw to be measured (rotate the lidar so its 0-deg points at the FWD mark, or calibrate in bridge.yaml)"
+  },
+  "imu_link": {
+   "origin": [
+    -5.0,
+    -38.0,
+    119.6
+   ],
+   "rpy_deg": [
+    0,
+    0,
+    0
+   ],
+   "note": "BNO085 board flat on the tray, board +X = robot +X (right), +Y = forward; chip axis vs board silkscreen to be confirmed on day 0"
+  }
+ },
+ "static_parts": [
+  "base/side_rail_R_2040x380",
+  "base/side_rail_L_2040x380",
+  "base/end_rail_F_2020x310",
+  "base/end_rail_B_2020x310",
+  "base/member_A_2020x190_offcut",
+  "base/member_B_2020x190_offcut",
+  "base/member_X_2040x204_offcut",
+  "base/mast_stub_2020x53_offcut",
+  "base/corner_bracket_0",
+  "base/corner_bracket_1",
+  "base/corner_bracket_2",
+  "base/corner_bracket_3",
+  "base/corner_bracket_4",
+  "base/corner_bracket_5",
+  "base/corner_bracket_6",
+  "base/corner_bracket_7",
+  "base/corner_bracket_8",
+  "base/corner_bracket_9",
+  "base/corner_bracket_10",
+  "base/corner_bracket_11",
+  "base/corner_bracket_12",
+  "base/corner_bracket_13",
+  "base/corner_bracket_14",
+  "base/corner_bracket_15",
+  "base/member_root_plate_A",
+  "base/member_root_plate_B",
+  "base/gearmotor_R",
+  "base/hub_R",
+  "base/wheel_R",
+  "base/motor_bracket_R",
+  "base/gearmotor_L",
+  "base/hub_L",
+  "base/wheel_L",
+  "base/motor_bracket_L",
+  "base/caster_F",
+  "base/caster_block_F",
+  "base/caster_RR",
+  "base/corner_caster_block_R",
+  "base/caster_RL",
+  "base/corner_caster_block_L",
+  "base/battery_EP1210",
+  "base/battery_cradle",
+  "base/battery_strap",
+  "base/laptop_P1_gen7",
+  "base/laptop_clip_FR",
+  "base/laptop_clip_FL",
+  "base/laptop_clip_RL",
+  "base/laptop_clip_RR",
+  "base/clip_foam_FR",
+  "base/clip_foam_FL",
+  "base/laptop_strap",
+  "base/rplidar_c1",
+  "base/lidar_stand",
+  "base/crash_foam_10mm",
+  "base/electronics_tray",
+  "base/tray_support_bracket",
+  "base/perfboard_with_sockets",
+  "base/esp32_devkitc_v4",
+  "base/tmc2209_stepsticks_x2",
+  "base/drv8871_0",
+  "base/drv8871_1",
+  "base/bno085",
+  "base/buck_dfr1015",
+  "base/relay_socket",
+  "base/relay_iso_mini_40A",
+  "base/fuse_holder_acc",
+  "base/fuse_holder_main",
+  "base/conn_J1_BATT",
+  "base/conn_J2_ENC-L",
+  "base/conn_J3_ENC-R",
+  "base/conn_J4M_LIFT-MOT",
+  "base/conn_J4H_LIFT-HOME",
+  "base/conn_J5_ARM",
+  "base/conn_J6_HEAD",
+  "base/conn_J14_ARM-MOT",
+  "base/conn_J7_ESTOP",
+  "base/conn_J12_GRIP-PWR",
+  "base/tray_stud_S1",
+  "base/tray_nut_S1",
+  "base/tray_stud_S2",
+  "base/tray_nut_S2",
+  "base/tray_stud_S3",
+  "base/tray_nut_S3",
+  "base/tray_stud_S4",
+  "base/tray_nut_S4",
+  "base/drawer_sled",
+  "base/drawer_stop_tab",
+  "base/storage_bin"
+ ],
+ "removable_units": {
+  "electronics_tray_unit": [
+   "base/bno085",
+   "base/buck_dfr1015",
+   "base/conn_J12_GRIP-PWR",
+   "base/conn_J14_ARM-MOT",
+   "base/conn_J1_BATT",
+   "base/conn_J2_ENC-L",
+   "base/conn_J3_ENC-R",
+   "base/conn_J4H_LIFT-HOME",
+   "base/conn_J4M_LIFT-MOT",
+   "base/conn_J5_ARM",
+   "base/conn_J6_HEAD",
+   "base/conn_J7_ESTOP",
+   "base/drv8871_0",
+   "base/drv8871_1",
+   "base/electronics_tray",
+   "base/esp32_devkitc_v4",
+   "base/fuse_holder_acc",
+   "base/fuse_holder_main",
+   "base/perfboard_with_sockets",
+   "base/relay_iso_mini_40A",
+   "base/relay_socket",
+   "base/tmc2209_stepsticks_x2",
+   "base/tray_nut_S1",
+   "base/tray_nut_S2",
+   "base/tray_nut_S3",
+   "base/tray_nut_S4"
+  ],
+  "battery": [
+   "base/battery_EP1210",
+   "base/battery_strap"
+  ],
+  "laptop": [
+   "base/laptop_P1_gen7",
+   "base/laptop_strap"
+  ]
+ },
+ "note": "No base part moves with any robot joint. For an exploded/bench view, translate removable_units.electronics_tray_unit by +Z."
+}

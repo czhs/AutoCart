@@ -1,0 +1,496 @@
+{
+ "status": "SUPERSEDED 2026-11-22 (close-out): reviews the rev2 design (printed worm, omega belt, slide shoes, 163 mm arm, tilt head). Items that still apply are carried in plan/robustness_power.md and plan/crosscheck.md.",
+ "module": "arm_gripper",
+ "revision_reviewed": "arm.py / arm_report.json REV2b (2026-11-21), integration_report.md rev2, sheet/parts.json",
+ "scope_note": "Scope said 'arm cable chain': the REV2b arm has NO drag chain. It uses a 10-way 1.27 mm flat ribbon rolling loop (R10) in a fixed ribbon_trough with a moving ribbon_tray, 2x5 IDC at both ends. FMEA covers that ribbon loop. Facts that drive this FMEA: reach is 163 mm (not 330); the shoes ride the fixed 2020 side slots; the TMC2209 force cap (25 N untaped / 15 N taped belt) vs the integration rock threshold of 14.3 N at HIGH_REACH; the 2020 stock is 4x 500 mm bars with no spare after cutting (310, 310, 325, 300); there is one SER0044 and one VL53L5CX (VL53L5CX stock is low); and the mast harness (J5 16-way IDC + J14 XT30) does not match the arm's internal 10-way ribbon.",
+ "failure_modes": [
+  {
+   "id": "AG-01",
+   "phase": "bench_test",
+   "mode": "Slide-shoe tongues do not seat in the fixed 2020 side slots: excessive lateral play, or the shoes bind",
+   "cause": "The tongue is a 45 deg trapezoid (9.0 at the face to 6.2 at 1.4 deep, arm.py TONGUE_FACE_W/TONGUE_TIP_W/TONGUE_D) taken from memory of the V-slot profile. The Antrader 'European standard' 2020 may be plain T-slot (6.2 straight opening, no chamfer), or a V-slot with different flank depth. A1 elephant foot on the shoe back also shifts the tongue.",
+   "effect": "On T-slot the 9.0 tongue face sits on the slot lips, the shoe stands off the side face and the stage rattles \u00b10.5 mm or more, so TCP droop and yaw exceed budget. If oversize it binds, friction rises above the current cap, and the stage stalls or stick-slips.",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Day 0 incoming inspection: caliper the slot opening and the chamfer on an offcut, and section a 5 mm offcut if needed. Print the 10 mm tongue coupons in 0.1 mm steps. Pass: the coupon slides along 300 mm of the fixed 2020 by finger push (\u22642 N) with no lateral rock a 0.05 mm feeler can find.",
+   "mitigation": "Measure the extrusion before printing any shoe. Choose the profile from the coupon result, then print 4 shoes plus 8 spares from the winning setting. Print the shoes back-on-bed with no brim and 0.1 mm first-layer squish compensation.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/arm.py: if the extrusion is plain T-slot, set TONGUE_FACE_W = TONGUE_TIP_W = 6.0 (square tongue) and keep TONGUE_D = 1.4. Generate coupons 5.8/5.9/6.0/6.1 by overriding TONGUE_TIP_W. If true V-slot but the flank depth differs, set TONGUE_D to the measured chamfer depth minus 0.1. Re-run arm.py to regenerate the shoe STL."
+  },
+  {
+   "id": "AG-02",
+   "phase": "bench_test",
+   "mode": "Slide friction far above estimate, or stick-slip, so the stage stalls at the capped current",
+   "cause": "No UHMW/PTFE tape on hand (open question), PETG on anodised Al with dry PTFE only (mu 0.12-0.30), carriers clamped out of parallel, or tape lifting at the shoe ends. Below about 5 mm/s PETG/Al stick-slips.",
+   "effect": "Untaped worst-case friction with a 0.5 kg payload is 20.5 N, against the 24.2 N transport belt force: only 1.15x margin. Lost steps and position errors follow. Untaped also forces the 25 N cap, which conflicts with tip-over (AG-03).",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Bench test T2, belt unclamped: pull the moving stage with a 0-50 N spring scale at the clamp. Pass (taped): breakaway \u22646 N empty, \u226410 N with 0.5 kg at the TCP, \u226430 % variation across the 163 mm stroke, and no visible stick-slip when pulled at about 10 mm/s.",
+   "mitigation": "Make taped pads and tongues mandatory (0.13-0.25 mm UHMW or PTFE tape). Check team stock on day 0. If none is available, it is the one purchase worth making (about $10, next-day). Re-apply dry PTFE at each battery swap and approach at \u226510 mm/s in SpreadCycle. Log friction daily.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-03",
+   "phase": "demo",
+   "mode": "Robot rocks or tips when the arm pushes into the shelf or an item at high reach",
+   "cause": "The untaped hardware cap gives a 22.2 N push at the TCP, above the integration's 14.3 N rock threshold at HIGH_REACH (z_arm 880-890, L wheel to rear caster edge). The taped cap (12.2 N) leaves only 15 % margin. A wrong Vref or a lost UART (CS defaults to 31) gives full cap force.",
+   "effect": "The robot rocks onto the rear-left roller. At 14.9 N it goes over. Risk to the robot, the mast and the head, and to people nearby during the demo.",
+   "likelihood": 3,
+   "impact": 5,
+   "detection": "Bench T4: measure the belt force at CS 31 with the spring scale. Pass: \u226415 N taped. Integration test: at z_arm 890 and reach 163, drive the arm into a padded block. Pass: the stepper stalls before either base caster lifts (feeler under the caster stays tight).",
+   "mitigation": "Set the taped Vref to 0.91 V before the first move. In firmware, make the transport CS depend on z_arm: belt \u226410 N (CS \u2264 about 14 with the Vref cap) when z_arm > 700. Use ToF stop-before-contact at \u226515 mm, and limit approach moves to the last 30-40 mm empty at CS 11. Re-home at every stow.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-04",
+   "phase": "printing",
+   "mode": "Stage bracket print defects: warped flange, scarred motor pilot or switch slots, weak flange-to-web root",
+   "cause": "The largest PETG part (97 x 99.5 x 63) is printed on its -Y side with 4778 mm2 of down-facing area on supports (motor plate, guard, switch arm). PETG warps on long flat faces, and support removal tears the 22.5 mm teardrop pilot and the M2 slots.",
+   "effect": "A non-flat carriage face (y -142..-80) makes the arm pitch, adding to the 1-2 mm bracket-rotation droop, which already dominates the arm's 2.6-4.2 mm share. Motor misalignment makes the belt walk. Rework costs about 6 h of reprint.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "After the print, lay the flange on glass or a granite square. Pass: a 0.2 mm feeler does not enter anywhere. The NEMA17 pilot slips in by hand, the 3 motor M3s start without forcing, and the M5 countersink seats flush.",
+   "mitigation": "Print it first, on day 1 or before, with 5 walls / 40 % infill, PETG at the manufacturer bed temperature, glue stick and a 5 mm brim, and tree supports only under the motor plate, guard and switch arm. Start the spare print as soon as the first one passes, as insurance.",
+   "mitigation_type": "spare",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-05",
+   "phase": "integration",
+   "mode": "The two lower carriage M3s (y -130 / -90, z_arm-30) cannot be turned with the motor fitted",
+   "cause": "There is only a 32 mm gap between the flange (x -115) and the motor (x -83). The web (y -126..-120) and motor plate (y -104..-98) limit the hex-key swing to a few degrees per bite (open question in arm_report).",
+   "effect": "Integration on the carriage stalls, or someone removes the motor and pulley and loses belt calibration. Under-tightened lower bolts let the bracket rotate, increasing droop.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "On the first bracket print, before the motor goes on, try a 2.5 mm ball-end L-key and a short-arm key in both lower counterbores with a dummy motor block in place. Pass: each screw can be turned a full turn in \u22646 bites.",
+   "mitigation": "Use M3x16 per the mast ICR with ball-end keys. If access fails, mount the bracket to the bench plate or carriage first, then fit the motor (3 screws). Slack the idler jack so the belt stays on the pulley and the belt mark at the clamp keeps the calibration.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/arm.py p_stage_bracket(): add 2 locating bosses, \u00d86.0 x 3.0 mm, protruding -X from the flange -X face (x -128..-125) at (y -110, z_arm \u00b120). The arm then hangs on the carriage while the screws are started. The mast adapter adds matching \u00d86.2 x 3.5 sockets (the mast owner already offered them). Keep the countersunk M5 at (y -110, z_arm) clear (boss edge 17 mm away)."
+  },
+  {
+   "id": "AG-06",
+   "phase": "assembly",
+   "mode": "Wrong T-nut count or placement on the 2020s, or a T-nut or debris left in the fixed 2020 SIDE slots",
+   "cause": "The moving 2020 needs 6 M5 T-nuts per side slot (+Y: 2 carriers, 2 clamp, 2 gripper frame; -Y: 2 carriers, 2 ribbon tray, 2 gripper frame). The fixed 2020 bottom slot needs 7 (2 bracket, 1 end stop, 2 idler bracket, 2 trough arms). The fixed 2020 side slots are the shoe running tracks and must stay empty.",
+   "effect": "With slide-in nuts, one missing nut means stripping the whole stage. A nut or chip left in a fixed side slot jams the shoes mid-stroke and gouges the PETG tongues.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Count-off checklist taped to the bench. Before sliding the stage on, sweep both fixed side slots with a flashlight. Pass: an empty slot over the full length and no burr at the cut ends (fingernail test).",
+   "mitigation": "Use drop-in (roll-in or spring) M5 T-nuts everywhere so that any can be added late. Deburr and 45 deg-chamfer the slot entries at both ends of the fixed 2020 with a needle file. Mark the fixed side slots 'SHOE TRACK - NO NUTS'.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-07",
+   "phase": "assembly",
+   "mode": "The front shoes run off the end of the fixed 2020 at the +X hard stop, and the stage derails or catches",
+   "cause": "Only 5 mm of shoe margin remains at the hi stop (front_shoe_margin_to_fixed_end_at_hard_stop_mm). The fixed 2020 must be cut to exactly 325 (the BOM says 330). The end_stop sits on a T-nut whose X is set by hand: its -X face must be at x 151, which is 54.0 mm from the 2020 +X end.",
+   "effect": "A 2020 cut 5 mm short, or an end stop placed 5 mm too far +X, lets the front shoe tongues leave the slot. The stage then drops or yaws at full reach and the tongue catches the cut end on retract.",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "Measure the cut length: pass 325.0 \u00b10.5, square within 0.3. Bench T3: drive by hand to the hi stop and measure the front shoe's +X end to the 2020 end. Pass: \u22654 mm.",
+   "mitigation": "Cut the arm pieces first, from fresh bars: measure twice and cut 0.5 long, then file to length. Print a 54.0 mm gauge block (or set with calipers) for the end_stop position before tightening its M5. Keep the shoe ends' 1x45 chamfer.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-08",
+   "phase": "assembly",
+   "mode": "The home-switch body is struck by the carrier striker rib, crushing the switch or stopping the stage short",
+   "cause": "The rib tip (y -131.0) sits only 0.5 mm from the switch body face (y -131.5) at the low stop (lo_rib_to_switch_body_mm 0.5). The M2 slots allow \u00b11 mm in Y, so pushing the switch +Y to make it trip earlier gives -0.5 mm interference. The Pololu #1404 hole pitch of 9.5 mm is assumed.",
+   "effect": "The switch is crushed or knocked off: homing is lost, and the NC wiring reads permanently triggered. If the rib jams on the body, the stage stops short of the TPU stop.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Bench T3/T5: with the motor unpowered, push the stage to the low stop by hand. Pass: \u22650.3 mm feeler between the rib and the switch body. The switch clicks at reach +2 \u00b10.5 on each of 20 homing cycles.",
+   "mitigation": "Measure the switch hole pitch before printing the bracket. Make the adjustment one-sided, so the switch can only move away from the rib.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/arm.py p_stage_bracket() switch slots: change the slot ends from y -137.5/-135.5 to y -138.5/-136.5 (both the box() and the two cyl() calls) so the switch can only move 0..2 mm away from the rib (worst-case clearance 0.5 mm, never negative). Set SW_HOLE_PITCH to the measured value."
+  },
+  {
+   "id": "AG-09",
+   "phase": "assembly",
+   "mode": "Carriers twisted or not parallel on the moving 2020, so the stage binds at one end of the stroke",
+   "cause": "Each carrier is held by only 2x M5 into the side slots, through a 20.2 bore. Tightened off the rail, a carrier can rotate about the 2020 axis or yaw, and the 120 mm station spacing can drift. The load pad must sit seated on the moving 2020 underside.",
+   "effect": "Friction varies along the stroke, with stalls near one end and chewed tongues. The pad only partly bears, so the front-station 22 N load goes into the tongues.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "T2 friction profile at 0 / 80 / 163 mm. Pass: max/min \u22641.3. Visual: the pad is flat on the fixed 2020 top along its full 26 mm (no light under it).",
+   "mitigation": "Tighten the carrier M5s only with the stage installed on the fixed rail, -Y shoes seated, at mid-stroke. Use a printed 94.0 mm spacer between the carriers (120 spacing minus 26 carrier length) to set the station spacing.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-10",
+   "phase": "bench_test",
+   "mode": "Shoe preload relaxes during the week, so play grows",
+   "cause": "PETG shoes creep under the M3 set-screw preload (via 0.5 mm shims). Jam nuts are left loose, and the tape compresses.",
+   "effect": "Shoe play grows past the 0.2 mm assumed, so TCP droop and sideways wobble rise (0.59 mm droop per 0.2 mm play). ToF readings jitter and grasp aim degrades.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Daily check: at reach 163, push the TCP \u00b15 N sideways and up/down. Pass: \u22641.0 mm total lateral movement at the TCP and \u22641.5 mm vertical. Log it beside the friction log.",
+   "mitigation": "Set the screws finger-tight then back 1/8 turn and lock the jam nuts. Re-check after the first 100 cycles and daily. Shoes drop out of the open +Y pocket by backing off 2.5 mm, so swapping takes about 5 min. Keep 2 spare shoe sets.",
+   "mitigation_type": "spare",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-11",
+   "phase": "bench_test",
+   "mode": "Belt drive loses position: pulley slips, belt walks off the idler, or tension drops",
+   "cause": "The 20T pulley set screw is on the 5 mm D-shaft. The motor is held by only 3 M3 in a printed 6/4 mm plate, which can tilt under belt tension. The idler stack uses printed 4.8/4.2 mm spacers. The jack set screw can back off.",
+   "effect": "Reach calibration shifts, so the TCP misses the item by several mm. The belt frays on a flange or jumps a tooth at the 24 N transport force.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Bench T8: 300 full-stroke cycles. Pass: re-home error \u22640.5 mm, the belt stays centred within \u00b11 mm on the idler and the pulley, the belt mark at the clamp has not moved, and twanging the belt mid-span gives the same pitch before and after (phone tuner app).",
+   "mitigation": "Seat the pulley set screw on the flat with blue threadlocker (2nd screw on the round). Use a nyloc on the idler axle. Lock the 2 slotted M5s after tensioning. Re-home at every stow.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-12",
+   "phase": "bench_test",
+   "mode": "Wrong stepper current: Vref not set, wrong sense resistor, or wrong motor, so force is far above or below the table",
+   "cause": "The current table assumes Rsense 0.11, vsense = 1, I_scale_analog = 1 and 0.4 N.m at 1.5 A. The confirmed motor is an MT-1704HS168A (1.68 A, holding torque estimated, no datasheet). Driver modules vary, and if UART is lost CS = 31 is the default.",
+   "effect": "Too high: tip-over risk (AG-03) and a crushed gripper or shelf. Too low: stalls under payload (needs \u226521 N untaped / 10.7 N taped).",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Before the motor first moves: measure Vref (pass 0.91 \u00b10.03 V taped / 1.52 untaped). Read Rsense off the module. Bench T4: belt force per CS step with the spring scale. Pass: CS 31 \u226415 N taped, transport CS moves 0.5 kg over the full stroke 10/10 times.",
+   "mitigation": "Set Vref with the driver unloaded and label it on the module. Rebuild the CS table from the measured forces (not the estimate) and put it in firmware constants. Firmware asserts the UART link at boot and refuses to move without it.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-13",
+   "phase": "bench_test",
+   "mode": "Stalls or stick-slip during the slow final approach",
+   "cause": "Approach CS 11 gives 9.4 N of belt force against 2.8-6.0 N taped empty friction (4.8-12 N untaped). StallGuard is not usable (15 rpm at 10 mm/s). Any approach slower than 5 mm/s stick-slips.",
+   "effect": "Lost steps without detection, so the gripper closes short of the item. Jerky motion knocks the item over.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Bench T6: command 10 approaches of 40 mm at 10 mm/s on CS 11, then re-home. Pass: home error \u22640.3 mm every time, with no audible stutter.",
+   "mitigation": "Approach at \u226510 mm/s only. Use approach CS only when empty, and only if T2 measured friction \u22646 N. Otherwise raise the approach CS to 1.5x the measured friction. Re-home after every grasp attempt, and confirm the grasp with servo feedback and ToF rather than step count.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-14",
+   "phase": "printing",
+   "mode": "Gear mesh centre distance wrong: finger roots bind or skip teeth",
+   "cause": "The servo output shaft is ASSUMED to be 10 mm from the body end (servo_local()). The pivots are 44 mm apart (m2 z22, PCD 44). Axle B's hole in the gripper_frame cradle and root A's servo spline must land exactly. The gripper_frame bridges the servo window and the sleeve bore.",
+   "effect": "A 0.5 mm error makes the PLA teeth bind (servo stalls and overheats) or skip, so the fingers close asymmetrically. Reprinting the gripper_frame costs about 4-5 h.",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Measure the real SER0044 shaft offset and horn hole circle before printing. Print a cradle coupon and assemble both roots on it. Pass: by hand the mesh turns smoothly through \u00b130 deg with backlash \u22641 deg and no tight spot.",
+   "mitigation": "Update servo_local() with the measured shaft offset. Print and test the coupon before the full gripper_frame. Print a spare gripper_frame.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/arm.py: in servo_local(), replace the assumed shaft x = 10 (cyl(3.0, ..., x=10) and the horn cyl x=10) and p_servo()'s GX - 10 offset with the measured value. Add an exported coupon 'gripper_cradle_coupon' = p_gripper_frame().intersect(box(XS0+40, GX+41.25, -145, -82, CR_Z0, CR_Z1)), i.e. x 194..273, y -145..-82, z_arm+21.2..+27.2 (6 mm thick, about 25 min print), written to out/stl with the other parts."
+  },
+  {
+   "id": "AG-15",
+   "phase": "assembly",
+   "mode": "Finger gear sector runs out of mesh: fingers desync or jam open",
+   "cause": "The sectors are \u00b135 deg for a 26.9 deg stroke: only about 4 deg of spare tooth each side. The SER0044 is a 270 deg servo (about 7.4 us/deg), so a mis-set pulse limit or a horn bolted at the wrong spline position overruns. Pulse values left at the full 500-2500 us range do the same.",
+   "effect": "Root A leaves the mesh and root B stays put, so the fingers cross or jam. Teeth chip when the mesh re-engages, and the gripper is out until it is re-indexed.",
+   "likelihood": 3,
+   "impact": 4,
+   "detection": "Bench T9: sweep the commanded angle slowly from the closed to the open limit with the horn screws in. Pass: tip gap closed \u22642 mm and open \u226570 mm, both fingers symmetric within 2 mm about the TCP plane, and an index mark on the meshing teeth still aligned after 50 cycles.",
+   "mitigation": "Assembly order: power the servo, command the calibrated closed pulse, then mesh the roots closed and bolt the horn (3x M3). Set the firmware pulse limits from the measured closed and open feedback voltages, with 2 deg of margin.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/arm.py _sector(): half = 35.0 -> 42.0 (about 11 deg spare each side; still under the \u00b157 the wider-keep-out option needs). Re-run arm.py interference at poses r0_grip1 and r4_grip0 to confirm the sector clears the opposite hub and the palm strap."
+  },
+  {
+   "id": "AG-16",
+   "phase": "demo",
+   "mode": "Gripper gear teeth or horn screws strip after repeated stall",
+   "cause": "About 68 N tooth force at a servo stall of about 1.5 N.m (estimated) on PLA teeth (m2, 11.5 mm face, gear layer z_arm-24.5..-13). Root A's horn is held by 3x M3x16 into side-entry nuts in PLA. Holding stalls also heat the servo.",
+   "effect": "The fingers slip on the item, or root A spins on the horn: no grasp, and a root reprint is needed (about 1.5 h each).",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "Bench T11: stall closed on a rigid 30 mm block for 2 s, 20 times. Pass: no tooth whitening or burr, horn screws keep their witness marks, and servo case \u226450 \u00b0C after 2 min holding with back-off.",
+   "mitigation": "Firmware holding rule from arm_report: when stalled >6 deg short of closed for 300 ms, command feedback + 3 deg. Never hold at full stall. Witness-mark the horn screws. Keep 1 spare of each finger root, printed in the same PLA.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-17",
+   "phase": "bench_test",
+   "mode": "Fin-ray fingers too stiff or too floppy, or loose on their roots",
+   "cause": "Fin-ray geometry (1.2 mm flanks, 0.8 mm ribs at 65 deg) is a first guess. The TPU tongue is clamped by 2x M3x30 through TPU, which relaxes, and TPU 95A on the A1 strings or under-extrudes from the AMS.",
+   "effect": "Too stiff: no wrap, so round items squirt out. Too soft: fingers fold under a 0.5 kg item. A loose tongue lets a finger twist about the bolts, so the tips miss each other.",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "T9 grasp set: 20 mm and 40 mm cylinders and a 40 mm box, each lifted and shaken \u00b120 mm at 2 Hz. Pass: 10/10 holds per object, and a 0.5 kg 40 mm cylinder held for 30 s without sliding >2 mm. After the test the finger cannot rotate on its root by hand.",
+   "mitigation": "Print 3 rib variants (0.8 / 1.0 / 1.2 mm ribs) from the external spool and keep the best. Use nyloc nuts in the hex pockets. Grip-tape the inner flank if items slip.",
+   "mitigation_type": "spare",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-18",
+   "phase": "demo",
+   "mode": "Item out of reach or too wide to grasp",
+   "cause": "Reach is 163 mm (TCP x 260..423, fingertips to x 471). The spec SHELF face is at x 420 and the mock-shelf can sits at x 482-518. Max object is 45 mm, capped by ARM_SWEEP_KEEPOUT y (-150,-70).",
+   "effect": "The demo grasp fails although every module works.",
+   "likelihood": 4,
+   "impact": 4,
+   "detection": "Fix the demo object list and the shelf geometry on day 1. Dry-run with tape marks: the robot at its nav stand-off, arm at reach 163, a ruler from the fingertip to the item centre.",
+   "mitigation": "Put the shelf face at x 250-300 (50-100 mm stand-off from the base +X edge), front-row items only (centre \u226480 mm behind the edge) and objects \u226445 mm wide. Navigation must hold the stand-off within \u00b120 mm. Optional 608 side rollers to ride the shelf edge.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-19",
+   "phase": "integration",
+   "mode": "Gripper underside hits the shelf board when reaching in",
+   "cause": "The lowest gripper point is z_arm-31.5 (axle B and pin A low heads under the palm strap). At the spec's POSE_HIGH_REACH z_arm 880 that is -1.5 mm against the 850 board once the pivots pass the shelf face. The servo and frame top is at z_arm+57.5.",
+   "effect": "The arm snags the board edge, the stage stalls, and the item is knocked off or the robot pushed (AG-03).",
+   "likelihood": 3,
+   "impact": 3,
+   "detection": "Integration check with a scrap board at the demo shelf height. Pass: at z_arm = board_top + 40, a sweep 0\u2192163 shows \u22655 mm daylight under the gripper.",
+   "mitigation": "Planner rule: board_top + 40 \u2264 z_arm \u2264 board_above_bottom - 67. Use HIGH_REACH z_arm 890 (spec ICR).",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-20",
+   "phase": "integration",
+   "mode": "VL53L5CX fails to boot or drops frames over the robot harness",
+   "cause": "The sensor needs about 86 kB of firmware over I2C at every boot. On the robot the I2C runs about 2 m: mast 16-way IDC J5 plus the arm 10-way ribbon, next to the lift and arm stepper phases (chopper noise, cable capacitance). The Qwiic plug sits behind the board in a 13 x 16 palm window with a tight bend, and which face the connector is on is unconfirmed.",
+   "effect": "No depth grid for final alignment. The ESP32 can hang in the I2C driver, which also takes out servo control if they share a task.",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Bench T10 using a 2 m ribbon of the real type and conductor order, with the arm stepper running at transport current. Pass: firmware load 10/10 boots, 8x8 at 15 Hz for 10 min with zero NACKs and timeouts.",
+   "mitigation": "Run I2C at 100 kHz first. Use 2.2 kOhm pull-ups at the ESP32 end, and put SDA/SCL on ribbon conductors with GND between them and the motor phases. Run the ToF in its own FreeRTOS task with a timeout. Check the Qwiic plug face on arrival and before printing palm_plate. Fallback: the Adafruit VL53L4CD (#5396, already on the parts list) single-zone, or stereo camera only.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-21",
+   "phase": "bench_test",
+   "mode": "ToF reports a false 'object present' from the finger roots",
+   "cause": "The closed roots sit about 14 mm in front of the sensor, below or near the VL53L5CX minimum range, and the outer zones see the fin-rays.",
+   "effect": "The approach stops early, or the gripper closes on air.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Bench T10: record the 8x8 grid with no target at grip_open 0 / 0.5 / 1.0. Pass: the centre 4x4 zones read >300 mm (or 'no target') at all grip angles. With a flat card at 100 mm, the centre 4x4 mean is within \u00b110 mm.",
+   "mitigation": "Use the centre 4x4 zones only. Record a background map against grip angle at boot and subtract it. Hold the gripper open during the approach.",
+   "mitigation_type": "software",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-22",
+   "phase": "integration",
+   "mode": "Arm-to-mast harness mismatch: no defined junction between mast J5 16-way + J14 XT30 and the arm",
+   "cause": "The arm report has a 10-way 1.27 mm ribbon (servo V+/GND inside it) from trough to gripper, plus the NEMA and switch 'from the carriage'. The mast ICR delivers J5 2x8 IDC (arm phases doubled, HOME, PWM, FB, SDA, SCL, 3V3, GND x2) and servo power on a separate 18 AWG pair to XT30 J14. Nobody owns the breakout, and the pin map is unconfirmed (mast ICR to arm).",
+   "effect": "Integration day is spent hand-splicing. The risk is a reversed IDC (5 V onto SDA kills the ToF) or servo current through 28 AWG.",
+   "likelihood": 4,
+   "impact": 3,
+   "detection": "Before build day 3, the arm owner signs off the J5 pin map and a breakout perfboard is built. Pass: continuity and short test on every pin of J5, J14 and the 2x5 IDC with a meter; a keyed (shrouded) 2x8 and 2x5 header; 5 V absent from pins 8-10 of the 2x5.",
+   "mitigation": "Own the breakout in the arm module: a small perfboard with a shrouded 2x8 box header (J5 mate), XT30 (J14), a 4-pin JST-XH for the NEMA, a 2-pin JST-XH for the NC home switch and a shrouded 2x5 header for the gripper ribbon. 2x5 pin map: 1-2 5V_SERVO, 3-4 GND, 5 PWM, 6 FB, 7 GND, 8 3V3, 9 SDA, 10 SCL.",
+   "mitigation_type": "cad_change",
+   "cad_change": "src/arm.py p_trough(): add a vertical mounting tab box(10, 60, -131.6, -128.6, -40, -16) (x 10..60, y -131.6..-128.6, z_arm-40..-16, inside the gap between trough wall and fixed 2020, below the carrier walls that end at z_arm-8.5). Give it 2x M3 Y-axis holes at (x 18, z -32) and (x 52, z -32) with hex pockets on the +Y face. The 50 x 24 perfboard mounts on its -Y face on 5 mm standoffs, headers pointing -Y (outer face \u2264 y -147.2, inside the -149.4 arm envelope). Re-run interference: the belt clamp sweeps y \u2265 -99, so it stays clear."
+  },
+  {
+   "id": "AG-23",
+   "phase": "bench_test",
+   "mode": "Ribbon rolling loop flips out of the trough, snags, or an IDC pulls off or fatigues",
+   "cause": "The loop moves r/2 with only a 1.0 mm tray-to-trough gap at the hi stop. The IDC at the moving end has only a cable-tie strain relief. Servo stall current (about 2-3 A) is in 2x 28 AWG conductors, which warm the ribbon.",
+   "effect": "Intermittent servo, feedback or ToF: the gripper goes limp mid-grasp or I2C locks up. The ribbon chafes on the clamp.",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Bench T8 endurance with a continuity monitor: the ToF streaming and the servo feedback logged for 300 cycles. Pass: zero I2C errors, no feedback dropouts >50 ms, the loop stays in the trough (video one cycle), and ribbon temperature \u2264 hand-warm after 2 min holding.",
+   "mitigation": "Cable-tie both IDCs to the tie slots so the pull is on the ribbon, not the crimp. Dress the loop with a 10 mm bend at both ends of the stroke before tying. If servo current is a concern, double the 5 V and GND conductors (pins 1-4 already are).",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-24",
+   "phase": "demo",
+   "mode": "Servo stall browns out the 5 V rail and resets the ESP32 or the ToF",
+   "cause": "The SER0044 at 5 V draws up to about 2-3 A at stall from the DFR1015 5 V 5 A rail, which is shared with sensor rails. A worn battery near the end of the demo also sags.",
+   "effect": "The ESP32 or ToF resets mid-grasp, the item drops, and the arm must re-home.",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Bench T12: scope or DMM min-hold on 5 V at the servo and on 3V3 at the ESP32 during a stall. Pass: 5 V \u22654.75 V and 3V3 \u22653.2 V, no reset in 20 stalls.",
+   "mitigation": "Feed the servo on its own XT30 J14 pair (18 AWG) straight from the buck output, with a 470-1000 uF capacitor at the gripper end of the ribbon breakout. Apply the holding back-off (AG-16).",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-25",
+   "phase": "bench_test",
+   "mode": "Servo analog feedback out of ADC range or too noisy: grasp detection unreliable",
+   "cause": "The SER0044 feedback span is unmeasured. The ESP32 ADC is non-linear near 0 and 3.3 V, and stepper PWM noise couples onto the FB conductor in the ribbon.",
+   "effect": "Wrong EMPTY-CLOSED or HOLDING state: the robot reports a grasp with nothing held, or squeezes forever.",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "Measure FB with a DMM over the full commanded range before wiring to the ADC. Pass: 0.15-3.1 V over the stroke, and \u00b11 deg repeatability (16-sample average) with the stepper running.",
+   "mitigation": "Add a resistor divider if FB exceeds 3.1 V. Use the 1 kOhm / 1 uF RC plus 16-sample average, the ESP32 ADC calibration API, and a GND conductor next to FB.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-26",
+   "phase": "demo",
+   "mode": "Visitor's finger pinched in the gear mesh or fingers",
+   "cause": "About 68 N tooth force at stall. The mesh is covered only from below (palm strap) and behind (palm plate). A front shroud was not added because the roots sweep that space.",
+   "effect": "Injury to a visitor, and the demo is stopped.",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Demo-readiness walkaround: try to touch the mesh with a 6 mm dowel from the front and the sides.",
+   "mitigation": "Put a 'keep hands clear' label on the gripper frame. Keep one handler next to the e-stop. Firmware caps the servo command to the stroke, and the holding back-off limits sustained force.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-27",
+   "phase": "integration",
+   "mode": "TCP droop exceeds the 10 mm budget at HIGH_REACH with payload",
+   "cause": "The arm share is 2.6-4.2 mm, dominated by an estimated 1-2 mm of stage-bracket rotation (printed PETG flange on 4x M3). Loose shoes add 0.59 mm per 0.2 mm of play. The mast and carriage share comes on top.",
+   "effect": "The gripper aims low and fingertips hit the item top or the board (AG-19). Depth-camera to TCP calibration drifts with payload.",
+   "likelihood": 2,
+   "impact": 3,
+   "detection": "Bench T7 on the bench plate: reach 163, add 0.5 kg at the TCP. Pass: arm-only droop \u22644.5 mm, and the TCP returns to within 0.3 mm when the load comes off. Repeat on the robot at z_arm 890. Pass: total \u226410 mm.",
+   "mitigation": "Use full-length M3x16 into the mast captive nuts and re-torque after day 1. If the bracket alone exceeds 2 mm, add a printed diagonal brace from the flange bottom to the fixed 2020 bottom slot at x -34 (existing M5 location), or compensate in software with a measured droop-vs-reach table.",
+   "mitigation_type": "test",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-28",
+   "phase": "printing",
+   "mode": "Gripper frame sleeve does not fit the moving 2020, or the servo will not seat in the cradle",
+   "cause": "The 119 mm frame is printed on its -Y edge. The sleeve bore (20.4) and servo window (40.8 x 20.4) are bridged, and support or droop on the bridged roof makes them undersize. The servo body is from the datasheet.",
+   "effect": "The frame is forced on and cracks, or the servo sits tilted and the gear mesh goes off (AG-14).",
+   "likelihood": 3,
+   "impact": 2,
+   "detection": "After printing, a 2020 offcut slides into the sleeve by hand. Pass: no hammering, \u22640.3 mm wobble. The servo drops into the window with its tabs flat on z_arm+27.2.",
+   "mitigation": "Print the cradle coupon (AG-14) first, then the frame with light supports under the cradle ribs only. Ream the bore with a file. Keep one spare gripper_frame print.",
+   "mitigation_type": "spare",
+   "cad_change": ""
+  },
+  {
+   "id": "AG-29",
+   "phase": "assembly",
+   "mode": "No 2020 stock to recover from a mis-cut or a reach fix",
+   "cause": "The parts list has only 4x 500 mm 2020 bars, cut 310, 310 (base), 325 (fixed) and 300 (moving). The offcuts (190, 190, 175, 200) are each shorter than either arm stage, and one \u2264200 offcut goes to the mast brace.",
+   "effect": "A bad cut, a cross-threaded centre-bore tap, or a burr-damaged slot on either arm stage stops the module for days (Amazon re-order).",
+   "likelihood": 2,
+   "impact": 4,
+   "detection": "Before any cutting, a cut plan drawn on the bars. Inspect each bar's V-slot for dents before allocating the arm stages, which get the best two.",
+   "mitigation": "Cut the arm stages first, and tap the M5 centre bore with cutting oil and a tap guide. Recommend adding one more 2020 bar (about $22) as the single justified spare, since the arm stages have no substitute.",
+   "mitigation_type": "procedure",
+   "cad_change": ""
+  }
+ ],
+ "module_test": {
+  "standalone_setup": "Arm bolted with the same 4x M3x16 to the printed bench_plate (arm.py p_bench_plate: 40x60 pattern with captive nuts), with the foot C-clamped to a sturdy table edge and the arm horizontal over the table (check with a level). Bench electronics: ESP32 dev board plus one TMC2209 module (Vref pre-set to 0.91 V taped / 1.52 V untaped, UART wired), a 12 V bench supply current-limited to 1.5 A for the stepper, and a separate 5 V 3 A supply (or the DFR1015) for the SER0044 with a 1000 uF capacitor. Use the real breakout perfboard and a 2 m length of the same 16-way ribbon type so the harness is tested electrically, not just a short jumper. Laptop with a serial test sketch: home, move to reach, gripper open/close, FB readout, VL53L5CX 8x8 stream, and an I2C error counter. Instruments: 0-50 N spring scale with a hook on the belt clamp, dial gauge on a magnetic or clamp stand (or steel rule plus square), calipers, feeler gauges 0.05-1.0, DMM, an IR thermometer or finger check, and a phone tuner app for belt tension. Test objects: 20 mm and 40 mm cylinders, 40 mm box, and a 0.5 kg 40 mm diameter cylinder (sand-filled tube). Flat card target for ToF.",
+  "connectors_at_boundary": [
+   "MECH: 4x M3x16 on the 40 (Y) x 60 (Z) pattern centred (y -110, z_arm) into captive nuts in the mast carriage adapter face x = -125 (flat over y -142..-80, z_arm \u00b140). Optional 2x \u00d86 locating bosses (AG-05). Nothing else ties the arm to the robot.",
+   "ELEC J5: 2x8 shrouded IDC from the mast harness. Arm NEMA17 phases A+, A-, B+, B- doubled (8), HOME (NC Pololu #1404, open = triggered), SER0044 PWM, SER0044 FB, VL53L5CX SDA, SCL, 3V3, GND x2. The arm owner must sign off the pin order.",
+   "ELEC J14: XT30 with 18 AWG for SER0044 5 V / GND, kept out of the ribbon on the mast run.",
+   "INTERNAL (arm-side breakout to gripper): 2x5 1.27 mm IDC rolling-loop ribbon. 1-2 5V_SERVO, 3-4 GND, 5 PWM, 6 FB, 7 GND, 8 3V3, 9 SDA, 10 SCL. Unplugs at the gripper frame so the gripper is tested alone.",
+   "INTERNAL: NEMA17 4-pin JST-XH and home switch 2-pin JST-XH at the breakout, so the motor or switch can be swapped without touching the IDC."
+  ],
+  "tests": [
+   {
+    "name": "T0 Incoming inspection",
+    "procedure": "Measure the 2020 slot profile (V or T), cut lengths and squareness. Read the SER0044 shaft offset from the body end, the horn hole circle and the FB span (DMM, servo powered, swept). Read the MT-1704HS168A label and phase resistance, and the TMC2209 Rsense. Find which side the VL53L5CX Qwiic connector is on.",
+    "pass_criteria": "Fixed 2020 325.0 \u00b10.5 and moving 300.0 \u00b10.5, ends square within 0.3. Profile recorded and arm.py tongue constants match it. Servo shaft offset within \u00b10.3 of the value in servo_local(). FB within 0.15-3.1 V (or divider planned). Motor body \u226440 mm (y keep-out -150)."
+   },
+   {
+    "name": "T1 Shoe coupon fit",
+    "procedure": "Print 10 mm tongue coupons in 0.1 mm steps. Slide each along the full fixed 2020 side slot, both sides.",
+    "pass_criteria": "Chosen coupon slides by finger push \u22642 N over the full length, with no lateral rock detectable with a 0.05 mm feeler."
+   },
+   {
+    "name": "T2 Breakaway friction profile",
+    "procedure": "With the belt unclamped, pull the moving stage at the clamp with the spring scale at reach 0, 80 and 163, empty and with 0.5 kg at the TCP. Then pull steadily at about 10 mm/s and watch for stick-slip.",
+    "pass_criteria": "Taped: \u22646 N empty, \u226410 N with 0.5 kg. Max/min over the stroke \u22641.3. No visible stick-slip at 10 mm/s. (Untaped fallback: \u226412 N empty, \u226420 N with payload, which forces the z-dependent current cap.)"
+   },
+   {
+    "name": "T3 Hard stops and clearance sweep",
+    "procedure": "Motor unpowered: push the stage by hand to both TPU stops. Check every tight clearance from arm_report stop_clearances with feelers, and the front-shoe margin at the hi stop.",
+    "pass_criteria": "Both stops reached with nothing else touching. Front-shoe margin \u22654 mm. Rib to switch body \u22650.3. Tray to trough \u22650.7. Front carrier to idler bracket \u22651.0. Clamp to stage bracket \u22650.7."
+   },
+   {
+    "name": "T4 Current cap and belt force",
+    "procedure": "Measure Vref. Then, with the stage held against the spring scale, step CS 11, 18, 26, 30 and 31 and read the stall belt force at each. Finally, move 0.5 kg over the full stroke at transport CS, 10 times.",
+    "pass_criteria": "Vref 0.91 \u00b10.03 V (taped). Belt at CS 31 \u226415 N (taped) or \u226425 N (untaped). Transport CS \u22651.4x the measured worst T2 friction. 10/10 full strokes with payload with no stall."
+   },
+   {
+    "name": "T5 Homing repeatability and switch wiring",
+    "procedure": "Home 20 times from random positions at 10 mm/s, measuring the TCP x against a fixed block with the dial gauge. Unplug the switch JST once.",
+    "pass_criteria": "Repeatability within \u00b10.3 mm (20/20). Switch trips at reach +2 \u00b10.5. Unplugged switch reads TRIGGERED and firmware refuses to move outward."
+   },
+   {
+    "name": "T6 Reach accuracy and slow approach",
+    "procedure": "Command reach 0, 80 and 163, measuring the TCP each time. Then do 10 approaches of 40 mm at 10 mm/s on approach CS, re-homing after each.",
+    "pass_criteria": "Positions within \u00b11 mm. 163 reached with \u22652 mm before the bumper. Re-home error \u22640.3 mm after each approach, with no audible stutter."
+   },
+   {
+    "name": "T7 Droop",
+    "procedure": "At reach 163 on the bench plate, put a dial gauge on the gripper frame at the TCP. Add 0.5 kg at the TCP, then remove it.",
+    "pass_criteria": "Arm-only droop \u22644.5 mm. Returns within 0.3 mm. Lateral \u00b15 N push gives \u22641.0 mm at the TCP."
+   },
+   {
+    "name": "T8 Endurance with harness monitor",
+    "procedure": "Run 300 full strokes at 100 mm/s, 300 mm/s2, with 0.25 kg in the fingers, while streaming ToF and FB and logging I2C errors. Re-home every 25 cycles.",
+    "pass_criteria": "Re-home error \u22640.5 mm. Zero I2C errors and no FB dropout >50 ms. The belt stays centred within \u00b11 mm on the idler and the belt mark has not moved. Shoe set screws and jam nuts unchanged (witness marks). Friction rise \u226430 % against T2. The ribbon loop stays in the trough."
+   },
+   {
+    "name": "T9 Gripper function and grasp",
+    "procedure": "With the gripper unplugged from the arm and powered alone: 50 open/close cycles. Learn V_closed. Grasp the 20 mm and 40 mm cylinders and the 40 mm box 10 times each with a \u00b120 mm, 2 Hz shake. Hold the 0.5 kg 40 mm cylinder for 30 s.",
+    "pass_criteria": "Tip gap open \u226570 mm and closed \u22642 mm, symmetric within 2 mm. Gear index marks still aligned after 50 cycles. 10/10 holds per object. 0.5 kg slips \u22642 mm in 30 s. HOLDING versus EMPTY-CLOSED classified correctly 30/30."
+   },
+   {
+    "name": "T10 ToF over the real harness",
+    "procedure": "VL53L5CX through the 2 m ribbon and breakout, with the arm stepper running at transport CS. Run 10 cold boots (firmware upload), stream 8x8 at 15 Hz for 10 min, record the background against grip angle, and measure a flat card at 100 mm.",
+    "pass_criteria": "Firmware load 10/10. Zero NACKs and timeouts in 10 min. Centre 4x4 zones with no target read >300 mm or no-target at all grip angles. Card at 100 mm reads within \u00b110 mm."
+   },
+   {
+    "name": "T11 Gear and horn stall abuse",
+    "procedure": "Close on a rigid 30 mm block and stall 2 s, 20 times. Then hold with back-off for 2 min.",
+    "pass_criteria": "No tooth whitening, burrs or skipped teeth. Horn-screw witness marks intact. Servo case \u226450 \u00b0C."
+   },
+   {
+    "name": "T12 Power integrity",
+    "procedure": "With DMM min/max (or a scope) on 5 V at the gripper and 3V3 at the ESP32, run 20 servo stalls and one 12 V power-off mid-stroke.",
+    "pass_criteria": "5 V \u22654.75 V and 3V3 \u22653.2 V, with no ESP32 or ToF reset. After power-off the stage stays put (horizontal, no back-drive), and on power-up firmware re-homes before any move."
+   }
+  ]
+ },
+ "assembly_steps": [
+  "0. Before build week: print and fit the shoe coupons (T1), measure the servo and switch (T0), and print the stage_bracket first because it is the longest support print.",
+  "1. Cut the arm stages first from the two best 2020 bars: fixed 325.0 and moving 300.0. File square, deburr and 45 deg-chamfer every slot entry, and blow out the chips. Tap the fixed 2020 -X end centre bore M5 (cutting oil, tap guide).",
+  "2. Load drop-in M5 T-nuts. Moving 2020: 6 in the +Y slot (2 carriers, 2 belt clamp, 2 gripper frame) and 6 in the -Y slot (2 carriers, 2 ribbon tray, 2 gripper frame). Fixed 2020: 7 in the BOTTOM slot (2 stage bracket, 1 end stop, 2 idler bracket, 2 trough arms). Leave the fixed side slots empty (shoe track).",
+  "3. Stage bracket to fixed 2020: seat the 2020 in the flange pocket. Put the countersunk M5 in from the -X face into the tapped bore (it must go in now, because the head ends up against the carriage). Fit 2x M5 into the bottom slot at x -107 / -34. Check the 2020 is square to the flange within 0.5 mm over 300 mm.",
+  "4. Fit the home switch on M2 through-bolts (slot at the -Y end) and glue the 2 bumper_home TPU pads on the flange.",
+  "5. Fit the NEMA17 with 3x M3 (6 mm plate). Put the 20T pulley on the shaft, set screw on the flat with threadlocker, and align the pulley teeth to the belt plane y -90.5..-84.5.",
+  "6. Tape the carrier load pads and shoe tongue flanks. Fit both carriers loosely on the moving 2020 (M5 not tight) and drop the -Y shoes into their closed pockets.",
+  "7. Slide the moving stage onto the fixed 2020 from the +X end. Insert the +Y shoes and 0.5 mm shims from below through the open pockets. Set screws finger-tight then back 1/8 turn, jam nuts on. Use the 94 mm spacer between the carriers at mid-stroke and tighten the carrier M5s (pads flat).",
+  "8. Hand-slide check (T2 friction and T3 sweep without the end stop). Fix any binding before going further.",
+  "9. Fit the end_stop with its -X face 54.0 mm from the fixed 2020 +X end (gauge) and glue bumper_end. Fit the idler_bracket (2 slotted M5), the idler with spacers on its M5 axle and a nyloc, and set the jack screw just touching.",
+  "10. Belt clamp on the moving 2020 +Y slot. Route the belt clamp, then pulley, idler, back to clamp, comb both ends 12 mm into the clamp and fit clamp_cap (M3, threadlocker). Tension with the jack set screw, lock the slotted M5s and paint-mark the belt at the clamp.",
+  "11. Fit the ribbon_trough (2 M5 into the bottom slot) and the ribbon_tray (2 M5, -Y slot). Lay in the 10-way ribbon as a rolling loop, cable-tie both ends at the tie slots and mount the breakout perfboard (AG-22).",
+  "12. Gripper sub-assembly, built in parallel by a second person. Palm plate plus VL53L5CX (4x M3, Qwiic plugged before mounting). Spacer_b, root B and the M5x60 low-head axle from below (nut and threadlocker on the cradle). Servo into the cradle with 4 tab screws and nylocs. Power the servo and command the calibrated CLOSED pulse. Mesh root A to root B closed, bolt the horn to root A (3x M3x16) and fit the M5x12 pin A from the strap. Fit the fin-rays with 2x M3x30 and nylocs each. Run T9 and T11 with the gripper alone.",
+  "13. Mount the gripper frame on the moving 2020 (4x M5) square to the stage and plug the 2x5 IDC. Dress the ribbon at the frame tie slot.",
+  "14. Bolt the whole arm to the bench_plate (4x M3x16) and run T4-T8, T10 and T12 on the bench.",
+  "15. Integration: lift at a z_arm with hand room and the lift motor de-energised (the worm holds). Hang the arm on the locating bosses if fitted and start all 4 M3x16, top pair first. Torque the lower pair (ball-end key, or motor off per AG-05). Plug J5 and J14. Re-home, then do the droop and push-into-block checks at z_arm 890 (AG-03, AG-27)."
+ ],
+ "spares_to_print_or_keep": [
+  "Slide shoes: 4 fitted + 8 spare (2 full sets), from the coupon-chosen profile, PETG",
+  "Shoe coupons 10 mm, one per 0.1 mm step (keep the winners labelled)",
+  "Stage bracket: 1 spare (long support print; start it as soon as the first passes inspection)",
+  "Gripper frame: 1 spare, plus the cradle coupon",
+  "Finger root A and root B: 1 spare each (PLA, same gear sector)",
+  "Fin-rays: 3 rib variants x 2 plus 2 spares of the chosen one (TPU 95A, external spool)",
+  "Carrier: 1 spare. Belt clamp + clamp_cap: 1 spare. End stop: 1 spare. TPU bumpers: 1 spare set",
+  "94 mm carrier spacer gauge and 54 mm end-stop gauge (printed tools)",
+  "Keep: UHMW/PTFE tape (about 1 m), dry PTFE spray, 0.5 mm shim stock, 10x M3x16 set screws + M3 jam nuts, 15 drop-in M5 T-nuts, M3 and M5 nylocs, blue threadlocker",
+  "Keep: 1 m of GT2 6 mm belt (from the 5 m kit), a spare 20T pulley and an idler (kit), and a spare TMC2209 module with Vref pre-set and labelled",
+  "Keep: 3x 2x5 and 2x 2x8 IDC sockets and 0.5 m of 10-way ribbon, plus a crimp/press tool",
+  "Keep: one spare Pololu #1404 (or similar) snap-action switch from team stock",
+  "Recommend buying: a second SER0044 (about $16; currently qty 1, single point of failure) and one extra 2020 bar (about $22). The VL53L4CD already on the parts list is the ToF fallback."
+ ],
+ "fallback_if_module_fails": "Choose by which sub-part fails, in this order. (1) Slide or belt fails (jams, can't hold the cap, shoes wear out): lock the moving stage at a fixed reach of about 120 mm by backing the +Y shoe screws to firm friction and screwing a printed lock block between the belt clamp and bumper_end. Remove the belt and do the final approach with the base drive (navigation stand-off 50-100 mm, crawl \u22640.1 g). The gripper, lift and ToF still give a full demo. (2) Gripper gear train fails (skips or strips): pin root B in place with an M3 through the palm strap so it becomes a fixed jaw, and drive only root A from the servo. This one-finger-against-fixed-finger grasp works for \u226440 mm items with the base doing the centring. (3) SER0044 dies: swap in the spare SER0044, or any standard-size servo with the same tab pattern, and run grasp detection open-loop by time (no FB). (4) VL53L5CX fails or will not boot over the harness: fit the VL53L4CD single-zone on the same palm (adapter plate) or run vision-only with the stereo camera, and approach at \u226510 mm/s with a fixed reach offset. (5) Tip-over risk cannot be closed: restrict picks to z_arm \u2264700 (low shelf) with belt \u226410 N. Always keep the module removable with 4x M3, J5 and J14, so a failed arm can come off the robot in under 5 min and drive and lift demos continue."
+}

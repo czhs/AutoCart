@@ -1,0 +1,2809 @@
+{
+ "layout": {
+  "pan_axis_xy": [
+   325.0,
+   -110.0
+  ],
+  "so_base_origin_xy": [
+   325.0,
+   -155.2
+  ],
+  "so_base_z": "z_arm + 104",
+  "spine": {
+   "x": [
+    -120.0,
+    380.0
+   ],
+   "y": [
+    -120.0,
+    -100.0
+   ],
+   "dz": [
+    78.0,
+    98.0
+   ]
+  },
+  "adapter": {
+   "x": [
+    262.0,
+    392.0
+   ],
+   "y": [
+    -185.0,
+    -79.0
+   ],
+   "dz": [
+    98.0,
+    104.0
+   ]
+  },
+  "bin": {
+   "x": [
+    85.0,
+    325.0
+   ],
+   "y": [
+    -200.0,
+    -30.0
+   ],
+   "z": [
+    114.0,
+    204.0
+   ]
+  },
+  "drop_points": [
+   [
+    140.0,
+    -165.0
+   ],
+   [
+    200.0,
+    -165.0
+   ],
+   [
+    140.0,
+    -55.0
+   ],
+   [
+    230.0,
+    -55.0
+   ]
+  ],
+  "drop_z": 290.0
+ },
+ "kinematics": {
+  "pan_to_shoulder_offset_mm": 30.6,
+  "shoulder_axis_above_base_mm": 119.0,
+  "upper_arm_mm": 116.0,
+  "forearm_mm": 135.0,
+  "wrist_flex_to_tcp_mm": 145.1,
+  "limits_deg": {
+   "shoulder_pan": [
+    -114.6,
+    114.6
+   ],
+   "shoulder_lift": [
+    0.0,
+    200.5
+   ],
+   "elbow_flex": [
+    -180.0,
+    0.0
+   ],
+   "wrist_flex": [
+    -143.2,
+    68.8
+   ],
+   "wrist_roll": [
+    -180.0,
+    180.0
+   ],
+   "gripper": [
+    -11.5,
+    114.6
+   ]
+  },
+  "link_masses_kg": {
+   "base": 1.0,
+   "shoulder": 0.1192,
+   "upper_arm": 0.1624,
+   "lower_arm": 0.148,
+   "wrist": 0.0661,
+   "gripper": 0.093,
+   "jaw": 0.0202
+  },
+  "max_reach_shoulder_axis_to_tcp_mm": 396.1
+ },
+ "shoulder_axis_z": "z_arm + 223.0",
+ "poses": {
+  "shelf350_d50": {
+   "z_arm": 317.8,
+   "q_rad": {
+    "shoulder_pan": -1.5708,
+    "shoulder_lift": 2.4792,
+    "elbow_flex": -0.0,
+    "wrist_flex": -2.0355,
+    "wrist_roll": -1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": -90.0,
+    "shoulder_lift": 142.0,
+    "elbow_flex": -0.0,
+    "wrist_flex": -116.6,
+    "wrist_roll": -90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    470.0,
+    -110.0,
+    399.9
+   ],
+   "approach": [
+    0.707,
+    0.0,
+    -0.707
+   ],
+   "tcp_from_pan_axis_mm": 145.0,
+   "clearance": {
+    "min_robot_mm": 11.1,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 33.9,
+    "arm_x_max": 486.0,
+    "arm_y": [
+     -180.1,
+     -74.8
+    ],
+    "arm_z": [
+     383.9,
+     648.7
+    ],
+    "robot": {
+     "mast_2040": 458.0,
+     "head_envelope": 489.4,
+     "bin": 179.9,
+     "laptop": 271.9,
+     "deck": 276.4,
+     "carriage": 438.0,
+     "spine": 20.6,
+     "stage_bracket": 338.0,
+     "adapter_plate": 11.1,
+     "adapter_lip": 14.7
+    },
+    "shelf": {
+     "board_350": 33.9,
+     "board_850": 183.3
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.274,
+     "elbow_flex": -0.12,
+     "wrist_flex": 0.11,
+     "wrist_roll": -0.001,
+     "gripper": -0.002
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.498,
+     "elbow_flex": -0.077,
+     "wrist_flex": 0.312,
+     "wrist_roll": -0.001,
+     "gripper": 0.026
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.667,
+     "elbow_flex": -0.045,
+     "wrist_flex": 0.463,
+     "wrist_roll": -0.001,
+     "gripper": 0.047
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.835,
+     "elbow_flex": -0.012,
+     "wrist_flex": 0.614,
+     "wrist_roll": -0.001,
+     "gripper": 0.068
+    }
+   },
+   "target": [
+    470.0,
+    -110.0,
+    400.0
+   ],
+   "pos_err_mm": 0.06,
+   "approach_err_deg": 0.01,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.32,
+     "half_stall": 0.61,
+     "stall": 1.46
+    },
+    "12V C047": {
+     "rated": 0.63,
+     "half_stall": 1.07,
+     "stall": 2.38
+    }
+   },
+   "approach_pitch_down_deg": 45
+  },
+  "shelf350_d150": {
+   "z_arm": 335.1,
+   "q_rad": {
+    "shoulder_pan": -1.5708,
+    "shoulder_lift": 3.3883,
+    "elbow_flex": -1.2292,
+    "wrist_flex": -2.5,
+    "wrist_roll": -1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": -90.0,
+    "shoulder_lift": 194.1,
+    "elbow_flex": -70.4,
+    "wrist_flex": -143.2,
+    "wrist_roll": -90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    570.2,
+    -110.0,
+    399.9
+   ],
+   "approach": [
+    1.0,
+    -0.0,
+    -0.001
+   ],
+   "tcp_from_pan_axis_mm": 245.2,
+   "clearance": {
+    "min_robot_mm": 20.2,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 25.9,
+    "arm_x_max": 591.5,
+    "arm_y": [
+     -180.1,
+     -74.8
+    ],
+    "arm_z": [
+     375.9,
+     570.1
+    ],
+    "robot": {
+     "mast_2040": 458.0,
+     "head_envelope": 529.9,
+     "bin": 172.2,
+     "laptop": 251.0,
+     "deck": 274.0,
+     "carriage": 438.0,
+     "spine": 32.2,
+     "stage_bracket": 338.0,
+     "adapter_plate": 20.2,
+     "adapter_lip": 20.2
+    },
+    "shelf": {
+     "board_350": 25.9,
+     "board_850": 261.9
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.526,
+     "elbow_flex": 0.027,
+     "wrist_flex": 0.15,
+     "wrist_roll": -0.002,
+     "gripper": -0.0
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.947,
+     "elbow_flex": 0.228,
+     "wrist_flex": 0.434,
+     "wrist_roll": -0.002,
+     "gripper": 0.0
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.263,
+     "elbow_flex": 0.379,
+     "wrist_flex": 0.648,
+     "wrist_roll": -0.002,
+     "gripper": 0.0
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.579,
+     "elbow_flex": 0.53,
+     "wrist_flex": 0.861,
+     "wrist_roll": -0.002,
+     "gripper": 0.0
+    }
+   },
+   "target": [
+    570.0,
+    -110.0,
+    400.0
+   ],
+   "pos_err_mm": 0.24,
+   "approach_err_deg": 0.03,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.05,
+     "half_stall": 0.2,
+     "stall": 0.66
+    },
+    "12V C047": {
+     "rated": 0.22,
+     "half_stall": 0.45,
+     "stall": 1.15
+    }
+   },
+   "approach_pitch_down_deg": 0
+  },
+  "shelf350_d100_dy-100": {
+   "z_arm": 300.0,
+   "q_rad": {
+    "shoulder_pan": 1.0969,
+    "shoulder_lift": 0.1245,
+    "elbow_flex": -2.9538,
+    "wrist_flex": -2.2247,
+    "wrist_roll": 0.0,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": 62.9,
+    "shoulder_lift": 7.1,
+    "elbow_flex": -169.2,
+    "wrist_flex": -127.5,
+    "wrist_roll": 0.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    520.0,
+    -210.0,
+    400.0
+   ],
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "tcp_from_pan_axis_mm": 219.1,
+   "clearance": {
+    "min_robot_mm": 73.8,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 28.8,
+    "arm_x_max": 557.6,
+    "arm_y": [
+     -239.3,
+     -61.2
+    ],
+    "arm_z": [
+     378.8,
+     563.8
+    ],
+    "robot": {
+     "mast_2040": 415.7,
+     "head_envelope": 544.4,
+     "bin": 182.4,
+     "laptop": 283.4,
+     "deck": 276.4,
+     "carriage": 395.7,
+     "spine": 85.8,
+     "stage_bracket": 295.7,
+     "adapter_plate": 73.8,
+     "adapter_lip": 73.8
+    },
+    "shelf": {
+     "board_350": 28.8,
+     "board_850": 268.2
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -0.888,
+     "elbow_flex": -0.38,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": -0.003
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -1.378,
+     "elbow_flex": -0.644,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": 0.036
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -1.746,
+     "elbow_flex": -0.843,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": 0.066
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -2.113,
+     "elbow_flex": -1.041,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": 0.096
+    }
+   },
+   "target": [
+    520.0,
+    -210.0,
+    400.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.0,
+     "half_stall": 0.03,
+     "stall": 0.42
+    },
+    "12V C047": {
+     "rated": 0.04,
+     "half_stall": 0.24,
+     "stall": 0.84
+    }
+   },
+   "approach_pitch_down_deg": 90
+  },
+  "shelf350_d100_dy+100": {
+   "z_arm": 300.0,
+   "q_rad": {
+    "shoulder_pan": -1.0969,
+    "shoulder_lift": 2.8273,
+    "elbow_flex": -0.5079,
+    "wrist_flex": -2.3991,
+    "wrist_roll": 1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": -62.9,
+    "shoulder_lift": 162.0,
+    "elbow_flex": -29.1,
+    "wrist_flex": -137.5,
+    "wrist_roll": 90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    520.0,
+    -10.0,
+    400.0
+   ],
+   "approach": [
+    0.859,
+    0.441,
+    -0.259
+   ],
+   "tcp_from_pan_axis_mm": 219.1,
+   "clearance": {
+    "min_robot_mm": 19.4,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 40.3,
+    "arm_x_max": 543.7,
+    "arm_y": [
+     -180.1,
+     48.2
+    ],
+    "arm_z": [
+     390.3,
+     599.7
+    ],
+    "robot": {
+     "mast_2040": 458.4,
+     "head_envelope": 513.7,
+     "bin": 186.3,
+     "laptop": 261.5,
+     "deck": 280.3,
+     "carriage": 438.4,
+     "spine": 27.6,
+     "stage_bracket": 338.4,
+     "adapter_plate": 19.4,
+     "adapter_lip": 24.8
+    },
+    "shelf": {
+     "board_350": 40.3,
+     "board_850": 232.3
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.445,
+     "elbow_flex": -0.036,
+     "wrist_flex": 0.143,
+     "wrist_roll": 0.002,
+     "gripper": -0.001
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.815,
+     "elbow_flex": 0.117,
+     "wrist_flex": 0.418,
+     "wrist_roll": 0.002,
+     "gripper": 0.009
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.093,
+     "elbow_flex": 0.231,
+     "wrist_flex": 0.624,
+     "wrist_roll": 0.002,
+     "gripper": 0.017
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.37,
+     "elbow_flex": 0.345,
+     "wrist_flex": 0.83,
+     "wrist_roll": 0.002,
+     "gripper": 0.025
+    }
+   },
+   "target": [
+    520.0,
+    -10.0,
+    400.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.1,
+     "half_stall": 0.28,
+     "stall": 0.79
+    },
+    "12V C047": {
+     "rated": 0.29,
+     "half_stall": 0.55,
+     "stall": 1.35
+    }
+   },
+   "approach_pitch_down_deg": 15
+  },
+  "shelf850_d50": {
+   "z_arm": 570.8,
+   "q_rad": {
+    "shoulder_pan": -1.5708,
+    "shoulder_lift": 0.0,
+    "elbow_flex": -0.6189,
+    "wrist_flex": 0.2775,
+    "wrist_roll": 1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": -90.0,
+    "shoulder_lift": 0.0,
+    "elbow_flex": -35.5,
+    "wrist_flex": 15.9,
+    "wrist_roll": 90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    470.0,
+    -110.0,
+    900.0
+   ],
+   "approach": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "tcp_from_pan_axis_mm": 145.0,
+   "clearance": {
+    "min_robot_mm": 78.4,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 26.1,
+    "arm_x_max": 491.3,
+    "arm_y": [
+     -180.1,
+     -49.8
+    ],
+    "arm_z": [
+     674.8,
+     924.2
+    ],
+    "robot": {
+     "mast_2040": 370.9,
+     "head_envelope": 315.9,
+     "bin": 487.3,
+     "laptop": 554.2,
+     "deck": 581.3,
+     "carriage": 350.9,
+     "spine": 84.4,
+     "stage_bracket": 250.9,
+     "adapter_plate": 78.4,
+     "adapter_lip": 96.6
+    },
+    "shelf": {
+     "board_350": 341.3,
+     "board_850": 26.1
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -0.118,
+     "elbow_flex": 0.393,
+     "wrist_flex": 0.15,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.107,
+     "elbow_flex": 0.845,
+     "wrist_flex": 0.434,
+     "wrist_roll": 0.002,
+     "gripper": 0.0
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.275,
+     "elbow_flex": 1.184,
+     "wrist_flex": 0.648,
+     "wrist_roll": 0.002,
+     "gripper": 0.0
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.443,
+     "elbow_flex": 1.523,
+     "wrist_flex": 0.861,
+     "wrist_roll": 0.002,
+     "gripper": 0.0
+    }
+   },
+   "target": [
+    470.0,
+    -110.0,
+    900.0
+   ],
+   "pos_err_mm": 0.05,
+   "approach_err_deg": 0.01,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.11,
+     "half_stall": 0.25,
+     "stall": 0.67
+    },
+    "12V C047": {
+     "rated": 0.26,
+     "half_stall": 0.48,
+     "stall": 1.13
+    }
+   },
+   "approach_pitch_down_deg": 0
+  },
+  "shelf850_d150": {
+   "z_arm": 677.0,
+   "q_rad": {
+    "shoulder_pan": -1.5708,
+    "shoulder_lift": 1.5583,
+    "elbow_flex": -0.2567,
+    "wrist_flex": -1.6431,
+    "wrist_roll": 1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": -90.0,
+    "shoulder_lift": 89.3,
+    "elbow_flex": -14.7,
+    "wrist_flex": -94.1,
+    "wrist_roll": 90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    570.0,
+    -110.0,
+    900.0
+   ],
+   "approach": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "tcp_from_pan_axis_mm": 245.0,
+   "clearance": {
+    "min_robot_mm": 99.0,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 26.0,
+    "arm_x_max": 591.2,
+    "arm_y": [
+     -180.1,
+     -49.8
+    ],
+    "arm_z": [
+     781.0,
+     1029.8
+    ],
+    "robot": {
+     "mast_2040": 458.0,
+     "head_envelope": 403.0,
+     "bin": 593.5,
+     "laptop": 660.4,
+     "deck": 687.5,
+     "carriage": 438.0,
+     "spine": 109.0,
+     "stage_bracket": 338.0,
+     "adapter_plate": 99.0,
+     "adapter_lip": 101.4
+    },
+    "shelf": {
+     "board_350": 447.5,
+     "board_850": 26.0
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.322,
+     "elbow_flex": 0.343,
+     "wrist_flex": 0.15,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.743,
+     "elbow_flex": 0.763,
+     "wrist_flex": 0.434,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.058,
+     "elbow_flex": 1.079,
+     "wrist_flex": 0.648,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.374,
+     "elbow_flex": 1.394,
+     "wrist_flex": 0.861,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    }
+   },
+   "target": [
+    570.0,
+    -110.0,
+    900.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.14,
+     "half_stall": 0.29,
+     "stall": 0.75
+    },
+    "12V C047": {
+     "rated": 0.3,
+     "half_stall": 0.54,
+     "stall": 1.24
+    }
+   },
+   "approach_pitch_down_deg": 0
+  },
+  "shelf850_d100_dy-100": {
+   "z_arm": 540.9,
+   "q_rad": {
+    "shoulder_pan": 1.0969,
+    "shoulder_lift": 0.0,
+    "elbow_flex": -1.2189,
+    "wrist_flex": -2.2645,
+    "wrist_roll": 1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": 62.9,
+    "shoulder_lift": 0.0,
+    "elbow_flex": -69.8,
+    "wrist_flex": -129.7,
+    "wrist_roll": 90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    520.0,
+    -210.0,
+    900.1
+   ],
+   "approach": [
+    0.89,
+    -0.456,
+    -0.0
+   ],
+   "tcp_from_pan_axis_mm": 219.1,
+   "clearance": {
+    "min_robot_mm": 78.4,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 7.2,
+    "arm_x_max": 544.2,
+    "arm_y": [
+     -268.4,
+     -61.2
+    ],
+    "arm_z": [
+     644.9,
+     924.1
+    ],
+    "robot": {
+     "mast_2040": 415.7,
+     "head_envelope": 360.7,
+     "bin": 457.4,
+     "laptop": 524.3,
+     "deck": 551.4,
+     "carriage": 395.7,
+     "spine": 84.4,
+     "stage_bracket": 295.7,
+     "adapter_plate": 78.4,
+     "adapter_lip": 84.4
+    },
+    "shelf": {
+     "board_350": 311.4,
+     "board_850": 7.2
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -0.626,
+     "elbow_flex": -0.115,
+     "wrist_flex": -0.15,
+     "wrist_roll": -0.002,
+     "gripper": -0.0
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -1.116,
+     "elbow_flex": -0.378,
+     "wrist_flex": -0.434,
+     "wrist_roll": -0.002,
+     "gripper": 0.0
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -1.484,
+     "elbow_flex": -0.575,
+     "wrist_flex": -0.648,
+     "wrist_roll": -0.002,
+     "gripper": 0.0
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -1.851,
+     "elbow_flex": -0.771,
+     "wrist_flex": -0.861,
+     "wrist_roll": -0.002,
+     "gripper": 0.0
+    }
+   },
+   "target": [
+    520.0,
+    -210.0,
+    900.0
+   ],
+   "pos_err_mm": 0.05,
+   "approach_err_deg": 0.01,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.0,
+     "half_stall": 0.13,
+     "stall": 0.53
+    },
+    "12V C047": {
+     "rated": 0.14,
+     "half_stall": 0.35,
+     "stall": 0.95
+    }
+   },
+   "approach_pitch_down_deg": 0
+  },
+  "shelf850_d100_dy+100": {
+   "z_arm": 677.0,
+   "q_rad": {
+    "shoulder_pan": -1.0969,
+    "shoulder_lift": 1.2663,
+    "elbow_flex": -0.0312,
+    "wrist_flex": -1.5767,
+    "wrist_roll": 1.5708,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": -62.9,
+    "shoulder_lift": 72.6,
+    "elbow_flex": -1.8,
+    "wrist_flex": -90.3,
+    "wrist_roll": 90.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    520.0,
+    -10.0,
+    900.0
+   ],
+   "approach": [
+    0.89,
+    0.456,
+    0.0
+   ],
+   "tcp_from_pan_axis_mm": 219.1,
+   "clearance": {
+    "min_robot_mm": 95.0,
+    "worst_robot": "adapter_plate",
+    "min_shelf_mm": 26.0,
+    "arm_x_max": 544.2,
+    "arm_y": [
+     -180.1,
+     48.4
+    ],
+    "arm_z": [
+     781.0,
+     1025.5
+    ],
+    "robot": {
+     "mast_2040": 420.2,
+     "head_envelope": 365.2,
+     "bin": 593.5,
+     "laptop": 660.4,
+     "deck": 687.5,
+     "carriage": 400.2,
+     "spine": 101.0,
+     "stage_bracket": 300.2,
+     "adapter_plate": 95.0,
+     "adapter_lip": 101.0
+    },
+    "shelf": {
+     "board_350": 447.5,
+     "board_850": 26.0
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.197,
+     "elbow_flex": 0.365,
+     "wrist_flex": 0.15,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.2": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.567,
+     "elbow_flex": 0.8,
+     "wrist_flex": 0.434,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.35": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.845,
+     "elbow_flex": 1.126,
+     "wrist_flex": 0.648,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    },
+    "0.5": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 1.122,
+     "elbow_flex": 1.452,
+     "wrist_flex": 0.861,
+     "wrist_roll": 0.002,
+     "gripper": -0.0
+    }
+   },
+   "target": [
+    520.0,
+    -10.0,
+    900.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.13,
+     "half_stall": 0.27,
+     "stall": 0.71
+    },
+    "12V C047": {
+     "rated": 0.28,
+     "half_stall": 0.51,
+     "stall": 1.19
+    }
+   },
+   "approach_pitch_down_deg": 0
+  },
+  "basket_drop0": {
+   "z_arm": 300.0,
+   "q_rad": {
+    "shoulder_pan": 1.8598,
+    "shoulder_lift": 2.8064,
+    "elbow_flex": -1.3658,
+    "wrist_flex": -0.2114,
+    "wrist_roll": 3.1391,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": 106.6,
+    "shoulder_lift": 160.8,
+    "elbow_flex": -78.3,
+    "wrist_flex": -12.1,
+    "wrist_roll": 179.9,
+    "gripper": 34.4
+   },
+   "tcp": [
+    140.0,
+    -165.0,
+    290.0
+   ],
+   "approach": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "tcp_from_pan_axis_mm": 193.0,
+   "clearance": {
+    "min_robot_mm": 7.2,
+    "worst_robot": "spine",
+    "min_shelf_mm": 83.0,
+    "arm_x_max": 380.5,
+    "arm_y": [
+     -194.1,
+     -82.9
+    ],
+    "arm_z": [
+     268.8,
+     601.9
+    ],
+    "robot": {
+     "mast_2040": 247.5,
+     "head_envelope": 498.1,
+     "bin": 64.8,
+     "laptop": 139.3,
+     "deck": 158.8,
+     "carriage": 227.5,
+     "spine": 7.2,
+     "stage_bracket": 127.5,
+     "adapter_plate": 75.7,
+     "adapter_lip": 113.0
+    },
+    "shelf": {
+     "board_350": 83.0,
+     "board_850": 230.1
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.621,
+     "elbow_flex": 0.144,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": -0.003
+    },
+    "0.2": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.94,
+     "elbow_flex": 0.246,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.036
+    },
+    "0.35": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 1.179,
+     "elbow_flex": 0.323,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.066
+    },
+    "0.5": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 1.418,
+     "elbow_flex": 0.4,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.096
+    }
+   },
+   "target": [
+    140.0,
+    -165.0,
+    290.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.01,
+     "half_stall": 0.21,
+     "stall": 0.81
+    },
+    "12V C047": {
+     "rated": 0.23,
+     "half_stall": 0.53,
+     "stall": 1.46
+    }
+   },
+   "approach_pitch_down_deg": 90
+  },
+  "basket_drop1": {
+   "z_arm": 300.0,
+   "q_rad": {
+    "shoulder_pan": 1.9853,
+    "shoulder_lift": 2.7089,
+    "elbow_flex": -0.87,
+    "wrist_flex": -0.6096,
+    "wrist_roll": 3.138,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": 113.7,
+    "shoulder_lift": 155.2,
+    "elbow_flex": -49.8,
+    "wrist_flex": -34.9,
+    "wrist_roll": 179.8,
+    "gripper": 34.4
+   },
+   "tcp": [
+    200.0,
+    -165.0,
+    290.0
+   ],
+   "approach": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "tcp_from_pan_axis_mm": 136.6,
+   "clearance": {
+    "min_robot_mm": 7.0,
+    "worst_robot": "spine",
+    "min_shelf_mm": 83.2,
+    "arm_x_max": 380.5,
+    "arm_y": [
+     -194.3,
+     -84.2
+    ],
+    "arm_z": [
+     268.8,
+     611.5
+    ],
+    "robot": {
+     "mast_2040": 307.3,
+     "head_envelope": 488.5,
+     "bin": 64.8,
+     "laptop": 139.3,
+     "deck": 158.8,
+     "carriage": 287.3,
+     "spine": 7.0,
+     "stage_bracket": 187.3,
+     "adapter_plate": 29.9,
+     "adapter_lip": 113.0
+    },
+    "shelf": {
+     "board_350": 83.2,
+     "board_850": 220.5
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.453,
+     "elbow_flex": -0.005,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": -0.003
+    },
+    "0.2": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.661,
+     "elbow_flex": -0.005,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.036
+    },
+    "0.35": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.817,
+     "elbow_flex": -0.005,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.066
+    },
+    "0.5": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.973,
+     "elbow_flex": -0.005,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.096
+    }
+   },
+   "target": [
+    200.0,
+    -165.0,
+    290.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.18,
+     "half_stall": 0.48,
+     "stall": 1.4
+    },
+    "12V C047": {
+     "rated": 0.51,
+     "half_stall": 0.98,
+     "stall": 2.4
+    }
+   },
+   "approach_pitch_down_deg": 90
+  },
+  "basket_drop2": {
+   "z_arm": 300.0,
+   "q_rad": {
+    "shoulder_pan": 1.2818,
+    "shoulder_lift": 2.8064,
+    "elbow_flex": -1.3658,
+    "wrist_flex": -0.2114,
+    "wrist_roll": 3.1368,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": 73.4,
+    "shoulder_lift": 160.8,
+    "elbow_flex": -78.3,
+    "wrist_flex": -12.1,
+    "wrist_roll": 179.7,
+    "gripper": 34.4
+   },
+   "tcp": [
+    140.0,
+    -55.0,
+    290.0
+   ],
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "tcp_from_pan_axis_mm": 193.0,
+   "clearance": {
+    "min_robot_mm": 15.8,
+    "worst_robot": "spine",
+    "min_shelf_mm": 83.0,
+    "arm_x_max": 380.5,
+    "arm_y": [
+     -180.1,
+     -17.2
+    ],
+    "arm_z": [
+     268.8,
+     601.9
+    ],
+    "robot": {
+     "mast_2040": 247.4,
+     "head_envelope": 498.1,
+     "bin": 64.8,
+     "laptop": 131.7,
+     "deck": 158.8,
+     "carriage": 227.4,
+     "spine": 15.8,
+     "stage_bracket": 127.4,
+     "adapter_plate": 75.8,
+     "adapter_lip": 113.0
+    },
+    "shelf": {
+     "board_350": 83.0,
+     "board_850": 230.1
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.621,
+     "elbow_flex": 0.144,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": -0.003
+    },
+    "0.2": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.94,
+     "elbow_flex": 0.246,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.036
+    },
+    "0.35": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 1.179,
+     "elbow_flex": 0.323,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.066
+    },
+    "0.5": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 1.418,
+     "elbow_flex": 0.4,
+     "wrist_flex": -0.002,
+     "wrist_roll": -0.0,
+     "gripper": 0.096
+    }
+   },
+   "target": [
+    140.0,
+    -55.0,
+    290.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.01,
+     "half_stall": 0.21,
+     "stall": 0.81
+    },
+    "12V C047": {
+     "rated": 0.23,
+     "half_stall": 0.53,
+     "stall": 1.46
+    }
+   },
+   "approach_pitch_down_deg": 90
+  },
+  "basket_drop3": {
+   "z_arm": 300.0,
+   "q_rad": {
+    "shoulder_pan": 1.046,
+    "shoulder_lift": 2.7366,
+    "elbow_flex": -0.6884,
+    "wrist_flex": -0.819,
+    "wrist_roll": 0.0,
+    "gripper": 0.6
+   },
+   "q_deg": {
+    "shoulder_pan": 59.9,
+    "shoulder_lift": 156.8,
+    "elbow_flex": -39.4,
+    "wrist_flex": -46.9,
+    "wrist_roll": 0.0,
+    "gripper": 34.4
+   },
+   "tcp": [
+    230.0,
+    -55.0,
+    290.0
+   ],
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "tcp_from_pan_axis_mm": 109.8,
+   "clearance": {
+    "min_robot_mm": 15.3,
+    "worst_robot": "spine",
+    "min_shelf_mm": 83.0,
+    "arm_x_max": 380.5,
+    "arm_y": [
+     -180.1,
+     -6.5
+    ],
+    "arm_z": [
+     268.8,
+     608.9
+    ],
+    "robot": {
+     "mast_2040": 322.1,
+     "head_envelope": 491.1,
+     "bin": 64.8,
+     "laptop": 131.7,
+     "deck": 158.8,
+     "carriage": 302.1,
+     "spine": 15.3,
+     "stage_bracket": 202.1,
+     "adapter_plate": 17.6,
+     "adapter_lip": 112.6
+    },
+    "shelf": {
+     "board_350": 83.0,
+     "board_850": 223.1
+    }
+   },
+   "torque_Nm": {
+    "0.0": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.384,
+     "elbow_flex": -0.08,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": -0.003
+    },
+    "0.2": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.539,
+     "elbow_flex": -0.135,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": 0.036
+    },
+    "0.35": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.656,
+     "elbow_flex": -0.176,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": 0.066
+    },
+    "0.5": {
+     "shoulder_pan": 0.0,
+     "shoulder_lift": 0.772,
+     "elbow_flex": -0.218,
+     "wrist_flex": 0.002,
+     "wrist_roll": 0.0,
+     "gripper": 0.096
+    }
+   },
+   "target": [
+    230.0,
+    -55.0,
+    290.0
+   ],
+   "pos_err_mm": 0.0,
+   "approach_err_deg": 0.0,
+   "payload_capacity_kg": {
+    "7.4V C001": {
+     "rated": 0.33,
+     "half_stall": 0.74,
+     "stall": 1.97
+    },
+    "12V C047": {
+     "rated": 0.77,
+     "half_stall": 1.4,
+     "stall": 3.29
+    }
+   },
+   "approach_pitch_down_deg": 90
+  }
+ },
+ "max_level_grasp_depth_behind_face_mm": {
+  "350": 298.4,
+  "850": 332.7
+ },
+ "stow": {
+  "z_arm": 300.0,
+  "q_rad": {
+   "shoulder_pan": 1.3963,
+   "shoulder_lift": 0.9,
+   "elbow_flex": 0.0,
+   "wrist_flex": -1.6,
+   "wrist_roll": 0.0,
+   "gripper": 0.0
+  },
+  "q_deg": {
+   "shoulder_pan": 80.0,
+   "shoulder_lift": 51.6,
+   "elbow_flex": 0.0,
+   "wrist_flex": -91.7,
+   "wrist_roll": 0.0,
+   "gripper": 0.0
+  },
+  "tcp": [
+   123.5,
+   -74.5,
+   586.0
+  ],
+  "approach": [
+   -0.922,
+   0.163,
+   0.351
+  ],
+  "tcp_from_pan_axis_mm": 204.6,
+  "clearance": {
+   "min_robot_mm": 107.0,
+   "worst_robot": "adapter_plate",
+   "min_shelf_mm": 83.1,
+   "arm_x_max": 405.3,
+   "arm_y": [
+    -180.1,
+    -52.4
+   ],
+   "arm_z": [
+    404.0,
+    628.7
+   ],
+   "robot": {
+    "mast_2040": 245.0,
+    "head_envelope": 471.3,
+    "bin": 216.5,
+    "laptop": 283.4,
+    "deck": 310.5,
+    "carriage": 225.0,
+    "spine": 113.0,
+    "stage_bracket": 146.3,
+    "adapter_plate": 107.0,
+    "adapter_lip": 113.0
+   },
+   "shelf": {
+    "board_350": 83.1,
+    "board_850": 203.3
+   }
+  },
+  "torque_Nm": {
+   "0.0": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.119,
+    "elbow_flex": 0.448,
+    "wrist_flex": 0.142,
+    "wrist_roll": 0.006,
+    "gripper": -0.006
+   },
+   "0.2": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.461,
+    "elbow_flex": 0.929,
+    "wrist_flex": 0.408,
+    "wrist_roll": 0.006,
+    "gripper": -0.131
+   },
+   "0.35": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.717,
+    "elbow_flex": 1.289,
+    "wrist_flex": 0.608,
+    "wrist_roll": 0.006,
+    "gripper": -0.225
+   },
+   "0.5": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 0.973,
+    "elbow_flex": 1.649,
+    "wrist_flex": 0.808,
+    "wrist_roll": 0.006,
+    "gripper": -0.319
+   }
+  }
+ },
+ "stability": {
+  "C|stock_baseG|shelf850_d150|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -2.0,
+    -34.0,
+    301.1
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 95.1,
+    "push_out_N": 11.3,
+    "tcp_inside_mm": 405.4,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 95.1,
+    "push_out_N": 11.3,
+    "tcp_inside_mm": 405.4,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 97.7,
+     "push_out_N": 11.6,
+     "tcp_inside_mm": -328.9,
+     "tip_load_at_tcp_kg": 3.24
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 149.7,
+     "push_out_N": 17.8,
+     "tcp_inside_mm": -160.6,
+     "tip_load_at_tcp_kg": 10.16
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 147.1,
+     "push_out_N": 17.5,
+     "tcp_inside_mm": 573.7,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 95.1,
+     "push_out_N": 11.3,
+     "tcp_inside_mm": 405.4,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|stock_baseG|shelf850_d150|0.5": {
+   "mass_kg": 11.405,
+   "cg": [
+    23.0,
+    -37.3,
+    327.4
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 79.0,
+    "push_out_N": 9.8,
+    "tcp_inside_mm": -328.9,
+    "tip_load_at_tcp_kg": 2.74
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 79.0,
+    "push_out_N": 9.8,
+    "tcp_inside_mm": -328.9,
+    "tip_load_at_tcp_kg": 2.74
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 79.0,
+     "push_out_N": 9.8,
+     "tcp_inside_mm": -328.9,
+     "tip_load_at_tcp_kg": 2.74
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 136.1,
+     "push_out_N": 16.9,
+     "tcp_inside_mm": -160.6,
+     "tip_load_at_tcp_kg": 9.66
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 165.8,
+     "push_out_N": 20.6,
+     "tcp_inside_mm": 573.7,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 108.7,
+     "push_out_N": 13.5,
+     "tcp_inside_mm": 405.4,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|stock_baseG|shelf350_d150|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -0.1,
+    -34.0,
+    249.0
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 96.3,
+    "push_out_N": 25.8,
+    "tcp_inside_mm": 405.5,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 96.5,
+    "push_out_N": 25.8,
+    "tcp_inside_mm": -329.0,
+    "tip_load_at_tcp_kg": 3.2
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 96.5,
+     "push_out_N": 25.8,
+     "tcp_inside_mm": -329.0,
+     "tip_load_at_tcp_kg": 3.2
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 148.5,
+     "push_out_N": 39.7,
+     "tcp_inside_mm": -160.8,
+     "tip_load_at_tcp_kg": 10.07
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 148.3,
+     "push_out_N": 39.7,
+     "tcp_inside_mm": 573.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 96.3,
+     "push_out_N": 25.8,
+     "tcp_inside_mm": 405.5,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|stock_baseG|shelf350_d150|0.5": {
+   "mass_kg": 11.405,
+   "cg": [
+    24.9,
+    -37.3,
+    255.6
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 77.8,
+    "push_out_N": 21.8,
+    "tcp_inside_mm": -329.0,
+    "tip_load_at_tcp_kg": 2.7
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 77.8,
+    "push_out_N": 21.8,
+    "tcp_inside_mm": -329.0,
+    "tip_load_at_tcp_kg": 2.7
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 77.8,
+     "push_out_N": 21.8,
+     "tcp_inside_mm": -329.0,
+     "tip_load_at_tcp_kg": 2.7
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 134.9,
+     "push_out_N": 37.7,
+     "tcp_inside_mm": -160.8,
+     "tip_load_at_tcp_kg": 9.57
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 167.0,
+     "push_out_N": 46.7,
+     "tcp_inside_mm": 573.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 109.8,
+     "push_out_N": 30.7,
+     "tcp_inside_mm": 405.5,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|stock_baseG|basket_drop1|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -12.5,
+    -36.2,
+    245.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 86.6,
+    "push_out_N": 32.0,
+    "tcp_inside_mm": 125.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 86.6,
+    "push_out_N": 32.0,
+    "tcp_inside_mm": 125.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 102.7,
+     "push_out_N": 37.9,
+     "tcp_inside_mm": -132.7,
+     "tip_load_at_tcp_kg": 8.44
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 158.1,
+     "push_out_N": 58.3,
+     "tcp_inside_mm": 119.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 142.0,
+     "push_out_N": 52.4,
+     "tcp_inside_mm": 377.4,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 86.6,
+     "push_out_N": 32.0,
+     "tcp_inside_mm": 125.0,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|stock_baseG|basket_drop1|0.5": {
+   "mass_kg": 11.405,
+   "cg": [
+    -3.2,
+    -41.9,
+    247.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 88.3,
+    "push_out_N": 34.1,
+    "tcp_inside_mm": 125.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 88.3,
+    "push_out_N": 34.1,
+    "tcp_inside_mm": 125.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 92.4,
+     "push_out_N": 35.6,
+     "tcp_inside_mm": -132.7,
+     "tip_load_at_tcp_kg": 7.94
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 156.5,
+     "push_out_N": 60.4,
+     "tcp_inside_mm": 119.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 152.4,
+     "push_out_N": 58.8,
+     "tcp_inside_mm": 377.4,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 88.3,
+     "push_out_N": 34.1,
+     "tcp_inside_mm": 125.0,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|stock_baseG|stow|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -9.9,
+    -33.3,
+    250.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 90.6,
+    "push_out_N": 16.5,
+    "tcp_inside_mm": 145.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+    "margin_mm": 90.6,
+    "push_out_N": 16.5,
+    "tcp_inside_mm": 145.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 103.3,
+     "push_out_N": 18.9,
+     "tcp_inside_mm": -14.1,
+     "tip_load_at_tcp_kg": 79.7
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 154.2,
+     "push_out_N": 28.1,
+     "tcp_inside_mm": 99.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 141.5,
+     "push_out_N": 25.8,
+     "tcp_inside_mm": 258.9,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 90.6,
+     "push_out_N": 16.5,
+     "tcp_inside_mm": 145.0,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|stock_baseG|high_reach_z880|0.0": {
+   "mass_kg": 11.496,
+   "cg": [
+    12.4,
+    -34.9,
+    346.3
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 87.7,
+    "push_out_N": 11.8,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 2.34
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 87.7,
+    "push_out_N": 11.8,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 2.34
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 87.7,
+     "push_out_N": 11.8,
+     "tcp_inside_mm": -431.3,
+     "tip_load_at_tcp_kg": 2.34
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 141.1,
+     "push_out_N": 19.1,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 6.16
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 157.1,
+     "push_out_N": 21.2,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 103.7,
+     "push_out_N": 14.0,
+     "tcp_inside_mm": 507.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|stock_baseG|high_reach_z880|0.5": {
+   "mass_kg": 11.996,
+   "cg": [
+    42.3,
+    -38.0,
+    366.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 66.1,
+    "push_out_N": 9.3,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 1.84
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 66.1,
+    "push_out_N": 9.3,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 1.84
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 66.1,
+     "push_out_N": 9.3,
+     "tcp_inside_mm": -431.3,
+     "tip_load_at_tcp_kg": 1.84
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 124.2,
+     "push_out_N": 17.5,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 5.66
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 178.7,
+     "push_out_N": 25.2,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 120.6,
+     "push_out_N": 17.0,
+     "tcp_inside_mm": 507.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|stock_baseG|default_z600|0.0": {
+   "mass_kg": 11.496,
+   "cg": [
+    12.4,
+    -34.9,
+    296.2
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 87.7,
+    "push_out_N": 17.8,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 2.34
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 87.7,
+    "push_out_N": 17.8,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 2.34
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 87.7,
+     "push_out_N": 17.8,
+     "tcp_inside_mm": -431.3,
+     "tip_load_at_tcp_kg": 2.34
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 141.1,
+     "push_out_N": 28.7,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 6.16
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 157.1,
+     "push_out_N": 31.9,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 103.7,
+     "push_out_N": 21.1,
+     "tcp_inside_mm": 507.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|stock_baseG|default_z600|0.5": {
+   "mass_kg": 11.996,
+   "cg": [
+    42.3,
+    -38.0,
+    307.0
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 66.1,
+    "push_out_N": 14.0,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 1.84
+   },
+   "weakest_push": {
+    "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+    "margin_mm": 66.1,
+    "push_out_N": 14.0,
+    "tcp_inside_mm": -431.3,
+    "tip_load_at_tcp_kg": 1.84
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(0), np.int64(-160))-(np.int64(190), np.int64(0))",
+     "margin_mm": 66.1,
+     "push_out_N": 14.0,
+     "tcp_inside_mm": -431.3,
+     "tip_load_at_tcp_kg": 1.84
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 124.2,
+     "push_out_N": 26.3,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 5.66
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 178.7,
+     "push_out_N": 37.9,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(0), np.int64(-160))",
+     "margin_mm": 120.6,
+     "push_out_N": 25.6,
+     "tcp_inside_mm": 507.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|shelf850_d150|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -2.0,
+    -34.0,
+    301.1
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 136.0,
+    "push_out_N": 16.2,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 136.0,
+    "push_out_N": 16.2,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 136.0,
+     "push_out_N": 16.2,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 179.2,
+     "push_out_N": 21.3,
+     "tcp_inside_mm": -395.1,
+     "tip_load_at_tcp_kg": 4.94
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 149.7,
+     "push_out_N": 17.8,
+     "tcp_inside_mm": -160.6,
+     "tip_load_at_tcp_kg": 10.16
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 147.1,
+     "push_out_N": 17.5,
+     "tcp_inside_mm": 573.7,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 175.2,
+     "push_out_N": 20.8,
+     "tcp_inside_mm": 714.6,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|shelf850_d150|0.5": {
+   "mass_kg": 11.405,
+   "cg": [
+    23.0,
+    -37.3,
+    327.4
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 132.7,
+    "push_out_N": 16.5,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 132.7,
+    "push_out_N": 16.5,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 132.7,
+     "push_out_N": 16.5,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 154.0,
+     "push_out_N": 19.1,
+     "tcp_inside_mm": -395.1,
+     "tip_load_at_tcp_kg": 4.44
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 136.1,
+     "push_out_N": 16.9,
+     "tcp_inside_mm": -160.6,
+     "tip_load_at_tcp_kg": 9.66
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 165.8,
+     "push_out_N": 20.6,
+     "tcp_inside_mm": 573.7,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 198.8,
+     "push_out_N": 24.7,
+     "tcp_inside_mm": 714.6,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|shelf350_d150|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -0.1,
+    -34.0,
+    249.0
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 136.0,
+    "push_out_N": 36.4,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 136.0,
+    "push_out_N": 36.4,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 136.0,
+     "push_out_N": 36.4,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 177.3,
+     "push_out_N": 47.4,
+     "tcp_inside_mm": -395.3,
+     "tip_load_at_tcp_kg": 4.89
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 148.5,
+     "push_out_N": 39.7,
+     "tcp_inside_mm": -160.8,
+     "tip_load_at_tcp_kg": 10.07
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 148.3,
+     "push_out_N": 39.7,
+     "tcp_inside_mm": 573.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 177.0,
+     "push_out_N": 47.4,
+     "tcp_inside_mm": 714.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|shelf350_d150|0.5": {
+   "mass_kg": 11.405,
+   "cg": [
+    24.9,
+    -37.3,
+    255.6
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 132.7,
+    "push_out_N": 37.1,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 132.7,
+    "push_out_N": 37.1,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 132.7,
+     "push_out_N": 37.1,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 152.2,
+     "push_out_N": 42.6,
+     "tcp_inside_mm": -395.3,
+     "tip_load_at_tcp_kg": 4.39
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 134.9,
+     "push_out_N": 37.7,
+     "tcp_inside_mm": -160.8,
+     "tip_load_at_tcp_kg": 9.57
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 167.0,
+     "push_out_N": 46.7,
+     "tcp_inside_mm": 573.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 200.6,
+     "push_out_N": 56.1,
+     "tcp_inside_mm": 714.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|basket_drop1|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -12.5,
+    -36.2,
+    245.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 133.8,
+    "push_out_N": 49.4,
+    "tcp_inside_mm": 5.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 133.8,
+    "push_out_N": 49.4,
+    "tcp_inside_mm": 5.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 133.8,
+     "push_out_N": 49.4,
+     "tcp_inside_mm": 5.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 188.8,
+     "push_out_N": 69.6,
+     "tcp_inside_mm": -47.5,
+     "tip_load_at_tcp_kg": 43.32
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 158.1,
+     "push_out_N": 58.3,
+     "tcp_inside_mm": 119.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 142.0,
+     "push_out_N": 52.4,
+     "tcp_inside_mm": 377.4,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 164.5,
+     "push_out_N": 60.7,
+     "tcp_inside_mm": 341.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|basket_drop1|0.5": {
+   "mass_kg": 11.405,
+   "cg": [
+    -3.2,
+    -41.9,
+    247.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 128.1,
+    "push_out_N": 49.4,
+    "tcp_inside_mm": 5.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 128.1,
+    "push_out_N": 49.4,
+    "tcp_inside_mm": 5.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 128.1,
+     "push_out_N": 49.4,
+     "tcp_inside_mm": 5.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 178.4,
+     "push_out_N": 68.8,
+     "tcp_inside_mm": -47.5,
+     "tip_load_at_tcp_kg": 42.82
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 156.5,
+     "push_out_N": 60.4,
+     "tcp_inside_mm": 119.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 152.4,
+     "push_out_N": 58.8,
+     "tcp_inside_mm": 377.4,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 172.3,
+     "push_out_N": 66.5,
+     "tcp_inside_mm": 341.8,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "C|rear_corner_casters|stow|0.0": {
+   "mass_kg": 10.905,
+   "cg": [
+    -9.9,
+    -33.3,
+    250.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 136.7,
+    "push_out_N": 25.0,
+    "tcp_inside_mm": 95.5,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 136.7,
+    "push_out_N": 25.0,
+    "tcp_inside_mm": 95.5,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 136.7,
+     "push_out_N": 25.0,
+     "tcp_inside_mm": 95.5,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 186.9,
+     "push_out_N": 34.1,
+     "tcp_inside_mm": 47.7,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 154.2,
+     "push_out_N": 28.1,
+     "tcp_inside_mm": 99.8,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 141.5,
+     "push_out_N": 25.8,
+     "tcp_inside_mm": 258.9,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 167.7,
+     "push_out_N": 30.6,
+     "tcp_inside_mm": 288.1,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|rear_corner_casters|high_reach_z880|0.0": {
+   "mass_kg": 11.496,
+   "cg": [
+    12.4,
+    -34.9,
+    346.3
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 135.1,
+    "push_out_N": 18.2,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 135.1,
+    "push_out_N": 18.2,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 135.1,
+     "push_out_N": 18.2,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 164.9,
+     "push_out_N": 22.3,
+     "tcp_inside_mm": -549.9,
+     "tip_load_at_tcp_kg": 3.45
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 141.1,
+     "push_out_N": 19.1,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 6.16
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 157.1,
+     "push_out_N": 21.2,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 189.1,
+     "push_out_N": 25.5,
+     "tcp_inside_mm": 869.4,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|rear_corner_casters|high_reach_z880|0.5": {
+   "mass_kg": 11.996,
+   "cg": [
+    42.3,
+    -38.0,
+    366.7
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+    "margin_mm": 124.2,
+    "push_out_N": 17.5,
+    "tcp_inside_mm": -263.0,
+    "tip_load_at_tcp_kg": 5.66
+   },
+   "weakest_push": {
+    "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+    "margin_mm": 124.2,
+    "push_out_N": 17.5,
+    "tcp_inside_mm": -263.0,
+    "tip_load_at_tcp_kg": 5.66
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 132.0,
+     "push_out_N": 18.6,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 135.1,
+     "push_out_N": 19.0,
+     "tcp_inside_mm": -549.9,
+     "tip_load_at_tcp_kg": 2.95
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 124.2,
+     "push_out_N": 17.5,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 5.66
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 178.7,
+     "push_out_N": 25.2,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 217.4,
+     "push_out_N": 30.6,
+     "tcp_inside_mm": 869.4,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|rear_corner_casters|default_z600|0.0": {
+   "mass_kg": 11.496,
+   "cg": [
+    12.4,
+    -34.9,
+    296.2
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 135.1,
+    "push_out_N": 27.5,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "weakest_push": {
+    "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+    "margin_mm": 135.1,
+    "push_out_N": 27.5,
+    "tcp_inside_mm": 60.0,
+    "tip_load_at_tcp_kg": null
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 135.1,
+     "push_out_N": 27.5,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 164.9,
+     "push_out_N": 33.5,
+     "tcp_inside_mm": -549.9,
+     "tip_load_at_tcp_kg": 3.45
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 141.1,
+     "push_out_N": 28.7,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 6.16
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 157.1,
+     "push_out_N": 31.9,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 189.1,
+     "push_out_N": 38.4,
+     "tcp_inside_mm": 869.4,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  },
+  "CURRENT(REV4+elbow0,reach339)|rear_corner_casters|default_z600|0.5": {
+   "mass_kg": 11.996,
+   "cg": [
+    42.3,
+    -38.0,
+    307.0
+   ],
+   "weakest_margin": {
+    "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+    "margin_mm": 124.2,
+    "push_out_N": 26.3,
+    "tcp_inside_mm": -263.0,
+    "tip_load_at_tcp_kg": 5.66
+   },
+   "weakest_push": {
+    "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+    "margin_mm": 124.2,
+    "push_out_N": 26.3,
+    "tcp_inside_mm": -263.0,
+    "tip_load_at_tcp_kg": 5.66
+   },
+   "edges": [
+    {
+     "edge": "(np.int64(-150), np.int64(-170))-(np.int64(150), np.int64(-170))",
+     "margin_mm": 132.0,
+     "push_out_N": 28.0,
+     "tcp_inside_mm": 60.0,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(150), np.int64(-170))-(np.int64(190), np.int64(0))",
+     "margin_mm": 135.1,
+     "push_out_N": 28.6,
+     "tcp_inside_mm": -549.9,
+     "tip_load_at_tcp_kg": 2.95
+    },
+    {
+     "edge": "(np.int64(190), np.int64(0))-(np.int64(0), np.int64(160))",
+     "margin_mm": 124.2,
+     "push_out_N": 26.3,
+     "tcp_inside_mm": -263.0,
+     "tip_load_at_tcp_kg": 5.66
+    },
+    {
+     "edge": "(np.int64(0), np.int64(160))-(np.int64(-190), np.int64(0))",
+     "margin_mm": 178.7,
+     "push_out_N": 37.9,
+     "tcp_inside_mm": 676.1,
+     "tip_load_at_tcp_kg": null
+    },
+    {
+     "edge": "(np.int64(-190), np.int64(0))-(np.int64(-150), np.int64(-170))",
+     "margin_mm": 217.4,
+     "push_out_N": 46.1,
+     "tcp_inside_mm": 869.4,
+     "tip_load_at_tcp_kg": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4527 @@
+{
+ "revision": "rev3f (review of rev3e: T8 = 12 N*m everywhere + 2-load gate -> day-0 module choice; ONE umbilical for both modules: pwr loop 2 layers J14+J12 / J16 on the 13 mm blade, R 32, loop centre -163.5, 3.5 mm to the arm plane; sig static turn over an R 10.75 saddle (USB R >= 15); fender c'bore skins removed (top +130, bottom U-slots); M5 nut pockets 7.9 AF press; 971.6 pose) on rev3e (C1: 200 mm wheel pairs grown upward, both arm modules, compression-limiter wheel stations) on rev3d (bounded bottom stop 290/289, coupler relief dia 27, filed flats + slide-in T-nuts, one assembly order, short bench list) on rev3c (top stop on a printed boss 966.6 / 971.6 / soft 960, screw axially locked at the top, V-15 nut-separation switch, nested rolling loops, home switch on fixed holes, lift simulation)",
+ "parts": [
+  {
+   "name": "mast_2040x1000",
+   "provenance": "bought",
+   "source": "V-slot 2040 x 1000 (bought), 0.85 kg/m",
+   "mass_kg": 0.85,
+   "cg_mm": [
+    -165.0,
+    -110.0,
+    610.0
+   ],
+   "bbox": {
+    "x": [
+     -185.0,
+     -145.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     110.0,
+     1110.0
+    ]
+   }
+  },
+  {
+   "name": "brace_2020",
+   "provenance": "owned",
+   "source": "2020 offcut B (base-reserved 2020x190) used FULL LENGTH (190.0 mm): 2 drop-in T-nuts in the -X slot at the top, bottom end tapped M5",
+   "mass_kg": 0.095,
+   "cg_mm": [
+    -189.0,
+    -154.5,
+    184.8
+   ],
+   "bbox": {
+    "x": [
+     -199.0,
+     -179.0
+    ],
+    "y": [
+     -184.76,
+     -124.24
+    ],
+    "z": [
+     89.84,
+     279.68
+    ]
+   }
+  },
+  {
+   "name": "v_wheels",
+   "provenance": "owned",
+   "source": "4x OpenBuilds mini V-wheel (15.23 x 8.8, 5 mm bore, Delrin) - team-owned",
+   "mass_kg": 0.024,
+   "cg_mm": [
+    -155.0,
+    -110.0,
+    620.0
+   ],
+   "bbox": {
+    "x": [
+     -159.4,
+     -150.6
+    ],
+    "y": [
+     -133.31,
+     -86.69
+    ],
+    "z": [
+     512.38,
+     727.62
+    ]
+   }
+  },
+  {
+   "name": "wheel_hardware",
+   "provenance": "owned",
+   "source": "4x M5x30 SHCS + DIN125 + nyloc; concentric pair: 6 mm Al spacer + 1 mm shim + 6 mm Al spacer as compression sleeve (4 N*m); eccentric pair: OpenBuilds eccentric spacer + 3 mm Al spacer (or 3x M5 DIN125 steel washers) floating in a dia 12.5 bore (1.5 N*m) - all clamps metal-to-metal",
+   "mass_kg": 0.056,
+   "cg_mm": [
+    -145.3,
+    -110.8,
+    620.0
+   ],
+   "bbox": {
+    "x": [
+     -164.4,
+     -129.4
+    ],
+    "y": [
+     -133.2,
+     -86.8
+    ],
+    "z": [
+     512.5,
+     727.5
+    ]
+   }
+  },
+  {
+   "name": "nema17_lift",
+   "provenance": "vendor-model",
+   "source": "MT-1704HS168A (team-owned; 40 mm body) - modelled with vendor/adafruit_324_nema17.step + 6 mm body extension",
+   "mass_kg": 0.28,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    253.0
+   ],
+   "bbox": {
+    "x": [
+     -169.15,
+     -126.85
+    ],
+    "y": [
+     -180.15,
+     -137.85
+    ],
+    "z": [
+     222.0,
+     284.0
+    ]
+   }
+  },
+  {
+   "name": "coupler",
+   "provenance": "bought",
+   "source": "5->8 mm flexible (helical) coupler D19 L25 (bought 2-pack; the other one is the hanging collar; carriage relief clears up to D25) - motor-side set screw on the shaft flat, screw-side on a filed flat, Loctite 243",
+   "mass_kg": 0.02,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    286.1
+   ],
+   "bbox": {
+    "x": [
+     -157.5,
+     -138.5
+    ],
+    "y": [
+     -168.5,
+     -149.5
+    ],
+    "z": [
+     274.0,
+     299.0
+    ]
+   }
+  },
+  {
+   "name": "lead_screw",
+   "provenance": "bought",
+   "source": "Tr8x2 (LEAD 2, single start) 304 SS lead screw, bought 1000 mm, cut to 780 mm +-2 (no drilling; the collar sets the hang length)",
+   "mass_kg": 0.2631,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    677.8
+   ],
+   "bbox": {
+    "x": [
+     -152.0,
+     -144.0
+    ],
+    "y": [
+     -163.0,
+     -155.0
+    ],
+    "z": [
+     288.0,
+     1067.6
+    ]
+   }
+  },
+  {
+   "name": "lead_nut",
+   "provenance": "bought",
+   "source": "brass Tr8x2 flange nut (comes with the screw): flange 22 x 3.5, body 10.2 x 11.5, 4x 3.5 on 16 PCD",
+   "mass_kg": 0.022,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    637.2
+   ],
+   "bbox": {
+    "x": [
+     -159.0,
+     -137.0
+    ],
+    "y": [
+     -170.0,
+     -148.0
+    ],
+    "z": [
+     633.5,
+     648.5
+    ]
+   }
+  },
+  {
+   "name": "capture_pins",
+   "provenance": "owned",
+   "source": "2x M3x25 8.8 SHCS + 4x M3 DIN125 washer + 2x M3 nyloc + 2x 1 mm EVA cushions (5 mm lost motion, set with a 5 mm spacer block)",
+   "mass_kg": 0.007,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    634.2
+   ],
+   "bbox": {
+    "x": [
+     -159.5,
+     -136.5
+    ],
+    "y": [
+     -162.5,
+     -155.5
+    ],
+    "z": [
+     621.0,
+     649.0
+    ]
+   }
+  },
+  {
+   "name": "eva_washer",
+   "provenance": "owned",
+   "source": "1 mm EVA / craft-foam washer 22 OD x 12 ID with 2 pin holes punched (under the nut flange; spares)",
+   "mass_kg": 0.0005,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    637.5
+   ],
+   "bbox": {
+    "x": [
+     -159.0,
+     -137.0
+    ],
+    "y": [
+     -170.0,
+     -148.0
+    ],
+    "z": [
+     637.0,
+     638.0
+    ]
+   }
+  },
+  {
+   "name": "bearing_608",
+   "provenance": "owned",
+   "source": "608ZZ 8x22x7 (skate / shop stock)",
+   "mass_kg": 0.012,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    1050.5
+   ],
+   "bbox": {
+    "x": [
+     -159.0,
+     -137.0
+    ],
+    "y": [
+     -170.0,
+     -148.0
+    ],
+    "z": [
+     1047.0,
+     1054.0
+    ]
+   }
+  },
+  {
+   "name": "bearing_608_lower",
+   "provenance": "owned",
+   "source": "608ZZ 8x22x7 (team stock, 2nd one on the lift): takes the upward screw thrust of a lowering stall into the block floor",
+   "mass_kg": 0.012,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    1036.5
+   ],
+   "bbox": {
+    "x": [
+     -159.0,
+     -137.0
+    ],
+    "y": [
+     -170.0,
+     -148.0
+    ],
+    "z": [
+     1033.0,
+     1040.0
+    ]
+   }
+  },
+  {
+   "name": "top_hw",
+   "provenance": "owned",
+   "source": "M8 DIN 433 washer 8.4x14x1.6 + hanging COLLAR = 2nd coupler of the 2-pack (8 mm end down, 2 set screws on a filed flat + Loctite 243, paint mark). Fallback: commercial 8 mm shaft collar (~$3) or the old dia 3 cross-pin",
+   "mass_kg": 0.023,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    1068.1
+   ],
+   "bbox": {
+    "x": [
+     -157.5,
+     -138.5
+    ],
+    "y": [
+     -168.5,
+     -149.5
+    ],
+    "z": [
+     1054.0,
+     1080.6
+    ]
+   }
+  },
+  {
+   "name": "lower_lock",
+   "provenance": "bought",
+   "source": "M8 DIN 433 washer + 8 mm bore set-screw shaft collar D16 x 8 (BUY ~$2-3; pushed up by hand, set screw on a filed flat + Loctite 243)",
+   "mass_kg": 0.012,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    1028.0
+   ],
+   "bbox": {
+    "x": [
+     -156.0,
+     -140.0
+    ],
+    "y": [
+     -167.0,
+     -151.0
+    ],
+    "z": [
+     1023.4,
+     1033.0
+    ]
+   }
+  },
+  {
+   "name": "top_pad",
+   "provenance": "owned",
+   "source": "5 mm EVA / rubber, dia 30 with dia 12 hole, glued under the rev3c stop boss (2 spares); contact z_arm 966.6, crushed bound 971.6",
+   "mass_kg": 0.001,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    1019.1
+   ],
+   "bbox": {
+    "x": [
+     -163.0,
+     -133.0
+    ],
+    "y": [
+     -174.0,
+     -144.0
+    ],
+    "z": [
+     1016.6,
+     1021.6
+    ]
+   }
+  },
+  {
+   "name": "nut_flag",
+   "provenance": "printed",
+   "source": "designed, printed PETG (1.00 x 1.27 g/cc)",
+   "mass_kg": 0.0012,
+   "cg_mm": [
+    -143.8,
+    -148.5,
+    630.1
+   ],
+   "bbox": {
+    "x": [
+     -156.1,
+     -135.5
+    ],
+    "y": [
+     -171.0,
+     -137.0
+    ],
+    "z": [
+     615.65,
+     636.5
+    ]
+   }
+  },
+  {
+   "name": "flag_hw",
+   "provenance": "owned",
+   "source": "2x M3x10 SHCS + 2x M3 nyloc (nut_flag to the nut flange, free +-Y holes)",
+   "mass_kg": 0.003,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    632.5
+   ],
+   "bbox": {
+    "x": [
+     -151.18,
+     -144.82
+    ],
+    "y": [
+     -169.75,
+     -148.25
+    ],
+    "z": [
+     626.0,
+     640.0
+    ]
+   }
+  },
+  {
+   "name": "nut_switch",
+   "provenance": "owned",
+   "source": "V-15 class roller-lever microswitch (team stock, M3 holes on 22.2), wired COM + NC (closed while the nut is seated), 2x M3x16 countersunk + nuts",
+   "mass_kg": 0.006,
+   "cg_mm": [
+    -155.0,
+    -140.0,
+    601.8
+   ],
+   "bbox": {
+    "x": [
+     -166.4,
+     -137.0
+    ],
+    "y": [
+     -145.15,
+     -134.85
+    ],
+    "z": [
+     588.0,
+     616.4
+    ]
+   }
+  },
+  {
+   "name": "nut_switch_lead",
+   "provenance": "owned",
+   "source": "24 AWG twisted pair ~0.3 m to J5 pins 1-2 at the carriage end (3 zip ties)",
+   "mass_kg": 0.003,
+   "cg_mm": [
+    -146.8,
+    -123.0,
+    657.0
+   ],
+   "bbox": {
+    "x": [
+     -166.7,
+     -135.7
+    ],
+    "y": [
+     -142.3,
+     -80.7
+    ],
+    "z": [
+     600.0,
+     681.3
+    ]
+   }
+  },
+  {
+   "name": "arm_static_sig",
+   "provenance": "owned",
+   "source": "static run of the sig loop: folded J5 16-way ribbon + USB-A extension in the spine channel (foot exit z 140 -> bracket), U-turn over the R 10.75 saddle into the loop",
+   "mass_kg": 0.035,
+   "cg_mm": [
+    -175.0,
+    -89.2,
+    452.0
+   ],
+   "bbox": {
+    "x": [
+     -184.75,
+     -170.0
+    ],
+    "y": [
+     -98.1,
+     -64.9
+    ],
+    "z": [
+     140.0,
+     749.97
+    ]
+   }
+  },
+  {
+   "name": "arm_static_pwr",
+   "provenance": "owned",
+   "source": "static run of the pwr loop: J14 4x22 + J12 2x16 + J16 4x18 AWG (elec REV C4.1, both modules) on the clip hooks (mast -X face) from z 160 -> bracket, U-turn into the loop",
+   "mass_kg": 0.025,
+   "cg_mm": [
+    -190.4,
+    -106.2,
+    454.9
+   ],
+   "bbox": {
+    "x": [
+     -197.5,
+     -188.0
+    ],
+    "y": [
+     -110.0,
+     -71.0
+    ],
+    "z": [
+     160.0,
+     716.0
+    ]
+   }
+  },
+  {
+   "name": "limit_switch_home",
+   "provenance": "bought",
+   "source": "Pololu #1404 snap-action, 16.3 mm roller lever, wired NC; 2x M2x10 + nuts in +-3 mm slots",
+   "mass_kg": 0.003,
+   "cg_mm": [
+    -175.5,
+    -170.0,
+    311.7
+   ],
+   "bbox": {
+    "x": [
+     -181.2,
+     -164.5
+    ],
+    "y": [
+     -173.2,
+     -166.8
+    ],
+    "z": [
+     302.0,
+     322.0
+    ]
+   }
+  },
+  {
+   "name": "foam_stop_low",
+   "provenance": "bought",
+   "source": "1 mm EVA 18 x 18 (same sheet as the nut washer / pin cushions), glued on the stop block",
+   "mass_kg": 0.004,
+   "cg_mm": [
+    -136.0,
+    -110.0,
+    201.5
+   ],
+   "bbox": {
+    "x": [
+     -145.0,
+     -127.0
+    ],
+    "y": [
+     -119.0,
+     -101.0
+    ],
+    "z": [
+     201.0,
+     202.0
+    ]
+   }
+  },
+  {
+   "name": "ribbon_fixed_run",
+   "provenance": "bought",
+   "source": "arm umbilical: 10-way 1.27 mm ribbon (arm NEMA 4 + HOME + I2C/3V3/GND) + separate 22 AWG servo pair",
+   "mass_kg": 0.0,
+   "cg_mm": [
+    -186.4,
+    -72.8,
+    572.0
+   ],
+   "bbox": {
+    "x": [
+     -198.5,
+     -176.75
+    ],
+    "y": [
+     -83.0,
+     -62.7
+    ],
+    "z": [
+     454.0,
+     690.0
+    ]
+   }
+  },
+  {
+   "name": "ribbon_moving_run",
+   "provenance": "bought",
+   "source": "same ribbon",
+   "mass_kg": 0.0,
+   "cg_mm": [
+    -140.6,
+    -72.8,
+    546.0
+   ],
+   "bbox": {
+    "x": [
+     -150.25,
+     -128.5
+    ],
+    "y": [
+     -83.0,
+     -62.7
+    ],
+    "z": [
+     454.0,
+     638.0
+    ]
+   }
+  },
+  {
+   "name": "ribbon_bend",
+   "provenance": "bought",
+   "source": "same ribbon (rolling bend, backed by a 0.3-0.5 mm PETG strip / tape-measure blade)",
+   "mass_kg": 0.1039,
+   "cg_mm": [
+    -163.5,
+    -72.8,
+    437.6
+   ],
+   "bbox": {
+    "x": [
+     -198.5,
+     -128.5
+    ],
+    "y": [
+     -83.0,
+     -62.7
+    ],
+    "z": [
+     419.0,
+     454.0
+    ]
+   }
+  },
+  {
+   "name": "estop_mast",
+   "provenance": "bought",
+   "source": "22 mm mushroom e-stop with NC block (the one bought), faces -Y",
+   "mass_kg": 0.09,
+   "cg_mm": [
+    -195.0,
+    -179.3,
+    1082.0
+   ],
+   "bbox": {
+    "x": [
+     -215.0,
+     -175.0
+    ],
+    "y": [
+     -206.0,
+     -150.0
+    ],
+    "z": [
+     1062.0,
+     1102.0
+    ]
+   }
+  },
+  {
+   "name": "estop_harness",
+   "provenance": "owned",
+   "source": "22 AWG twisted pair ~1.4 m: NC block -> zip tie on the bracket -> +Y spine channel -> foot -> J7 (tray)",
+   "mass_kg": 0.025,
+   "cg_mm": [
+    -181.9,
+    -92.8,
+    629.5
+   ],
+   "bbox": {
+    "x": [
+     -197.25,
+     -178.75
+    ],
+    "y": [
+     -150.0,
+     -88.75
+    ],
+    "z": [
+     128.0,
+     1076.25
+    ]
+   }
+  },
+  {
+   "name": "fasteners_fixed",
+   "provenance": "bought",
+   "source": "M5/M3 heads of the fixed hardware (modelled heads)",
+   "mass_kg": 0.08,
+   "cg_mm": [
+    -172.1,
+    -125.1,
+    321.9
+   ],
+   "bbox": {
+    "x": [
+     -207.0,
+     -125.25
+    ],
+    "y": [
+     -181.52,
+     -79.75
+    ],
+    "z": [
+     75.75,
+     1096.25
+    ]
+   }
+  },
+  {
+   "name": "carriage_adapter",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.50 x 1.27 g/cc)",
+   "mass_kg": 0.1315,
+   "cg_mm": [
+    -134.7,
+    -117.8,
+    626.7
+   ],
+   "bbox": {
+    "x": [
+     -166.0,
+     -125.0
+    ],
+    "y": [
+     -178.0,
+     -60.5
+    ],
+    "z": [
+     512.0,
+     730.0
+    ]
+   }
+  },
+  {
+   "name": "lift_foot",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.50 x 1.27 g/cc)",
+   "mass_kg": 0.0357,
+   "cg_mm": [
+    -170.8,
+    -161.8,
+    314.4
+   ],
+   "bbox": {
+    "x": [
+     -186.0,
+     -126.5
+    ],
+    "y": [
+     -185.0,
+     -120.0
+    ],
+    "z": [
+     262.0,
+     366.0
+    ]
+   }
+  },
+  {
+   "name": "lift_top_block",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.80 x 1.27 g/cc)",
+   "mass_kg": 0.0328,
+   "cg_mm": [
+    -159.8,
+    -152.0,
+    1040.9
+   ],
+   "bbox": {
+    "x": [
+     -183.0,
+     -132.0
+    ],
+    "y": [
+     -175.0,
+     -120.0
+    ],
+    "z": [
+     1021.6,
+     1054.0
+    ]
+   }
+  },
+  {
+   "name": "lift_top_cap",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.50 x 1.27 g/cc)",
+   "mass_kg": 0.0088,
+   "cg_mm": [
+    -148.0,
+    -159.0,
+    1070.9
+   ],
+   "bbox": {
+    "x": [
+     -164.5,
+     -131.5
+    ],
+    "y": [
+     -175.5,
+     -142.5
+    ],
+    "z": [
+     1054.0,
+     1086.0
+    ]
+   }
+  },
+  {
+   "name": "stop_bottom",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.60 x 1.27 g/cc)",
+   "mass_kg": 0.0113,
+   "cg_mm": [
+    -136.5,
+    -110.0,
+    177.0
+   ],
+   "bbox": {
+    "x": [
+     -146.8,
+     -127.0
+    ],
+    "y": [
+     -119.0,
+     -101.0
+    ],
+    "z": [
+     150.0,
+     201.0
+    ]
+   }
+  },
+  {
+   "name": "foot_tie_mx",
+   "provenance": "printed",
+   "source": "designed, printed PETG (1.00 x 1.27 g/cc)",
+   "mass_kg": 0.0272,
+   "cg_mm": [
+    -186.4,
+    -110.0,
+    103.4
+   ],
+   "bbox": {
+    "x": [
+     -195.0,
+     -175.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     70.0,
+     150.0
+    ]
+   }
+  },
+  {
+   "name": "foot_cheek_px",
+   "provenance": "printed",
+   "source": "designed, printed PETG (1.00 x 1.27 g/cc)",
+   "mass_kg": 0.0116,
+   "cg_mm": [
+    -138.0,
+    -110.0,
+    126.9
+   ],
+   "bbox": {
+    "x": [
+     -145.0,
+     -124.0
+    ],
+    "y": [
+     -120.0,
+     -100.0
+    ],
+    "z": [
+     110.0,
+     150.0
+    ]
+   }
+  },
+  {
+   "name": "foot_angle_front",
+   "provenance": "owned",
+   "source": "25x25x3 aluminium angle x 40 mm (shop stock; ~$0, else ~$6 for 1 m at a hardware store), 3x M5x10 + drop-in T-nuts",
+   "mass_kg": 0.016,
+   "cg_mm": [
+    -165.0,
+    -92.6,
+    117.2
+   ],
+   "bbox": {
+    "x": [
+     -185.0,
+     -145.0
+    ],
+    "y": [
+     -100.0,
+     -75.0
+    ],
+    "z": [
+     110.0,
+     135.0
+    ]
+   }
+  },
+  {
+   "name": "foot_angle_rear",
+   "provenance": "owned",
+   "source": "25x25x3 aluminium angle x 40 mm (same bar), 3x M5x10 + drop-in T-nuts",
+   "mass_kg": 0.016,
+   "cg_mm": [
+    -165.0,
+    -127.4,
+    117.2
+   ],
+   "bbox": {
+    "x": [
+     -185.0,
+     -145.0
+    ],
+    "y": [
+     -145.0,
+     -120.0
+    ],
+    "z": [
+     110.0,
+     135.0
+    ]
+   }
+  },
+  {
+   "name": "brace_foot",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.60 x 1.27 g/cc)",
+   "mass_kg": 0.0264,
+   "cg_mm": [
+    -186.8,
+    -167.2,
+    91.0
+   ],
+   "bbox": {
+    "x": [
+     -201.0,
+     -165.0
+    ],
+    "y": [
+     -190.0,
+     -146.0
+    ],
+    "z": [
+     72.0,
+     116.0
+    ]
+   }
+  },
+  {
+   "name": "brace_top",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.60 x 1.27 g/cc)",
+   "mass_kg": 0.0502,
+   "cg_mm": [
+    -190.0,
+    -136.4,
+    285.8
+   ],
+   "bbox": {
+    "x": [
+     -205.0,
+     -169.5
+    ],
+    "y": [
+     -154.0,
+     -120.0
+    ],
+    "z": [
+     238.0,
+     320.0
+    ]
+   }
+  },
+  {
+   "name": "ribbon_bracket",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "mass_kg": 0.0122,
+   "cg_mm": [
+    -180.3,
+    -79.4,
+    710.6
+   ],
+   "bbox": {
+    "x": [
+     -202.0,
+     -166.0
+    ],
+    "y": [
+     -112.0,
+     -60.5
+    ],
+    "z": [
+     690.0,
+     747.49
+    ]
+   }
+  },
+  {
+   "name": "estop_bracket",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "mass_kg": 0.0204,
+   "cg_mm": [
+    -194.1,
+    -148.9,
+    1092.9
+   ],
+   "bbox": {
+    "x": [
+     -214.0,
+     -176.0
+    ],
+    "y": [
+     -191.0,
+     -102.0
+    ],
+    "z": [
+     1056.0,
+     1103.0
+    ]
+   }
+  },
+  {
+   "name": "spine_clip_0",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "mass_kg": 0.0011,
+   "cg_mm": [
+    -179.5,
+    -95.3,
+    300.0
+   ],
+   "bbox": {
+    "x": [
+     -188.0,
+     -168.5
+    ],
+    "y": [
+     -112.0,
+     -84.0
+    ],
+    "z": [
+     295.0,
+     305.0
+    ]
+   }
+  },
+  {
+   "name": "spine_clip_1",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "mass_kg": 0.0011,
+   "cg_mm": [
+    -179.5,
+    -95.3,
+    480.0
+   ],
+   "bbox": {
+    "x": [
+     -188.0,
+     -168.5
+    ],
+    "y": [
+     -112.0,
+     -84.0
+    ],
+    "z": [
+     475.0,
+     485.0
+    ]
+   }
+  },
+  {
+   "name": "spine_clip_2",
+   "provenance": "printed",
+   "source": "designed, printed PETG (0.55 x 1.27 g/cc)",
+   "mass_kg": 0.0011,
+   "cg_mm": [
+    -179.5,
+    -95.3,
+    860.0
+   ],
+   "bbox": {
+    "x": [
+     -188.0,
+     -168.5
+    ],
+    "y": [
+     -112.0,
+     -84.0
+    ],
+    "z": [
+     855.0,
+     865.0
+    ]
+   }
+  }
+ ],
+ "total_mass_kg": 2.46,
+ "cg_global_mm": [
+  -162.0,
+  -129.1,
+  544.9
+ ],
+ "mass_split": {
+  "fixed_kg": 2.09,
+  "carriage_kg": 0.269,
+  "note": "the lift motor (0.28 kg) is now FIXED at the mast foot (z ~240); spec MASS_EST.lift_carriage_with_motor 0.9 -> lift_carriage 0.27"
+ },
+ "carriage": {
+  "mass_kg": 0.269,
+  "cg_at_default_pose": [
+   -141.3,
+   -121.5,
+   625.6
+  ],
+  "breakdown_kg": {
+   "carriage_adapter": 0.1315,
+   "v_wheels": 0.024,
+   "wheel_hardware": 0.056,
+   "lead_nut": 0.022,
+   "capture_pins": 0.007,
+   "eva_washer": 0.0005,
+   "nut_flag": 0.0012,
+   "flag_hw": 0.003,
+   "nut_switch": 0.006,
+   "nut_switch_lead": 0.003
+  },
+  "misc_kg": 0.015,
+  "wheel_pair_spacing_mm": 200.0,
+  "wheel_dz": [
+   -80.0,
+   120.0
+  ],
+  "body_dz": [
+   -88.0,
+   130.0
+  ],
+  "gantry_plate": "DROPPED (see assumptions)"
+ },
+ "lift": {
+  "z_arm_hard_stops": [
+   290.0,
+   966.6
+  ],
+  "top_pad_crushed_bound": 971.6,
+  "bottom_pad_crushed_bound": 289.0,
+  "software_range": [
+   300.0,
+   960.0
+  ],
+  "travel_mm": 660.0,
+  "simulation": {
+   "model": "m 2.53 kg = carriage + adapter 0.40 + arm 1.48 + elbow 0.15 + payload 0.5 (plan/actuators.md section 2); drag 5 N Coulomb; seat = 1 mm EVA washer (1.3 N/um to 0.6 mm, then PETG 20 N/um); pins: 1 mm EVA cushion, same law as the seat; top pad 5 mm EVA E 1-5 MPa on 593 mm2 (densifies above 60 % strain); bottom pad 1 mm EVA E 1 MPa on 18x18 then the printed stop (rev3d); shelf board / arm 100 N/mm; contact damping zeta 0.3",
+   "method": "semi-implicit Euler, dt 20 us (S1 200 us), contact damping zeta 0.3",
+   "scenarios": {
+    "S1_full_stroke_300_to_960_at_12mm_s_0p6A_low_bracket": {
+     "ceiling_N": 107.4,
+     "z_max": 959.98,
+     "z_min": 299.98,
+     "F_seat_max": 30.1,
+     "F_pin_max": 0.0,
+     "F_pad_max": 0.0,
+     "F_obs_max": 0.0,
+     "F_foam_max": 0.0,
+     "drop_max": 0.0,
+     "seat_min_N": 24.4,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 0.0,
+     "z_final": 959.98,
+     "nut_final": 960.0,
+     "switch_trip_t_s": null,
+     "t_contact_s": null,
+     "thrust_SF": 3.57,
+     "verdict": "PASS",
+     "criterion": "no lost steps; ceiling / peak seat force >= 3 (pull-out at 360 rpm, eta 0.30)"
+    },
+    "S2_top_crash_lost_count_E1MPa": {
+     "ceiling_N": 317.3,
+     "z_max": 969.06,
+     "z_min": 949.98,
+     "F_seat_max": 317.6,
+     "F_pin_max": 0.0,
+     "F_pad_max": 292.5,
+     "F_obs_max": 0.0,
+     "F_foam_max": 0.0,
+     "drop_max": 0.0,
+     "seat_min_N": null,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 27.97,
+     "z_final": 969.06,
+     "nut_final": 969.31,
+     "switch_trip_t_s": null,
+     "t_contact_s": null,
+     "verdict": "PASS",
+     "criterion": "carriage z_max <= 971.6 (arm never reaches the cap); pad/loop force <= 950 N rating"
+    },
+    "S2_top_crash_lost_count_E5MPa": {
+     "ceiling_N": 317.3,
+     "z_max": 967.09,
+     "z_min": 949.98,
+     "F_seat_max": 317.8,
+     "F_pin_max": 0.0,
+     "F_pad_max": 294.3,
+     "F_obs_max": 0.0,
+     "F_foam_max": 0.0,
+     "drop_max": 0.0,
+     "seat_min_N": null,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 29.94,
+     "z_final": 967.09,
+     "nut_final": 967.34,
+     "switch_trip_t_s": null,
+     "t_contact_s": null,
+     "verdict": "PASS",
+     "criterion": "carriage z_max <= 971.6 (arm never reaches the cap); pad/loop force <= 950 N rating"
+    },
+    "S3_lower_onto_shelf_board_switch_active": {
+     "ceiling_N": 317.3,
+     "z_max": 650.0,
+     "z_min": 599.75,
+     "F_seat_max": 28.5,
+     "F_pin_max": 0.0,
+     "F_pad_max": 0.0,
+     "F_obs_max": 24.8,
+     "F_foam_max": 0.0,
+     "drop_max": 3.8,
+     "seat_min_N": 0.0,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 0.0,
+     "z_final": 599.75,
+     "nut_final": 595.95,
+     "switch_trip_t_s": 4.564,
+     "t_contact_s": 4.226,
+     "verdict": "PASS",
+     "criterion": "switch trips before the pins engage; force on the board <= carriage weight x 1.5 (no stall pinch)"
+    },
+    "S4_lower_onto_shelf_board_switch_FAILED": {
+     "ceiling_N": 317.3,
+     "z_max": 650.0,
+     "z_min": 596.58,
+     "F_seat_max": 28.5,
+     "F_pin_max": 317.6,
+     "F_pad_max": 0.0,
+     "F_obs_max": 342.1,
+     "F_foam_max": 0.0,
+     "drop_max": 5.24,
+     "seat_min_N": null,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 60.61,
+     "z_final": 596.58,
+     "nut_final": 591.33,
+     "switch_trip_t_s": null,
+     "t_contact_s": 4.226,
+     "screw_upward_thrust_into_top_lock_N": 317.6,
+     "coupler_axial_N": 0.0,
+     "dynamic_SF_vs_rated_loop": 2.99,
+     "SF_top_block_Tnut_slip": 4.41,
+     "verdict": "PASS (structure)",
+     "criterion": "double fault: screw thrust goes to the top lock with dynamic SF >= 2 on the 950 N rating; coupler/motor axial = 0 by construction; the board / arm see the stall pinch -> switch + planner rule"
+    },
+    "S5_bottom_landing_lost_count_switch_active": {
+     "ceiling_N": 317.3,
+     "z_max": 315.0,
+     "z_min": 289.92,
+     "F_seat_max": 28.5,
+     "F_pin_max": 0.0,
+     "F_pad_max": 0.0,
+     "F_obs_max": 0.0,
+     "F_foam_max": 26.7,
+     "drop_max": 3.8,
+     "seat_min_N": 0.0,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 0.0,
+     "z_final": 289.92,
+     "nut_final": 286.12,
+     "switch_trip_t_s": 2.466,
+     "t_contact_s": null,
+     "verdict": "PASS",
+     "criterion": "switch trips on the foam before the pins engage"
+    },
+    "S6_bottom_landing_switch_FAILED": {
+     "ceiling_N": 317.3,
+     "z_max": 315.0,
+     "z_min": 289.39,
+     "F_seat_max": 28.5,
+     "F_pin_max": 317.7,
+     "F_pad_max": 0.0,
+     "F_obs_max": 0.0,
+     "F_foam_max": 344.7,
+     "drop_max": 5.24,
+     "seat_min_N": null,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 64.43,
+     "z_final": 289.39,
+     "nut_final": 284.15,
+     "switch_trip_t_s": null,
+     "t_contact_s": null,
+     "dynamic_SF_vs_rated_loop": 2.99,
+     "SF_top_block_Tnut_slip": 4.41,
+     "verdict": "PASS (structure)",
+     "criterion": "pins pull the carriage onto the bottom stop; z_min >= 289.0 (bound, interference-checked in CAD); screw thrust into the top lock with dynamic SF >= 2 on the rating"
+    },
+    "S7_travel_shocks_parked_z600_synthetic": {
+     "base_pulses": "half-sine 20 ms: +1.5 g, -1.5 g, -3 g, +3 g; 100 ms -1 g",
+     "z_max": 603.0,
+     "z_min": 599.79,
+     "F_seat_max": 330.2,
+     "F_pin_max": 0.0,
+     "F_pad_max": 0.0,
+     "F_obs_max": 0.0,
+     "F_foam_max": 0.0,
+     "drop_max": 3.0,
+     "seat_min_N": 0.0,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.038,
+     "lost_motion_steps_mm": 0.0,
+     "z_final": 599.98,
+     "nut_final": 600.0,
+     "switch_trip_t_s": null,
+     "t_contact_s": null,
+     "verdict": "PASS",
+     "switch_first_contact_drop_mm": 1.25,
+     "criterion": "seat re-landing / pin-cushion impact <= rating / 2 (dynamic SF >= 2); the switch may chatter while parked - firmware acts on it only during LOWERING moves (R-L3)"
+    },
+    "S9_robot_sim_replay_parked_carriage": {
+     "source": "plan/robustness_power_data/sim_autocart/*/timeseries.csv (MuJoCo 3.3.7 robot runs, rigid tyres, 10 ms samples)",
+     "runs": {
+      "threshold_13mm_yaw15": {
+       "a_z_min_g": -2.52,
+       "a_z_max_g": 1.35,
+       "drop_max_mm": 2.62,
+       "time_above_switch_first_contact_s": 0.156,
+       "seat_max_N": 334.2,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 2.84,
+       "verdict": "PASS"
+      },
+      "threshold_13mm_yaw30": {
+       "a_z_min_g": -1.7,
+       "a_z_max_g": 1.84,
+       "drop_max_mm": 5.15,
+       "time_above_switch_first_contact_s": 0.077,
+       "seat_max_N": 120.1,
+       "pin_max_N": 233.0,
+       "pins_touched": true,
+       "dynamic_SF": 4.08,
+       "verdict": "PASS"
+      },
+      "threshold_13mm_fast": {
+       "a_z_min_g": -0.42,
+       "a_z_max_g": 0.97,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 46.6,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 20.39,
+       "verdict": "PASS"
+      },
+      "lip_6mm_yaw30": {
+       "a_z_min_g": -0.84,
+       "a_z_max_g": 1.92,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 72.5,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 13.1,
+       "verdict": "PASS"
+      },
+      "lip_6mm_fast": {
+       "a_z_min_g": -0.4,
+       "a_z_max_g": 1.38,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 55.6,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 17.09,
+       "verdict": "PASS"
+      },
+      "elevator_enter": {
+       "a_z_min_g": -0.13,
+       "a_z_max_g": 1.66,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 62.5,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 15.2,
+       "verdict": "PASS"
+      },
+      "elevator_enter_fast": {
+       "a_z_min_g": -0.36,
+       "a_z_max_g": 0.53,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 35.9,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 26.46,
+       "verdict": "PASS"
+      },
+      "elevator_exit": {
+       "a_z_min_g": -0.45,
+       "a_z_max_g": 1.12,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 49.7,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 19.11,
+       "verdict": "PASS"
+      },
+      "drive_estop_raised": {
+       "a_z_min_g": -0.03,
+       "a_z_max_g": 0.16,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 28.8,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 32.99,
+       "verdict": "PASS"
+      },
+      "turn_high_reach": {
+       "a_z_min_g": -0.0,
+       "a_z_max_g": 0.0,
+       "drop_max_mm": 0.0,
+       "time_above_switch_first_contact_s": 0.0,
+       "seat_max_N": 28.8,
+       "pin_max_N": 0.0,
+       "pins_touched": false,
+       "dynamic_SF": 32.99,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS",
+     "criterion": "re-landing on the seat and any pin (cushion) impact <= rating / 2 (dynamic SF >= 2) in every recorded crossing; yaw-30 crossings are outside the approach rule (<= 15 deg) and still pass; the nut switch may chatter while parked (ignored outside lowering moves)"
+    },
+    "S8_raise_into_board_above_arm_extended": {
+     "ceiling_N": 317.3,
+     "z_max": 702.92,
+     "z_min": 649.98,
+     "F_seat_max": 317.6,
+     "F_pin_max": 0.0,
+     "F_pad_max": 0.0,
+     "F_obs_max": 292.5,
+     "F_foam_max": 0.0,
+     "drop_max": 0.0,
+     "seat_min_N": null,
+     "F_drive_max": 0.0,
+     "t_drop_over": 0.0,
+     "lost_motion_steps_mm": 42.11,
+     "z_final": 702.92,
+     "nut_final": 703.17,
+     "switch_trip_t_s": null,
+     "t_contact_s": 4.229,
+     "verdict": "KNOWN LIMIT (planner rule)",
+     "criterion": "the stall pushes the board with up to the bracket: held by the planner rule (no Z move with reach > 100 mm within 150 mm of a board) - unchanged open item"
+    }
+   },
+   "summary": {
+    "all_pass": true
+   }
+  },
+  "cables": {
+   "per_z": [
+    {
+     "z_arm": 290.0,
+     "z_tab": 328.0,
+     "zb": 299.0,
+     "fixed_run": 391.0,
+     "moving_run": 29.0,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 280.25,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 264.0,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 300.0,
+     "z_tab": 338.0,
+     "zb": 304.0,
+     "fixed_run": 386.0,
+     "moving_run": 34.0,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 285.25,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 269.0,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 450.0,
+     "z_tab": 488.0,
+     "zb": 379.0,
+     "fixed_run": 311.0,
+     "moving_run": 109.0,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 360.25,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 344.0,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 600.0,
+     "z_tab": 638.0,
+     "zb": 454.0,
+     "fixed_run": 236.0,
+     "moving_run": 184.0,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 435.25,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 419.0,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 800.0,
+     "z_tab": 838.0,
+     "zb": 554.0,
+     "fixed_run": 136.0,
+     "moving_run": 284.0,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 535.25,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 519.0,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 960.0,
+     "z_tab": 998.0,
+     "zb": 634.0,
+     "fixed_run": 56.0,
+     "moving_run": 364.0,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 615.25,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 599.0,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 966.6,
+     "z_tab": 1004.6,
+     "zb": 637.3,
+     "fixed_run": 52.7,
+     "moving_run": 367.3,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 618.55,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 602.3,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    },
+    {
+     "z_arm": 971.6,
+     "z_tab": 1009.6,
+     "zb": 639.8,
+     "fixed_run": 50.2,
+     "moving_run": 369.8,
+     "loops": {
+      "sig": {
+       "bend_bottom_z": 621.05,
+       "cable_lengths_mm": {
+        "J5 ribbon 16-way": 463.2,
+        "USB-A extension (J17)": 471.84
+       }
+      },
+      "pwr": {
+       "bend_bottom_z": 604.8,
+       "cable_lengths_mm": {
+        "J14 arm motor 4x22AWG (layer 1)": 516.29,
+        "J12 ARM-12V 2x16AWG (layer 1)": 516.29,
+        "J16 ARM-5V 4x18AWG (layer 2)": 524.77
+       }
+      }
+     }
+    }
+   ],
+   "loop_lengths": {
+    "J5 ribbon 16-way": {
+     "loop_length_mm": 463.2,
+     "spread_over_range_mm": 0.0,
+     "bend_radius_mm": 13.75
+    },
+    "USB-A extension (J17)": {
+     "loop_length_mm": 471.84,
+     "spread_over_range_mm": 0.0,
+     "bend_radius_mm": 16.5
+    },
+    "J14 arm motor 4x22AWG (layer 1)": {
+     "loop_length_mm": 516.29,
+     "spread_over_range_mm": 0.0,
+     "bend_radius_mm": 30.65
+    },
+    "J12 ARM-12V 2x16AWG (layer 1)": {
+     "loop_length_mm": 516.29,
+     "spread_over_range_mm": 0.0,
+     "bend_radius_mm": 30.65
+    },
+    "J16 ARM-5V 4x18AWG (layer 2)": {
+     "loop_length_mm": 524.77,
+     "spread_over_range_mm": 0.0,
+     "bend_radius_mm": 33.35
+    }
+   },
+   "static_runs_mm": {
+    "sig (J5 ribbon + USB extension)": 684.0,
+    "pwr (J14 + J12 + J16)": 594.0
+   },
+   "totals_mm": {
+    "J5 ribbon (foot exit z 140 -> tab)": 1147.0,
+    "USB-A extension (foot exit z 140 -> tab)": 1156.0,
+    "J14 (foot exit z 160 -> tab)": 1110.0,
+    "J12 (foot exit z 160 -> tab)": 1110.0,
+    "J16 (foot exit z 160 -> tab)": 1119.0,
+    "note": "rev3f: sig static run now goes over the R 10.75 saddle (+~45 mm vs rev3e); pwr loop R 32, layer 2 (J16) +8.5 mm vs layer 1 - cut lengths +15 mm, confirm on the jog test"
+   },
+   "checks": {
+    "constant_length": true,
+    "min_fixed_run_mm": 50.2,
+    "min_moving_run_mm": 29.0,
+    "straight_runs_ge_20": true,
+    "lowest_bend_z": 264.0,
+    "bend_above_foot_parts": true,
+    "ribbon_usb_to_motor_lead_mm": 10.25,
+    "separation_ge_10": true,
+    "usb_dynamic_bend_R_mm": 16.5,
+    "usb_bend_ge_15": true,
+    "static_U_turn_R_mm": {
+     "sig_usb_top_arc": 15.0,
+     "sig_usb_reverse_bends": 15.0,
+     "ribbon_on_saddle": 11.75,
+     "saddle_R": 10.75,
+     "pwr": 17.7
+    },
+    "usb_static_bend_ge_15": true,
+    "static_sig_to_pwr_min_mm": 10.25,
+    "static_separation_ge_10": true,
+    "loops_to_screw_axis_min_mm": 76.0,
+    "screw_clear_ge_40": true,
+    "loops_inside_mast_keepout": {
+     "x": [
+      -198.5,
+      -128.5
+     ],
+     "y": [
+      -83.0,
+      -62.7
+     ],
+     "ok": true
+    },
+    "pwr_band_layers": {
+     "layer1_mm": 12.8,
+     "layer2_mm": 9.6,
+     "blade_mm": 13.0,
+     "fits_blade": true,
+     "thickness_mm": 6.0,
+     "note": "elec REV C4.1: J14 4x22 (6.8) + J12 2x16 (6.0) on the blade, J16 4x18 (9.6) on top; one band for both modules"
+    },
+    "pwr_band_to_arm_interface_plane_mm": 3.5,
+    "band_to_interface_ge_3": true
+   },
+   "verdict": "PASS",
+   "other_cables": {
+    "nut_switch_lead": "rigid with the carriage (switch and J5 carriage end both on the carriage): 195 mm + 50 mm slack, 3 zip ties",
+    "lift_motor_and_home": "fixed at the foot (no joint): J4M / J4H ~0.5 m from the lift_foot comb",
+    "estop_pair_head_J6_head_usb": "static, spine channel foot -> top (~1.0 m above the foot exit); the pan loop belongs to the head",
+    "arm_reach_elbow_pan": "owned by arm / head (their own loops)"
+   },
+   "note": "rolling loop: cable length = fixed run + moving run + pi*r = RIB_LP + pi*r for every z_arm (the bend moves at half speed), so no tension and no slack change at any lift position; both straight runs stay >= 20 mm so the bend never reaches a clamp"
+  },
+  "nut_switch": {
+   "table_drop_mm_vs_push_mm": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.25,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.75,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.25,
+     0.094
+    ],
+    [
+     1.5,
+     0.344
+    ],
+    [
+     1.75,
+     0.594
+    ],
+    [
+     2.0,
+     0.843
+    ],
+    [
+     2.25,
+     1.049
+    ],
+    [
+     2.5,
+     1.207
+    ],
+    [
+     2.75,
+     1.325
+    ],
+    [
+     3.0,
+     1.41
+    ],
+    [
+     3.25,
+     1.466
+    ],
+    [
+     3.5,
+     1.495
+    ],
+    [
+     3.75,
+     1.5
+    ],
+    [
+     4.0,
+     1.5
+    ],
+    [
+     4.25,
+     1.5
+    ],
+    [
+     4.5,
+     1.5
+    ],
+    [
+     4.75,
+     1.5
+    ],
+    [
+     5.0,
+     1.5
+    ]
+   ],
+   "first_contact_drop_mm": 1.25,
+   "full_press_drop_mm": 3.5,
+   "press_mm": 1.5,
+   "tongue_bottom_dz": 15.65,
+   "roller_dz": 14.0
+  },
+  "arm_top_gaps": {
+   "z_arm_960.0": {
+    "min_mm": 6.55,
+    "arm_part": "stage_bracket",
+    "mast_part": "lift_top_cap",
+    "arm_point": [
+     -125.0,
+     -146.0,
+     1054.0
+    ],
+    "mast_point": [
+     -131.5,
+     -146.6,
+     1054.0
+    ]
+   },
+   "z_arm_966.6": {
+    "min_mm": 6.55,
+    "arm_part": "stage_bracket",
+    "mast_part": "lift_top_cap",
+    "arm_point": [
+     -125.0,
+     -146.0,
+     1054.0
+    ],
+    "mast_point": [
+     -131.5,
+     -146.6,
+     1054.0
+    ]
+   },
+   "z_arm_971.6": {
+    "min_mm": 6.55,
+    "arm_part": "stage_bracket",
+    "mast_part": "lift_top_cap",
+    "arm_point": [
+     -125.0,
+     -146.0,
+     1054.0
+    ],
+    "mast_point": [
+     -131.5,
+     -146.6,
+     1054.0
+    ]
+   },
+   "note": "the closest pair is LATERAL (arm bracket x -125 vs the cap bolt boss x -131.5), constant with z_arm: the bracket never reaches the cap vertically"
+  },
+  "home_switch_trip_z_arm": 297.0,
+  "screw": {
+   "screw": {
+    "type": "Tr8x2 single start, 304 SS",
+    "d_pitch": 7.0,
+    "lead_mm": 2.0,
+    "lead_angle_deg": 5.2,
+    "length_mm": 779.5999999999999,
+    "z": [
+     288.0,
+     1067.6
+    ],
+    "axis_xy": [
+     -148.0,
+     -159.0
+    ],
+    "hangs_from": "rev3c TOP AXIAL LOCK: upper collar (spare coupler) + M8 washer on the upper 608 (down loads) and a bought D16 collar + M8 washer under the lower 608 (up loads), both 608s seated on the block floor",
+    "bottom": "5->8 flexible coupler, ~2 mm axial gap to the motor shaft: TORQUE ONLY BY CONSTRUCTION (the screw cannot move axially)"
+   },
+   "load": {
+    "carried_kg": 2.399,
+    "W_N": 23.5,
+    "design_N": 25.0,
+    "wheel_drag_N": 5.0,
+    "src": "rev3d: ONE value everywhere = arm 1.48 + elbow 0.15 (~470 mm) + payload 0.5 = 2.13 kg (plan/actuators.md section 2, same as lift_sim); 8.4 N*m expected at the carriage (review of rev3c); design case 8.5 N*m (= T8 load; spec LOAD_REQ 7.5). arm_report.json is older than arm.py - CR to the arm owner"
+   },
+   "friction_table": [
+    {
+     "mu": 0.06,
+     "friction_angle_deg": 3.55,
+     "self_lock_ratio": 0.68,
+     "self_locking": false,
+     "efficiency_raise": 0.591,
+     "lift_torque_Nm": 0.0162,
+     "backdrive_torque_Nm": 0.0025
+    },
+    {
+     "mu": 0.088,
+     "friction_angle_deg": 5.21,
+     "self_lock_ratio": 1.0,
+     "self_locking": true,
+     "efficiency_raise": 0.495,
+     "lift_torque_Nm": 0.0193,
+     "backdrive_torque_Nm": 0.0
+    },
+    {
+     "mu": 0.1,
+     "friction_angle_deg": 5.91,
+     "self_lock_ratio": 1.14,
+     "self_locking": true,
+     "efficiency_raise": 0.463,
+     "lift_torque_Nm": 0.0206,
+     "backdrive_torque_Nm": 0.0
+    },
+    {
+     "mu": 0.12,
+     "friction_angle_deg": 7.08,
+     "self_lock_ratio": 1.37,
+     "self_locking": true,
+     "efficiency_raise": 0.418,
+     "lift_torque_Nm": 0.0229,
+     "backdrive_torque_Nm": 0.0
+    },
+    {
+     "mu": 0.15,
+     "friction_angle_deg": 8.83,
+     "self_lock_ratio": 1.71,
+     "self_locking": true,
+     "efficiency_raise": 0.364,
+     "lift_torque_Nm": 0.0262,
+     "backdrive_torque_Nm": 0.0
+    },
+    {
+     "mu": 0.2,
+     "friction_angle_deg": 11.7,
+     "self_lock_ratio": 2.28,
+     "self_locking": true,
+     "efficiency_raise": 0.299,
+     "lift_torque_Nm": 0.0319,
+     "backdrive_torque_Nm": 0.0
+    }
+   ],
+   "self_lock_note": "thread friction alone holds above mu 0.088; the motor detent (10-20 mN*m) + wheel drag (~5 N) are the second barrier (backdrive torque at mu 0.06 is ~2.5 mN*m). Lithium/white grease or dry only; NO PTFE grease / oil.",
+   "motor": {
+    "model": "MT-1704HS168A",
+    "est_hold_Nm_at_rated": 0.4,
+    "run_current": "0.6 A RMS set directly (plan/actuators.md R-L1); T2 = 3 full strokes at 3x load, end error <= 0.1 mm",
+    "torque_needed_Nm_worst": 0.0319,
+    "torque_available_Nm_at_0p40A_pullout": 0.053,
+    "torque_SF_at_set_current": ">= 3.2 by construction ((3W+drag)/(W+drag) x 1.2)"
+   },
+   "stall_thrust_N_running": {
+    "0.40A": 50.0,
+    "0.55A": 69.0,
+    "0.60A": 75.0
+   },
+   "stall_thrust_N_static_eta042": {
+    "0.40A": 126.0,
+    "0.55A": 173.0,
+    "0.60A": 188.0
+   },
+   "design_crash_force_N": 317.3,
+   "stall_thrust_bracket_N_at_0p6A": [
+    134.8,
+    317.3
+   ],
+   "rated_loop_N": 950.0,
+   "speed": {
+    "ship_mm_s": 12.0,
+    "stretch_mm_s": null,
+    "steps_per_mm": 800,
+    "step_rate_kHz_at_12": 9.6,
+    "full_stroke_s": 55.0
+   },
+   "whip": {
+    "model": "pinned-pinned, root dia 5.5, steel",
+    "span_mm": 773,
+    "first_critical_rpm": 1072,
+    "rpm_at_12mm_s": 360,
+    "rpm_at_20mm_s": 600,
+    "ratio_12": 0.34,
+    "ratio_20": 0.56,
+    "verdict": "12 mm/s (360 rpm) is < 50 % of the first critical speed; ship 12 mm/s only (no T5: 20 mm/s = 600 rpm also runs out of voltage on the 12 V bus)"
+   },
+   "by_module": {
+    "so100": {
+     "2.93 kg lifted": {
+      "thrust_N": 35.5,
+      "torque_Nm_eta030": 0.0377,
+      "sf_pullout_0p114Nm_12mm_s": 3.02
+     },
+     "3.03 kg lifted": {
+      "thrust_N": 36.5,
+      "torque_Nm_eta030": 0.0388,
+      "sf_pullout_0p114Nm_12mm_s": 2.94
+     }
+    },
+    "elbow": {
+     "2.25 kg lifted": {
+      "thrust_N": 28.9,
+      "torque_Nm_eta030": 0.0306,
+      "sf_pullout_0p114Nm_12mm_s": 3.72
+     },
+     "2.40 kg lifted": {
+      "thrust_N": 30.3,
+      "torque_Nm_eta030": 0.0322,
+      "sf_pullout_0p114Nm_12mm_s": 3.54
+     }
+    },
+    "note": "rev3f: carriage (this report) + module (SO-100 x1.2 arm mass) + item (in-rule / design) on the nut, drag 6.8 N, eta 0.30, pull-out 0.114 N*m at 12 mm/s (0.6 A): the SO-100 case sits at SF ~3.0 - no margin to spare: 0.6 A written on the driver, 12 mm/s never raised"
+   },
+   "bench_T1_T2": {
+    "dummy_kg": 9.0,
+    "three_x_max_lifted_kg": 9.09,
+    "ok": true,
+    "note": "rev3f: 3 x the in-rule lifted mass of the heavier module (SO-100, x1.2 arm mass); 0.6 A written on the driver, speed never raised"
+   }
+  },
+  "wheel_loads": {
+   "expected 8.4 N*m (arm + elbow + payload, full reach)": {
+    "moment_about_nut_line_Nm": 8.9,
+    "moment_about_X_from_nut_offset_Nm": 1.15,
+    "pair_spacing_mm": 200.0,
+    "per_wheel_axial_N": 22.2,
+    "radial_on_one_wheel_per_level_N": 5.8,
+    "combined_N": 23.0,
+    "limit_N": 30.0,
+    "sf_on_guideline": 1.31
+   },
+   "design 8.5 N*m (T8 load; spec LOAD_REQ 7.5)": {
+    "moment_about_nut_line_Nm": 9.0,
+    "moment_about_X_from_nut_offset_Nm": 1.15,
+    "pair_spacing_mm": 200.0,
+    "per_wheel_axial_N": 22.5,
+    "radial_on_one_wheel_per_level_N": 5.8,
+    "combined_N": 23.2,
+    "limit_N": 30.0,
+    "sf_on_guideline": 1.29
+   },
+   "by_module_200mm": {
+    "so100": {
+     "label": "DEFAULT: SO-ARM100 (12 V STS3215) upright on the stage deck",
+     "pair_spacing_mm": 200,
+     "cases": {
+      "in-rule 0.25 kg (<= 100 mm deep), x1.2 mass, best shelf pose": {
+       "M_face_Nm": 10.7,
+       "M_about_nut_line_Nm": 11.34,
+       "per_wheel_axial_N": 28.4,
+       "radial_one_wheel_N": 7.3,
+       "combined_N": 29.3,
+       "guideline_30N": "OK",
+       "sf_on_30N_creep_guideline": 1.02,
+       "sf_static_wheel_bearing_340N": 11.6
+      },
+      "in-rule 0.25 kg (<= 100 mm deep), x1.2 mass, worst shelf pose": {
+       "M_face_Nm": 11.4,
+       "M_about_nut_line_Nm": 12.04,
+       "per_wheel_axial_N": 30.1,
+       "radial_one_wheel_N": 7.3,
+       "combined_N": 31.0,
+       "guideline_30N": "OVER (creep guideline, not strength)",
+       "sf_on_30N_creep_guideline": 0.97,
+       "sf_static_wheel_bearing_340N": 11.0
+      },
+      "0.35 kg x1.2 mass (outside the R5 item rule)": {
+       "M_face_Nm": 12.1,
+       "M_about_nut_line_Nm": 12.74,
+       "per_wheel_axial_N": 31.9,
+       "radial_one_wheel_N": 7.3,
+       "combined_N": 32.7,
+       "guideline_30N": "OVER (creep guideline, not strength)",
+       "sf_on_30N_creep_guideline": 0.92,
+       "sf_static_wheel_bearing_340N": 10.4
+      },
+      "design = T8": {
+       "M_face_Nm": 12.0,
+       "M_about_nut_line_Nm": 12.64,
+       "per_wheel_axial_N": 31.6,
+       "radial_one_wheel_N": 7.3,
+       "combined_N": 32.4,
+       "guideline_30N": "OVER (creep guideline, not strength)",
+       "sf_on_30N_creep_guideline": 0.93,
+       "sf_static_wheel_bearing_340N": 10.5
+      },
+      "fault: outstretched envelope, 0.35 kg (not a verified chain)": {
+       "M_face_Nm": 12.35,
+       "M_about_nut_line_Nm": 12.99,
+       "per_wheel_axial_N": 32.5,
+       "radial_one_wheel_N": 7.3,
+       "combined_N": 33.3,
+       "guideline_30N": "OVER (creep guideline, not strength)",
+       "sf_on_30N_creep_guideline": 0.9,
+       "sf_static_wheel_bearing_340N": 10.2
+      }
+     },
+     "source": "cad/so100/B_final/loads.md rev 3 (R5 cap 0.25 kg front row / 0.05 kg deep row, R8 re-dock -10..+5 mm, mass x1.2): carriage moment <= 11.4 N*m at 0.25 kg, 12.1 at 0.35 kg; section 4 'T8 gate 12 N*m'"
+    },
+    "elbow": {
+     "label": "FALLBACK: elbow + forearm + SER0044 gripper (arm.py REV5.1)",
+     "pair_spacing_mm": 200,
+     "cases": {
+      "expected (arm + elbow + 0.5 kg, full reach)": {
+       "M_face_Nm": 8.4,
+       "M_about_nut_line_Nm": 8.9,
+       "per_wheel_axial_N": 22.2,
+       "radial_one_wheel_N": 5.8,
+       "combined_N": 23.0,
+       "guideline_30N": "OK",
+       "sf_on_30N_creep_guideline": 1.31,
+       "sf_static_wheel_bearing_340N": 14.8
+      },
+      "design = T8 first load": {
+       "M_face_Nm": 8.5,
+       "M_about_nut_line_Nm": 9.0,
+       "per_wheel_axial_N": 22.5,
+       "radial_one_wheel_N": 5.8,
+       "combined_N": 23.2,
+       "guideline_30N": "OK",
+       "sf_on_30N_creep_guideline": 1.29,
+       "sf_static_wheel_bearing_340N": 14.6
+      },
+      "design = T8": {
+       "M_face_Nm": 12.0,
+       "M_about_nut_line_Nm": 12.5,
+       "per_wheel_axial_N": 31.2,
+       "radial_one_wheel_N": 5.8,
+       "combined_N": 31.8,
+       "guideline_30N": "OVER (creep guideline, not strength)",
+       "sf_on_30N_creep_guideline": 0.94,
+       "sf_static_wheel_bearing_340N": 10.7
+      }
+     },
+     "source": "rev3d: ONE value everywhere = arm 1.48 + elbow 0.15 (~470 mm) + payload 0.5 = 2.13 kg (plan/actuators.md section 2, same as lift_sim); 8.4 N*m expected at the carriage (review of rev3c); design case 8.5 N*m (= T8 load; spec LOAD_REQ 7.5). arm_report.json is older than arm.py - CR to the arm owner"
+    }
+   },
+   "by_module_160mm_reference": {
+    "so100": {
+     "in-rule 0.25 kg (<= 100 mm deep), x1.2 mass, best shelf pose": 36.6,
+     "in-rule 0.25 kg (<= 100 mm deep), x1.2 mass, worst shelf pose": 38.7,
+     "0.35 kg x1.2 mass (outside the R5 item rule)": 40.8,
+     "design = T8": 40.5,
+     "fault: outstretched envelope, 0.35 kg (not a verified chain)": 41.6
+    },
+    "elbow": {
+     "expected (arm + elbow + 0.5 kg, full reach)": 28.7,
+     "design = T8 first load": 29.0,
+     "design = T8": 39.7
+    }
+   },
+   "T8": {
+    "load": "1.75 kg at 700 mm on a dummy bar on the 40x120 M5 pattern = 12.0 N*m about the face",
+    "moment_Nm": 12.0,
+    "covers": "SO-100 in-rule (0.25 kg, x1.2 mass) 10.7-11.4 N*m and 0.35 kg x1.2 12.1 (= T8 within 1 %%); elbow module 8.4-8.5 with margin",
+    "proof_load": "12 N*m is a PROOF load: 32.4 N combined on the most-loaded wheel, ABOVE the 30 N Delrin creep guideline on purpose (10 min hold, not a service load); in service the SO-100 in-rule worst is 31.0 N",
+    "pass_criteria": "droop <= 4 mm at the bar tip, no growth over a 10 min hold; +-3 N sideways at 700 mm <= 3 mm each way, no clunk",
+    "two_loads": "run 8.5 N*m (1.25 kg, elbow) first, then 12 N*m (1.75 kg, SO-100): see lift.T8_gate"
+   }
+  },
+  "mast_bending": {
+   "z_arm=880, M_face=8.4": {
+    "moment_at_foot_Nm": 9.24,
+    "mast_slope_at_carriage_deg": 0.131,
+    "tcp_drop_from_mast_slope_mm": 1.67,
+    "mast_bending_stress_MPa": 4.1,
+    "sf_vs_6063T5_yield_145": 35.0,
+    "axial_load_from_screw_N": 23.5
+   },
+   "z_arm=960, M_face=8.4": {
+    "moment_at_foot_Nm": 9.24,
+    "mast_slope_at_carriage_deg": 0.145,
+    "tcp_drop_from_mast_slope_mm": 1.84,
+    "mast_bending_stress_MPa": 4.1,
+    "sf_vs_6063T5_yield_145": 35.0,
+    "axial_load_from_screw_N": 23.5
+   },
+   "z_arm=972, M_face=8.5": {
+    "moment_at_foot_Nm": 9.34,
+    "mast_slope_at_carriage_deg": 0.148,
+    "tcp_drop_from_mast_slope_mm": 1.89,
+    "mast_bending_stress_MPa": 4.1,
+    "sf_vs_6063T5_yield_145": 35.0,
+    "axial_load_from_screw_N": 23.5
+   }
+  },
+  "top_stack_z": {
+   "pad": [
+    1016.6,
+    1021.6
+   ],
+   "stop_boss": [
+    1021.6,
+    1040.0
+   ],
+   "lower_collar": [
+    1023.4000000000001,
+    1031.4
+   ],
+   "lower_washer": [
+    1031.4,
+    1033.0
+   ],
+   "bearing_608_lower": [
+    1033.0,
+    1040.0
+   ],
+   "floor": [
+    1040.0,
+    1047.0
+   ],
+   "bearing_608": [
+    1047.0,
+    1054.0
+   ],
+   "washer": [
+    1054.0,
+    1055.6
+   ],
+   "collar": [
+    1055.6,
+    1080.6
+   ],
+   "screw_top": 1067.6,
+   "cap": [
+    1054.0,
+    1086.0
+   ],
+   "note": "rev3c: block / upper 608 / collar / cap unchanged from rev3b; stop boss + pad moved the stop down 18.4 mm; lower 608 + collar lock the screw axially"
+  },
+  "speed": {
+   "ship_mm_s": 12.0,
+   "stretch_mm_s": null,
+   "shelf_350_to_850_s": 42,
+   "full_home_s": 61,
+   "note": "ONE ship speed (12 mm/s) for report, elec contract and decision_lift (which said 15): order demo picks by height, park at stow before power-off; no 20 mm/s stretch (600 rpm runs out of voltage on 12 V)"
+  },
+  "carriage_stiffness": {
+   "pitch": {
+    "moment_Nm": 12.0,
+    "lever_mm": 200.0,
+    "axial_per_wheel_N": 30.0,
+    "tcp_droop_per_0p1mm_flank_give_mm": 0.75,
+    "vs_160mm": {
+     "axial_per_wheel_N_at_T8": 37.5,
+     "droop_per_0p1_mm": 0.94
+    },
+    "axial_path": "rev3e: compression-limiter stations - fender washers bear on PETG both sides (0.3-0.8 MPa at 30 N), the sleeve / boss+spacer stack 0.1 mm longer than the PETG"
+   },
+   "yaw": {
+    "tcp_x": 599.0,
+    "lever_to_wheel_plane_mm": 754.0,
+    "wheel_row_spacing_mm": 31.400000000000006,
+    "axial_per_wheel_per_N_at_TCP": 12.0,
+    "amplification": 24.0,
+    "tcp_wag_per_0p1mm_flank_slip_per_side_mm": 4.8,
+    "note": "a V-flank resists axial load only while preload > wedge-out force: yaw stiffness depends on eccentric preload, which is now held metal-to-metal (no creep), but it is still a friction/preload-set stiffness"
+   },
+   "braking": {
+    "case": "0.5 g base braking, arm stowed",
+    "per_wheel_axial_N": "~30 (review estimate); sill shocks several times that",
+    "risk": "wobble / Delrin creep, not breakage; the MuJoCo runs model the lift as a rigid slider, so only T8 settles it"
+   },
+   "verdict": "NOT proven by calculation.  ONE gate = bench test T8 on day -7 (before the arm exists, ~25 min) at TWO loads on the 700 mm bar: 1.25 kg (8.5 N*m, elbow) then 1.75 kg (12 N*m, SO-100): droop <= 4 mm and no growth over a 10 min hold each; +-3 N sideways at 700 mm -> <= 3 mm each way, no clunk.  The result picks the module on day 0 (lift.T8_gate).  Sideways marginal -> do NOT tune eccentrics: printed stow fork on the base (base CR).  Plan B is NOT a fallback (47-61 N radial per wheel at 11-12 N*m, 8 fixed parts move).",
+   "targets": {
+    "tcp_lateral_stiffness_N_per_mm": ">= 1",
+    "droop_at_T8_mm": "<= 4 at the bar tip at 8.5 and at 12 N*m"
+   }
+  },
+  "plan_b": {
+   "layout": {
+    "wheel_x": [
+     -139.3,
+     -190.7
+    ],
+    "wheel_y": -110.0,
+    "axles": "along Y",
+    "plate_inner_face_y": -121.4,
+    "plate": "12 mm printed PETG or the team's metal gantry plate (if its hole pattern reaches 51.4 mm wheel track) + 6 mm spacer + 1 mm shim",
+    "nut": "short lug off the same plate (screw 37.6 mm from the plate face), same wing/pins/EVA stack",
+    "arm_face": "printed L presents the unchanged x = -125 face, 4x M5 on 40x120 (CR-M2 freeze)"
+   },
+   "wheel_load": {
+    "spacing_200": {
+     "radial_on_diagonal_wheel_N": 61.0,
+     "ok_vs_30N": false
+    },
+    "spacing_240": {
+     "radial_on_diagonal_wheel_N": 51.0,
+     "ok_vs_30N": false
+    }
+   },
+   "yaw_lever_mm": 51.4,
+   "recommended": "rev3f: NOT a fallback. At 11-12 N*m plan B puts 47-61 N radial on a wheel (200/240 mm) and moves 8 fixed parts. If T8 fails at 12 N*m: fit the elbow module, or the SO-100 with a stage-reach / item cap (lift.T8_gate). Kept drawn for reference only.",
+   "conflicts_with_plan_A_fixed_parts": "computed in plan_b_conflicts (report); these fixed parts would have to move: see list",
+   "cost": "$0 if the team kit has 4 more mini V-wheels + spacers; else 4 wheels ~$12",
+   "fixed_parts_that_would_move": [
+    "arm_static_pwr",
+    "brace_2020",
+    "brace_top",
+    "estop_bracket",
+    "estop_harness",
+    "fasteners_fixed",
+    "lift_foot",
+    "lift_top_block"
+   ]
+  },
+  "T8_gate": {
+   "day": -7,
+   "before": "the arm modules and the head (removing the carriage later means taking off the head and the top block)",
+   "loads": [
+    {
+     "kg": 1.25,
+     "lever_m": 0.7,
+     "Nm": 8.6,
+     "covers": "elbow module (8.4-8.5 N*m)"
+    },
+    {
+     "kg": 1.75,
+     "lever_m": 0.7,
+     "Nm": 12.0,
+     "covers": "SO-100 module (in-rule 10.7-11.4, 0.35 kg 12.1 N*m); PROOF load 32.4 N per wheel"
+    }
+   ],
+   "pass_criteria": "each: droop <= 4 mm at the bar tip, no growth over 10 min; +-3 N sideways <= 3 mm at 1.75 kg, no clunk",
+   "decision": {
+    "both pass": "SO-100 (default)",
+    "only 8.5 N*m passes": "fit the elbow module, or the SO-100 with a stage-reach / item cap (team call on day 0)",
+    "8.5 N*m fails": "carriage problem (wheel offset coupon / eccentric preload / reprint) before any module"
+   },
+   "not_a_fallback": "plan B (47-61 N radial per wheel at 11-12 N*m, 8 fixed parts move)"
+  },
+  "mast_sway": {
+   "first_mode_Hz": {
+    "anchored_at_brace_top_z300/head_0.8kg": 10.9,
+    "anchored_at_brace_top_z300/head_with_iPhone_1.03kg": 9.9,
+    "soft_bound_from_deck_z110/head_0.8kg": 7.8,
+    "soft_bound_from_deck_z110/head_with_iPhone_1.03kg": 7.2
+   },
+   "note": "carriage + arm high on the mast lowers these further (~1 Hz); foot joint compliance lowers the deck-anchored value.",
+   "gate": "no bench test (T9 dropped in rev3d): software ALWAYS waits 0.5 s after the base stops before AprilTag capture; if the camera image still shakes in the T0 demo run, add the +Y strut (base CR)"
+  },
+  "step_loss_check": {
+   "rule": "every return to stow (z_arm 300): dip to 296, the home switch must trip within +-0.5 mm (+-400 steps) of the expected count (297), then return to 300; mismatch -> re-home + log",
+   "cost": "~1 s per pick cycle, no hardware",
+   "catches": "a stall into a shelf board or the top pad within one pick cycle"
+  },
+  "software_interlocks": [
+   "base may drive only with reach <= 50 mm",
+   "no Z move with reach > 100 mm within 150 mm of a shelf board",
+   "never park extended with payload > 30 s (wheel creep): firmware AUTO-RETRACT extended_with_payload_max_s = 30 for BOTH modules (SO-100: back to its stow pose; elbow: reach 0)",
+   "park RETRACTED between runs and before power-off, both modules (SO-100 stow: 3.3 N*m, ~10 N per wheel)",
+   "after any lift move or SO-100 / arm move, wait 0.5 s before the head AprilTag docking measurement (R8 band -10..+5 mm; the head sits on the mast the arm shakes)",
+   "pinch rule: never command > 4 mm below expected contact (5 mm lost motion)",
+   "LIFT_NUT_SEPARATED (GPIO18, COM+NC closed = seated, 20-30 ms debounce, lowering only) stops the lift; OVERRIDE NUT_SEATED per power cycle, logged",
+   "lift soft max 960 (pad contact 966.6)",
+   "daily check: wiggle the arm tip by hand against the scribed +-3 mm mark"
+  ],
+  "nut_stack_dz": {
+   "wing": [
+    38.0,
+    50.0
+   ],
+   "flange": [
+    33.5,
+    37.0
+   ],
+   "body": [
+    37.0,
+    48.5
+   ],
+   "pin_heads": [
+    46.0,
+    49.0
+   ],
+   "nyloc": [
+    23.0,
+    27.5
+   ],
+   "pin_cushion": [
+    27.5,
+    28.5
+   ],
+   "pin_tail": 21.0,
+   "eva_washer": [
+    37.0,
+    38.0
+   ],
+   "lost_motion_mm": 5.0,
+   "nut_flag_plate": [
+    30.0,
+    33.5
+   ],
+   "flag_tongue_bottom": 15.65
+  },
+  "foot_stack_z": {
+   "motor_body": [
+    222.0,
+    262.0
+   ],
+   "shelf": [
+    262.0,
+    270.0
+   ],
+   "coupler": [
+    274.0,
+    299.0
+   ],
+   "screw_bottom": 288.0,
+   "axial_gap_mm": 2.0
+  }
+ },
+ "robustness": {
+  "load_paths": [
+   {
+    "load_path": "carriage weight + arm + payload -> wing -> EVA washer -> nut -> screw (tension) -> upper collar set screws -> collar -> M8 washer -> upper 608 -> block floor -> 2x M5 T-nuts -> mast",
+    "load": "25.0 N static (W = 23.5 N)",
+    "part": "upper collar: 2 set screws on a FILED FLAT of the screw + Loctite 243",
+    "failure_mode": "axial slip",
+    "safety_factor": 72.0,
+    "note": "rev3d: M3 cup-point set screw ~900 N axial each on a flat (a cup point on Tr crests is NOT a positive key - the groove is ~1 mm wide - so the flat is filed)."
+   },
+   {
+    "load_path": "TOP CRASH (lost count, fault-only): nut -> wing -> EVA pad -> stop boss -> floor -> upper 608 -> washer -> upper collar -> screw (closed loop inside the block)",
+    "load": "317.3 N = top of the 0.6 A stall bracket (rated loop 950 N)",
+    "part": "upper collar set screws (axial)",
+    "failure_mode": "slip",
+    "safety_factor": 5.7,
+    "note": "paint mark collar-to-screw; T3 checks it after the crashes"
+   },
+   {
+    "load_path": "top crash",
+    "load": "317.3 N",
+    "part": "upper 608ZZ axial (ISO 76: P0 = 0.5 Fa, C0 = 1.37 kN)",
+    "failure_mode": "brinelling",
+    "safety_factor": 8.6,
+    "note": "s0 = 2.9 at the 950 N rating; rule-of-thumb axial limit 0.5 C0 = 685 N gives 2.2 (serviceability: a brinelled 608 runs rough, it does not let go)"
+   },
+   {
+    "load_path": "top crash",
+    "load": "317.3 N",
+    "part": "screw root section (dia 5.5, 23.8 mm2)",
+    "failure_mode": "tensile yield",
+    "safety_factor": 15.0
+   },
+   {
+    "load_path": "top crash",
+    "load": "317.3 N",
+    "part": "printed stop boss (dia 30 over the dia 22.05 lower-608 pocket = 325 mm2) / pad / floor, coaxial compression across layers",
+    "failure_mode": "crushing",
+    "safety_factor": 51.0,
+    "note": "2.9 MPa at the 950 N rating vs ~50 MPa PETG; 2x M5 T-nuts carry none of it"
+   },
+   {
+    "load_path": "top crash",
+    "load": "317.3 N",
+    "part": "brass nut thread",
+    "failure_mode": "thread shear",
+    "safety_factor": ">30",
+    "note": "~11 kN capacity, 10 mm engagement"
+   },
+   {
+    "load_path": "normal lift / non-coaxial stall (e.g. arm hits a board above while raising)",
+    "load": "317.3 N at the nut, 13 mm from the wing root",
+    "part": "carriage wing 12 mm x 44 mm root (bending, layers across the root: printed arm-face down)",
+    "failure_mode": "interlayer peel",
+    "safety_factor": 5.1,
+    "note": "interlayer strength ~20 MPa; gusset under the -Y edge adds margin"
+   },
+   {
+    "load_path": "LOWERING STALL (carriage resting on something, nut keeps going; switch failed / overridden): pins pull the carriage down; reaction pushes the screw UP -> lower collar -> M8 washer -> lower 608 -> block floor (compression) -> 2x M5 T-nuts -> mast",
+    "load": "317.3 N (top of the bracket)",
+    "part": "2x M5 SLIDE-IN T-nuts of the top block (rev3d; slip ~700 N each at 4 N*m, est.)",
+    "failure_mode": "slip",
+    "safety_factor": 4.4,
+    "note": "rev3d: slide-in T-nuts (the mast top is open until the head goes on) bear on both slot lips; drop-in nuts loaded along the slot were the SF 3.15 member. Fault-only (nut switch stops it at ~2-3 mm of separation); paint mark kept"
+   },
+   {
+    "load_path": "lowering stall",
+    "load": "317.3 N",
+    "part": "lower collar: 1 set screw (M4 cup point) on a FILED FLAT + Loctite 243",
+    "failure_mode": "axial slip",
+    "safety_factor": 4.1,
+    "note": "~1.3 kN for an M4 cup point on a flat; paint mark"
+   },
+   {
+    "load_path": "lowering stall",
+    "load": "317.3 N",
+    "part": "lower 608ZZ axial (ISO 76)",
+    "failure_mode": "brinelling",
+    "safety_factor": 8.6
+   },
+   {
+    "load_path": "lowering stall",
+    "load": "317.3 N",
+    "part": "block floor under the lower 608 outer ring (dia 22 / dia 13 annulus, compression)",
+    "failure_mode": "crushing",
+    "safety_factor": 39.0
+   },
+   {
+    "load_path": "lowering stall",
+    "load": "317.3 N",
+    "part": "coupler + motor shaft / bearings",
+    "failure_mode": "axial pull-out (rev3b: SF 0.05-0.12)",
+    "safety_factor": "no axial load path (BY CONSTRUCTION)",
+    "note": "the screw is axially fixed at the top in both directions; the coupler only transmits torque"
+   },
+   {
+    "load_path": "lowering stall",
+    "load": "159 N per pin",
+    "part": "2x M3x25 8.8 capture pins in tension + DIN125 washer on the PETG wing counterbore",
+    "failure_mode": "pin yield / washer crushing the PETG",
+    "safety_factor": 9.3,
+    "note": "M3 8.8 proof ~2.9 kN (SF 18); the washer bearing on PETG is the limit"
+   },
+   {
+    "load_path": "hanging block on the mast",
+    "load": "25.0 N",
+    "part": "2x M5 slide-in T-nuts (top block)",
+    "failure_mode": "slip/pull-out",
+    "safety_factor": 56.0,
+    "note": "T-nut slip ~700 N each at 4 N*m (est.)"
+   },
+   {
+    "load_path": "motor torque -> coupler -> screw",
+    "load": "stall 0.202 N*m (0.6 A, peak convention)",
+    "part": "helical coupler D19 L25 (~1 N*m)",
+    "failure_mode": "slip / fatigue",
+    "safety_factor": 5.0,
+    "note": "set screws on the motor-shaft flat / on a filed flat 5 mm from the screw bottom end + Loctite 243, paint mark"
+   },
+   {
+    "load_path": "nut switch: roller lever force on the flag tongue",
+    "load": "< 2 N sideways",
+    "part": "nut_flag (PETG, 2x M3 clamp to the flange)",
+    "failure_mode": "bending",
+    "safety_factor": ">50",
+    "note": "the flag carries no lift load; the switch pocket carries only the lever force"
+   },
+   {
+    "load_path": "bottom landing",
+    "load": "25 N (only the carriage weight for the first ~2 mm: the nut switch stops the lowering; 5 mm lost motion behind it)",
+    "part": "1 mm EVA + stop block standing on foot_cheek_px",
+    "failure_mode": "none",
+    "safety_factor": ">20"
+   },
+   {
+    "load_path": "BOTTOM STALL, switch failed / overridden (S6): pins pull the carriage onto the stop -> 1 mm EVA -> stop block -> foot_cheek_px upright top (10 x 18 mm, compression) -> cheek foot on the base mast stub; screw thrust UP into the top lock",
+    "load": "317.3 N",
+    "part": "stop block / cheek top (PETG, 180 mm2 compression)",
+    "failure_mode": "crushing",
+    "safety_factor": 28.0,
+    "note": "rev3d: bound z_arm 289 (EVA crushed to zero), interference-checked at 289 with the nut dropped 5 mm; the stop's 2 M5 T-nuts only locate it"
+   },
+   {
+    "load_path": "eccentric wheel clamp: nyloc 1.5 N*m -> washer -> 3 mm Al spacer -> eccentric boss end (crescent ~19 mm2)",
+    "load": "~1.5 kN bolt preload",
+    "part": "aluminium boss / spacer contact",
+    "failure_mode": "bearing yield (creep-free: no PETG in the clamp)",
+    "safety_factor": 3.0,
+    "note": "rev3d: 2.5 N*m gave SF 1.8 -> 1.5 N*m on the eccentric pair (clamp 1.5 kN still holds the eccentric: friction torque ~0.9 N*m vs ~0.03 N*m from a 30 N wheel load at 0.8 mm eccentricity); concentric sleeve 4 N*m on 59 mm2 = SF 3.5"
+   },
+   {
+    "load_path": "mast foot, drive direction: mast moment -> 2x 25x25x3 Al angle (M5 into mast +-Y slots + rail top) + brace couple",
+    "load": "0.8 kg head at 1.1 m, 0.5 g braking -> ~4.5 N*m at the deck",
+    "part": "M5 8.8 + drop-in T-nuts (slip ~500 N each)",
+    "failure_mode": "T-nut slip",
+    "safety_factor": 7.8,
+    "note": "70 mm effective lever (brace couple ~67 mm); metal angles replace the 5 mm PETG plates"
+   },
+   {
+    "load_path": "brace (190 mm 2020): compression -> brace_top block above the brace end -> 2x M5 shear into the mast; tension -> 2 cross bolts (brace -X slot T-nuts)",
+    "load": "~70 N (4.5 N*m / 67 mm lever) x 3 for a bump",
+    "part": "brace_top PETG + 2x M5 T-nuts",
+    "failure_mode": "T-nut slip / PETG bearing",
+    "safety_factor": 4.8,
+    "note": "decoupled from the motor mount (lift_foot has its own 2 M5 at z 338/356)"
+   },
+   {
+    "load_path": "arm moment -> 4x M5 (40 x 120, CR-M2 freeze) -> captive M5 nuts in the carriage",
+    "load": "12.0 N*m (T8, both modules); fault 12.35 (SO-100 outstretched)",
+    "part": "M5 8.8 + captive 8 mm AF nut bearing on 6 mm PETG (compression)",
+    "failure_mode": "nut pull-through",
+    "safety_factor": 15.5,
+    "note": "pull-through ~800 N per M5 nut on a 6 mm PETG web (est., bench T8 confirms); lever 120 mm; SF at T8 16.0"
+   },
+   {
+    "load_path": "arm moment -> carriage body -> V-wheel flanks (rev3e: 200 mm pairs)",
+    "load": "32.4 N per wheel at the T8 PROOF load 12.0 N*m (SO-100 in-rule 31.0 N; elbow 23.0 N)",
+    "part": "Delrin mini V-wheel (creep guideline 30 N)",
+    "failure_mode": "creep / flat spot",
+    "safety_factor": 0.93,
+    "note": "SF on a CREEP guideline, not on fracture (wheel bearing static ~340 N each -> SF 10); wheels are the designed wear part, 2 spares; T8 is the gate"
+   },
+   {
+    "load_path": "wheel axial load -> station -> carriage body (rev3e compression limiter)",
+    "load": "32.5 N axial (SO-100 fault 12.35 N*m)",
+    "part": "PETG under the M5 x 15 fender (annulus 10.2..15, ~95 mm2) / eccentric pad + floor (~60 mm2)",
+    "failure_mode": "bearing / creep",
+    "safety_factor": 92.0,
+    "note": "no bolt preload on PETG by construction (metal stack 0.1 longer); was: pressed sleeve friction (concentric) and nothing toward +X (eccentric)"
+   },
+   {
+    "load_path": "carriage body bending between the upper arm bolts (dz 60) and the upper wheels (dz 120)",
+    "load": "2 x 31.6 N at 60 mm",
+    "part": "PETG body 18.6 (x) x 51 (y), solid above dz 70, stress along the layers (arm face on the bed)",
+    "failure_mode": "bending",
+    "safety_factor": 35.0,
+    "note": "in-plane PETG ~45 MPa"
+   },
+   {
+    "load_path": "wheel axle",
+    "load": "23.2 N",
+    "part": "M5x30 8.8 axle, single shear at the sleeve face",
+    "failure_mode": "bending/shear",
+    "safety_factor": 235.0
+   },
+   {
+    "load_path": "mast bending (arm moment at the foot)",
+    "load": "9.34 N*m",
+    "part": "2040 extrusion",
+    "failure_mode": "yield",
+    "safety_factor": 35.0
+   },
+   {
+    "load_path": "mast e-stop push (30 N at z 1078, a bystander slapping it)",
+    "load": "30 N, 32 mm lever to the -X face slot",
+    "part": "estop_bracket 2x M5 T-nuts + printed bracket",
+    "failure_mode": "bracket bending",
+    "safety_factor": ">5 (est.)",
+    "note": "the robot tips before the bracket fails (~25 N*m vs ~14 N*m restoring) - base bench test T3"
+   },
+   {
+    "load_path": "UPWARD crash with the arm extended into a shelf board (worst realistic case)",
+    "load": "317.3 N at 0.3-0.6 m lever = 60-120 N*m",
+    "part": "carriage / wheels / mast / tipping",
+    "failure_mode": "robot tips before parts fail (~85 N at the TCP lifts the base)",
+    "safety_factor": "< 3 (hardware); held by the planner rule (no Z move with reach > 100 mm within 150 mm of a board) + reduced current; T7 go/no-go",
+    "note": "R3 in decision_lift.md - the one load case the hardware alone does not meet"
+   }
+  ],
+  "hard_stop_crash": {
+   "top": {
+    "speed_mm_s": 12.0,
+    "rotor_energy_J": 0.011,
+    "force": "stall-limited 135-317 N at 0.6 A (loop rated 950 N)",
+    "stop": "pad contact z_arm 966.6, pad crushed to zero = 971.6 (bound); sim: see lift.simulation",
+    "path": "coaxial compression loop inside lift_top_block (wing -> pad -> boss -> floor -> upper 608 -> washer -> upper collar -> screw); no T-nut, coupler or motor-bearing load",
+    "verdict": "survives indefinitely (bench T3)"
+   },
+   "bottom": {
+    "force": "<= 25 N until the nut switch trips (~2-3 mm separation); if the switch is failed/overridden: <= 317 N after 5 mm, screw thrust into the TOP LOCK",
+    "stop": "EVA contact z_arm 290.0, crushed-to-zero bound 289.0 (rev3d; was 278 with 20 mm foam)",
+    "verdict": "survives by construction; nothing touches down to the bound (interference pose hard_stop_low_crushed_z289_nut_dropped_5); carriage re-seats on the next up move"
+   },
+   "pinch": "carriage lowering onto a hand/shelf: <= 25 N (carriage weight) until the switch trips; planner rule kept: never command > 4 mm below expected contact",
+   "hang_up": "if the carriage hangs on its wheels while lowering, it drops at most 5 mm onto the nut (switch trips first)",
+   "free_fall": "impossible: nut captured (5 mm), screw self-locking (mu > 0.088), detent + drag as second barrier"
+  },
+  "min_sf_hardware": 3.0,
+  "carriage_stiffness": {
+   "pitch": {
+    "moment_Nm": 12.0,
+    "lever_mm": 200.0,
+    "axial_per_wheel_N": 30.0,
+    "tcp_droop_per_0p1mm_flank_give_mm": 0.75,
+    "vs_160mm": {
+     "axial_per_wheel_N_at_T8": 37.5,
+     "droop_per_0p1_mm": 0.94
+    },
+    "axial_path": "rev3e: compression-limiter stations - fender washers bear on PETG both sides (0.3-0.8 MPa at 30 N), the sleeve / boss+spacer stack 0.1 mm longer than the PETG"
+   },
+   "yaw": {
+    "tcp_x": 599.0,
+    "lever_to_wheel_plane_mm": 754.0,
+    "wheel_row_spacing_mm": 31.400000000000006,
+    "axial_per_wheel_per_N_at_TCP": 12.0,
+    "amplification": 24.0,
+    "tcp_wag_per_0p1mm_flank_slip_per_side_mm": 4.8,
+    "note": "a V-flank resists axial load only while preload > wedge-out force: yaw stiffness depends on eccentric preload, which is now held metal-to-metal (no creep), but it is still a friction/preload-set stiffness"
+   },
+   "braking": {
+    "case": "0.5 g base braking, arm stowed",
+    "per_wheel_axial_N": "~30 (review estimate); sill shocks several times that",
+    "risk": "wobble / Delrin creep, not breakage; the MuJoCo runs model the lift as a rigid slider, so only T8 settles it"
+   },
+   "verdict": "NOT proven by calculation.  ONE gate = bench test T8 on day -7 (before the arm exists, ~25 min) at TWO loads on the 700 mm bar: 1.25 kg (8.5 N*m, elbow) then 1.75 kg (12 N*m, SO-100): droop <= 4 mm and no growth over a 10 min hold each; +-3 N sideways at 700 mm -> <= 3 mm each way, no clunk.  The result picks the module on day 0 (lift.T8_gate).  Sideways marginal -> do NOT tune eccentrics: printed stow fork on the base (base CR).  Plan B is NOT a fallback (47-61 N radial per wheel at 11-12 N*m, 8 fixed parts move).",
+   "targets": {
+    "tcp_lateral_stiffness_N_per_mm": ">= 1",
+    "droop_at_T8_mm": "<= 4 at the bar tip at 8.5 and at 12 N*m"
+   }
+  },
+  "summary": "Every static strength path SF >= 3 except the upward crash with the arm extended (planner rule + T7). The real carriage risk is STIFFNESS / CREEP, not strength: arm droop and yaw are both reacted axially on the V-flanks. rev3f 200 mm pairs: 32.4 N combined per wheel at the T8 proof load 12 N*m (SO-100 in-rule 31.0 N, elbow 23.0 N; 160 mm pairs would give 40.5 N at T8); ~12 N per wheel per 1 N sideways at the TCP. Gate = bench test T8 at 8.5 then 12 N*m on day -7 -> day-0 module choice (lift.T8_gate); plan B is not a fallback."
+ },
+ "assembly_sequence": [
+  {
+   "step": 1,
+   "title": "MEASURE ON ARRIVAL (before printing carriage_adapter: 7 h, the print most likely to be repeated)",
+   "parts": [
+    "coupler",
+    "nut_switch (V-15)",
+    "v_wheels + eccentric spacer"
+   ],
+   "fasteners": [],
+   "tool": "calipers, 10-min test coupon",
+   "direction": "(1) coupler OD <= 25 (the carriage relief is dia 27: D19 clears by 4 mm, D25 by 1 mm); (2) V-15 lever: free and operating roller positions -> NSW['press'] (1.5 mm assumed); (3) wheel-centre offset 5.7 mm from the profile face and the eccentric boss length, on the 10-min coupon",
+   "warnings": [
+    "these are the only guessed dimensions where a wrong guess costs a reprint - change the CAD number and re-run mast.py, never shim"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 2,
+   "title": "Check, cut and flat the lead screw",
+   "parts": [
+    "lead_screw (1000 mm Tr8x2)"
+   ],
+   "fasteners": [],
+   "tool": "tape measure, hacksaw, flat file, marker",
+   "direction": "one turn of the nut = 2 mm (lead check), roll on a table (runout <= 0.5 mm); cut to 780 mm +-2, deburr + chamfer both ends; FILE ONE FLAT (~4 mm wide, down to the thread root, all on the same side) at 6 mm and 40 mm from the TOP end (upper / lower collar set screws) and 5 mm from the BOTTOM end (coupler screw-side set screw)",
+   "warnings": [
+    "a cup point on the Tr crests is not a key (the groove is ~1 mm wide): the flats are what makes these joints positive",
+    "wipe off filings before the nut ever goes on"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 3,
+   "title": "Fit the lift motor to lift_foot (bench)",
+   "parts": [
+    "nema17_lift",
+    "lift_foot"
+   ],
+   "fasteners": [
+    "4x M3x12 SHCS + M3 washers (into the motor's metal threads)"
+   ],
+   "tool": "2.5 mm hex key",
+   "direction": "motor from BELOW, face up against the shelf; boss in the dia 22.6 pilot; screws from ABOVE (-Z)",
+   "warnings": [
+    "leave the 4 screws snug, NOT tight (aligned later)",
+    "motor leads exit toward -X; zip-tie them in the 2 comb slots of the rear strip"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 4,
+   "title": "Fit the home switch to lift_foot",
+   "parts": [
+    "limit_switch_home (Pololu #1404)"
+   ],
+   "fasteners": [
+    "2x M2x10 + M2 nuts (the one allowed M2 exception)"
+   ],
+   "tool": "1.5 mm hex key + pliers",
+   "direction": "switch on the +Y face of the tower, lever edge facing +X, roller lowest; screws along +Y through the fixed holes",
+   "warnings": [
+    "wire NC (COM + NC), 24 AWG silicone, solder + heat-shrink, strain relief in the comb",
+    "FIXED holes - nothing to set; homing defines z_arm 297 at the trip"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 5,
+   "title": "Clamp the coupler on the motor shaft",
+   "parts": [
+    "coupler"
+   ],
+   "fasteners": [
+    "2 set screws (supplied)"
+   ],
+   "tool": "2 mm hex key",
+   "direction": "slide down over the shaft (shaft fully home), motor-side set screw on the shaft flat",
+   "warnings": [
+    "Loctite 243 on the motor-side set screws now"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 6,
+   "title": "Mast foot: two aluminium angles",
+   "parts": [
+    "foot_angle_front",
+    "foot_angle_rear",
+    "foot_tie_mx",
+    "foot_cheek_px",
+    "mast_2040x1000 (standing on the side rail)"
+   ],
+   "fasteners": [
+    "per angle: 2x M5x10 SHCS + drop-in T-nuts into the mast +-Y face slots (x -175/-155, z 125), 1x M5x10 + T-nut into the side-rail top slot (y -84 front / -137 rear)"
+   ],
+   "tool": "4 mm hex key, square",
+   "direction": "angles from +Y and -Y, vertical leg on the mast face, horizontal leg on the rail top; with foot_tie_mx (-X) and foot_cheek_px (+X) as in rev3",
+   "warnings": [
+    "cut the angles from 25x25x3 Al bar (40 mm), drill 3x 5.5, deburr",
+    "square the mast to the deck before tightening (4 N*m)"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 7,
+   "title": "Brace: brace_foot + full 190 mm 2020 + brace_top",
+   "parts": [
+    "brace_foot",
+    "brace_2020 (190 mm, bottom end tapped M5)",
+    "brace_top"
+   ],
+   "fasteners": [
+    "brace_foot -> side-rail -X face: 2x M5x12 + T-nuts (z 80/100, y -155)",
+    "brace bottom: 1x M5x25 axial from below into the tapped end",
+    "brace top: 2x M5x12 cross bolts from -X into 2 T-nuts in the brace -X slot",
+    "brace_top -> mast -Y face x=-175 slot: 2x M5x10 + T-nuts (z 298/312)"
+   ],
+   "tool": "M5 tap + 4 mm hex key (long)",
+   "direction": "brace_foot onto the rail from -X; brace down into its pocket; brace_top over the brace top and against the mast -Y face from -Y",
+   "warnings": [
+    "tighten brace_top to the mast LAST so the brace is neither pushing nor pulling the mast out of plumb",
+    "the brace passes OUTBOARD of the mast -X face (x -199..-179), beside the lift motor"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 8,
+   "title": "Bolt lift_foot (with motor + switch) to the mast",
+   "parts": [
+    "lift_foot assembly"
+   ],
+   "fasteners": [
+    "2x M5x10 SHCS + drop-in T-nuts in the mast -Y face x=-175 slot at z 338 and 356 (deep c'bores)"
+   ],
+   "tool": "4 mm LONG hex key (ball end)",
+   "direction": "lift_foot from -Y onto the mast face above brace_top; motor hangs beside the brace",
+   "warnings": [
+    "snug only - tightened after alignment",
+    "this is the ONLY connection of the motor mount: no brace load goes through it"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 9,
+   "title": "Bolt the bottom stop ON the foot cheek",
+   "parts": [
+    "stop_bottom",
+    "foam_stop_low (1 mm EVA, 18 x 18)"
+   ],
+   "fasteners": [
+    "2x M5x10 SHCS + drop-in T-nuts (mast +X slot, z 160 / 172)"
+   ],
+   "tool": "4 mm long hex key",
+   "direction": "tongue into the +X slot, push the block DOWN until it stands on the top of foot_cheek_px (z 150), then tighten; glue the 1 mm EVA square on its top face",
+   "warnings": [
+    "the stop load goes into the cheek in compression - the 2 bolts only locate it",
+    "contact z_arm 290, crushed bound 289: nothing on the carriage reaches the motor screws / coupler"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 10,
+   "title": "Prepare the carriage (bench)",
+   "parts": [
+    "carriage_adapter",
+    "v_wheels",
+    "wheel_hardware"
+   ],
+   "fasteners": [
+    "4 M5 hex nuts into the 7.9 AF back-face pockets (light press): pull each one home from the arm face with an M5 bolt + washer, then a drop of CA on the nut edge (arm pattern 4x M5 on 40x120, CR-M2 freeze; check with the shared printed 40x120 gauge)",
+    "concentric (-Y) pair, wheels at dz -80 / +120: M5x30 from the wheel side, 6 mm spacer + M5 x 15 x 1.0 fender (replaces the kit's 1 mm shim; on the back face), 6 mm Al spacer pressed into the 10.2 bore as sleeve, M5 x 15 x 1.2 fender + M5 nyloc",
+    "eccentric (+Y) pair: M5x30, eccentric spacer hex face onto the printed 0.5 mm pad, boss into the 7.3 x 3.0 seat, 3 mm Al spacer (or 3x M5 DIN125 steel washers) into the 12.5 bore, M5 x 15 x 1.2 fender + nyloc"
+   ],
+   "tool": "4 mm hex key + 8 mm socket + torque screwdriver",
+   "direction": "bolts along +X from the wheel side; nylocs in the arm-face counterbores",
+   "warnings": [
+    "concentric nylocs 4 N*m; eccentric nylocs 1.5 N*m - BOTH metal-to-metal, no re-torque schedule",
+    "rev3e: the sleeve / 3 mm spacer stands ~0.1 mm proud of the PETG floor (fingernail): the fender then bears on PETG only under wheel load; if the PETG is proud instead, torque anyway - it settles onto the metal (compression limiter)",
+    "the 6 fender washers are team-stock M5 x 15 (same as the arm flange); NOT on the Build18 list"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 11,
+   "title": "Fit the nut-separation switch into the carriage (bench)",
+   "parts": [
+    "nut_switch (V-15 roller lever)",
+    "carriage_adapter",
+    "nut_switch_lead"
+   ],
+   "fasteners": [
+    "2x M3x16 countersunk from -Y (flush) + 2x M3 nuts on the +Y side"
+   ],
+   "tool": "2 mm hex key + 5.5 mm spanner, soldering iron",
+   "direction": "solder the 24 AWG pair to COM + NC FIRST (closed when the roller is free = nut seated; GPIO18 via J5:1-2), heat-shrink; drop the switch into its fixed pocket (lugs toward -X, roller under the tongue path), screws along +Y; route the lead up past the wing's -X edge, over the wing top (outside the dia 30 pad), up the -Y face to dz 80, THROUGH the dia 4.5 Y-hole across the body (rev3e: it no longer goes over the taller carriage top) and down the +Y face to the tab",
+   "warnings": [
+    "TIE the lead flat at 3 points (wing -X edge, wing top corner, -Y face at the Y-hole entry): at pad contact it passes 1.4-2.3 mm from lift_top_block and must not wander into the stop zone",
+    "check with a meter: closed with the roller free, open with the roller pushed 1.5 mm"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 12,
+   "title": "Fit the nut flag to the nut (bench)",
+   "parts": [
+    "lead_nut",
+    "nut_flag",
+    "flag_hw"
+   ],
+   "fasteners": [
+    "2x M3x10 SHCS (heads UP on the flange) + 2x M3 nyloc under the flag"
+   ],
+   "tool": "2.5 mm hex key + 5.5 mm spanner",
+   "direction": "flag (+Y piece: arm, tongue, arc lip) under the flange on the +Y FREE hole with its arc lip hugging the flange edge, the printed -Y spacer under the -Y free hole (the +-X pair is for the capture pins); tongue pointing down, arm toward +X; tighten the nylocs",
+   "warnings": [
+    "the flag only fits one way: lip against the flange OD, arm toward +X; the lip stops it turning about its single M3",
+    "print 2 sets (one spare)"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 13,
+   "title": "Fit the carriage to the mast",
+   "parts": [
+    "carriage_adapter assembly"
+   ],
+   "fasteners": [],
+   "tool": "4 mm hex key + 10 mm spanner (eccentric hex)",
+   "direction": "slide down onto the mast FROM THE TOP (head not fitted yet) with the eccentrics turned out; set preload: wheels cannot be spun by finger but roll without binding; re-torque the eccentric nylocs to 1.5 N*m; let it rest on the bottom stop",
+   "warnings": [
+    "the arm M5 nuts are NOT trapped by the mast (pockets at y -130 / -90, mast y -120..-100): they stay only by the press fit + CA - check all 4 are flush before the carriage goes on",
+    "the lower +Y eccentric (dz -80) later sits behind the sig ribbon's moving run: push the ribbon aside to reach it",
+    "removing the carriage later means taking off the head and the top block: do T8 and the wheel-offset coupon BEFORE the head goes on"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 14,
+   "title": "Top block + screw as ONE bench sub-assembly (top axial lock)",
+   "parts": [
+    "lift_top_block",
+    "bearing_608",
+    "bearing_608_lower",
+    "top_hw (M8 washer + upper collar = spare coupler)",
+    "lower_lock (M8 washer + bought D16 collar)",
+    "top_pad",
+    "lead_screw (flats filed)"
+   ],
+   "fasteners": [
+    "2x M3 nuts into the side slots (for the cap)",
+    "2x M5 SLIDE-IN T-nuts loose on the 2 block M5x10 (block foot)",
+    "upper collar: 2 set screws + Loctite 243",
+    "lower collar: 1 set screw + Loctite 243"
+   ],
+   "tool": "2 mm hex key",
+   "direction": "press the upper 608 into the top pocket and the lower 608 into the downward pocket; hold the lower M8 washer + D16 collar in the boss bore from below; push the screw DOWN from the top (top-end flats first) through upper 608, floor, lower 608, washer and collar; drop the upper M8 washer + upper collar (8 mm end down) onto the upper 608, screw top 12 mm inside the collar's 8 mm half (screw top z 1067.6), set screws ON the flat; then push the lower collar UP by hand until the washer touches the lower 608 and tighten its set screw ON the flat; glue the 5 mm EVA pad under the boss LAST (it captures the collar)",
+   "warnings": [
+    "zero axial play is automatic (hand push), nothing to measure; paint-mark both collars to the screw",
+    "the screw now cannot move up or down in the block: the coupler/motor never see axial load"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 15,
+   "title": "Hang the block 30 mm high, screw through the wing",
+   "parts": [
+    "top block + screw sub-assembly",
+    "carriage (on the mast)"
+   ],
+   "fasteners": [],
+   "tool": "a 60 mm spacer block (any offcut), ruler",
+   "direction": "prop the carriage on the 60 mm spacer on the bottom stop (z_arm ~350); hold the block above the open mast top and lower the screw beside the mast -Y face, its end DOWN THROUGH THE WING HOLE (dia 12); slide the block's 2 slide-in T-nuts into the -Y face x=-175 slot from the top and slide the block down until its top face is 26 mm below the mast top (30 mm above final): the screw end (~z 318) now hangs free 20 mm above the coupler",
+   "warnings": [
+    "block bolts finger-tight so it can still slide",
+    "nothing turned yet"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 16,
+   "title": "Nut on, carriage onto the nut, capture pins",
+   "parts": [
+    "eva_washer",
+    "lead_nut + nut_flag",
+    "capture_pins (+ 2 EVA pin cushions)"
+   ],
+   "fasteners": [
+    "2x M3x25 8.8 SHCS + 4x M3 washers + 2x M3 nyloc + 2x 1 mm EVA cushions (dia 7, punched)"
+   ],
+   "tool": "2.5 mm hex key + 5.5 mm spanner, 5 mm spacer block, ruler",
+   "direction": "slide the EVA washer up onto the screw end, then thread the nut on from below (body UP, flange DOWN so the washer rests on the flange; flag under the flange, tongue toward +X); hold the upper collar and spin the nut up until the flange underside is 45 mm above the screw end (~22 turns of the NUT, not the screw); remove the prop and let the carriage down onto the nut (body in the wing hole) - turn the screw a fraction of a turn at the collar to line the 2 free flange holes up with the wing pin holes; pins down (-Z) through the wing c'bores, the EVA washer and the flange; EVA cushion + washer + nyloc on each tail with the 5 mm spacer block between flange and cushion, then remove the block",
+   "warnings": [
+    "pin heads >= 1 mm below the wing top (stop face)",
+    "lost motion = 5 mm (pinch rule uses 4 mm)",
+    "the tongue must sit beside the switch roller, not on it: meter reads CLOSED"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 17,
+   "title": "Slide the block to its final height",
+   "parts": [
+    "top block + screw + carriage"
+   ],
+   "fasteners": [
+    "2x M5x10 into the slide-in T-nuts"
+   ],
+   "tool": "4 mm long hex key, ruler",
+   "direction": "slide the block down the last 30 mm (the carriage rides down on the nut to z_arm ~300); guide the screw end into the coupler's 8 mm bore (flat toward the set screw); block top face 56 mm below the mast top (+-1 mm); bolts snug; screw-side coupler set screw ON the flat, tightened temporarily",
+   "warnings": [
+    "the 56 mm sets the pad contact at z_arm 966.6 +-1 (soft max 960, bound 971.6: margin either way)"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 18,
+   "title": "Align (set once, by procedure - not by print tolerance)",
+   "parts": [
+    "whole lift"
+   ],
+   "fasteners": [],
+   "tool": "4 mm + 2.5 mm hex keys, bench supply at low current",
+   "direction": "drive to z_arm 960 -> tighten the top-block M5s (4 N*m); drive to z_arm 300 -> tighten the 4 motor screws and the 2 lift_foot M5s; LAST: loosen the screw-side coupler set screw (the top lock holds the screw), check a 1-3 mm gap to the motor shaft through the coupler slots, re-tighten ON the flat with Loctite 243",
+   "warnings": [
+    "the coupler must be neither stretched nor squashed",
+    "turn the screw by hand at 300 and 960: no tight spots"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 19,
+   "title": "Fit the cap",
+   "parts": [
+    "lift_top_cap"
+   ],
+   "fasteners": [
+    "2x M3x16 SHCS into the captive nuts"
+   ],
+   "tool": "2.5 mm hex key",
+   "direction": "cap down (-Z) over the collar and washer",
+   "warnings": [
+    "paint-mark: top block M5s, motor screws, coupler + collar set screws, every nyloc"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 20,
+   "title": "Check the home trip (no adjustment)",
+   "parts": [
+    "limit_switch_home"
+   ],
+   "fasteners": [],
+   "tool": "ruler",
+   "direction": "jog down at 2 mm/s with the switch monitored: it must trip with >= 5 mm between the carriage body and the bottom EVA (fixed holes put it at z_arm 297 +-1)",
+   "warnings": [
+    "the cam over-travels the roller freely below the trip point"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 21,
+   "title": "Route the carriage umbilical (two nested rolling loops)",
+   "parts": [
+    "ribbon_bracket",
+    "arm_static_sig",
+    "arm_static_pwr",
+    "ribbon_fixed_run",
+    "ribbon_moving_run",
+    "ribbon_bend"
+   ],
+   "fasteners": [
+    "sig strap: 2x M3 into the tab captive nuts; bracket wedge strap 2x M3",
+    "pwr: 2 zip ties at the tab, tape-measure blade 13 mm (~520 mm, ends taped)"
+   ],
+   "tool": "2.5 mm hex key, tape",
+   "direction": "carriage at z_arm 600. sig: folded J5 ribbon + the USB-A extension (any normal 3.5-4.5 mm cable, female end at J17 on the stage-bracket panel) up the +X half of the spine channel, OVER THE PRINTED SADDLE (ribbon inside, USB outside: USB R >= 15) and down the sig slot, mark 420 + 43 mm (ribbon) of free length to the tab strap, USB taped to the ribbon's outer face; pwr: TWO layers on the 13 mm blade - layer 1 J14 (4x 22) + J12 (2x 16) side by side, layer 2 J16 (4x 18) on top, one lacing every 60 mm through both - from the -X face hooks over the bracket (R >= 18) down its slot, 420 + 101 mm to the tab; strap both.  Both modules' leads stay in the loops for good: a module swap only plugs J12S / J16S / J17 / J15 at the stage bracket",
+   "warnings": [
+    "jog 300 -> 960 -> 300 watching both bends: no tension at 960, bends stay >= 20 mm from both clamps, nothing touches the screw (>= 70 mm away)",
+    "J14 / J12 / J16 never in the spine channel (>= 10 mm from the ribbon / USB everywhere)",
+    "BEFORE printing carriage_adapter and ribbon_bracket: mock both loops on the real blade and the real cables (bench, 20 min): layer stack <= 6 mm, bands roll without twisting"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 22,
+   "title": "Fit the e-stop and its harness",
+   "parts": [
+    "estop_bracket",
+    "estop_mast",
+    "estop_harness",
+    "spine_clip x3",
+    "ribbon_bracket"
+   ],
+   "fasteners": [
+    "estop: 2x M5x10 + T-nuts (-X face slot); spine clips + ribbon bracket: 1x M5x10 + T-nut each (+Y face x=-175 slot)"
+   ],
+   "tool": "4 mm hex key, 3 mm screwdriver (NC block screws)",
+   "direction": "e-stop (centre z 1082) through the 22.5 hole from -Y, ring nut from inside; twisted pair along the bracket top bar (zip tie in the slot), across to the +Y spine at z ~1070, down the clip channels, out at the foot to J7 on the tray",
+   "warnings": [
+    "NC contacts only; screw terminals at both ends; strain relief at the bracket and at the foot",
+    "J7 unplugged = relay drops (fail-safe)"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 23,
+   "title": "Bench test T8 - THE carriage gate, day -7 (BEFORE the arm and the head, ~25 min)",
+   "parts": [
+    "whole lift",
+    "700 mm 2020 dummy bar on the 40x120 M5 pattern",
+    "1.25 kg and 1.75 kg weights (incl. bar share)",
+    "luggage scale",
+    "ruler + scribe"
+   ],
+   "fasteners": [
+    "4x M5 into the arm captive nuts"
+   ],
+   "tool": "3 mm hex key",
+   "direction": "rev3f, TWO loads: (a1) 1.25 kg at 700 mm (8.5 N*m, elbow module design case), (a2) then 1.75 kg at 700 mm (12 N*m, SO-100 proof load, ~32 N per wheel): each tip droop <= 4 mm, no growth over a 10 min hold; (b) at 1.75 kg pull the tip +-Y at 3 N: <= 3 mm each way, no clunk on reversal",
+   "warnings": [
+    "RESULT -> day-0 module go/no-go: (a1) and (a2) pass = SO-100 (default); only (a1) passes = fit the elbow module, or the SO-100 with a stage-reach / item cap; (a1) fails = carriage reprint (wheel offset / preload) before anything else. Plan B is NOT a fallback",
+    "(b) marginal -> do NOT tune eccentrics: printed stow fork on the base that the retracted spine drops into at z_arm 300 (base CR)",
+    "12 N*m sits above the 30 N wheel creep guideline by design: hold it 10 min once, never park the bar loaded",
+    "scribe +-3 mm marks for the daily wiggle check"
+   ],
+   "who": "mast builder"
+  },
+  {
+   "step": 24,
+   "title": "Fit the arm module",
+   "parts": [
+    "arm module"
+   ],
+   "fasteners": [
+    "4x M5 ISO 7380 + fender washers on 40x120 (CR-M2 freeze); nuts are 6 mm behind the face - from the arm side"
+   ],
+   "tool": "3 mm hex key",
+   "direction": "arm flange against the x=-125 face, bolts along -X into the captive nuts; umbilical from the carriage tab into the rolling loops (fixed ends on the ribbon bracket at z 690)",
+   "warnings": [
+    "flange must stay within z_arm +-70 so the wheel nylocs at dz -80 / +120 stay reachable (wheel swap in place); same rule for both arm modules (shared stage bracket)",
+    "loops stay on the +Y side, >= 70 mm from the screw",
+    "removal = 4 screws + 1 IDC connector"
+   ],
+   "who": "arm builder + mast builder"
+  },
+  {
+   "step": 25,
+   "title": "Lift bench tests (rev3d short list, ~1 h total)",
+   "parts": [
+    "whole lift"
+   ],
+   "fasteners": [],
+   "tool": "scale, 9 kg dummy on the 40x120 M5 pattern, a board",
+   "direction": "T1 self-lock with the REAL grease: 9 kg dummy (rev3f: 3x the ~3.0 kg the SO-100 module lifts) parked mid-stroke, motor unpowered, 10 min + taps, creep 0; T2 = 0.6 A, 3 full strokes 300-960 at 3x load (9 kg), end error <= 0.1 mm; T3 top crash: 1-2 crashes at 12 mm/s past 960 (service 'lift limit off'), carriage stops <= 971.6 (ruler at the wing), paint marks unchanged; T4: lower onto a board MID-STROKE (z_arm ~600) - 2x with the switch active (trips, force = carriage weight) and 2x with OVERRIDE NUT_SEATED (stalls, collar paint marks + coupler gap unchanged); unplug J5 -> lowering refused; T8 already done",
+   "warnings": [
+    "dropped (rev3d): T5 whip / 20 mm/s (ship 12 mm/s), T6 endurance as a separate test (T2 + the demo runs cover it), T9 sway at 240 fps (software waits 0.5 s before AprilTag capture), T4d 20-descent run",
+    "write the 0.6 A run current on the driver (label) and do NOT raise the lift speed: pull-out SF at 12 mm/s with the SO-100 is ~3.0 (lift.screw.by_module)",
+    "safety brief: exposed rotating screw (tie back hair, no lanyards), crush zone at the top",
+    "always park at stow before power-off"
+   ],
+   "who": "mast builder"
+  }
+ ],
+ "print_list": [
+  {
+   "part": "carriage_adapter",
+   "qty": 1,
+   "spares": 1,
+   "material": "PETG",
+   "infill_mass_factor": 0.5,
+   "volume_cm3": 207.1,
+   "orientation": "arm face (x=-125) on the bed: wheel c'bores open on the bed, sleeve/spacer bores and nut pockets open upward; wing pin holes print as short horizontal holes (bridge). Wheel clamps are metal-to-metal (PETG not clamped); arm bolts load the PETG in compression across layers. 6 walls, 40 % gyroid (50 % mass factor). PRINT 2 (one spare).",
+   "est_hours_each": 8.7,
+   "est_hours_total": 17.3,
+   "over_6h_guideline": true
+  },
+  {
+   "part": "lift_foot",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.5,
+   "volume_cm3": 56.2,
+   "orientation": "-Y face (y=-185) on the bed: shelf, strip, tower, bridge and web all stand on it (no supports); shelf/web bending runs in the layer plane; motor holes are horizontal (dia 22.6 bridges); mast-bolt c'bores are vertical. 6 walls, 40 %.",
+   "est_hours_each": 2.5,
+   "est_hours_total": 2.5,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "lift_top_block",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.8,
+   "volume_cm3": 32.3,
+   "orientation": "top face (z=1054) on the bed: upper 608 pocket opens on the bed, floor bridges it (22 mm), stop boss + lower 608 pocket + collar bore print upward with no supports; dia 6 window horizontal. Crash and lowering-stall loads are compression across layers. 6 walls, 60 %.",
+   "est_hours_each": 2.0,
+   "est_hours_total": 2.0,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "lift_top_cap",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.5,
+   "volume_cm3": 13.8,
+   "orientation": "top face down; 3 walls, 20 %.",
+   "est_hours_each": 0.8,
+   "est_hours_total": 0.8,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "stop_bottom",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.6,
+   "volume_cm3": 14.8,
+   "orientation": "mast-side face down",
+   "est_hours_each": 0.9,
+   "est_hours_total": 0.9,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "foot_tie_mx",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 1.0,
+   "volume_cm3": 21.4,
+   "orientation": "y face down, 100 %",
+   "est_hours_each": 1.6,
+   "est_hours_total": 1.6,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "foot_cheek_px",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 1.0,
+   "volume_cm3": 9.2,
+   "orientation": "y face down, 100 %",
+   "est_hours_each": 0.8,
+   "est_hours_total": 0.8,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "brace_foot",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.6,
+   "volume_cm3": 34.7,
+   "orientation": "-X face (x=-201) down; pocket opens at 45 deg (no supports)",
+   "est_hours_each": 1.8,
+   "est_hours_total": 1.8,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "brace_top",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.6,
+   "volume_cm3": 65.8,
+   "orientation": "-X face (x=-205) on the bed: brace pocket and cross-bolt holes print vertical/45 deg (no supports); mast-bolt holes are horizontal dia 5.5 (bridge). 6 walls, 50 %.",
+   "est_hours_each": 3.2,
+   "est_hours_total": 3.2,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "ribbon_bracket",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.55,
+   "volume_cm3": 17.4,
+   "orientation": "rev3f: AS INSTALLED, shelf + clip underside (z 690) on the bed: saddle post and teardrop drum print upward, no supports (~0.6 h)",
+   "est_hours_each": 1.0,
+   "est_hours_total": 1.0,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "estop_bracket",
+   "qty": 1,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.55,
+   "volume_cm3": 29.1,
+   "orientation": "panel face (y=-191) down",
+   "est_hours_each": 1.5,
+   "est_hours_total": 1.5,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "spine_clip",
+   "qty": 3,
+   "spares": 0,
+   "material": "PETG",
+   "infill_mass_factor": 0.55,
+   "volume_cm3": 1.6,
+   "orientation": "z face down (print 3)",
+   "est_hours_each": 0.3,
+   "est_hours_total": 1.0,
+   "over_6h_guideline": false
+  },
+  {
+   "part": "nut_flag",
+   "qty": 1,
+   "spares": 1,
+   "material": "PETG",
+   "infill_mass_factor": 1.0,
+   "volume_cm3": 1.0,
+   "orientation": "rev3d: on its +X end (tongue + arm end faces flat on the bed), tree supports under the anti-rotation lip ends; the -Y spacer piece prints beside it in the same job; 100 % infill (tiny part). PRINT 2 sets (one spare).",
+   "est_hours_each": 0.3,
+   "est_hours_total": 0.6,
+   "over_6h_guideline": false
+  }
+ ],
+ "print_total_hours": 35.0,
+ "interfaces": {
+  "provides": {
+   "carriage_face": {
+    "plane_x": -125.0,
+    "y": [
+     -135.0,
+     -84.0
+    ],
+    "z": "z_arm -88..+130 (body, rev3e C1 / rev3f); -Y column/wing y -178..-134 at z_arm -10..+50; wheel nylocs (front fenders) at dz -80 / +120 open on the face",
+    "arm_modules": "ONE face for both modules (SO-100 default / elbow fallback): same 4x M5 40x120, same stage bracket; the carriage body never crosses x -125",
+    "bolts": "4x M5 on 40 (Y) x 120 (Z) centred (y=-110, z_arm) [CR-M2 freeze 2026-11-22]: dia 5.5 through + 8 mm AF captive nuts from the back face, nut seat 6 mm behind the arm face",
+    "keep_clear": "nothing of the mast beyond x=-125 at any z_arm (the arm owns x > -125 up to z_arm+120)"
+   },
+   "mast_top": {
+    "top_face_z": 1110.0,
+    "bores": [
+     [
+      -175.0,
+      -110.0
+     ],
+     [
+      -155.0,
+      -110.0
+     ]
+    ],
+    "highest_mast_part_z": 1103.0,
+    "note": "top block + cap <= 1075, e-stop bracket <= 1103; nothing of the mast in z 1105..1110"
+   },
+   "cable_spine": {
+    "slot": "mast +Y face slot x=-175: clips at z 300, 480, 860 and the ribbon bracket at 690; channel x -183.5..-171, y -96..-84; clip hooks off the -X face at (x -190, y -108)",
+    "carries": "channel: e-stop NC pair (-X half), J6 head harness + head USB (head module), folded J5 ribbon + USB-A extension static run (+X half); hooks: J14 + J12 + J16 static run (>= 12 mm from the channel)"
+   },
+   "carriage_umbilical": {
+    "type": "two nested rolling U-loops (see lift.cables), ONE harness for BOTH modules (elec REV C4.1): sig = J5 16-way ribbon + one USB-A extension (female at J17 on the stage-bracket panel; 3.5-4.5 mm OD) (R 16), pwr = 13 mm tape-measure blade + layer 1 J14 4x22 + J12 2x16 AWG, layer 2 J16 4x18 AWG (R 32, band 14 x 6.0)",
+    "plane": "+Y side, sig y -83..-62.7, pwr y -79.75..-65.75; fixed runs x -179.5 / -195.5, moving runs x -147.5 / -131.5 (pwr outer face -128.50: 3.50 mm to the x -125 arm plane)",
+    "fixed_end": [
+     -179.5,
+     -73.0,
+     690.0
+    ],
+    "moving_end": "carriage tab x -153.5..-125, y -86..-60.5, underside z_arm+38 (R 2 lower edges): sig strap 2x M3 at x -147.5, y -85/-61.5; pwr 2 zip ties at x -131.5, y -81.45 / -64.05",
+    "screw_clearance_mm": ">= 70",
+    "note": "lift motor + home switch are fixed wiring at the foot; the nut switch lead rides on the carriage to J5 pins 1-2"
+   },
+   "lift_fixed_wiring": {
+    "motor": "J4M 1x4 Dupont, ~0.5 m from lift_foot comb",
+    "home": "J4H 1x2, NC, ~0.5 m from lift_foot comb"
+   },
+   "estop": {
+    "type": "22 mm mushroom, faces -Y (rear)",
+    "centre": [
+     -195.0,
+     -201.5,
+     1082.0
+    ],
+    "harness": "2-wire NC loop to J7 (tray)",
+    "harness_path": [
+     [
+      -195.0,
+      -150.0,
+      1074.0
+     ],
+     [
+      -195.0,
+      -96.0,
+      1074.0
+     ],
+     [
+      -181.0,
+      -91.0,
+      1064.0
+     ],
+     [
+      -181.0,
+      -91.0,
+      128.0
+     ]
+    ]
+   },
+   "lift_z_arm_range": [
+    290.0,
+    971.6
+   ]
+  },
+  "consumes": {
+   "base_left_side_rail": {
+    "top_slot_x": -165,
+    "tnuts_y": [
+     -84,
+     -137
+    ],
+    "outer_face_slots_z": [
+     80,
+     100
+    ],
+    "outer_tnuts_y": [
+     -110,
+     -155
+    ],
+    "note": "rev3b: foot angles use top T-nuts y -84/-137; brace_foot uses outer-face T-nuts y -155 (old -176 pair and the rear end-rail top T-nut are no longer used)"
+   },
+   "base_mast_stub_top": {
+    "bolt": [
+     -129.5,
+     -110.0
+    ]
+   },
+   "arm": {
+    "mass_with_payload_kg": 2.13,
+    "moment_Nm": 8.4,
+    "source": "rev3d: ONE value everywhere = arm 1.48 + elbow 0.15 (~470 mm) + payload 0.5 = 2.13 kg (plan/actuators.md section 2, same as lift_sim); 8.4 N*m expected at the carriage (review of rev3c); design case 8.5 N*m (= T8 load; spec LOAD_REQ 7.5). arm_report.json is older than arm.py - CR to the arm owner"
+   }
+  },
+  "keepouts_used": {
+   "x": [
+    -214.0,
+    -125.0
+   ],
+   "y": [
+    -206.0,
+    -62.3
+   ],
+   "z": [
+    70.0,
+    1103.0
+   ],
+   "note": "e-stop panel x -214, mushroom y -206 (1 mm past BASE_ENVELOPE -205, as rev1); ribbon guide y -62.3; lift motor now x -169..-127 at z 222..262 (inside the base keep-out); rev3b brace x -199..-179 / brace_top x -205..-169.5 / brace_foot x -201..-165, all y <= -120"
+  }
+ },
+ "interference_results": {
+  "by_pose": {
+   "default": [],
+   "stow": [],
+   "high": [],
+   "hard_stop_low_z290": [],
+   "hard_stop_low_z290_nut_dropped_5": [],
+   "hard_stop_low_crushed_z289": [],
+   "hard_stop_low_crushed_z289_nut_dropped_5": [],
+   "top_pad_contact_z966.6": [],
+   "top_pad_contact_nut_dropped_5": [],
+   "soft_max_z960": [],
+   "top_pad_crushed_bound_z971.6": [],
+   "top_pad_crushed_bound_z971.6_nut_dropped_5": [],
+   "soft_min_z300_nut_dropped_2": [],
+   "mid_z600_nut_dropped_1": [],
+   "mid_z600_nut_dropped_2p5": [],
+   "mid_z600_nut_dropped_5": []
+  },
+  "intended_contacts_skipped": [
+   {
+    "pair": [
+     "mast_2040x1000",
+     "v_wheels"
+    ],
+    "why": "V-wheel tips ride in the x=-155 slots (V on the slot chamfers; simplified slot)"
+   },
+   {
+    "pair": [
+     "mast_2040x1000",
+     "stop_bottom"
+    ],
+    "why": "printed tongue in the +X face slot"
+   },
+   {
+    "pair": [
+     "stop_bottom",
+     "foot_cheek_px"
+    ],
+    "why": "rev3d: stop block stands on the cheek top (z 150)"
+   },
+   {
+    "pair": [
+     "stop_bottom",
+     "foam_stop_low"
+    ],
+    "why": "EVA glued on the stop"
+   },
+   {
+    "pair": [
+     "foam_stop_low",
+     "carriage_adapter"
+    ],
+    "why": "carriage lands on the 1 mm EVA (crushed to zero in the z 289 bound pose)"
+   },
+   {
+    "pair": [
+     "brace_2020",
+     "brace_foot"
+    ],
+    "why": "brace end in pocket"
+   },
+   {
+    "pair": [
+     "brace_2020",
+     "lift_foot"
+    ],
+    "why": "brace top in pocket"
+   },
+   {
+    "pair": [
+     "v_wheels",
+     "wheel_hardware"
+    ],
+    "why": "bolt through the wheel bore"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "wheel_hardware"
+    ],
+    "why": "sleeve / eccentric boss / bolt in the carriage"
+   },
+   {
+    "pair": [
+     "nema17_lift",
+     "coupler"
+    ],
+    "why": "motor shaft in the coupler bore"
+   },
+   {
+    "pair": [
+     "lead_screw",
+     "coupler"
+    ],
+    "why": "screw end in the coupler bore"
+   },
+   {
+    "pair": [
+     "lead_screw",
+     "lead_nut"
+    ],
+    "why": "screw in the nut thread"
+   },
+   {
+    "pair": [
+     "lead_screw",
+     "bearing_608"
+    ],
+    "why": "screw in the bearing bore"
+   },
+   {
+    "pair": [
+     "lift_top_block",
+     "bearing_608"
+    ],
+    "why": "608 in its pocket"
+   },
+   {
+    "pair": [
+     "nema17_lift",
+     "lift_foot"
+    ],
+    "why": "22 mm boss in the shelf pilot / motor face on the shelf"
+   },
+   {
+    "pair": [
+     "lift_foot",
+     "fasteners_fixed"
+    ],
+    "why": "screw heads in c'bores"
+   },
+   {
+    "pair": [
+     "lift_top_block",
+     "fasteners_fixed"
+    ],
+    "why": "screw heads in c'bores"
+   },
+   {
+    "pair": [
+     "lift_top_cap",
+     "fasteners_fixed"
+    ],
+    "why": "cap screw heads"
+   },
+   {
+    "pair": [
+     "limit_switch_home",
+     "lift_foot"
+    ],
+    "why": "switch on its tower"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "limit_switch_home"
+    ],
+    "why": "cam presses the roller (z_arm <= trip)"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "capture_pins"
+    ],
+    "why": "pin heads in the wing c'bores"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "lead_nut"
+    ],
+    "why": "nut body in the wing hole"
+   },
+   {
+    "pair": [
+     "lead_nut",
+     "capture_pins"
+    ],
+    "why": "pins through the flange holes"
+   },
+   {
+    "pair": [
+     "top_pad",
+     "lift_top_block"
+    ],
+    "why": "pad glued under the floor"
+   },
+   {
+    "pair": [
+     "estop_mast",
+     "estop_bracket"
+    ],
+    "why": "e-stop in its panel hole"
+   },
+   {
+    "pair": [
+     "estop_harness",
+     "estop_mast"
+    ],
+    "why": "harness leaves the NC block"
+   },
+   {
+    "pair": [
+     "estop_harness",
+     "estop_bracket"
+    ],
+    "why": "harness tied to the top bar"
+   },
+   {
+    "pair": [
+     "estop_harness",
+     "spine_clip_0"
+    ],
+    "why": "harness in the clip channel"
+   },
+   {
+    "pair": [
+     "estop_harness",
+     "spine_clip_1"
+    ],
+    "why": "harness in the clip channel"
+   },
+   {
+    "pair": [
+     "estop_harness",
+     "spine_clip_2"
+    ],
+    "why": "harness in the clip channel"
+   },
+   {
+    "pair": [
+     "estop_harness",
+     "ribbon_bracket"
+    ],
+    "why": "harness in the clip channel"
+   },
+   {
+    "pair": [
+     "lead_screw",
+     "top_hw"
+    ],
+    "why": "screw in the collar's 8 mm bore"
+   },
+   {
+    "pair": [
+     "capture_pins",
+     "eva_washer"
+    ],
+    "why": "pins through the EVA washer"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "eva_washer"
+    ],
+    "why": "EVA washer pressed under the wing"
+   },
+   {
+    "pair": [
+     "lead_nut",
+     "eva_washer"
+    ],
+    "why": "EVA washer on the flange"
+   },
+   {
+    "pair": [
+     "brace_2020",
+     "brace_top"
+    ],
+    "why": "brace end in its pocket"
+   },
+   {
+    "pair": [
+     "brace_2020",
+     "fasteners_fixed"
+    ],
+    "why": "cross / axial bolts into the brace"
+   },
+   {
+    "pair": [
+     "brace_foot",
+     "fasteners_fixed"
+    ],
+    "why": "screw heads in c'bores"
+   },
+   {
+    "pair": [
+     "brace_top",
+     "fasteners_fixed"
+    ],
+    "why": "screw heads in c'bores"
+   },
+   {
+    "pair": [
+     "lead_screw",
+     "bearing_608_lower"
+    ],
+    "why": "screw in the bearing bore"
+   },
+   {
+    "pair": [
+     "lift_top_block",
+     "bearing_608_lower"
+    ],
+    "why": "608 in its downward pocket"
+   },
+   {
+    "pair": [
+     "lead_screw",
+     "lower_lock"
+    ],
+    "why": "screw in the collar / washer bore"
+   },
+   {
+    "pair": [
+     "nut_flag",
+     "flag_hw"
+    ],
+    "why": "M3 through the flag"
+   },
+   {
+    "pair": [
+     "lead_nut",
+     "flag_hw"
+    ],
+    "why": "M3 through the free flange holes"
+   },
+   {
+    "pair": [
+     "eva_washer",
+     "flag_hw"
+    ],
+    "why": "M3 through the EVA washer"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "flag_hw"
+    ],
+    "why": "M3 heads in the wing recesses (seated)"
+   },
+   {
+    "pair": [
+     "lead_nut",
+     "nut_flag"
+    ],
+    "why": "flag clamped under the flange"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "nut_switch"
+    ],
+    "why": "switch body in its fixed pocket"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "nut_switch_lead"
+    ],
+    "why": "lead tied to the carriage"
+   },
+   {
+    "pair": [
+     "nut_switch",
+     "nut_switch_lead"
+    ],
+    "why": "lead soldered to the lugs"
+   },
+   {
+    "pair": [
+     "arm_static_sig",
+     "spine_clip_0"
+    ],
+    "why": "static run in the clip channel"
+   },
+   {
+    "pair": [
+     "arm_static_sig",
+     "spine_clip_1"
+    ],
+    "why": "static run in the clip channel"
+   },
+   {
+    "pair": [
+     "arm_static_sig",
+     "spine_clip_2"
+    ],
+    "why": "static run in the clip channel"
+   },
+   {
+    "pair": [
+     "arm_static_sig",
+     "ribbon_bracket"
+    ],
+    "why": "static run in the bracket channel / clamp"
+   },
+   {
+    "pair": [
+     "arm_static_pwr",
+     "ribbon_bracket"
+    ],
+    "why": "static run over / in the bracket clamp"
+   },
+   {
+    "pair": [
+     "arm_static_sig",
+     "ribbon_fixed_run"
+    ],
+    "why": "static run continues into the fixed run"
+   },
+   {
+    "pair": [
+     "arm_static_pwr",
+     "ribbon_fixed_run"
+    ],
+    "why": "static run continues into the fixed run"
+   },
+   {
+    "pair": [
+     "ribbon_fixed_run",
+     "ribbon_bracket"
+    ],
+    "why": "bands clamped in the bracket slots"
+   },
+   {
+    "pair": [
+     "ribbon_moving_run",
+     "carriage_adapter"
+    ],
+    "why": "bands strapped to the tab"
+   },
+   {
+    "pair": [
+     "arm_static_sig",
+     "arm_static_pwr"
+    ],
+    "why": "both U-turns end in the bracket (cable-to-cable)"
+   },
+   {
+    "pair": [
+     "capture_pins",
+     "top_pad"
+    ],
+    "why": "971.6 bound poses only: the 5 mm EVA pad is crushed to zero there (modelled at full thickness); nothing reaches the stop boss / top block"
+   },
+   {
+    "pair": [
+     "carriage_adapter",
+     "top_pad"
+    ],
+    "why": "971.6 bound poses only: the 5 mm EVA pad is crushed to zero there (modelled at full thickness); nothing reaches the stop boss / top block"
+   }
+  ],
+  "clearances_mm": {
+   "hard_stop_low_z290": {
+    "motor_vs_carriage": 2.85,
+    "lift_foot_vs_carriage": 2.5,
+    "top_block_vs_estop": 14.0,
+    "top_block_vs_estop_bracket": 3.46,
+    "top_block_vs_carriage": 601.73,
+    "top_block_vs_wheels": 604.28,
+    "top_block_vs_wheel_hw": 604.38,
+    "pins_vs_coupler": 12.0,
+    "pins_vs_top_pad": 677.6,
+    "screw_vs_ribbon": 72.0,
+    "wheels_vs_lift_foot": 39.67,
+    "wheel_hw_vs_lift_foot": 40.33,
+    "carriage_vs_coupler": 4.0,
+    "cam_vs_switch": 0.0,
+    "carriage_vs_motor_screws": 3.0,
+    "nut_switch_vs_fixed_hw": 5.0,
+    "flag_hw_vs_coupler": 17.0,
+    "carriage_vs_stop": 1.0,
+    "brace_vs_motor": 9.85,
+    "brace_vs_lift_foot": 10.5,
+    "brace_top_vs_lift_foot": 8.0,
+    "brace_top_vs_motor": 7.85,
+    "cap_vs_estop": 18.0,
+    "brace_top_vs_carriage": 5.5,
+    "brace_top_vs_wheel_hw": 26.89,
+    "coupler_vs_switch": 4.35,
+    "flag_vs_carriage": 1.0,
+    "flag_vs_switch": 0.77,
+    "flag_vs_capture_pins": 2.12,
+    "loops_vs_screw": 72.0,
+    "loops_vs_wheels": 75.29,
+    "bend_vs_foot_angle": 130.15,
+    "tab_vs_bracket": 270.93,
+    "fixed_run_vs_tab": 23.25,
+    "top_pad_vs_wing": 596.73,
+    "lower_lock_vs_block": 0.5,
+    "switch_lead_vs_top_block": 650.37,
+    "sig_static_vs_mast": 2.07,
+    "sig_static_vs_pwr_static": 10.25,
+    "bracket_vs_moving_runs": 362.34,
+    "bracket_vs_carriage": 270.93,
+    "pwr_bend_vs_lift_foot": 47.01,
+    "carriage_vs_estop_bracket": 637.35
+   },
+   "hard_stop_low_crushed_z289_nut_dropped_5": {
+    "motor_vs_carriage": 2.85,
+    "lift_foot_vs_carriage": 2.5,
+    "top_block_vs_estop": 14.0,
+    "top_block_vs_estop_bracket": 3.46,
+    "top_block_vs_carriage": 602.73,
+    "top_block_vs_wheels": 605.28,
+    "top_block_vs_wheel_hw": 605.38,
+    "pins_vs_coupler": 11.0,
+    "pins_vs_top_pad": 678.6,
+    "screw_vs_ribbon": 72.0,
+    "wheels_vs_lift_foot": 38.75,
+    "wheel_hw_vs_lift_foot": 39.34,
+    "carriage_vs_coupler": 4.0,
+    "cam_vs_switch": 0.0,
+    "carriage_vs_motor_screws": 2.0,
+    "nut_switch_vs_fixed_hw": 4.0,
+    "flag_hw_vs_coupler": 11.0,
+    "carriage_vs_stop": 0.0,
+    "brace_vs_motor": 9.85,
+    "brace_vs_lift_foot": 10.5,
+    "brace_top_vs_lift_foot": 8.0,
+    "brace_top_vs_motor": 7.85,
+    "cap_vs_estop": 18.0,
+    "brace_top_vs_carriage": 5.5,
+    "brace_top_vs_wheel_hw": 27.77,
+    "coupler_vs_switch": 4.35,
+    "flag_vs_carriage": 1.0,
+    "flag_vs_switch": 0.0,
+    "flag_vs_capture_pins": 1.5,
+    "loops_vs_screw": 72.0,
+    "loops_vs_wheels": 75.29,
+    "bend_vs_foot_angle": 129.65,
+    "tab_vs_bracket": 271.93,
+    "fixed_run_vs_tab": 23.25,
+    "top_pad_vs_wing": 597.73,
+    "lower_lock_vs_block": 0.5,
+    "switch_lead_vs_top_block": 651.37,
+    "sig_static_vs_mast": 2.07,
+    "sig_static_vs_pwr_static": 10.25,
+    "bracket_vs_moving_runs": 363.34,
+    "bracket_vs_carriage": 271.93,
+    "pwr_bend_vs_lift_foot": 47.32,
+    "carriage_vs_estop_bracket": 638.34
+   },
+   "top_pad_contact_z966.6": {
+    "motor_vs_carriage": 595.15,
+    "lift_foot_vs_carriage": 513.34,
+    "top_block_vs_estop": 14.0,
+    "top_block_vs_estop_bracket": 3.46,
+    "top_block_vs_carriage": 5.0,
+    "top_block_vs_wheels": 27.55,
+    "top_block_vs_wheel_hw": 28.47,
+    "pins_vs_coupler": 688.6,
+    "pins_vs_top_pad": 1.0,
+    "screw_vs_ribbon": 72.0,
+    "wheels_vs_lift_foot": 513.23,
+    "wheel_hw_vs_lift_foot": 513.79,
+    "carriage_vs_coupler": 579.87,
+    "cam_vs_switch": 558.35,
+    "carriage_vs_motor_screws": 9.25,
+    "nut_switch_vs_fixed_hw": 47.93,
+    "flag_hw_vs_coupler": 693.6,
+    "carriage_vs_stop": 677.6,
+    "brace_vs_motor": 9.85,
+    "brace_vs_lift_foot": 10.5,
+    "brace_top_vs_lift_foot": 8.0,
+    "brace_top_vs_motor": 7.85,
+    "cap_vs_estop": 18.0,
+    "brace_top_vs_carriage": 559.2,
+    "brace_top_vs_wheel_hw": 559.65,
+    "coupler_vs_switch": 655.61,
+    "flag_vs_carriage": 1.0,
+    "flag_vs_switch": 0.77,
+    "flag_vs_capture_pins": 2.12,
+    "loops_vs_screw": 72.0,
+    "loops_vs_wheels": 5.56,
+    "bend_vs_foot_angle": 467.62,
+    "tab_vs_bracket": 137.03,
+    "fixed_run_vs_tab": 191.53,
+    "top_pad_vs_wing": 0.0,
+    "lower_lock_vs_block": 0.5,
+    "switch_lead_vs_top_block": 2.31,
+    "sig_static_vs_mast": 2.07,
+    "sig_static_vs_pwr_static": 10.25,
+    "bracket_vs_moving_runs": 15.75,
+    "bracket_vs_carriage": 137.03,
+    "pwr_bend_vs_lift_foot": 239.81,
+    "carriage_vs_estop_bracket": 32.4
+   },
+   "top_pad_crushed_bound_z971.6": {
+    "motor_vs_carriage": 600.14,
+    "lift_foot_vs_carriage": 518.34,
+    "top_block_vs_estop": 14.0,
+    "top_block_vs_estop_bracket": 3.46,
+    "top_block_vs_carriage": 0.0,
+    "top_block_vs_wheels": 32.15,
+    "top_block_vs_wheel_hw": 33.45,
+    "pins_vs_coupler": 693.6,
+    "pins_vs_top_pad": 0.0,
+    "screw_vs_ribbon": 72.0,
+    "wheels_vs_lift_foot": 518.23,
+    "wheel_hw_vs_lift_foot": 518.78,
+    "carriage_vs_coupler": 584.87,
+    "cam_vs_switch": 563.34,
+    "carriage_vs_motor_screws": 9.25,
+    "nut_switch_vs_fixed_hw": 43.1,
+    "flag_hw_vs_coupler": 698.6,
+    "carriage_vs_stop": 682.6,
+    "brace_vs_motor": 9.85,
+    "brace_vs_lift_foot": 10.5,
+    "brace_top_vs_lift_foot": 8.0,
+    "brace_top_vs_motor": 7.85,
+    "cap_vs_estop": 18.0,
+    "brace_top_vs_carriage": 564.19,
+    "brace_top_vs_wheel_hw": 564.65,
+    "coupler_vs_switch": 660.61,
+    "flag_vs_carriage": 1.0,
+    "flag_vs_switch": 0.77,
+    "flag_vs_capture_pins": 2.12,
+    "loops_vs_screw": 72.0,
+    "loops_vs_wheels": 5.56,
+    "bend_vs_foot_angle": 470.12,
+    "tab_vs_bracket": 141.83,
+    "fixed_run_vs_tab": 196.46,
+    "top_pad_vs_wing": 0.0,
+    "lower_lock_vs_block": 0.5,
+    "switch_lead_vs_top_block": 1.43,
+    "sig_static_vs_mast": 2.07,
+    "sig_static_vs_pwr_static": 10.25,
+    "bracket_vs_moving_runs": 15.75,
+    "bracket_vs_carriage": 141.83,
+    "pwr_bend_vs_lift_foot": 242.28,
+    "carriage_vs_estop_bracket": 32.4
+   },
+   "default": {
+    "motor_vs_carriage": 229.42,
+    "lift_foot_vs_carriage": 148.59,
+    "top_block_vs_estop": 14.0,
+    "top_block_vs_estop_bracket": 3.46,
+    "top_block_vs_carriage": 291.86,
+    "top_block_vs_wheels": 294.58,
+    "top_block_vs_wheel_hw": 294.67,
+    "pins_vs_coupler": 322.0,
+    "pins_vs_top_pad": 367.6,
+    "screw_vs_ribbon": 72.0,
+    "wheels_vs_lift_foot": 147.24,
+    "wheel_hw_vs_lift_foot": 148.9,
+    "carriage_vs_coupler": 213.74,
+    "cam_vs_switch": 195.05,
+    "carriage_vs_motor_screws": 154.88,
+    "nut_switch_vs_fixed_hw": 228.1,
+    "flag_hw_vs_coupler": 327.0,
+    "carriage_vs_stop": 311.0,
+    "brace_vs_motor": 9.85,
+    "brace_vs_lift_foot": 10.5,
+    "brace_top_vs_lift_foot": 8.0,
+    "brace_top_vs_motor": 7.85,
+    "cap_vs_estop": 18.0,
+    "brace_top_vs_carriage": 193.74,
+    "brace_top_vs_wheel_hw": 194.1,
+    "coupler_vs_switch": 289.03,
+    "flag_vs_carriage": 1.0,
+    "flag_vs_switch": 0.77,
+    "flag_vs_capture_pins": 2.12,
+    "loops_vs_screw": 72.0,
+    "loops_vs_wheels": 5.56,
+    "bend_vs_foot_angle": 284.52,
+    "tab_vs_bracket": 22.4,
+    "fixed_run_vs_tab": 23.25,
+    "top_pad_vs_wing": 286.86,
+    "lower_lock_vs_block": 0.5,
+    "switch_lead_vs_top_block": 340.44,
+    "sig_static_vs_mast": 2.07,
+    "sig_static_vs_pwr_static": 10.25,
+    "bracket_vs_moving_runs": 54.33,
+    "bracket_vs_carriage": 22.4,
+    "pwr_bend_vs_lift_foot": 66.82,
+    "carriage_vs_estop_bracket": 328.62
+   }
+  },
+  "cross_subsystem_vs_arm": {
+   "default": [],
+   "stow": [],
+   "high": [],
+   "hard_stop_low_z290": [],
+   "soft_max_z960": [],
+   "top_pad_contact_z966.6": [],
+   "top_pad_crushed_bound_z971.6": []
+  }
+ },
+ "printability_results": {
+  "carriage_adapter": {
+   "print_bbox": [
+    218.0,
+    117.5,
+    41.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "arm face (x=-125) on the bed: wheel c'bores open on the bed, sleeve/spacer bores and nut pockets open upward; wing pin holes print as short horizontal holes (bridge). Wheel clamps are metal-to-metal (PETG not clamped); arm bolts load the PETG in compression across layers. 6 walls, 40 % gyroid (50 % mass factor). PRINT 2 (one spare)."
+  },
+  "lift_foot": {
+   "print_bbox": [
+    59.5,
+    104.0,
+    65.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "-Y face (y=-185) on the bed: shelf, strip, tower, bridge and web all stand on it (no supports); shelf/web bending runs in the layer plane; motor holes are horizontal (dia 22.6 bridges); mast-bolt c'bores are vertical. 6 walls, 40 %."
+  },
+  "lift_top_block": {
+   "print_bbox": [
+    51.0,
+    55.0,
+    32.4
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "top face (z=1054) on the bed: upper 608 pocket opens on the bed, floor bridges it (22 mm), stop boss + lower 608 pocket + collar bore print upward with no supports; dia 6 window horizontal. Crash and lowering-stall loads are compression across layers. 6 walls, 60 %."
+  },
+  "lift_top_cap": {
+   "print_bbox": [
+    33.0,
+    33.0,
+    32.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "top face down; 3 walls, 20 %."
+  },
+  "stop_bottom": {
+   "print_bbox": [
+    51.0,
+    18.0,
+    19.8
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "mast-side face down"
+  },
+  "foot_tie_mx": {
+   "print_bbox": [
+    20.0,
+    80.0,
+    20.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "y face down, 100 %"
+  },
+  "foot_cheek_px": {
+   "print_bbox": [
+    21.0,
+    40.0,
+    20.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "y face down, 100 %"
+  },
+  "brace_foot": {
+   "print_bbox": [
+    44.0,
+    44.0,
+    36.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "-X face (x=-201) down; pocket opens at 45 deg (no supports)"
+  },
+  "brace_top": {
+   "print_bbox": [
+    82.0,
+    34.0,
+    35.5
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "-X face (x=-205) on the bed: brace pocket and cross-bolt holes print vertical/45 deg (no supports); mast-bolt holes are horizontal dia 5.5 (bridge). 6 walls, 50 %."
+  },
+  "ribbon_bracket": {
+   "print_bbox": [
+    36.0,
+    51.5,
+    57.5
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "rev3f: AS INSTALLED, shelf + clip underside (z 690) on the bed: saddle post and teardrop drum print upward, no supports (~0.6 h)"
+  },
+  "estop_bracket": {
+   "print_bbox": [
+    38.0,
+    47.0,
+    89.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "panel face (y=-191) down"
+  },
+  "spine_clip": {
+   "print_bbox": [
+    19.5,
+    28.0,
+    10.0
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "z face down (print 3)"
+  },
+  "nut_flag": {
+   "print_bbox": [
+    20.9,
+    34.0,
+    20.6
+   ],
+   "ok": true,
+   "problems": [],
+   "orientation": "rev3d: on its +X end (tongue + arm end faces flat on the bed), tree supports under the anti-rotation lip ends; the -Y spacer piece prints beside it in the same job; 100 % infill (tiny part). PRINT 2 sets (one spare)."
+  }
+ },
+ "assumptions": [
+  "rev3f ARM MODULES: SO-100 default (arm 2.25 kg x1.2-mass bound 2.41 kg on the face + item; carriage moments about x -125 from cad/so100/B_final/loads.md rev 3: in-rule 0.25 kg 10.7-11.4 N*m, 0.35 kg 12.1) and the elbow REV5.1 fallback (2.13 kg incl. 0.5 kg payload, 8.4-8.5 N*m). T8 = 12 N*m (proof) covers both; first T8 load 8.5 N*m separates the two modules.",
+  "rev3e fender washers: M5 x 15 x 1.0 (back, concentric pair; replaces the kit's 1 mm precision shim so the wheel plane does not move) and M5 x 15 x 1.2 (front, all 4) - team stock (same washers as the arm flange). If only 1.2 mm backs are available, use them on the concentric pair and add 0.2 mm to the eccentric pad (one CAD number, ECC['pad']).",
+  "Arm load (rev3d, one value everywhere): arm 1.48 + elbow 0.15 + payload 0.5 = 2.13 kg, 8.4 N*m expected at the carriage, 8.5 N*m design case (= T8 load); carriage 0.40 kg -> 2.53 kg on the nut (same as lift_sim). TCP ~599 with the uncut 500 spine.",
+  "MT-1704HS168A: ~0.40 N*m hold at 1.68 A (spec ESTIMATE), 40 mm body, 5 mm shaft ~24 mm; modelled with the Adafruit #324 STEP (34 mm body, 22 mm shaft) + a 6 mm body extension.",
+  "Mini V wheel: OD 15.23, 8.8 wide, 5 mm bore; centre 5.7 mm from the profile face (ESTIMATE - print a 10-min test coupon before the carriage); creep guideline 30 N (spec).",
+  "OpenBuilds eccentric spacer: hex 6.5 + boss dia 7.1 x 3.0 (ESTIMATE): the 7.3 seat is 2.5 deep so the boss END (not the hex face) lands on the 3 mm Al spacer -> measure the boss length and set seat depth = boss - 0.5.",
+  "Tr8 flange nut: flange 22 x 3.5, body 10.2, 15 long, 4x 3.5 holes on 16 PCD (typical listing - measure the one delivered).",
+  "Spare 5->8 coupler as collar: D19 L25, 8 mm bore 12.5 deep, 2 set screws per hub (M3 assumed). Set screw axial hold ~900 N each on a flat - rev3d files that flat (a cup point on Tr crests is not a key).",
+  "Brass-on-steel mu 0.10-0.20 with lithium/white grease; self-lock limit mu 0.088 (ratio 1.14 at mu 0.10: thin - T1 with the real lubricant is mandatory). Whip: pinned-pinned, root dia 5.5, E 193 GPa.",
+  "2040 section I 4.5e4 / 1.4e4 mm4 (catalogue class); 6063-T5 yield 145 MPa. Yaw / droop / sway numbers are hand estimates (not simulated) - T8 measures droop/yaw; sway is handled by the 0.5 s settle wait.",
+  "Printed mass = volume x 1.27 g/cc x mass factor (walls + infill). Print hours = 0.25 h + effective volume / 16 cm3/h (A1, PETG, 0.2 mm) - estimate.",
+  "GANTRY PLATE DROPPED in plan A (see rev3); it may come back as the plan B wheel carrier.",
+  "Screw axis (-148, -159) as rev3. rev3c: top stack position unchanged; the stop boss moves the pad contact to z_arm 966.6 (crushed bound 971.6), soft max 960.",
+  "rev3c: V-15 class roller-lever switch 27.8 x 15.9 x 10.3, M3 holes 22.2 apart 5.1 mm from the lug edge, roller dia 4.8 (typical Omron V-15-1C25 class geometry; MEASURE the team-stock switch before printing the carriage). EVA top pad E 1-5 MPa (sim brackets both).",
+  "rev3c: lower collar = bought 8 mm bore set-screw shaft collar D16 x 8 (M4 set screw); upper collar = spare coupler as before. 2nd 608 from team stock (4 in total with the elbow).",
+  "E-stop centre z 1082 (body 1068..1096): 14 mm vertical to the top block (elec C8 asked 14 mm; decision_lift asked it horizontally, which the L-shaped block cannot give). Mushroom top 1102 < 1105 head interface. Top block vs e-stop bracket is 3.46 mm (two fixed printed parts, bolted - acceptable).",
+  "Foot angles: 25x25x3 aluminium angle assumed in shop stock ($0); otherwise a ~$6 team purchase (Build18 list frozen at $494.87).",
+  "Brace in the plane x = -189 (outboard of the mast -X face, x -199..-179): inside the mast keep-out x >= -215, clear of the drive wheel (y -45..45)."
+ ],
+ "change_requests": [
+  "rev3f SPEC (spec.py): LIFT comment '2 wheel pairs 160 mm apart' -> '200 mm apart (dz -80 / +120, grown upward, mast rev3e C1)'; LOAD_REQ min_wheel_pair_spacing_mm 160 -> 200; add T8_NM = 12.0 (1.75 kg at 700 mm; first load 8.5 N*m = 1.25 kg); SO100_ITEM_MAX_KG = 0.25 (<= 100 mm deep) / 0.05 (100-150 mm); docking re-dock band -10..+5 mm; SAFETY_INTERLOCKS extended_with_payload_max_s = 30 and park_retracted = True for BOTH modules; settle_before_tag_s = 0.5 after any lift or arm move; MASS_EST lift_carriage -> mast_report carriage.mass_kg.",
+  "rev3f ARM (arm.py + so100 deck, both modules share the stage bracket): keep the stage bracket flange within z_arm +-70 and nothing of the arm at x < -125 (the carriage now reaches z_arm +130); the pwr band passes the bracket -X face at 3.5 mm (outer face x -128.5); the carriage tab spans x -153.5..-125, y -86..-60.5 (dz 38..50). Stage-bracket panel takes J12S / J16S / J17 (USB-A female, end of the one sig-loop USB extension) / J15: the module swap happens there only.",
+  "rev3f SO-100 study (robot_b.py env box 'lift carriage + adapter'): z_arm -90..+90 -> z_arm -90..+132 and re-run paths_b / poses_b; so100_on_stage.md: T8 = 12 N*m two-load gate (8.5 then 12) feeds the day-0 module go/no-go; the lift-carriage wheel line -> mast rev3f lift.wheel_loads.by_module_200mm.",
+  "rev3f ELEC (wiring_table REV C4.1 / elec C7): NO wiring change needed - pwr loop = 13 mm blade + layer 1 J14 4x 22 + J12 2x 16 AWG, layer 2 J16 4x 18 AWG (doubled pair), R 32 (layer 2 at R 33.35), band 14 x 6.0; sig loop = J5 ribbon + ONE USB-A extension (A-male at the laptop end, female at J17 on the stage bracket; 3.5-4.5 mm OD OK, dynamic R 16.5, static R >= 15 over the saddle); cut lengths from the mast foot exit in lift.cables.totals_mm (+15 mm vs rev3e). Optional (not required): J16 single 18 AWG per leg would make layer 2 4.8 mm.",
+  "rev3f BUILD PLAN (plan/build_plan.md; team stock / team purchases, NOT Build18 - BOM frozen at $494.87): R2 and the T8 row -> T8 = 8.5 N*m (1.25 kg) THEN 12 N*m (1.75 kg) at 700 mm, droop <= 4 mm, no growth in 10 min, +-3 N sideways <= 3 mm, on day -7 before the head; result = day-0 module go/no-go (both pass: SO-100; only 8.5: elbow, or SO-100 with a reach/item cap); delete 'plan B' as the R2 fallback; carriage_adapter print ~8.7 h estimate (not 7.0; body now -88..+130); T1/T2 dummy 9 kg (was 7.5); 6x M5 x 15 fender washers (team stock); one USB 2.0 A-male/A-female extension ~1.3 m (team purchase / stock, the same W8010 / J17 cable for both modules); mock both loops on the real blade + cables before printing carriage_adapter and ribbon_bracket; write 0.6 A on the lift driver.",
+  "rev3f INTEGRATION (assembly.py / URDF, integration owner; BEFORE any carriage print): re-run the full integration on mast rev3f for BOTH END_EFFECTOR values ('so100' | 'elbow'): interference sweep lift x reach, SO-100 stowed / pick / place chains, elbow 0-180, incl. z_arm 971.6; the 16-combination cable table with the moved loops (LOOP_XC -163.5, pwr R 32, t 6.0) and the SO-100 service loop; head rev3.3 parts near z 1099-1110 (carriage body top 1101.6 at the 971.6 bound); lift carriage link geometry z_arm -88..+130, wheel joints dz -80 / +120.",
+  "DOCS RECONCILE (review, high): (1) plan/actuators.md R-L2, CR-ACT6, sections 2 and 9: the top axial lock (2nd 608 + M8 washer + D16 collar, hand-pushed) replaces the CR-M1 thrust plate; (2) nut switch ONE way everywhere: V-15, COM+NC closed when seated, GPIO18, J5:1-2; (3) plan/build_plan.md: see the rev3f BUILD PLAN item (T8 12 N*m two-load gate, 9 kg T1/T2, umbilical lengths from lift.cables.totals_mm, 0.6 A RMS); (4) spec.py: see the rev3f SPEC item; (5) sheet/parts.json is FROZEN ($494.87): the D16 x 8 shaft collar (~$2-3) is a team purchase noted in the build plan, not a list change.",
+  "BASE (low cost, only if T8 (b) is marginal): a printed stow fork on the base deck that the retracted arm spine drops into at z_arm 300 - takes drive-direction yaw during travel. Not needed if T8 passes.",
+  "ARM OWNER: re-run cad/out/arm_report.json (05:40, older than arm.py 12:36) so the carriage mass / moment include the elbow, forearm and wrist camera; the mast now uses 2.13 kg / 8.4 N*m (8.5 design) - please confirm or send the real number.",
+  "SPEC (spec.py): Z_STOP_HI 985 -> 966.6 (pad contact; crushed bound 971.6), Z_ARM_MAX 975 -> 960, SAFETY_INTERLOCKS lift_soft_max_mm stays 960; LIFT_SCREW top_bearing -> '2x 608 on the block floor, upper collar (spare coupler) + lower bought D16 collar: screw axially locked'; add LIFT_NUT_SWITCH = dict(type='V-15 roller lever, COM+NC closed when seated', gpio=18, j5=(1, 2), trip_drop_mm='~1-3', debounce_ms=(20, 30)).",
+  "ACTUATOR AUDIT (plan/actuators.md R-L2 / CR-M1 / T4 / CR-ACT6): REPLACE the CR-M1 thrust plate (42x42x3 + 4 standoffs + feeler 0.10/0.30 + 350 N pull test) by the rev3c TOP AXIAL LOCK (2nd 608 + M8 washer + D16 collar under the block floor, hand-pushed, no gap to set). Reason: the plate at z ~300 collides with the carriage column/pins at the bottom stop and needs a feeler adjustment; the lock removes the axial load path to the coupler/motor completely. T4 becomes 5 + 5 stalls checking paint marks only. R-L3 kept (switch = pinch limiter); R-L4 met (contact 966.6, bound 971.6).",
+  "SHEET: NO change (Build18 list frozen at $494.87). The 8 mm bore set-screw shaft collar (D16 x 8, ~$2-3) and the USB-A extension are team purchases recorded in the build plan.",
+  "ELEC (elec/electrical_design.md C7): carriage moving loop = TWO nested rolling loops: sig = J5 16-way ribbon + one USB-A extension (dynamic R 16.5, static R >= 15 over the printed saddle - any normal 3.5-4.5 mm cable), pwr = J14 + J12 + J16 in two layers on the blade (R 32); static J14/J12/J16 run on the mast -X face hooks, >= 10 mm from the signal bundle (lift.cables.checks.static_sig_to_pwr_min_mm). Nut switch on J5:1-2 wired COM + NC (closed when seated).",
+  "FIRMWARE: lift soft max 960 (unchanged), LIFT_NUT_SEPARATED on GPIO18 (lowering only, 20-30 ms debounce, logged OVERRIDE NUT_SEATED); T3 needs a one-off 'lift limit off' service command to crash-test the stop; homing down-only onto the fixed-hole switch (trip = z_arm 297 by definition).; rev3f: extended_with_payload_max_s = 30 -> auto-retract and park-retracted for BOTH modules (END_EFFECTOR = so100 | elbow), 0.5 s settle after any lift / arm move before the head AprilTag docking measurement.",
+  "ARM (both modules): the umbilical leaves the carriage tab (x -153.5..-125, y -86..-60.5, dz 38..50) toward +X under the stage bracket: sig band y -83..-62.7 (strap at y -85 / -61.5), pwr band x -131.5..-128.5 at its tab end, y -79.75..-65.75 - keep a pass-through under the stage bracket there. Arm-to-cap distance 6.55 mm LATERAL at every z_arm.",
+  "INTEGRATION (assembly.py / URDF): lift joint hard range 290..971.6 (pad contact 966.6), soft 300..960 from mast_joints.json; new carriage parts nut_flag / flag_hw (follow nut_drop) and nut_switch / nut_switch_lead (rigid); new fixed parts bearing_608_lower, lower_lock, arm_static_sig, arm_static_pwr. videos #11 can be closed: the -3.4 mm 'vertical' clash does not exist in the current CAD (the gap is lateral and constant).",
+  "BASE: the mast's +Y umbilical uses y up to -60.5 (tab) / -60.5 (bracket shelf) and the pwr loop's fixed run at x -187.5..-185.5 from z ~268 up: inside the mast keep-out (x -215..-125, y -190..-60); cables leave the mast at the foot (sig channel z 140, pwr hooks z 160) toward the tray."
+ ],
+ "open_issues": [
+  "rev3f: at the T8 PROOF load (12 N*m) the most-loaded wheel sees ~32 N combined (axial + nut-offset radial), above the 30 N Delrin CREEP guideline by design (10 min once; bearing static SF ~10); in service the SO-100 in-rule worst is 29-31 N in this (conservative: x1.2 arm mass + arm weight on the 23 mm face-to-nut lever + nut-offset radial) model, i.e. ON the guideline (loads.md's own model: 26.8-28.2 N), the elbow module ~23 N. 200 mm is the most the mast allows (body top 1101.6 at the 971.6 bound vs head interface 1105). Mitigation for both modules: 30 s auto-retract, park retracted (3.3 N*m, ~10 N per wheel), daily wiggle check.",
+  "rev3f: SO-100 0.35 kg x1.2 (12.1 N*m) is outside the R5 item rule (0.25 kg) and equals the T8 proof load; G1 weigh-in (<= 0.98 kg) still gates the x1.2 assumption.",
+  "CARRIAGE STIFFNESS (biggest mechanical risk): arm droop and yaw are reacted axially on the V-flanks; gate = T8 at 8.5 then 12 N*m on day -7 -> day-0 module choice. No real carriage fallback for the SO-100 if 12 N*m fails: the elbow module or a stage-reach / item cap (plan B is not one).",
+  "Nut switch geometry depends on the team-stock V-15 lever: measure its free/operating positions before printing the carriage (one CAD number, NSW['press']); the sim trips at the full-press drop (worst case) and still stops before the pins.",
+  "Lowering-stall loop member closest to 3: the top block's 2 M5 slide-in T-nuts in slip (SF ~4.4 est. at 317 N; drop-in nuts were 3.15) - fault-only (switch first), visible on the paint mark.",
+  "Upward crash with the arm extended into a board above (S8): the stall bracket pushes the board with up to ~317 N - still held by the planner rule (no Z move with reach > 100 mm within 150 mm of a board), not by hardware.",
+  "The lower collar is a ~$2-3 TEAM purchase (Build18 list frozen); fallback if it cannot be bought in time: the old dia 3 cross-pin through the screw under the lower 608 washer (drill after the upper collar is set).",
+  "rev3f: sig static U-turn now over the printed R 10.75 saddle (USB centreline R 15 on the top arc and the reverse bends): any normal 3.5-4.5 mm USB works. The two loops still need a 20-min bench mock-up on the real blade and cables before printing carriage_adapter / ribbon_bracket (two-layer pwr band thickness <= 6 mm).",
+  "Mast sway: no bench test (rev3d); software waits 0.5 s after stopping before AprilTag capture. Screw guard decision unchanged from rev3b.",
+  "Carriage stiffness under travel shocks: 0.5 g braking with the arm stowed ~30 N per wheel axially, sill shocks several times that (wobble / creep risk, not breakage); the MuJoCo runs treat the lift as a rigid slider, so T8 is the only evidence. Fallback order: stow fork on the base, then the elbow module."
+ ],
+ "review_resolution": [
+  {
+   "priority": "high",
+   "item": "T8 has three values (8.5 / 11 / 12 N*m) and SO-100 cases on the withdrawn 0.30 kg rule",
+   "done": "T8_NM = 12.0 everywhere in mast.py (1.75 kg at 700 mm on the 40x120 dummy bar; droop <= 4 mm, no growth in 10 min, +-3 N sideways <= 3 mm). ARM_MODULES['so100'] refreshed from loads.md rev 3: 0.25 kg cap, arm mass x1.2 (2.41 kg), cases 10.7 / 11.4 (in-rule) / 12.1 (0.35 kg) / 12.35 (fault). Report lift.wheel_loads.T8.proof_load states it: 12 N*m = 32.4 N on the most-loaded wheel, ABOVE the 30 N creep guideline by intent (10 min once). build_plan.md R2 + T8 row (8.5 / 1.25 kg / droop 10 / 7.0 h / plan B) and spec.py: change requests (not my files)."
+  },
+  {
+   "priority": "high",
+   "item": "T8 at two loads feeding the day-0 go/no-go; plan B is not a fallback",
+   "done": "New report block lift.T8_gate and assembly step 'Bench test T8' (day -7, before arm and head): (a1) 1.25 kg = 8.5 N*m, (a2) 1.75 kg = 12 N*m. Both pass -> SO-100; only 8.5 -> elbow module or SO-100 with a stage-reach / item cap; 8.5 fails -> carriage problem first. plan_b.recommended / carriage_stiffness.verdict now say plan B is NOT a fallback (47-61 N radial per wheel at 11-12 N*m, 8 fixed parts move - re-confirmed: arm_static_pwr, brace_2020, brace_top, estop_bracket, estop_harness, fasteners_fixed, lift_foot, lift_top_block). Build-plan wording -> change request."
+  },
+  {
+   "priority": "high",
+   "item": "Lift power loop sized either/or (16 x 4.5 on a 13 mm blade) vs elec REV C4.1 J14 + J12 + J16 permanently",
+   "done": "Chose the option that needs NO elec change and NO new blade: TWO layers on the same 13 mm blade - layer 1 J14 4x22 (6.8) + J12 2x16 (6.0) = 12.8 mm, layer 2 J16 4x18 (9.6 mm); band 14 x 6.0; R re-derived 31.5 -> 32 and loop centre -162 -> -163.5. Re-checked: pwr outer face x -128.5 = 3.5 mm to the x -125 arm/stage-bracket plane (was 3.25), ribbon/USB to motor leads 10.25 mm (>= 10), constant length per layer (layer 2 at R 33.35: +8.5 mm cut length), lowest bend z 264 (> 140, 47 mm from lift_foot), tab zip-tie holes now y -81.45 / -64.05 inside the tab (-86..-60.5) and clear of the body (y <= -84), bracket slots re-cut from LOOPS, shelf -X end -199 -> -202, tab -X end -152 -> -153.5 (sig strap nut wall). Sig loop = J5 ribbon + ONE USB-A extension ending female at J17 on the stage-bracket panel (SO-100 isolator lead or wrist cam). Assembly step: mock both loops on the real blade + cables before printing carriage_adapter / ribbon_bracket. lift.cables verdict PASS."
+  },
+  {
+   "priority": "high",
+   "item": "Integration predates rev3e/3f",
+   "done": "mast-side re-runs done here: all 18 mast interference poses incl. NEW top_pad_crushed_bound_z971.6 (+ nut dropped 5) - clean (the only overlaps there are the wing / pin heads inside the 5 mm pad volume, which is crushed to zero at that bound by definition: listed as intended); cross-check vs arm.py REV5.1 (elbow) at 7 poses incl. 971.6 - 0 interferences; arm-to-cap 6.55 mm lateral at 960 / 966.6 / 971.6. The full assembly.py integration (both END_EFFECTOR values, 16-combination cable table with LOOP_XC -163.5 / R 32 / t 6, SO-100 chains, head rev3.3 near z 1099-1110) is the integration owner's: change request, before any carriage print."
+  },
+  {
+   "priority": "medium",
+   "item": "0.2 mm skin at the fender counterbores",
+   "done": "Top: body +128 -> +130 (2.2 mm over the dz +120 c'bores; body top 1101.6 at the 971.6 bound < 1105). Bottom (body -88 sets the stop, not moved): the dz -80 c'bores open as U-slots through the bottom face, c'bore floor kept. Carriage still one solid; carriage_vs_stop 1.0 mm (EVA) at 290, 0 at the 289 bound as before."
+  },
+  {
+   "priority": "medium",
+   "item": "Arm M5 nuts not retained by the mast",
+   "done": "Pockets 8.1 -> 7.9 AF (light press), nuts pulled home with a bolt + washer and a drop of CA (prepare-carriage step); 'nuts trapped against the mast face' note replaced by the correct one (not trapped - check flush)."
+  },
+  {
+   "priority": "medium",
+   "item": "USB U-turn at the ribbon bracket R ~8.5",
+   "done": "Printed saddle on ribbon_bracket: teardrop drum R 10.75 on a side post (x <= -167), lip at the free end; bundle (ribbon inside, USB outside) goes over it - USB centreline R 15 on the top arc and on both reverse bends, ribbon R 11.75. Static sig bundle 2.07 mm from the mast +Y face and 10.25 mm from the static J14/J12/J16 run (the pwr static turn was lowered 6 mm and routed out to its fixed-run x first). ribbon_bracket now prints as installed (no supports, ~1.0 h est.). Any normal 3.5-4.5 mm USB works; the '<= 3 mm USB' workaround is deleted."
+  },
+  {
+   "priority": "medium",
+   "item": "Document reconcile",
+   "done": "mast.py: step 11 lead route (Y-hole at dz 80), carriage_adapter / plan_b docstrings (z_arm -88..+130, 4x M5 40x120), software_interlocks now state the 30 s auto-retract (extended_with_payload_max_s = 30) and park-retracted for BOTH modules and the 0.5 s settle before the AprilTag docking measurement. spec.py (LIFT comment / min_wheel_pair_spacing 200 / T8_NM 12 / SO100_ITEM_MAX_KG 0.25 / 0.05 / dock band -10..+5) -> change request."
+  },
+  {
+   "priority": "medium",
+   "item": "Scale lift bench loads to the heavier module",
+   "done": "T1 / T2 dummy 7.5 -> 9 kg (3 x 2.93 kg in-rule SO-100 lifted = 8.8; 3 x 3.03 design = 9.1, report lift.screw.bench_T1_T2). Pull-out SF at 12 mm/s: SO-100 2.94-3.02, elbow 3.54-3.72 (lift.screw.by_module). Step: write 0.6 A on the driver, never raise the speed."
+  },
+  {
+   "priority": "low",
+   "item": "Settle wait, eccentric access, carriage removal order",
+   "done": "Interlock: 0.5 s after any lift or SO-100 / arm move before the head docking measurement. Carriage step notes: lower +Y eccentric sits behind the sig ribbon's moving run (push it aside); removing the carriage needs the head and top block off -> T8 and the wheel-offset coupon BEFORE the head goes on (also in lift.T8_gate)."
+  },
+  {
+   "priority": "found while re-checking",
+   "item": "In-service SO-100 wheel load in the mast model",
+   "done": "With x1.2 arm mass, the arm weight on the 23 mm face-to-nut lever and the nut-offset radial, the SO-100 in-rule worst is 31.0 N (best pose 29.3) - ON/just over the 30 N creep guideline (loads.md's simpler model: 26.8-28.2 N). Not a strength issue (bearing SF ~11); handled by the 12 N*m T8 proof, 30 s auto-retract, park retracted, daily wiggle check. Elbow: 23.0 N."
+  }
+ ],
+ "rev3d_review_resolution": [
+  {
+   "priority": "high",
+   "item": "Bottom stop is not a hard stop (20 mm EVA, crushed bound 278 reached motor screws / lift_foot / coupler)",
+   "done": "EVA 20 -> 1 mm (same sheet as the nut washer), stop block 150..201 STANDS ON foot_cheek_px (compression to the base; the 2 T-nuts only locate). Contact 290, crushed-to-zero bound 289. New interference poses hard_stop_low_crushed_z289 and ..._nut_dropped_5 (switch failed): no interference; clearances at 289 + 5 mm drop: carriage-motor screws 2.0, nut switch-motor screws 4.0, carriage-coupler 4.0, carriage-lift_foot 2.5 (lateral). Sim S6 (switch failed, 317 N stall) now has a rigid stop: z_min 289.4 >= 289 PASS. A 5 mm EVA (review suggestion) would have a 285 bound = 0 mm to the motor-screw heads, so 1 mm was chosen; landing speed is 12 mm/s with a 25 N force, no cushioning needed."
+  },
+  {
+   "priority": "high",
+   "item": "Build documents contradict the CAD",
+   "done": "Owner-limited: mast.py/report are consistent (COM+NC, GPIO18, J5:1-2; no thrust plate; 966.6/971.6/960; lengths). Change requests list the exact edits for plan/actuators.md, plan/build_plan.md, spec.py and sheet/parts.json (D16 collar, total 497.87 <= 500)."
+  },
+  {
+   "priority": "high",
+   "item": "T8 short and representative",
+   "done": "T8 = 1.25 kg at 700 mm (8.5 N*m incl. elbow), droop <= 4 mm, no growth over a 10 min hold, +-3 N sideways <= 3 mm no clunk; 24 h repeat and 'after T6' dropped. Sideways marginal -> stow fork on the base (base CR), plan B only if droop fails. Arm load set to ONE value everywhere (2.13 kg, 8.4 N*m expected, 8.5 design)."
+  },
+  {
+   "priority": "medium",
+   "item": "Cut the lift bench list",
+   "done": "Keep T1 (real grease, 10 min + taps), T2 (0.6 A, 3 strokes at 3x), T3 (1-2 top crashes), T4 (2 + 2 stalls MID-STROKE onto a board), T8. Dropped T5 / 20 mm/s (ship 12 mm/s only), T6, T9 (0.5 s settle wait in software), T4d."
+  },
+  {
+   "priority": "medium",
+   "item": "Assembly steps 13-15 ambiguous / stale notes",
+   "done": "Re-written as one order: top block + screw (bench) -> carriage on the mast -> block hung 30 mm high on slide-in T-nuts with the screw through the wing (carriage propped 60 mm) -> EVA washer + nut spun on from below (~22 turns of the NUT) -> carriage onto the nut, pins with the 5 mm block -> block slid the last 30 mm, screw into the coupler. No hand-turning of the screw. 'arm M3 nuts' -> M5, 'turn by hand at 975' -> 960. Dry-run once (no CAD tool can prove a hand sequence)."
+  },
+  {
+   "priority": "medium",
+   "item": "Measure coupler OD / V-15 lever / wheel offset before printing the carriage",
+   "done": "New step 1 'MEASURE ON ARRIVAL'. Carriage coupler relief opened to dia 27 (4.0 mm round the D19 coupler at the 289 bound; a D25 coupler clears by 1.0 mm)."
+  },
+  {
+   "priority": "medium",
+   "item": "Friction-only joints in the lift load path",
+   "done": "Filed flats on the screw under the upper collar (2 set screws), lower collar and coupler screw-side set screw, positions given from the screw ends in the cut step; top block on SLIDE-IN T-nuts (est. slip ~700 N each, lowering-stall SF 3.15 -> ~4.4). Paint marks kept."
+  },
+  {
+   "priority": "low",
+   "item": "Nut-switch lead near the top stop zone",
+   "done": "Assembly step: tie the lead flat at 3 points (wing -X edge, wing top corner, carriage top). Thin (<= 3 mm OD) wrist USB kept as stated."
+  },
+  {
+   "priority": "low",
+   "item": "Arm report stale / two arm masses in the report",
+   "done": "screw.load / wheel_loads / mast_bending / robustness now use the same 2.13 kg (2.53 kg on the nut with the carriage, as the sim); CR to the arm owner to re-run arm_report.json."
+  },
+  {
+   "priority": "found while re-checking",
+   "item": "Eccentric wheel clamp at SF 1.8 (2.5 N*m on a 19 mm2 aluminium crescent)",
+   "done": "Eccentric nylocs 1.5 N*m -> SF 3.0; the clamp still holds the eccentric ~30x over the wheel-load torque."
+  },
+  {
+   "priority": "found while re-checking",
+   "item": "Two printed parts were 2 disconnected solids in rev3c",
+   "done": "carriage_adapter: the nut-switch pocket floated 1.5 mm from the body (a loose piece in the print) -> bridged by a floor under the lever and the +Y wall (lever clear at drops 0/2.5/5). nut_flag: the dia 10 screw hole split the 8 mm plate, so the arm + tongue hung on ONE M3 -> arc lip hugging the flange OD stops it turning (the -Y piece is a plain spacer). All printed parts re-checked: carriage one solid."
+  }
+ ],
+ "rev3c_resolution": [
+  {
+   "item": "Top stop: arm bracket never hits the top cap, compressed stop <= 971.6",
+   "done": "Stop boss under the floor carries the 5 mm pad: contact 966.6, zero-thickness bound 971.6, soft max 960; sim S2 (lift.simulation) stops the carriage below 971.6 at the 317 N stall for pad E 1 and 5 MPa; true arm-to-cap distance 6.55 mm lateral, constant."
+  },
+  {
+   "item": "Lift lowering-stall risk removed by construction",
+   "done": "Screw axially locked at the top (2x 608 on the floor + 2 collars, hand-pushed): any stall in either direction closes inside the top block, coupler/motor axial load = 0 (sim S4/S6). The V-15 switch limits the pinch to the carriage weight (sim S3/S5)."
+  },
+  {
+   "item": "Cable path up the mast, length checked across the joint range",
+   "done": "Two nested rolling loops + static runs modelled as 3-D solids; per-cable length constant over 290..971.6, straight runs >= 20 mm, ribbon/USB to J14 10.25 mm, USB dynamic R 16.5, screw >= 70 mm; interference-checked in every pose."
+  },
+  {
+   "item": "No finicky adjustments",
+   "done": "Home switch on fixed holes; nut switch in a fixed pocket; CR-M1 feeler gap deleted; top-lock play set by a hand push."
+  }
+ ]
+}

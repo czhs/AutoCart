@@ -1,0 +1,209 @@
+{
+ "subsystem": "mast",
+ "frame": "spec.py global (mm)",
+ "exported_pose": {
+  "z_arm": 600.0,
+  "reach": 150.0,
+  "pan_deg": 0.0,
+  "tilt_deg": -20.0,
+  "grip_open": 0.7
+ },
+ "joints": {
+  "z_arm": {
+   "type": "prismatic",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin": [
+    -165.0,
+    -110.0,
+    0.0
+   ],
+   "reference_value": 600.0,
+   "range": [
+    290.0,
+    971.6
+   ],
+   "top_pad_contact": 966.6,
+   "range_note": "upper end = top EVA pad crushed to zero (physical bound); the pad is touched at top_pad_contact",
+   "software_range": [
+    300.0,
+    960.0
+   ],
+   "home_switch_trip": 297.0,
+   "rigid_parts": [
+    "mast/carriage_adapter",
+    "mast/v_wheels",
+    "mast/wheel_hardware",
+    "mast/lead_nut",
+    "mast/capture_pins",
+    "mast/eva_washer",
+    "mast/nut_flag",
+    "mast/flag_hw",
+    "mast/nut_switch",
+    "mast/nut_switch_lead"
+   ],
+   "translate": "dz = z_arm - reference_value",
+   "stretch_parts": [
+    {
+     "part": "mast/ribbon_fixed_run",
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "fixed_end_z": 690.0,
+     "moving_end_z_at_ref": 454.0,
+     "moving_end_follows": "z_arm / 2 (rolling loop)"
+    },
+    {
+     "part": "mast/ribbon_moving_run",
+     "note": "rigid with z_arm at its top; its bottom follows the bend (z_arm/2)",
+     "top_follows": "z_arm",
+     "bottom_follows": "z_arm / 2"
+    }
+   ],
+   "half_speed_parts": [
+    "mast/ribbon_bend"
+   ],
+   "coupled_rotations": [
+    {
+     "parts": [
+      "mast/lead_screw",
+      "mast/coupler"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "origin": [
+      -148.0,
+      -159.0,
+      0.0
+     ],
+     "moves_with": "z_arm",
+     "deg_per_mm": 180.0,
+     "note": "right-hand Tr8x2: +Z carriage motion = screw turning clockwise seen from above (-180 deg/mm about +Z); sign cosmetic"
+    },
+    {
+     "parts": [
+      "mast/v_wheels"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "note": "4 wheels at (x -155, y -125.7/-94.3, z_arm -80/+120 (rev3e C1: 200 mm pairs)), each about its own X axis",
+     "moves_with": "z_arm",
+     "deg_per_mm": 9.549296585513721
+    }
+   ],
+   "lost_motion": {
+    "part": "mast/lead_nut",
+    "parts": [
+     "mast/lead_nut",
+     "mast/nut_flag",
+     "mast/flag_hw"
+    ],
+    "note": "the nut + nut_flag + flag_hw (EVA washer stays on the wing) can sit up to 5 mm BELOW the seat (carriage resting on something while the screw keeps lowering): pose key nut_drop 0..5; the nut switch roller is pushed from the drop in nut_switch.first_contact_drop_mm",
+    "range_mm": [
+     0.0,
+     5.0
+    ]
+   },
+   "nut_switch": {
+    "part": "mast/nut_switch",
+    "contacts": "COM + NC, closed while seated",
+    "first_contact_drop_mm": 1.25,
+    "full_press_drop_mm": 3.5,
+    "press_mm": 1.5,
+    "tongue_bottom_dz": 15.65,
+    "roller_dz": 14.0
+   },
+   "switch": {
+    "part": "mast/limit_switch_home",
+    "pressed_when": "z_arm <= 297.0"
+   }
+  },
+  "reach": {
+   "parts": [],
+   "note": "arm subsystem"
+  },
+  "pan_deg": {
+   "parts": [],
+   "note": "head subsystem"
+  },
+  "tilt_deg": {
+   "parts": [],
+   "note": "head subsystem"
+  },
+  "grip_open": {
+   "parts": [],
+   "note": "arm subsystem"
+  }
+ },
+ "static_parts": [
+  "mast/mast_2040x1000",
+  "mast/brace_2020",
+  "mast/nema17_lift",
+  "mast/bearing_608",
+  "mast/bearing_608_lower",
+  "mast/top_hw",
+  "mast/lower_lock",
+  "mast/top_pad",
+  "mast/arm_static_sig",
+  "mast/arm_static_pwr",
+  "mast/foam_stop_low",
+  "mast/estop_mast",
+  "mast/estop_harness",
+  "mast/fasteners_fixed",
+  "mast/lift_foot",
+  "mast/lift_top_block",
+  "mast/lift_top_cap",
+  "mast/stop_bottom",
+  "mast/foot_tie_mx",
+  "mast/foot_cheek_px",
+  "mast/foot_angle_front",
+  "mast/foot_angle_rear",
+  "mast/brace_foot",
+  "mast/brace_top",
+  "mast/estop_bracket",
+  "mast/spine_clip_0",
+  "mast/spine_clip_1",
+  "mast/spine_clip_2",
+  "mast/limit_switch_home (lever moves, body static)"
+ ],
+ "urdf": {
+  "lift_joint": {
+   "parent": "base_link",
+   "child": "lift_carriage_link",
+   "type": "prismatic",
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "origin_xyz_m": [
+    -0.165,
+    -0.11,
+    0.0
+   ],
+   "limit_m": [
+    0.3,
+    0.96
+   ],
+   "velocity_m_s": 0.012,
+   "velocity_stretch_m_s": 0.02,
+   "effort_N": 170.0,
+   "note": "joint value = z_arm in m (arm stage centreline height); arm_joint frame starts at the carriage face x=-0.125"
+  }
+ },
+ "children_on_carriage": {
+  "note": "the arm subsystem's parts ride on the carriage: they translate with z_arm as well",
+  "attach_face_x": -125.0
+ }
+}

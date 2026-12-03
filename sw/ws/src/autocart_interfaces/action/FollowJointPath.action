@@ -1,0 +1,28 @@
+# CONTRACT 10 (v1.3): SO-100 joint path, served by autocart_so100/so100_driver at /so100/follow_path.
+# Points are joint-space waypoints (row-major, N x len(joint_names), rad, URDF joint names so100_*), executed with
+# joint-synchronised linear interpolation between them at the driver's per-joint vmax x speed_scale, ramped in and out.
+# A one-point path is a plain position goal. A new goal preempts the running one.
+string[] joint_names
+float64[] positions
+float64 speed_scale             # 0 or 1 = default, < 1 slower
+float64 timeout                 # s, 0 = auto
+string label                    # for logs (chain segment)
+---
+int8 SUCCESS=0
+int8 INVALID_JOINT=1
+int8 OUT_OF_LIMITS=2
+int8 NOT_ENABLED=4              # torque off: not ARMED, e-stop, voltage gate, uncalibrated, comm lost
+int8 ESTOP=5
+int8 TIMEOUT=6
+int8 PREEMPTED=7
+int8 FAULT=8                    # comm lost / undervoltage / ground fault (latched)
+int8 GRIP_CONTACT=9             # gripper closing stalled (on an item or on its closed stop): check the position
+int8 OVERLOAD=10                # R3 Present_Load watchdog: frozen in place (latched)
+int8 WORKSPACE=11               # R1: a point leaves the workspace (rejected, never clamped)
+int8 error_code
+string message
+int32 point_index               # last point reached (resume a held path from here)
+float64[] final_positions
+---
+int32 point_index
+int32 n_points

@@ -1,0 +1,2039 @@
+{
+ "notes": {
+  "stow_A": {
+   "ok": true,
+   "clear": 12.9,
+   "offender": [
+    "spine_A",
+    "gripper"
+   ],
+   "x": [
+    -154.8,
+    41.2
+   ],
+   "y": [
+    -180.5,
+    -69.5
+   ],
+   "zmin": 312.9,
+   "zmax": 493.3
+  },
+  "stow_B": {
+   "ok": true,
+   "clear": 12.9,
+   "offender": [
+    "spine_B",
+    "gripper"
+   ],
+   "x": [
+    -154.8,
+    41.2
+   ],
+   "y": [
+    44.5,
+    155.5
+   ],
+   "zmin": 312.9,
+   "zmax": 493.3
+  },
+  "floor_pick": {
+   "x_p": 120.0,
+   "sol": {
+    "q": [
+     -0.099,
+     3.3015,
+     -1.1541,
+     -1.2656,
+     1.5708,
+     0.6
+    ],
+    "clear": 7.6,
+    "approach": [
+     0.342,
+     0.0,
+     -0.94
+    ],
+    "roll": 1.5707963267948966,
+    "pe": 1.68
+   },
+   "target": [
+    275.0,
+    100.0,
+    65.0
+   ],
+   "links_inside_shelf_zmax": 373.8,
+   "gripper_lowest_z": 47.6
+  },
+  "high_pick": {
+   "z_s": 660.0,
+   "x_p": 130.0,
+   "sol": {
+    "q": [
+     -0.1044,
+     1.0378,
+     -1.2347,
+     1.0789,
+     1.5708,
+     0.6
+    ],
+    "clear": 7.6,
+    "approach": [
+     0.342,
+     0.0,
+     -0.94
+    ],
+    "roll": 1.5707963267948966,
+    "pe": 1.89
+   },
+   "target": [
+    275.0,
+    100.0,
+    825.0
+   ]
+  },
+  "bimanual": {
+   "z_s": 450.0,
+   "box": {
+    "size": [
+     70.0,
+     320.0,
+     70.0
+    ],
+    "centre": [
+     170.0,
+     -12.5,
+     580.0
+    ]
+   },
+   "arms": [
+    {
+     "x_p": 60.0,
+     "sol": {
+      "q": [
+       -0.1551,
+       1.0808,
+       -1.0518,
+       1.2,
+       1.5708,
+       0.8
+      ],
+      "clear": 16.5,
+      "approach": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "roll": 1.5707963267948966,
+      "pe": 0.05
+     },
+     "target": [
+      170.0,
+      -125.0,
+      580.0
+     ]
+    },
+    {
+     "x_p": 60.0,
+     "sol": {
+      "q": [
+       -0.1551,
+       1.0808,
+       -1.0518,
+       1.2,
+       1.5708,
+       0.8
+      ],
+      "clear": 16.5,
+      "approach": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "roll": 1.5707963267948966,
+      "pe": 0.05
+     },
+     "target": [
+      170.0,
+      100.0,
+      580.0
+     ]
+    }
+   ],
+   "note": "long item 320 x 70 x 70 (too long for one gripper), one top-down grasp 110 mm either side of its centre"
+  }
+ },
+ "numbers": {
+  "stow_drive_basket0.0": {
+   "mass_kg": 15.54,
+   "moving_kg": 4.62,
+   "cg_mm": [
+    -64.0,
+    -3.6,
+    320.5
+   ],
+   "push_height_mm": 336.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 166.4,
+     "tip_accel_g": 0.519,
+     "push_tip_N": 28.2
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 83.9,
+     "tip_accel_g": 0.262,
+     "push_tip_N": 14.2
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 121.8,
+     "tip_accel_g": 0.38,
+     "push_tip_N": 20.6
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 166.4,
+     "tip_accel_g": 0.519,
+     "push_tip_N": 28.2
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 246.4,
+     "tip_accel_g": 0.769,
+     "push_tip_N": 41.7
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 166.4,
+     "tip_accel_g": 0.519,
+     "push_tip_N": 75.5
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 83.9,
+     "tip_accel_g": 0.262,
+     "push_tip_N": 38.1
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 121.8,
+     "tip_accel_g": 0.38,
+     "push_tip_N": 55.3
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 166.4,
+     "tip_accel_g": 0.519,
+     "push_tip_N": 75.6
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 246.4,
+     "tip_accel_g": 0.769,
+     "push_tip_N": 111.9
+    }
+   ]
+  },
+  "stow_drive_basket1.5": {
+   "mass_kg": 17.04,
+   "moving_kg": 6.12,
+   "cg_mm": [
+    -57.1,
+    -4.4,
+    316.5
+   ],
+   "push_height_mm": 336.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 162.5,
+     "tip_accel_g": 0.513,
+     "push_tip_N": 30.2
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 89.0,
+     "tip_accel_g": 0.281,
+     "push_tip_N": 16.5
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 128.4,
+     "tip_accel_g": 0.406,
+     "push_tip_N": 23.8
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 165.6,
+     "tip_accel_g": 0.523,
+     "push_tip_N": 30.8
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 239.5,
+     "tip_accel_g": 0.757,
+     "push_tip_N": 44.5
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 162.5,
+     "tip_accel_g": 0.513,
+     "push_tip_N": 80.9
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 89.0,
+     "tip_accel_g": 0.281,
+     "push_tip_N": 44.3
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 128.4,
+     "tip_accel_g": 0.406,
+     "push_tip_N": 63.9
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 165.6,
+     "tip_accel_g": 0.523,
+     "push_tip_N": 82.5
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 239.5,
+     "tip_accel_g": 0.757,
+     "push_tip_N": 119.3
+    }
+   ]
+  },
+  "stow_drive_basket4.0": {
+   "mass_kg": 19.54,
+   "moving_kg": 8.62,
+   "cg_mm": [
+    -47.8,
+    -5.4,
+    311.2
+   ],
+   "push_height_mm": 336.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 157.3,
+     "tip_accel_g": 0.506,
+     "push_tip_N": 33.5
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 95.7,
+     "tip_accel_g": 0.308,
+     "push_tip_N": 20.4
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 137.1,
+     "tip_accel_g": 0.441,
+     "push_tip_N": 29.2
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 164.6,
+     "tip_accel_g": 0.529,
+     "push_tip_N": 35.1
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 230.3,
+     "tip_accel_g": 0.74,
+     "push_tip_N": 49.0
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 157.3,
+     "tip_accel_g": 0.506,
+     "push_tip_N": 89.8
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 95.7,
+     "tip_accel_g": 0.308,
+     "push_tip_N": 54.6
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 137.1,
+     "tip_accel_g": 0.441,
+     "push_tip_N": 78.3
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 164.6,
+     "tip_accel_g": 0.529,
+     "push_tip_N": 94.0
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 230.3,
+     "tip_accel_g": 0.74,
+     "push_tip_N": 131.5
+    }
+   ]
+  },
+  "stow_drive_items": [
+   [
+    "base (rev H2 report, minus drawer sled + owned bin 0.45 kg)",
+    6.939,
+    [
+     9.4,
+     7.8,
+     96.2
+    ],
+    "static"
+   ],
+   [
+    "2 masts 2040x1000 (0.95 kg/m) + feet/L-brackets",
+    2.1999999999999997,
+    [
+     -185.0,
+     -12.5,
+     560.0
+    ],
+    "static"
+   ],
+   [
+    "top crossbar 2020x275 + 2 top blocks + 4x 608",
+    0.34,
+    [
+     -185.0,
+     -12.5,
+     1060.0
+    ],
+    "static"
+   ],
+   [
+    "2 lift NEMA17 at the top (0.28 each) + couplers",
+    0.6,
+    [
+     -185.0,
+     -12.5,
+     1040.0
+    ],
+    "static"
+   ],
+   [
+    "2 TR8x8 x 850 (0.39 kg/m)",
+    0.66,
+    [
+     -185.0,
+     -12.5,
+     575.0
+    ],
+    "static"
+   ],
+   [
+    "fixed head (simplify C) on the crossbar",
+    0.18,
+    [
+     -160.0,
+     -12.5,
+     1160.0
+    ],
+    "static"
+   ],
+   [
+    "bridge: 2040 beam x295 + 2 gantry plates w/ 4 V-wheels + 2 nut blocks + brackets",
+    0.94,
+    [
+     -165.0,
+     -12.5,
+     280.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider spines 2020x349 + belts/idlers + motor plates",
+    0.5800000000000001,
+    [
+     25.0,
+     -12.5,
+     290.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider NEMA17 (under the spine, -X end)",
+    0.56,
+    [
+     -130.0,
+     -12.5,
+     259.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider carriers (printed + 4 V-wheels + deck)",
+    0.44,
+    [
+     -70.0,
+     -12.5,
+     310.0
+    ],
+    "moving"
+   ],
+   [
+    "owned bin + 2 hanger rails",
+    0.45,
+    [
+     15.0,
+     -12.5,
+     272.5
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 A (rear)",
+    0.8250000000000001,
+    [
+     -55.0,
+     -126.4,
+     407.9
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 B (front)",
+    0.8250000000000001,
+    [
+     -55.0,
+     98.6,
+     407.9
+    ],
+    "moving"
+   ],
+   [
+    "basket contents",
+    1.5,
+    [
+     15.0,
+     -12.5,
+     275.0
+    ],
+    "moving"
+   ]
+  ],
+  "stow_drive_lidar": {
+   "z_s": 300.0,
+   "blockers": [
+    [
+     "mast rear",
+     -119.5,
+     -114.5
+    ],
+    [
+     "mast front",
+     -150.8,
+     -139.6
+    ],
+    [
+     "screw rear",
+     -120.2,
+     -118.5
+    ],
+    [
+     "screw front",
+     -139.8,
+     -137.1
+    ],
+    [
+     "mast foot L-brackets (rear)",
+     -120.9,
+     -113.9
+    ],
+    [
+     "mast foot L-brackets (front)",
+     -153.7,
+     -137.7
+    ]
+   ],
+   "blocked_deg": 23.6,
+   "clear_deg": 336.4,
+   "note": "bbox method, same as base_report lidar_clear_arc (today: 300.4 deg clear); base-internal items below 185 ignored"
+  },
+  "floor_pick_basket0.0": {
+   "mass_kg": 15.79,
+   "moving_kg": 4.87,
+   "cg_mm": [
+    -43.8,
+    -2.3,
+    290.7
+   ],
+   "push_height_mm": 300.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 152.4,
+     "tip_accel_g": 0.524,
+     "push_tip_N": 26.2
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 96.0,
+     "tip_accel_g": 0.33,
+     "push_tip_N": 16.5
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 141.8,
+     "tip_accel_g": 0.488,
+     "push_tip_N": 24.4
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 167.7,
+     "tip_accel_g": 0.577,
+     "push_tip_N": 28.9
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 227.0,
+     "tip_accel_g": 0.781,
+     "push_tip_N": 39.1
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 152.4,
+     "tip_accel_g": 0.524,
+     "push_tip_N": 78.7
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 96.0,
+     "tip_accel_g": 0.33,
+     "push_tip_N": 49.6
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 141.8,
+     "tip_accel_g": 0.488,
+     "push_tip_N": 73.2
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 167.7,
+     "tip_accel_g": 0.577,
+     "push_tip_N": 86.6
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 227.0,
+     "tip_accel_g": 0.781,
+     "push_tip_N": 117.2
+    }
+   ]
+  },
+  "floor_pick_basket1.5": {
+   "mass_kg": 17.29,
+   "moving_kg": 6.37,
+   "cg_mm": [
+    -38.7,
+    -3.2,
+    281.5
+   ],
+   "push_height_mm": 300.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 149.8,
+     "tip_accel_g": 0.532,
+     "push_tip_N": 28.2
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 99.9,
+     "tip_accel_g": 0.355,
+     "push_tip_N": 18.8
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 146.6,
+     "tip_accel_g": 0.521,
+     "push_tip_N": 27.6
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 166.8,
+     "tip_accel_g": 0.592,
+     "push_tip_N": 31.4
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 221.9,
+     "tip_accel_g": 0.788,
+     "push_tip_N": 41.8
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 149.8,
+     "tip_accel_g": 0.532,
+     "push_tip_N": 84.7
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 99.9,
+     "tip_accel_g": 0.355,
+     "push_tip_N": 56.5
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 146.6,
+     "tip_accel_g": 0.521,
+     "push_tip_N": 82.9
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 166.8,
+     "tip_accel_g": 0.592,
+     "push_tip_N": 94.3
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 221.9,
+     "tip_accel_g": 0.788,
+     "push_tip_N": 125.4
+    }
+   ]
+  },
+  "floor_pick_basket4.0": {
+   "mass_kg": 19.79,
+   "moving_kg": 8.87,
+   "cg_mm": [
+    -31.9,
+    -4.4,
+    269.3
+   ],
+   "push_height_mm": 300.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 146.3,
+     "tip_accel_g": 0.543,
+     "push_tip_N": 31.6
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 105.2,
+     "tip_accel_g": 0.391,
+     "push_tip_N": 22.7
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 152.9,
+     "tip_accel_g": 0.568,
+     "push_tip_N": 33.0
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 165.6,
+     "tip_accel_g": 0.615,
+     "push_tip_N": 35.7
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 215.0,
+     "tip_accel_g": 0.798,
+     "push_tip_N": 46.4
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 146.3,
+     "tip_accel_g": 0.543,
+     "push_tip_N": 94.7
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 105.2,
+     "tip_accel_g": 0.391,
+     "push_tip_N": 68.1
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 152.9,
+     "tip_accel_g": 0.568,
+     "push_tip_N": 98.9
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 165.6,
+     "tip_accel_g": 0.615,
+     "push_tip_N": 107.2
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 215.0,
+     "tip_accel_g": 0.798,
+     "push_tip_N": 139.1
+    }
+   ]
+  },
+  "floor_pick_items": [
+   [
+    "base (rev H2 report, minus drawer sled + owned bin 0.45 kg)",
+    6.939,
+    [
+     9.4,
+     7.8,
+     96.2
+    ],
+    "static"
+   ],
+   [
+    "2 masts 2040x1000 (0.95 kg/m) + feet/L-brackets",
+    2.1999999999999997,
+    [
+     -185.0,
+     -12.5,
+     560.0
+    ],
+    "static"
+   ],
+   [
+    "top crossbar 2020x275 + 2 top blocks + 4x 608",
+    0.34,
+    [
+     -185.0,
+     -12.5,
+     1060.0
+    ],
+    "static"
+   ],
+   [
+    "2 lift NEMA17 at the top (0.28 each) + couplers",
+    0.6,
+    [
+     -185.0,
+     -12.5,
+     1040.0
+    ],
+    "static"
+   ],
+   [
+    "2 TR8x8 x 850 (0.39 kg/m)",
+    0.66,
+    [
+     -185.0,
+     -12.5,
+     575.0
+    ],
+    "static"
+   ],
+   [
+    "fixed head (simplify C) on the crossbar",
+    0.18,
+    [
+     -160.0,
+     -12.5,
+     1160.0
+    ],
+    "static"
+   ],
+   [
+    "bridge: 2040 beam x295 + 2 gantry plates w/ 4 V-wheels + 2 nut blocks + brackets",
+    0.94,
+    [
+     -165.0,
+     -12.5,
+     190.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider spines 2020x349 + belts/idlers + motor plates",
+    0.5800000000000001,
+    [
+     25.0,
+     -12.5,
+     200.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider NEMA17 (under the spine, -X end)",
+    0.56,
+    [
+     -130.0,
+     -12.5,
+     169.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider carriers (printed + 4 V-wheels + deck)",
+    0.44,
+    [
+     17.5,
+     -12.5,
+     220.0
+    ],
+    "moving"
+   ],
+   [
+    "owned bin + 2 hanger rails",
+    0.45,
+    [
+     15.0,
+     -12.5,
+     182.5
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 A (rear)",
+    0.8250000000000001,
+    [
+     -55.0,
+     -126.4,
+     317.9
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 B (front)",
+    0.8250000000000001,
+    [
+     190.6,
+     91.0,
+     254.0
+    ],
+    "moving"
+   ],
+   [
+    "basket contents",
+    1.5,
+    [
+     15.0,
+     -12.5,
+     185.0
+    ],
+    "moving"
+   ]
+  ],
+  "floor_pick_lidar": {
+   "z_s": 210.0,
+   "blockers": [
+    [
+     "mast rear",
+     -119.5,
+     -114.5
+    ],
+    [
+     "mast front",
+     -150.8,
+     -139.6
+    ],
+    [
+     "screw rear",
+     -120.2,
+     -118.5
+    ],
+    [
+     "screw front",
+     -139.8,
+     -137.1
+    ],
+    [
+     "mast foot L-brackets (rear)",
+     -120.9,
+     -113.9
+    ],
+    [
+     "mast foot L-brackets (front)",
+     -153.7,
+     -137.7
+    ],
+    [
+     "gantry plate rear",
+     -117.8,
+     -113.1
+    ],
+    [
+     "gantry plate front",
+     -151.0,
+     -136.4
+    ],
+    [
+     "beam",
+     -149.6,
+     -110.7
+    ],
+    [
+     "bin",
+     -123.0,
+     -50.1
+    ],
+    [
+     "spine A + slider motor",
+     -113.8,
+     -59.4
+    ],
+    [
+     "spine B + slider motor",
+     -142.8,
+     -29.5
+    ]
+   ],
+   "blocked_deg": 124.2,
+   "clear_deg": 235.8,
+   "note": "bbox method, same as base_report lidar_clear_arc (today: 300.4 deg clear); base-internal items below 185 ignored"
+  },
+  "high_pick_basket0.0": {
+   "mass_kg": 15.79,
+   "moving_kg": 4.87,
+   "cg_mm": [
+    -45.3,
+    -2.1,
+    436.2
+   ],
+   "push_height_mm": 825.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 153.2,
+     "tip_accel_g": 0.351,
+     "push_tip_N": 26.4
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 94.8,
+     "tip_accel_g": 0.217,
+     "push_tip_N": 16.3
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 140.3,
+     "tip_accel_g": 0.322,
+     "push_tip_N": 24.2
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 167.9,
+     "tip_accel_g": 0.385,
+     "push_tip_N": 28.9
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 228.6,
+     "tip_accel_g": 0.524,
+     "push_tip_N": 39.3
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 153.2,
+     "tip_accel_g": 0.351,
+     "push_tip_N": 28.8
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 94.8,
+     "tip_accel_g": 0.217,
+     "push_tip_N": 17.8
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 140.3,
+     "tip_accel_g": 0.322,
+     "push_tip_N": 26.3
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 167.9,
+     "tip_accel_g": 0.385,
+     "push_tip_N": 31.5
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 228.6,
+     "tip_accel_g": 0.524,
+     "push_tip_N": 42.9
+    }
+   ]
+  },
+  "high_pick_basket1.5": {
+   "mass_kg": 17.29,
+   "moving_kg": 6.37,
+   "cg_mm": [
+    -40.1,
+    -3.0,
+    453.4
+   ],
+   "push_height_mm": 825.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 150.5,
+     "tip_accel_g": 0.332,
+     "push_tip_N": 28.4
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 98.9,
+     "tip_accel_g": 0.218,
+     "push_tip_N": 18.6
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 145.2,
+     "tip_accel_g": 0.32,
+     "push_tip_N": 27.4
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 167.0,
+     "tip_accel_g": 0.368,
+     "push_tip_N": 31.5
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 223.3,
+     "tip_accel_g": 0.492,
+     "push_tip_N": 42.1
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 150.5,
+     "tip_accel_g": 0.332,
+     "push_tip_N": 30.9
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 98.9,
+     "tip_accel_g": 0.218,
+     "push_tip_N": 20.3
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 145.2,
+     "tip_accel_g": 0.32,
+     "push_tip_N": 29.9
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 167.0,
+     "tip_accel_g": 0.368,
+     "push_tip_N": 34.3
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 223.3,
+     "tip_accel_g": 0.492,
+     "push_tip_N": 45.9
+    }
+   ]
+  },
+  "high_pick_basket4.0": {
+   "mass_kg": 19.79,
+   "moving_kg": 8.87,
+   "cg_mm": [
+    -33.1,
+    -4.2,
+    476.4
+   ],
+   "push_height_mm": 825.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 147.0,
+     "tip_accel_g": 0.308,
+     "push_tip_N": 31.7
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 104.3,
+     "tip_accel_g": 0.219,
+     "push_tip_N": 22.5
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 151.7,
+     "tip_accel_g": 0.319,
+     "push_tip_N": 32.7
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 165.8,
+     "tip_accel_g": 0.348,
+     "push_tip_N": 35.8
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 216.2,
+     "tip_accel_g": 0.454,
+     "push_tip_N": 46.6
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 147.0,
+     "tip_accel_g": 0.308,
+     "push_tip_N": 34.6
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 104.3,
+     "tip_accel_g": 0.219,
+     "push_tip_N": 24.5
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 151.7,
+     "tip_accel_g": 0.319,
+     "push_tip_N": 35.7
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 165.8,
+     "tip_accel_g": 0.348,
+     "push_tip_N": 39.0
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 216.2,
+     "tip_accel_g": 0.454,
+     "push_tip_N": 50.9
+    }
+   ]
+  },
+  "high_pick_items": [
+   [
+    "base (rev H2 report, minus drawer sled + owned bin 0.45 kg)",
+    6.939,
+    [
+     9.4,
+     7.8,
+     96.2
+    ],
+    "static"
+   ],
+   [
+    "2 masts 2040x1000 (0.95 kg/m) + feet/L-brackets",
+    2.1999999999999997,
+    [
+     -185.0,
+     -12.5,
+     560.0
+    ],
+    "static"
+   ],
+   [
+    "top crossbar 2020x275 + 2 top blocks + 4x 608",
+    0.34,
+    [
+     -185.0,
+     -12.5,
+     1060.0
+    ],
+    "static"
+   ],
+   [
+    "2 lift NEMA17 at the top (0.28 each) + couplers",
+    0.6,
+    [
+     -185.0,
+     -12.5,
+     1040.0
+    ],
+    "static"
+   ],
+   [
+    "2 TR8x8 x 850 (0.39 kg/m)",
+    0.66,
+    [
+     -185.0,
+     -12.5,
+     575.0
+    ],
+    "static"
+   ],
+   [
+    "fixed head (simplify C) on the crossbar",
+    0.18,
+    [
+     -160.0,
+     -12.5,
+     1160.0
+    ],
+    "static"
+   ],
+   [
+    "bridge: 2040 beam x295 + 2 gantry plates w/ 4 V-wheels + 2 nut blocks + brackets",
+    0.94,
+    [
+     -165.0,
+     -12.5,
+     640.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider spines 2020x349 + belts/idlers + motor plates",
+    0.5800000000000001,
+    [
+     25.0,
+     -12.5,
+     650.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider NEMA17 (under the spine, -X end)",
+    0.56,
+    [
+     -130.0,
+     -12.5,
+     619.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider carriers (printed + 4 V-wheels + deck)",
+    0.44,
+    [
+     22.5,
+     -12.5,
+     670.0
+    ],
+    "moving"
+   ],
+   [
+    "owned bin + 2 hanger rails",
+    0.45,
+    [
+     15.0,
+     -12.5,
+     632.5
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 A (rear)",
+    0.8250000000000001,
+    [
+     -55.0,
+     -126.4,
+     767.9
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 B (front)",
+    0.8250000000000001,
+    [
+     158.4,
+     94.9,
+     832.3
+    ],
+    "moving"
+   ],
+   [
+    "basket contents",
+    1.5,
+    [
+     15.0,
+     -12.5,
+     635.0
+    ],
+    "moving"
+   ]
+  ],
+  "high_pick_lidar": {
+   "z_s": 660.0,
+   "blockers": [
+    [
+     "mast rear",
+     -119.5,
+     -114.5
+    ],
+    [
+     "mast front",
+     -150.8,
+     -139.6
+    ],
+    [
+     "screw rear",
+     -120.2,
+     -118.5
+    ],
+    [
+     "screw front",
+     -139.8,
+     -137.1
+    ],
+    [
+     "mast foot L-brackets (rear)",
+     -120.9,
+     -113.9
+    ],
+    [
+     "mast foot L-brackets (front)",
+     -153.7,
+     -137.7
+    ]
+   ],
+   "blocked_deg": 23.6,
+   "clear_deg": 336.4,
+   "note": "bbox method, same as base_report lidar_clear_arc (today: 300.4 deg clear); base-internal items below 185 ignored"
+  },
+  "bimanual_basket0.0": {
+   "mass_kg": 16.04,
+   "moving_kg": 5.12,
+   "cg_mm": [
+    -36.3,
+    -0.9,
+    376.6
+   ],
+   "push_height_mm": 580.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 146.5,
+     "tip_accel_g": 0.389,
+     "push_tip_N": 25.6
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 99.7,
+     "tip_accel_g": 0.265,
+     "push_tip_N": 17.4
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 149.4,
+     "tip_accel_g": 0.397,
+     "push_tip_N": 26.1
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 169.1,
+     "tip_accel_g": 0.449,
+     "push_tip_N": 29.6
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 220.1,
+     "tip_accel_g": 0.585,
+     "push_tip_N": 38.5
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 146.5,
+     "tip_accel_g": 0.389,
+     "push_tip_N": 39.7
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 99.7,
+     "tip_accel_g": 0.265,
+     "push_tip_N": 27.0
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 149.4,
+     "tip_accel_g": 0.397,
+     "push_tip_N": 40.5
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 169.1,
+     "tip_accel_g": 0.449,
+     "push_tip_N": 45.9
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 220.1,
+     "tip_accel_g": 0.585,
+     "push_tip_N": 59.7
+    }
+   ]
+  },
+  "bimanual_basket1.5": {
+   "mass_kg": 17.54,
+   "moving_kg": 6.62,
+   "cg_mm": [
+    -31.9,
+    -1.9,
+    380.7
+   ],
+   "push_height_mm": 580.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 144.4,
+     "tip_accel_g": 0.379,
+     "push_tip_N": 27.6
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 103.3,
+     "tip_accel_g": 0.271,
+     "push_tip_N": 19.7
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 153.4,
+     "tip_accel_g": 0.403,
+     "push_tip_N": 29.3
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 168.1,
+     "tip_accel_g": 0.442,
+     "push_tip_N": 32.1
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 215.6,
+     "tip_accel_g": 0.566,
+     "push_tip_N": 41.2
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 144.4,
+     "tip_accel_g": 0.379,
+     "push_tip_N": 42.8
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 103.3,
+     "tip_accel_g": 0.271,
+     "push_tip_N": 30.6
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 153.4,
+     "tip_accel_g": 0.403,
+     "push_tip_N": 45.5
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 168.1,
+     "tip_accel_g": 0.442,
+     "push_tip_N": 49.9
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 215.6,
+     "tip_accel_g": 0.566,
+     "push_tip_N": 64.0
+    }
+   ]
+  },
+  "bimanual_basket4.0": {
+   "mass_kg": 20.04,
+   "moving_kg": 9.12,
+   "cg_mm": [
+    -26.1,
+    -3.2,
+    386.2
+   ],
+   "push_height_mm": 580.0,
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 141.7,
+     "tip_accel_g": 0.367,
+     "push_tip_N": 30.9
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 108.1,
+     "tip_accel_g": 0.28,
+     "push_tip_N": 23.6
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 158.8,
+     "tip_accel_g": 0.411,
+     "push_tip_N": 34.7
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 166.8,
+     "tip_accel_g": 0.432,
+     "push_tip_N": 36.4
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 209.6,
+     "tip_accel_g": 0.543,
+     "push_tip_N": 45.8
+    }
+   ],
+   "tip_at_own_tcp": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 141.7,
+     "tip_accel_g": 0.367,
+     "push_tip_N": 48.0
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 108.1,
+     "tip_accel_g": 0.28,
+     "push_tip_N": 36.6
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 158.8,
+     "tip_accel_g": 0.411,
+     "push_tip_N": 53.8
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 166.8,
+     "tip_accel_g": 0.432,
+     "push_tip_N": 56.5
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 209.6,
+     "tip_accel_g": 0.543,
+     "push_tip_N": 71.0
+    }
+   ]
+  },
+  "bimanual_items": [
+   [
+    "base (rev H2 report, minus drawer sled + owned bin 0.45 kg)",
+    6.939,
+    [
+     9.4,
+     7.8,
+     96.2
+    ],
+    "static"
+   ],
+   [
+    "2 masts 2040x1000 (0.95 kg/m) + feet/L-brackets",
+    2.1999999999999997,
+    [
+     -185.0,
+     -12.5,
+     560.0
+    ],
+    "static"
+   ],
+   [
+    "top crossbar 2020x275 + 2 top blocks + 4x 608",
+    0.34,
+    [
+     -185.0,
+     -12.5,
+     1060.0
+    ],
+    "static"
+   ],
+   [
+    "2 lift NEMA17 at the top (0.28 each) + couplers",
+    0.6,
+    [
+     -185.0,
+     -12.5,
+     1040.0
+    ],
+    "static"
+   ],
+   [
+    "2 TR8x8 x 850 (0.39 kg/m)",
+    0.66,
+    [
+     -185.0,
+     -12.5,
+     575.0
+    ],
+    "static"
+   ],
+   [
+    "fixed head (simplify C) on the crossbar",
+    0.18,
+    [
+     -160.0,
+     -12.5,
+     1160.0
+    ],
+    "static"
+   ],
+   [
+    "bridge: 2040 beam x295 + 2 gantry plates w/ 4 V-wheels + 2 nut blocks + brackets",
+    0.94,
+    [
+     -165.0,
+     -12.5,
+     430.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider spines 2020x349 + belts/idlers + motor plates",
+    0.5800000000000001,
+    [
+     25.0,
+     -12.5,
+     440.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider NEMA17 (under the spine, -X end)",
+    0.56,
+    [
+     -130.0,
+     -12.5,
+     409.0
+    ],
+    "moving"
+   ],
+   [
+    "2 slider carriers (printed + 4 V-wheels + deck)",
+    0.44,
+    [
+     45.0,
+     -12.5,
+     460.0
+    ],
+    "moving"
+   ],
+   [
+    "owned bin + 2 hanger rails",
+    0.45,
+    [
+     15.0,
+     -12.5,
+     422.5
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 A (rear)",
+    0.8250000000000001,
+    [
+     88.4,
+     -131.9,
+     613.0
+    ],
+    "moving"
+   ],
+   [
+    "SO-100 B (front)",
+    0.8250000000000001,
+    [
+     88.4,
+     93.1,
+     613.0
+    ],
+    "moving"
+   ],
+   [
+    "basket contents",
+    1.5,
+    [
+     15.0,
+     -12.5,
+     425.0
+    ],
+    "moving"
+   ]
+  ],
+  "bimanual_lidar": {
+   "z_s": 450.0,
+   "blockers": [
+    [
+     "mast rear",
+     -119.5,
+     -114.5
+    ],
+    [
+     "mast front",
+     -150.8,
+     -139.6
+    ],
+    [
+     "screw rear",
+     -120.2,
+     -118.5
+    ],
+    [
+     "screw front",
+     -139.8,
+     -137.1
+    ],
+    [
+     "mast foot L-brackets (rear)",
+     -120.9,
+     -113.9
+    ],
+    [
+     "mast foot L-brackets (front)",
+     -153.7,
+     -137.7
+    ]
+   ],
+   "blocked_deg": 23.6,
+   "clear_deg": 336.4,
+   "note": "bbox method, same as base_report lidar_clear_arc (today: 300.4 deg clear); base-internal items below 185 ignored"
+  },
+  "lift_empty": {
+   "moving_kg": 4.62,
+   "two_motors": {
+    "0.1": {
+     "F_per_screw_N": 27.7,
+     "T_motor_Nm": 0.048,
+     "SF_0p8A": 3.17,
+     "SF_1p0A": 3.69
+    },
+    "0.15": {
+     "F_per_screw_N": 27.7,
+     "T_motor_Nm": 0.054,
+     "SF_0p8A": 2.79,
+     "SF_1p0A": 3.25
+    },
+    "0.2": {
+     "F_per_screw_N": 27.7,
+     "T_motor_Nm": 0.061,
+     "SF_0p8A": 2.49,
+     "SF_1p0A": 2.9
+    }
+   },
+   "one_motor_belt": {
+    "0.1": {
+     "F_per_screw_N": 27.7,
+     "T_motor_Nm": 0.101,
+     "SF_0p8A": 1.51,
+     "SF_1p0A": 1.75
+    },
+    "0.15": {
+     "F_per_screw_N": 27.7,
+     "T_motor_Nm": 0.115,
+     "SF_0p8A": 1.33,
+     "SF_1p0A": 1.54
+    },
+    "0.2": {
+     "F_per_screw_N": 27.7,
+     "T_motor_Nm": 0.128,
+     "SF_0p8A": 1.18,
+     "SF_1p0A": 1.38
+    }
+   },
+   "one_motor_one_screw": {
+    "0.1": {
+     "F_per_screw_N": 50.3,
+     "T_motor_Nm": 0.087,
+     "SF_0p8A": 1.74,
+     "SF_1p0A": 2.03
+    },
+    "0.15": {
+     "F_per_screw_N": 50.3,
+     "T_motor_Nm": 0.099,
+     "SF_0p8A": 1.53,
+     "SF_1p0A": 1.79
+    },
+    "0.2": {
+     "F_per_screw_N": 50.3,
+     "T_motor_Nm": 0.111,
+     "SF_0p8A": 1.37,
+     "SF_1p0A": 1.6
+    }
+   }
+  },
+  "lift_basket1.5+held0.5": {
+   "moving_kg": 6.62,
+   "two_motors": {
+    "0.1": {
+     "F_per_screw_N": 37.5,
+     "T_motor_Nm": 0.065,
+     "SF_0p8A": 2.34,
+     "SF_1p0A": 2.73
+    },
+    "0.15": {
+     "F_per_screw_N": 37.5,
+     "T_motor_Nm": 0.074,
+     "SF_0p8A": 2.06,
+     "SF_1p0A": 2.4
+    },
+    "0.2": {
+     "F_per_screw_N": 37.5,
+     "T_motor_Nm": 0.083,
+     "SF_0p8A": 1.84,
+     "SF_1p0A": 2.14
+    }
+   },
+   "one_motor_belt": {
+    "0.1": {
+     "F_per_screw_N": 37.5,
+     "T_motor_Nm": 0.137,
+     "SF_0p8A": 1.11,
+     "SF_1p0A": 1.29
+    },
+    "0.15": {
+     "F_per_screw_N": 37.5,
+     "T_motor_Nm": 0.155,
+     "SF_0p8A": 0.98,
+     "SF_1p0A": 1.14
+    },
+    "0.2": {
+     "F_per_screw_N": 37.5,
+     "T_motor_Nm": 0.174,
+     "SF_0p8A": 0.87,
+     "SF_1p0A": 1.02
+    }
+   },
+   "one_motor_one_screw": {
+    "0.1": {
+     "F_per_screw_N": 69.9,
+     "T_motor_Nm": 0.121,
+     "SF_0p8A": 1.25,
+     "SF_1p0A": 1.46
+    },
+    "0.15": {
+     "F_per_screw_N": 69.9,
+     "T_motor_Nm": 0.138,
+     "SF_0p8A": 1.1,
+     "SF_1p0A": 1.29
+    },
+    "0.2": {
+     "F_per_screw_N": 69.9,
+     "T_motor_Nm": 0.154,
+     "SF_0p8A": 0.99,
+     "SF_1p0A": 1.15
+    }
+   }
+  },
+  "lift_basket4.0+held0.5": {
+   "moving_kg": 9.12,
+   "two_motors": {
+    "0.1": {
+     "F_per_screw_N": 49.7,
+     "T_motor_Nm": 0.086,
+     "SF_0p8A": 1.76,
+     "SF_1p0A": 2.05
+    },
+    "0.15": {
+     "F_per_screw_N": 49.7,
+     "T_motor_Nm": 0.098,
+     "SF_0p8A": 1.55,
+     "SF_1p0A": 1.81
+    },
+    "0.2": {
+     "F_per_screw_N": 49.7,
+     "T_motor_Nm": 0.11,
+     "SF_0p8A": 1.39,
+     "SF_1p0A": 1.62
+    }
+   },
+   "one_motor_belt": {
+    "0.1": {
+     "F_per_screw_N": 49.7,
+     "T_motor_Nm": 0.181,
+     "SF_0p8A": 0.84,
+     "SF_1p0A": 0.98
+    },
+    "0.15": {
+     "F_per_screw_N": 49.7,
+     "T_motor_Nm": 0.206,
+     "SF_0p8A": 0.74,
+     "SF_1p0A": 0.86
+    },
+    "0.2": {
+     "F_per_screw_N": 49.7,
+     "T_motor_Nm": 0.231,
+     "SF_0p8A": 0.66,
+     "SF_1p0A": 0.77
+    }
+   },
+   "one_motor_one_screw": {
+    "0.1": {
+     "F_per_screw_N": 94.5,
+     "T_motor_Nm": 0.164,
+     "SF_0p8A": 0.93,
+     "SF_1p0A": 1.08
+    },
+    "0.15": {
+     "F_per_screw_N": 94.5,
+     "T_motor_Nm": 0.186,
+     "SF_0p8A": 0.82,
+     "SF_1p0A": 0.95
+    },
+    "0.2": {
+     "F_per_screw_N": 94.5,
+     "T_motor_Nm": 0.208,
+     "SF_0p8A": 0.73,
+     "SF_1p0A": 0.85
+    }
+   }
+  },
+  "today_default_pose": {
+   "mass_kg": 12.729,
+   "cg": [
+    13.4,
+    -40.9,
+    330.5
+   ],
+   "tip": [
+    {
+     "edge": "R wheel - front caster",
+     "margin_mm": 145.0,
+     "tip_accel_g": 0.439,
+     "push_tip_N": 20.1
+    },
+    {
+     "edge": "front caster - L wheel",
+     "margin_mm": 162.3,
+     "tip_accel_g": 0.491,
+     "push_tip_N": 22.5
+    },
+    {
+     "edge": "L wheel - L rear corner caster",
+     "margin_mm": 188.6,
+     "tip_accel_g": 0.571,
+     "push_tip_N": 26.2
+    },
+    {
+     "edge": "rear edge (corner casters)",
+     "margin_mm": 129.1,
+     "tip_accel_g": 0.391,
+     "push_tip_N": 17.9
+    },
+    {
+     "edge": "R rear corner caster - R wheel",
+     "margin_mm": 162.5,
+     "tip_accel_g": 0.492,
+     "push_tip_N": 22.6
+    }
+   ],
+   "note": "base_report by_pose DEFAULT_POSE; 17.7 N reported (rear) by sim"
+  },
+  "today_lidar": {
+   "clear_deg": 300.4,
+   "source": "base_report lidar_clear_arc"
+  }
+ }
+}

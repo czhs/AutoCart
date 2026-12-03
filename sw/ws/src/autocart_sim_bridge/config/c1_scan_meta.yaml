@@ -1,0 +1,11 @@
+# RPLIDAR C1 LaserScan metadata as sllidar_ros2 publishes it (CONTRACT 3.4).
+# PLACEHOLDER until a real C1 scan is recorded: `ros2 topic echo --once /scan --no-arr` on the robot, then copy
+# angle_min, angle_increment, len(ranges), range_min, range_max, scan_time here. Nothing else changes.
+lidar:
+  n: 500                       # beams per revolution (C1: 5 kHz sample rate at 10 Hz)
+  angle_min: -3.141592653589793
+  angle_increment: 0.012566370614359173   # 2*pi/500
+  range_min: 0.05
+  range_max: 12.0
+  scan_time: 0.1
+  laser_yaw: 0.0               # must equal the description's laser_yaw (laser frame vs base_link)

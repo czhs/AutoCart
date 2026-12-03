@@ -1,0 +1,2369 @@
+{
+ "rev": "rev3.5 (rev3.4 CR-MECH1 metal yaw stop + review: module-aware, 3x M5x35, lobe-to-rim rib, go/no-go checks, pan-repeatability gate), 2026-11-22",
+ "parts": [
+  {
+   "name": "head_cradle",
+   "provenance": "printed",
+   "stage": "fixed",
+   "source": "designed (PETG, 4 walls, 30 % gyroid)",
+   "mass_kg": 0.073,
+   "bbox": {
+    "x": [
+     -203.0,
+     -125.35
+    ],
+    "y": [
+     -125.71,
+     -44.29
+    ],
+    "z": [
+     1108.0,
+     1166.0
+    ]
+   }
+  },
+  {
+   "name": "pan_servo_SER0044",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "DFRobot SER0044 DSS-M15S 270 deg + analog feedback (BOM line qty 2: #2 = head pan) incl. \u00d820 metal disc horn",
+   "mass_kg": 0.06,
+   "bbox": {
+    "x": [
+     -182.25,
+     -127.75
+    ],
+    "y": [
+     -95.0,
+     -75.0
+    ],
+    "z": [
+     1119.0,
+     1166.5
+    ]
+   }
+  },
+  {
+   "name": "head_xh4_connector",
+   "provenance": "owned",
+   "stage": "fixed",
+   "source": "JST-XH 4-way plug (servo lead, crimped) + housing (mast cable), mated BELOW the floor notch, zip-tied to the USB lead; 1 +5V_SERVO 2 GND_SERVO 3 PWM_PAN 4 PAN_FB",
+   "mass_kg": 0.004,
+   "bbox": {
+    "x": [
+     -198.0,
+     -192.0
+    ],
+    "y": [
+     -101.7,
+     -89.3
+    ],
+    "z": [
+     1082.0,
+     1102.0
+    ]
+   }
+  },
+  {
+   "name": "m5x20_shcs_mast_0",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "ISO 4762 M5x20 + DIN 125 washer into the team-tapped 2040 top bore, 3 N.m + medium threadlocker",
+   "mass_kg": 0.006,
+   "bbox": {
+    "x": [
+     -180.0,
+     -170.0
+    ],
+    "y": [
+     -115.0,
+     -105.0
+    ],
+    "z": [
+     1099.2,
+     1124.2
+    ]
+   }
+  },
+  {
+   "name": "mast_sleeve_8x5x8_0",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "alu round spacer 8 OD x 5 ID x 8, pressed into the pad",
+   "mass_kg": 0.0007,
+   "bbox": {
+    "x": [
+     -179.0,
+     -171.0
+    ],
+    "y": [
+     -114.0,
+     -106.0
+    ],
+    "z": [
+     1110.0,
+     1118.0
+    ]
+   }
+  },
+  {
+   "name": "m5x20_shcs_mast_1",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "ISO 4762 M5x20 + DIN 125 washer into the team-tapped 2040 top bore, 3 N.m + medium threadlocker",
+   "mass_kg": 0.006,
+   "bbox": {
+    "x": [
+     -160.0,
+     -150.0
+    ],
+    "y": [
+     -115.0,
+     -105.0
+    ],
+    "z": [
+     1099.2,
+     1124.2
+    ]
+   }
+  },
+  {
+   "name": "mast_sleeve_8x5x8_1",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "alu round spacer 8 OD x 5 ID x 8, pressed into the pad",
+   "mass_kg": 0.0007,
+   "bbox": {
+    "x": [
+     -159.0,
+     -151.0
+    ],
+    "y": [
+     -114.0,
+     -106.0
+    ],
+    "z": [
+     1110.0,
+     1118.0
+    ]
+   }
+  },
+  {
+   "name": "yaw_stop_bolt_M5x35_p",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "ISO 4762 M5x35 12.9 head up + M5 nyloc (DIN 985, 5.0 high) in the lug side slot (CR-MECH1 stop bolt, R-E1 design)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -139.72,
+     -130.67
+    ],
+    "y": [
+     -55.67,
+     -46.91
+    ],
+    "z": [
+     1125.0,
+     1165.0
+    ]
+   }
+  },
+  {
+   "name": "stop_sleeve_tpu_p",
+   "provenance": "printed",
+   "stage": "fixed",
+   "source": "TPU 95A sleeve 5.2 x 9 x 10 captured under the stop-bolt head - same part as the elbow stop sleeves (R-E1)",
+   "mass_kg": 0.0006,
+   "bbox": {
+    "x": [
+     -139.69,
+     -130.69
+    ],
+    "y": [
+     -55.79,
+     -46.79
+    ],
+    "z": [
+     1150.0,
+     1160.0
+    ]
+   }
+  },
+  {
+   "name": "yaw_stop_bolt_M5x35_n",
+   "provenance": "bought",
+   "stage": "fixed",
+   "source": "ISO 4762 M5x35 12.9 head up + M5 nyloc (DIN 985, 5.0 high) in the lug side slot (CR-MECH1 stop bolt, R-E1 design)",
+   "mass_kg": 0.01,
+   "bbox": {
+    "x": [
+     -139.72,
+     -130.67
+    ],
+    "y": [
+     -123.09,
+     -114.33
+    ],
+    "z": [
+     1125.0,
+     1165.0
+    ]
+   }
+  },
+  {
+   "name": "stop_sleeve_tpu_n",
+   "provenance": "printed",
+   "stage": "fixed",
+   "source": "TPU 95A sleeve 5.2 x 9 x 10 captured under the stop-bolt head - same part as the elbow stop sleeves (R-E1)",
+   "mass_kg": 0.0006,
+   "bbox": {
+    "x": [
+     -139.69,
+     -130.69
+    ],
+    "y": [
+     -123.21,
+     -114.21
+    ],
+    "z": [
+     1150.0,
+     1160.0
+    ]
+   }
+  },
+  {
+   "name": "cam_bracket",
+   "provenance": "printed",
+   "stage": "pan",
+   "source": "designed (PETG, 4 walls, 30 % gyroid)",
+   "mass_kg": 0.0542,
+   "bbox": {
+    "x": [
+     -218.0,
+     -104.37
+    ],
+    "y": [
+     -124.0,
+     -36.0
+    ],
+    "z": [
+     1166.5,
+     1248.41
+    ]
+   }
+  },
+  {
+   "name": "yaw_striker_M5x35",
+   "provenance": "bought",
+   "stage": "pan",
+   "source": "ISO 4762 M5x35 12.9 HEAD DOWN + DIN 125 + M5 nyloc (DIN 985) on the lobe top, pan-frame 180 deg, r 45 (CR-MECH1 striker; same bolt as the stop bolts)",
+   "mass_kg": 0.009,
+   "bbox": {
+    "x": [
+     -215.0,
+     -205.0
+    ],
+    "y": [
+     -90.0,
+     -80.0
+    ],
+    "z": [
+     1151.5,
+     1191.5
+    ]
+   }
+  },
+  {
+   "name": "striker_sleeve_tpu",
+   "provenance": "printed",
+   "stage": "pan",
+   "source": "TPU 95A sleeve 5.2 x 9 x 10 captured under the striker head - same part as the elbow stop sleeves (R-E1)",
+   "mass_kg": 0.0006,
+   "bbox": {
+    "x": [
+     -214.5,
+     -205.5
+    ],
+    "y": [
+     -89.5,
+     -80.5
+    ],
+    "z": [
+     1156.5,
+     1166.5
+    ]
+   }
+  },
+  {
+   "name": "webcam_C270_PLACEHOLDER",
+   "provenance": "bought",
+   "stage": "pan",
+   "source": "Logitech C270 (BOM line), shell on, clip removed - PLACEHOLDER body until T0 calipers it",
+   "mass_kg": 0.07,
+   "bbox": {
+    "x": [
+     -174.63,
+     -105.37
+    ],
+    "y": [
+     -71.0,
+     -39.0
+    ],
+    "z": [
+     1175.11,
+     1251.13
+    ]
+   }
+  },
+  {
+   "name": "fasteners_lumped (4x M3x16 tabs, 4x M3x8 horn, M3x12 + M3x10 P-clips, 6x M3 nyloc, 2x P-clip, 3 zip ties; spare M3x20 pin)",
+   "provenance": "bought",
+   "source": "team stock M3 kit",
+   "mass_kg": 0.012,
+   "bbox": null
+  },
+  {
+   "name": "cables_lumped (USB U-loop, servo lead)",
+   "provenance": "owned",
+   "source": "",
+   "mass_kg": 0.025,
+   "bbox": null
+  }
+ ],
+ "interfaces": {
+  "consumes": {
+   "mast_top": {
+    "face_z": 1110.0,
+    "bores_xy": [
+     [
+      -175.0,
+      -110.0
+     ],
+     [
+      -155.0,
+      -110.0
+     ]
+    ],
+    "fasteners": "2x M5x20 + DIN 125 on 8x5x8 alu sleeves, 3 N.m + medium threadlocker",
+    "locating": "2 mm printed lip over the mast -X, -Y and +Y faces (z 1108..1110); +X side open",
+    "keepout": "nothing of the mast/lift/arm above z 1105 inside the cradle footprint: a disc r 38 round the pan axis (-165, -85) plus the 2 stop-bolt lugs to r 52 at +-48.5 deg (global x -203..-125, y -126..-44). Checked: mast parts there reach z <= 1103 at the 971.6 hard top (mast rev3e C1: carriage 8.4 mm under the cradle)."
+   },
+   "arm": {
+    "rule": "nothing of either arm module (SO-100 or elbow) inside the r 130 head envelope above z 1080 (spec.HEAD_ENVELOPE; robot_b.py checks this box for the SO-100, integration v4 for the elbow)",
+    "module": "so100",
+    "head_change_on_swap": "none (same 2x M5, J6 XH-4, USB)"
+   }
+  },
+  "provides": {
+   "pan_axis_xy": [
+    -165.0,
+    -85.0
+   ],
+   "horn_top_z": 1166.5,
+   "pan_positive": "CCW from above, 0 = +X",
+   "pan_range_soft_deg": [
+    -117.0,
+    117.0
+   ],
+   "pan_range_mech_deg": [
+    -120.0,
+    120.0
+   ],
+   "pan_servo_internal_deg": [
+    -135.0,
+    135.0
+   ],
+   "tilt_fixed_deg": -40.0,
+   "camera_optical_centre_pan0": [
+    -127.7,
+    -55.0,
+    1202.0
+   ],
+   "cradle_footprint_global": {
+    "x": [
+     -203.0,
+     -125.3
+    ],
+    "y": [
+     -125.7,
+     -44.3
+    ]
+   },
+   "phone_provision": "2x M3 nut traps in the rim underside at ((-22.0, -10.0), (22.0, -10.0)) (pan frame) + centre tick at x 0"
+  },
+  "connector": {
+   "head_plug": "ONE JST-XH 4-way (latching, polarised): 1 +5V_SERVO, 2 GND_SERVO, 3 PWM_PAN, 4 PAN_FB, mated BELOW the cradle at the -X floor notch (head-local x -33..-27, y -17..-4, z -28..-8), zip-tied to the USB lead (J6 4-pin, elec rev C2).",
+   "usb": "C270 lead: bracket P-clip -> 18 x 10 rim slot -> 100 mm free loop inside the drum -> floor P-clip -> floor notch -> beside the mast -X face",
+   "rules": [
+    "only the camera USB crosses the pan joint",
+    "no VM at the head",
+    "both cables leave through the one floor notch (-X)"
+   ]
+  }
+ },
+ "assumptions": [
+  "SER0044 / DSS-M15S dimensions as arm.py servo_local(): body 40 x 20 x 40.5, tabs 54.5 x 18 x 2.5 at 27.8 with holes 49.5 x 10, output shaft 10 mm from the body end, \u00d820 x 3 metal disc horn, horn top 47.5 above the body base. MEASURE on day 0 (tab-to-horn-top sets the 0.5 mm rim-to-pad gap, accept 0.3-0.8 by feeler; shaft offset sets the pan axis).",
+  "Horn: 4 holes M3 on \u00d814 at 0/90/180/270 ASSUMED tapped in an aluminium disc horn -> 4x M3x8 + medium threadlocker. DAY-0 CHECK. If the kit horn is plastic or the holes are plain: buy a 25T aluminium CLAMP-type disc horn with tapped M3 (~$3-6); never self-tap into plastic.",
+  "SER0044 (plan/actuators.md): 11.5 kg.cm at 6 V -> 0.90 N.m nominal at 4.8-5 V, 0.77 N.m hot = design stall; a 2.5 N.m yaw shove backdrives it by design.",
+  "Camera: Logitech C270 with the shell ON and the monitor clip removed, PLACEHOLDER body 72 (long) x 32 x 30 deep, lens \u00d814 centred on the front face, cable boot on the back face 24 mm from the centre toward one end, 70 g incl. 100 mm of lead. Caliper the real shell at T0 and edit CAM; the saddle has 0.5 mm clearance per side. No teardown.",
+  "C270 FOV from Logitech's 55 deg DIAGONAL: 640x480 4:3 -> 45.3 x 34.7 deg; 1280x720 16:9 -> 48.8 x 28.6 deg. Mounted in PORTRAIT the 45.3 deg axis is vertical. T0 measures the real FOV in the mode used (640x480 may be a scaled crop).",
+  "Printed mass = volume x 1.27 g/cc (PETG) x 0.70; print time = 0.3 h + mass_g / 10 g/h (A1, 0.2 mm, 4 walls) - order of magnitude, conservative for chunky parts.",
+  "Mast top: the 2 centre bores are TAPPED M5 by the team (spec interface), >= 12 mm deep. Nothing of the lift above z 1100 in the cradle footprint (lift_top_cap top 1100, e-stop body z <= 1084).",
+  "Head harness: one 4-core 22 AWG cable (+5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB), ~1.3 m tray -> head, JST-XH 4 (3 A) at the head; the 1000 uF bulk cap sits at the tray end of the servo rail, the PAN_FB RC at the ESP32 (elec change request)."
+ ],
+ "total_mass_kg": 0.342,
+ "cg_global_mm": [
+  -156.1,
+  -77.6,
+  1160.4
+ ],
+ "planning_mass": {
+  "mass_kg": 0.342,
+  "cg_global_mm": [
+   -156.1,
+   -77.6,
+   1160.4
+  ],
+  "basis": "printed volume x 1.27 g/cc x 0.70 + 12 g fasteners + 25 g cable (same figure as total_mass_kg)",
+  "mass_height_product_kg_m": 0.397,
+  "tip_over_note": "head 0.34 kg at z 1160 (rev2.1 was 0.89 kg): integrator re-run the tip check; MASS_EST['head'] 0.8 -> 0.3."
+ },
+ "mast_top_load": {
+  "axial_N": 3.36,
+  "cg_offset_from_mast_axis_xy_mm": [
+   8.9,
+   32.4
+  ],
+  "static_moment_Nm": 0.113,
+  "bump_2g_moment_Nm": 0.339
+ },
+ "robustness": {
+  "load_paths": [
+   {
+    "load_path": "Head -> mast: 2x M5x20 (8.8) on pressed alu sleeves into the tapped 2040 top bores; lip registers on the mast faces",
+    "load": "50 N shove at the head top (141 mm above the joint) = 7.06 N.m",
+    "part": "M5x20 + sleeves",
+    "failure_mode": "joint gapping / loosening",
+    "capacity": "preload ~3.0 kN per bolt at 3 N.m; 353 N needed to gap",
+    "safety_factor": 8.5
+   },
+   {
+    "load_path": "Cradle servo block (PETG) over the pad (the skirt adds section; ignored)",
+    "load": "7.06 N.m",
+    "part": "head_cradle block root",
+    "failure_mode": "layer split at the pad",
+    "capacity": "PETG interlayer ~20 MPa",
+    "stress_MPa": 1.7,
+    "safety_factor": 11.8
+   },
+   {
+    "load_path": "TILT SHOVE (CR-H1): camera -> bracket -> rim lands on the 4 skirt pads after the 0.5 mm gap closes -> skirt -> floor/pad -> M5",
+    "load": "4.23 N.m (50 N at the camera top, 85 mm over the horn); 2.29 N.m at the camera centre",
+    "part": "pads 3 x 8 mm at r 35..38 (PETG, compression, layer-normal)",
+    "failure_mode": "pad crushing",
+    "capacity": "21 mm2 x 45 MPa",
+    "stress_MPa": 5.6,
+    "safety_factor": 8.1,
+    "note": "Rim lands after 0.8 deg over a pad / 1.1 deg between pads (robustness_power.md CR-H1: 1.6-2.3). Worst pad load 116 N. The servo output only carries the moment that closes a 0.5 mm gap at r 36.5 (rev3.3: halved from 1.0 so the rim lands before the output takes most of the shove). Gap 0.5 nominal, 0.3-0.8 go/no-go by feeler, never shimmed. T5 is a RAMP (feeler pinched by ~15 N at the camera top), not a straight 50 N hit."
+   },
+   {
+    "load_path": "YAW SHOVE at the stop (CR-MECH1): bracket lobe + rib -> striker M5x35 (head down, TPU sleeve) -> stop bolt M5x35 (TPU sleeve) -> PETG lug -> skirt -> floor/pad -> M5",
+    "load": "6.4 N.m (MuJoCo hand shove at the stop) -> 142 N at r 45; servo driving into it at stall 20 N",
+    "part": "striker M5 12.9 in bending (lever 8.25 mm from the lobe underside to the contact centroid z 48.25)",
+    "failure_mode": "bent striker",
+    "capacity": "12.9: 1080 MPa yield (8.8: 640)",
+    "stress_MPa": 184.1,
+    "safety_factor": 5.9,
+    "note": "class 8.8 would give SF 3.5 static; A2-70 stainless 2.4 static / 1.1 at the dynamic bound. If only A2 is on hand on build day: fit it and swap to 12.9 later (it bends under abuse but still stops the head) - it does not block the build."
+   },
+   {
+    "load_path": "Stop bolt M5x35 12.9 in bending, cantilever from the lug top (sleeve under the head)",
+    "load": "142 N at 8.25 mm",
+    "part": "stop bolt (2 off)",
+    "failure_mode": "bent stop bolt",
+    "capacity": "12.9: 1080 MPa yield (8.8: 640)",
+    "stress_MPa": 184.1,
+    "safety_factor": 5.9,
+    "note": "the shank at the lug top is the plain \u00d85 (core used: conservative); 8.8 gives SF 3.5"
+   },
+   {
+    "load_path": "Stop lug (PETG, \u00d814 boss + web to the skirt): layer-plane section at the lug top, moment from the stop column",
+    "load": "142 N x 8.25 mm = 1.17 N.m",
+    "part": "lug top section (Z 326 mm3, numeric)",
+    "failure_mode": "layer split at the lug top",
+    "capacity": "PETG interlayer ~20 MPa",
+    "stress_MPa": 3.6,
+    "safety_factor": 5.6,
+    "note": "the bolt preload (snug, sleeve not bulging) and the skirt below only add margin; ignored"
+   },
+   {
+    "load_path": "Stop bolt bearing in the PETG lug bore (\u00d85.5, 17.3 mm from the nut slot to the lug top)",
+    "load": "142 N + 1.17 N.m",
+    "part": "lug bore",
+    "failure_mode": "bore ovalising -> stop creeps",
+    "capacity": "PETG bearing ~50 MPa",
+    "stress_MPa": 6.3,
+    "safety_factor": 7.9
+   },
+   {
+    "load_path": "TPU 95A sleeves (striker + stop, same part as the elbow R-E1 sleeves) over the 13.5 mm contact band",
+    "load": "142 N",
+    "part": "stop_sleeve_tpu x3",
+    "failure_mode": "TPU tearing / walking",
+    "capacity": "~73 mm2 contact x ~10 MPa",
+    "safety_factor": 5.1,
+    "note": "each sleeve captured under a bolt head: cannot fall off; swap in a minute (spares bagged with the elbow ones)"
+   },
+   {
+    "load_path": "Rim LOBE root (bracket printed flat: in-plane bending, load in the layer plane), lobe 16 wide x 10 thick",
+    "load": "142 N at r 45, 6 mm off the rim edge",
+    "part": "cam_bracket lobe",
+    "failure_mode": "lobe snaps off the rim",
+    "capacity": "PETG in-layer ~40 MPa",
+    "stress_MPa": 2.0,
+    "safety_factor": 20.0
+   },
+   {
+    "load_path": "Rim LOBE torsion from the hanging striker (lever 8.25 mm), lobe 16 x 10",
+    "load": "1.17 N.m",
+    "part": "cam_bracket lobe",
+    "failure_mode": "lobe twists off (interlayer shear)",
+    "capacity": "PETG interlayer ~20 MPa",
+    "stress_MPa": 3.56,
+    "safety_factor": 5.6,
+    "note": "why the lobe is 10 thick: at the rev3.3 5 mm the same load gives SF 1.8"
+   },
+   {
+    "load_path": "Lobe-to-rim JUNCTION (rev3.5 rib, review M1): striker offset moment + in-plane bending, numeric cuts x -36..-12 (pan frame)",
+    "load": "142 N at z 48.25; torsion about the radial axis up to 2.02 N.m",
+    "part": "cam_bracket lobe/rib/rim plate (USB slot at pan-frame 155 deg in the section)",
+    "failure_mode": "rim plate cracks at the lobe root / USB slot corner",
+    "capacity": "PETG interlayer ~20 MPa (shear), in-layer ~40 MPa",
+    "stress_MPa": null,
+    "safety_factor": 4.85,
+    "note": "governing cut x -36.0: SF 4.85 static, 2.1 at the dynamic bound. rev3.4 without the rib: SF 3.43 static / 1.5 dynamic at x -24.0. Rectangle-sum torsion (rim + rib) is approximate; the spare bracket is the fuse."
+   },
+   {
+    "load_path": "YAW SHOVE, DYNAMIC: lossless shove-energy bound onto the stop (head_pan_sim.json; the softer CR-MECH1 stack only lowers it)",
+    "load": "bound 326 N at r 45 (2.29 x static); sim peak 176 N",
+    "part": "striker / stop bolts / lug / lobe / TPU",
+    "failure_mode": "governing: bent striker or stop bolt (12.9)",
+    "capacity": "12.9 1080 MPa; PETG interlayer 20, bearing 50, in-layer 40; TPU ~10 MPa",
+    "safety_factor": 2.1,
+    "note": "at the bound: striker 2.6 (8.8: 1.5), stop bolt 2.6, lug section 2.4, lug bore 3.4, lobe torsion 2.5, lobe root 8.7, lobe-to-rim junction 2.1, TPU 2.2 (rule >= 2). The bound ignores the servo's backdrive friction; head_pan_sim.json is the rev3.3 single-sleeve stop (the rev3.4 two-sleeve stack is softer, so the bound is conservative)."
+   },
+   {
+    "load_path": "Servo output shaft, RADIAL, at the stop: the stop takes the torque, but hand force + one-sided stop reaction do not cancel",
+    "load": "hand at the camera making 6.4 N.m + stop 142 N at r 45 -> net radial 245-277 N on the shaft",
+    "part": "SER0044 output shaft / bearing (metal gear)",
+    "failure_mode": "spline play / bearing damage",
+    "capacity": "UNRATED (hobby servo)",
+    "safety_factor": null,
+    "note": "not in the SF minimum (no rating exists). Check: after the T5 yaw shoves, no radial play at the horn by hand and G-PAN repeatability re-passes; else pin the head at pan 0 and unplug J6 (grasping does not need pan). Spotter rule: nobody grabs the camera. Cases: [('camera centre', 164, 277), ('camera top end', 113, 245), ('camera front face', 135, 261)]"
+   },
+   {
+    "load_path": "Skirt tube (r 35..38, with the -X window: open C at the root) carries the lug load to the floor",
+    "load": "326 N (dynamic bound) at 50 mm",
+    "part": "skirt bending (Z 7921 mm3 with the window vs 12081 full ring)",
+    "failure_mode": "skirt crack at the floor",
+    "capacity": "PETG interlayer ~20 MPa",
+    "stress_MPa": 2.07,
+    "safety_factor": 10.0
+   },
+   {
+    "load_path": "Pan torque before the stop: horn 4x M3x8 (r 7, tapped aluminium horn) -> PETG hub 5 mm",
+    "load": "2.5 N.m yaw shove mid-travel (servo backdrives by design)",
+    "part": "hub screw bores + M3",
+    "failure_mode": "bore ovalising -> backlash",
+    "capacity": "600 N bearing per screw; force 89 N",
+    "safety_factor": 6.7
+   },
+   {
+    "load_path": "Saddle sleeve root, lateral shove at the camera",
+    "load": "50 N",
+    "part": "saddle back plate + side walls (2.5 mm)",
+    "failure_mode": "sleeve cracks at the web",
+    "stress_MPa": 0.33,
+    "capacity": "PETG interlayer ~20 MPa",
+    "safety_factor": 60.5
+   },
+   {
+    "load_path": "Camera retention: front lip + bottom stop + key bar (geometry) + 2 zip ties",
+    "load": "0.07 kg x 5 g = 3.4 N",
+    "part": "2x 4.8 mm nylon zip ties",
+    "failure_mode": "camera slides out of the open top",
+    "capacity": "360 N loop tensile",
+    "safety_factor": 105.0
+   },
+   {
+    "load_path": "Pan slew at the contract limits (90 deg/s, 3 rad/s2) with sim damping 0.2 N.m.s/rad + 0.05 N.m cable drag",
+    "load": "I 2.16e-04 kg.m2 -> 0.365 N.m",
+    "part": "SER0044 (hot 0.77 N.m)",
+    "failure_mode": "lag / stall",
+    "capacity": "0.77 N.m hot",
+    "safety_factor": 2.11,
+    "note": "hand 0.365 N.m; MuJoCo sweep peak 0.364 N.m (cad/out/head_pan_sim.json); 120 deg/s, 10 rad/s2 would be SF 1.64 - never raise the limits"
+   },
+   {
+    "load_path": "Servo output bearing, 2 g vertical bump with the pan stage",
+    "load": "0.067 N.m (134 g, CG 26 mm off-axis)",
+    "part": "SER0044 output bearing",
+    "failure_mode": "bearing/shaft damage",
+    "capacity": "hobby-servo output ~1 N.m (ASSUMED)",
+    "safety_factor": 14.9
+   },
+   {
+    "load_path": "Fallback pin (servo dead): M3x20 through the hub into the captive nyloc, pan 0",
+    "load": "if the servo is wrongly powered: stall 0.9 N.m -> 53 N at r 17",
+    "part": "M3 shank in 5 mm PETG hub",
+    "failure_mode": "hub bore crush",
+    "capacity": "600 N bearing",
+    "safety_factor": 11.3,
+    "note": "unplug the XH-4 (below the cradle, reachable) when pinned"
+   }
+  ],
+  "crash_into_hard_stop": {
+   "pan": "External yaw stop at +-120 (CR-MECH1: M5 striker vs M5 stop bolts, TPU 95A sleeves, steel never on steel), 15 deg inside the servo's own stop (+-135, day-0 measured) - more than the 7.2 deg horn-spline clocking error plus travel tolerance, so it works on BOTH sides with no fine clocking: a shove or a firmware/calibration error lands on the stop bolts, never on the servo's internal stop. Soft limit +-117. The servo at stall pushes only 20 N into the stop (142 N design). Follow-the-feedback rule (|cmd - FB| > 15 deg for 300 ms -> cmd = FB, hold 1 s, ramp back, SERVO_DEFLECTED) stops it fighting a shove.",
+   "tilt": "No tilt axis. A knock lands the rim on the pads after 0.8-1.1 deg (CR-H1, 0.5 mm gap).",
+   "lift_into_head": "Cradle lowest point z 1108 (lip/skirt floor and stop lugs); XH-4 z 1082..1102. Both arm modules: nothing inside the r 130 head envelope above z 1080 (robot_b.py checks the SO-100; integration v4 the elbow). Mast parts near the head reach at most z 1103 at the 971.6 hard top (mast rev3e: carriage 8.4 mm under the cradle, 27.6 mm from the XH-4 - review). Lift stall (~170 N) cannot lift the head off the 2 M5 (~6 kN preload).",
+   "verdict": "Every static load path SF >= 3 (servo output protected by the pads and the external stop); dynamic pan SF >= 2 at the contract limits (sim); no printed gears, no threads in plastic (nylocs in traps, alu sleeves, tapped metal horn), one-way assembly (horn index checked against the rim notch / skirt groove), no adjustment (gaps are go/no-go checks)."
+  },
+  "pan_stage": {
+   "mass_kg": 0.1338,
+   "cg_local_mm": [
+    11.3,
+    22.9,
+    88.4
+   ],
+   "Izz_kgm2": 0.0002156
+  },
+  "shaft_radial_N_at_stop": [
+   245,
+   277
+  ],
+  "lobe_junction": {
+   "rows": [
+    {
+     "x_pan_frame": -36.0,
+     "rib": {
+      "area_mm2": 275.0,
+      "centroid_z_local": 62.09,
+      "torsion_Nmm": 1968.0,
+      "tau_MPa": 4.12,
+      "sigma_inplane_MPa": 1.45,
+      "sf": 4.85
+     },
+     "no_rib": {
+      "area_mm2": 275.0,
+      "centroid_z_local": 62.09,
+      "torsion_Nmm": 1968.0,
+      "tau_MPa": 4.12,
+      "sigma_inplane_MPa": 1.45,
+      "sf": 4.85
+     }
+    },
+    {
+     "x_pan_frame": -33.0,
+     "rib": {
+      "area_mm2": 290.0,
+      "centroid_z_local": 61.33,
+      "torsion_Nmm": 1860.0,
+      "tau_MPa": 3.87,
+      "sigma_inplane_MPa": 1.2,
+      "sf": 5.17
+     },
+     "no_rib": {
+      "area_mm2": 200.0,
+      "centroid_z_local": 59.0,
+      "torsion_Nmm": 1529.0,
+      "tau_MPa": 5.42,
+      "sigma_inplane_MPa": 1.2,
+      "sf": 3.69
+     }
+    },
+    {
+     "x_pan_frame": -30.0,
+     "rib": {
+      "area_mm2": 292.0,
+      "centroid_z_local": 61.31,
+      "torsion_Nmm": 1857.0,
+      "tau_MPa": 3.82,
+      "sigma_inplane_MPa": 1.22,
+      "sf": 5.23
+     },
+     "no_rib": {
+      "area_mm2": 202.0,
+      "centroid_z_local": 59.0,
+      "torsion_Nmm": 1529.0,
+      "tau_MPa": 5.31,
+      "sigma_inplane_MPa": 1.22,
+      "sf": 3.77
+     }
+    },
+    {
+     "x_pan_frame": -27.0,
+     "rib": {
+      "area_mm2": 282.0,
+      "centroid_z_local": 61.39,
+      "torsion_Nmm": 1869.0,
+      "tau_MPa": 3.91,
+      "sigma_inplane_MPa": 1.5,
+      "sf": 5.11
+     },
+     "no_rib": {
+      "area_mm2": 192.0,
+      "centroid_z_local": 59.0,
+      "torsion_Nmm": 1529.0,
+      "tau_MPa": 5.56,
+      "sigma_inplane_MPa": 1.55,
+      "sf": 3.6
+     }
+    },
+    {
+     "x_pan_frame": -24.0,
+     "rib": {
+      "area_mm2": 295.0,
+      "centroid_z_local": 61.25,
+      "torsion_Nmm": 1848.0,
+      "tau_MPa": 3.82,
+      "sigma_inplane_MPa": 1.4,
+      "sf": 5.23
+     },
+     "no_rib": {
+      "area_mm2": 205.0,
+      "centroid_z_local": 58.94,
+      "torsion_Nmm": 1520.0,
+      "tau_MPa": 5.83,
+      "sigma_inplane_MPa": 1.43,
+      "sf": 3.43
+     }
+    },
+    {
+     "x_pan_frame": -20.0,
+     "rib": {
+      "area_mm2": 436.0,
+      "centroid_z_local": 61.48,
+      "torsion_Nmm": 1882.0,
+      "tau_MPa": 3.06,
+      "sigma_inplane_MPa": 1.02,
+      "sf": 6.54
+     },
+     "no_rib": {
+      "area_mm2": 346.0,
+      "centroid_z_local": 60.18,
+      "torsion_Nmm": 1696.0,
+      "tau_MPa": 4.29,
+      "sigma_inplane_MPa": 1.01,
+      "sf": 4.66
+     }
+    },
+    {
+     "x_pan_frame": -16.0,
+     "rib": {
+      "area_mm2": 506.0,
+      "centroid_z_local": 60.89,
+      "torsion_Nmm": 1798.0,
+      "tau_MPa": 2.32,
+      "sigma_inplane_MPa": 0.85,
+      "sf": 8.64
+     },
+     "no_rib": {
+      "area_mm2": 416.0,
+      "centroid_z_local": 59.68,
+      "torsion_Nmm": 1625.0,
+      "tau_MPa": 2.79,
+      "sigma_inplane_MPa": 0.87,
+      "sf": 7.17
+     }
+    },
+    {
+     "x_pan_frame": -12.0,
+     "rib": {
+      "area_mm2": 625.0,
+      "centroid_z_local": 62.48,
+      "torsion_Nmm": 2024.0,
+      "tau_MPa": 1.09,
+      "sigma_inplane_MPa": 1.05,
+      "sf": 18.42
+     },
+     "no_rib": {
+      "area_mm2": 625.0,
+      "centroid_z_local": 62.48,
+      "torsion_Nmm": 2024.0,
+      "tau_MPa": 1.09,
+      "sigma_inplane_MPa": 1.05,
+      "sf": 18.42
+     }
+    }
+   ],
+   "governing_rib": {
+    "x": -36.0,
+    "sf": 4.85
+   },
+   "governing_no_rib_rev3_4": {
+    "x": -24.0,
+    "sf": 3.43
+   }
+  },
+  "dyn_bound_ratio": 2.292,
+  "pan_stage_cg_height_above_horn_mm": 31.9,
+  "pan_stage_cg_radius_mm": 25.5,
+  "camera_centre_above_horn_mm": 45.8,
+  "camera_centre_forward_mm": 25.0,
+  "min_static_sf": 4.85,
+  "min_dynamic_sf": 2.1
+ },
+ "assembly_sequence": [
+  {
+   "step": 1,
+   "title": "DAY-0 GATE - measure before printing anything (about 20 min, protects ~19 h of prints)",
+   "parts": [
+    "SER0044 #2 with the horn that will be used",
+    "C270",
+    "calipers"
+   ],
+   "fasteners": [],
+   "tool": "calipers, 5 V supply, servo tester",
+   "direction": "n/a",
+   "warnings": [
+    "horn: kit horn or the team's 25T aluminium CLAMP horn? measure horn height above the servo top, hole circle (model 4x M3 on \u00d814) and whether the holes are tapped M3 - plastic or plain holes -> use the clamp horn; edit SV (boss_h, horn_t, horn_r) / HUB['screw_r']",
+    "servo: tab-underside to horn-top (model 19.7 mm), shaft offset 10 mm, 1500 us = mid travel; edit SV if different",
+    "C270: confirm the monitor clip comes off WITHOUT opening the shell; caliper the shell (CAM: L x W x D, boot position/diameter, lens protrusion) - the key bar and boot slot follow CAM",
+    "C270 USB-A plug overmould: caliper it (estimate 16 x 8); the rim slot is 18 x 10 - if the plug is bigger, edit CABLE_SLOT to plug + 2 mm",
+    "if the camera is late: print the bracket with the key bar removed and SAD c = 1.0 (zip ties alone hold it, SF > 100)",
+    "servo TRAVEL (rev3.5): horn on, drive end to end slowly (500..2500 us, back off at the first stall) and measure the total angle; half of it -> SERVO_HALF_TRAVEL_DEG. Needs >= 128 for the +-120 stop; if less (many '270 deg' servos give ~250 = +-125) the stop moves in automatically (YAW_STOP_DEG = half - 8, PAN_SOFT = stop - 3) - re-run BEFORE printing the cradle and tell fw",
+    "M5 NYLOCS: must be DIN 985 (thin, 5.0 high) - the lug slot is 5.5; ISO 7040 (6.8 high) does not fit. Bolts: 3x M5x35 black class 12.9 (one length for striker and stop bolts); A2 stainless only as a temporary fallback",
+    "then re-run head.py and print"
+   ]
+  },
+  {
+   "step": 2,
+   "title": "Cradle prep: sleeves, nylocs, floor P-clip, CAPTIVE mast bolts, 2 YAW STOP BOLTS",
+   "parts": [
+    "head_cradle",
+    "2x alu spacer 8x5x8",
+    "P-clip 6-8 mm",
+    "2x stop_sleeve_tpu"
+   ],
+   "fasteners": [
+    {
+     "size": "M3",
+     "qty": 4,
+     "type": "nyloc slid into the tab-shelf side slots"
+    },
+    {
+     "size": "M3",
+     "qty": 1,
+     "type": "nyloc pressed into the -X ear pocket (from below)"
+    },
+    {
+     "size": "M3",
+     "length_mm": 10,
+     "qty": 1,
+     "type": "SHCS: floor P-clip on the -X ear (leave loose, the cable goes in at step 6 through the window)"
+    },
+    {
+     "size": "M5",
+     "length_mm": 20,
+     "qty": 2,
+     "type": "ISO 4762 SHCS + DIN 125 dropped into the pad sleeves NOW (one turn of masking tape on each shank under the pad keeps them captive); tightened at step 8"
+    },
+    {
+     "size": "M5",
+     "length_mm": 35,
+     "qty": 2,
+     "type": "ISO 4762 SHCS class 12.9 (black, NOT stainless) + TPU sleeve under the head, down through each +X lug into an M5 nyloc slid into the lug's side slot (CR-MECH1 stop bolts)"
+    }
+   ],
+   "tool": "vice with soft jaws, 2.5 mm hex, 4 mm hex, 8 mm spanner (holds the nyloc in its slot)",
+   "direction": "sleeves pressed +Z from below until flush with the socket ceiling; M5 bolts -Z from inside the drum",
+   "warnings": [
+    "sleeves end 0.2 mm under the pad top",
+    "nylocs and M5 bolts go in BEFORE the servo (reached from inside the open drum)",
+    "stop bolts: nyloc into the slot (flats to the slot walls), sleeve on the bolt, bolt down until the sleeve is clamped. GO/NO-GO (no feel): sleeve OD 9.0-9.3 by caliper after tightening (over 9.3 = too tight, back off); both stop columns identical - no left/right part; paint-mark both nylocs"
+   ]
+  },
+  {
+   "step": 3,
+   "title": "Pan servo into the cradle",
+   "parts": [
+    "SER0044 #2"
+   ],
+   "fasteners": [
+    {
+     "size": "M3",
+     "length_mm": 16,
+     "qty": 4,
+     "type": "ISO 4762 SHCS"
+    }
+   ],
+   "tool": "2.5 mm hex",
+   "direction": "servo lowered -Z into the pocket, shaft UP at the -X end; pigtail out of the -X end slot, along the floor, out through the floor notch",
+   "warnings": [
+    "pocket 0.4 mm/side, open bottom: drops in, no filing; push the body sideways - it must not rock (tab screws only 10 mm apart in Y); if it rocks, one layer of tape on the pocket wall",
+    "set 1500 us (mid travel) before the horn goes on"
+   ]
+  },
+  {
+   "step": 4,
+   "title": "Horn at mid travel",
+   "parts": [
+    "25T aluminium clamp horn (or measured kit horn)"
+   ],
+   "fasteners": [
+    {
+     "size": "M3 (kit)",
+     "qty": 1,
+     "type": "horn screw, medium threadlocker"
+    }
+   ],
+   "tool": "2 mm hex",
+   "direction": "horn -Z onto the spline, one tapped hole at +X (nearest tooth)",
+   "warnings": [
+    "paint-mark horn to shaft"
+   ]
+  },
+  {
+   "step": 5,
+   "title": "Bracket sub-assembly on the bench",
+   "parts": [
+    "cam_bracket",
+    "C270",
+    "stop_sleeve_tpu",
+    "P-clip"
+   ],
+   "fasteners": [
+    {
+     "size": "M5",
+     "length_mm": 35,
+     "qty": 1,
+     "type": "ISO 4762 SHCS class 12.9 (same bolt as the stop bolts): striker, HEAD DOWN - TPU sleeve on the bolt under the lobe, up through the 10 mm lobe, DIN 125 + M5 nyloc on the lobe top (CR-MECH1)"
+    },
+    {
+     "size": "zip tie 4.8 mm",
+     "length_mm": 200,
+     "qty": 2,
+     "type": "camera in the saddle grooves"
+    },
+    {
+     "size": "M3",
+     "length_mm": 12,
+     "qty": 1,
+     "type": "SHCS from the slot side + nyloc on the inner face: USB P-clip on the tab"
+    }
+   ],
+   "tool": "4 mm hex + 8 mm spanner, 5.5 mm spanner, flush cutters, calipers",
+   "direction": "camera slides DOWN the saddle (boot to the back, into the boot slot) until it sits on the end stop",
+   "warnings": [
+    "KEYED: the boot only fits the back-plate slot; a reversed camera is stopped by the front key bar - if it does not slide in freely, it is the wrong way round",
+    "SEATING (pan repeatability): push the camera HARD down onto the bottom end stop and against the -Y side wall, hold it there while cinching both zip ties; then it cannot shift in the 0.5 mm/side saddle clearance",
+    "striker: HEAD DOWN (sleeve between the head and the lobe underside). GO/NO-GO: sleeve OD 9.0-9.3 by caliper after tightening; paint-mark the nyloc. Head-up is wrong: the shank would hang lower and hit the lug at the stop (step 7 card check finds it)",
+    "USB: plug end down through the 18 x 10 rim slot, P-clip on the tab; mark the lead 100 mm below the rim underside (USB_FREE_L)"
+   ]
+  },
+  {
+   "step": 6,
+   "title": "Bracket onto the horn, then clip the USB loop through the window",
+   "parts": [
+    "bracket sub-assembly",
+    "cradle"
+   ],
+   "fasteners": [
+    {
+     "size": "M3",
+     "length_mm": 8,
+     "qty": 4,
+     "type": "SHCS into the tapped horn holes, medium threadlocker"
+    }
+   ],
+   "tool": "2.5 mm hex from straight above; 2.5 mm L-key through the skirt window",
+   "direction": "bracket lowered -Z onto the horn with the striker at -X (USB plug hanging inside the drum); pull the plug out through the -X window, put the mark in the floor P-clip and tighten it through the window; lay both leads into the floor notch",
+   "warnings": [
+    "go/no-go: 0.3-0.8 mm feeler between the rim and each pad; out of range = servo/horn not seated -> fix the cause, never shim",
+    "USB loop (C270 lead stiffness): with the floor clip tightened, look at the pan-0 loop through the -X window; if it bulges out of the window, put one zip tie or a tape band across the window (outside). Do NOT shorten the loop (only 10-16 mm slack at the ends)",
+    "INDEX: at 1500 us the rim-edge notch is within one tooth (7 deg) of the skirt groove at 0 and the camera faces +X; a 90/180/270 mistake is obvious (notch nowhere near the groove)",
+    "paint-mark the 4 screws"
+   ]
+  },
+  {
+   "step": 7,
+   "title": "Sweep and stop check (power on, bench)",
+   "parts": [
+    "bench lead XH-4 + USB"
+   ],
+   "fasteners": [],
+   "tool": "5 V / 3 A supply, ESP32, 2 mm drill shank, spring scale, 0.05 mm feeler",
+   "direction": "n/a",
+   "warnings": [
+    "firmware reads PAN_FB before the first PWM",
+    "two-point calibration (pan 0 and +90: rim notch on the skirt grooves); soft +-117: the 2 mm shank must pass between the striker sleeve and the stop sleeve at both ends",
+    "by hand (power off): the striker sleeve lands on the stop-bolt sleeve at +-120 on BOTH sides before the servo's own stop (no metal click); watch the USB loop through the window - never taut, never out of the window",
+    "GO/NO-GO card: at +-117 a 1 mm card must pass between the striker head and each lug top (nominal 1.5; an under-run striker nut lets the head hang low onto the PETG lug)",
+    "G-PAN repeatability (rev3.5, before G-P; the SO-100 grasps from the head camera alone): 60 mm tag fixed at 1 m, pan 0 -> +90 -> 0 x20, always approaching 0 from the + side, 0.5 s settle, image each time. PASS: tag-pose spread <= 3 mm lateral. FAIL: do not debug - fit the M3x20 pin at pan 0 (step 11) and unplug J6 for grasp demos. Re-run G-PAN after the T5 yaw shoves",
+    "T5 as a RAMP: push at the camera top with the spring scale; a 0.05 mm feeler on the nearest pad must be pinched by 15 N. If not: STOP, find the gap cause; never go straight to 50 N. Then 10 yaw shoves at the ends (land on the stop bolts); paint marks unmoved, sleeves not split, no radial play at the horn by hand (the stop leaves an unrated radial load on the shaft)"
+   ]
+  },
+  {
+   "step": 8,
+   "title": "Mount the head on the mast top",
+   "parts": [
+    "head module",
+    "mast"
+   ],
+   "fasteners": [
+    {
+     "size": "M5",
+     "length_mm": 20,
+     "qty": 2,
+     "type": "the captive ISO 4762 SHCS + DIN 125 from step 2, 3 N.m, medium threadlocker"
+    }
+   ],
+   "tool": "4 mm hex key straight down through the two \u00d811 rim access holes (pan 0)",
+   "direction": "head lowered -Z, the lip drops over the mast -X/-Y/+Y faces; peel the tape as the bolt tips enter the bores",
+   "warnings": [
+    "head at pan 0 (the access holes line up over the bores only there)",
+    "both leads hang out of the floor notch at -X"
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Connect (below the cradle)",
+   "parts": [
+    "XH-4 to the mast 4-core cable",
+    "USB to the laptop"
+   ],
+   "fasteners": [
+    {
+     "size": "zip tie 2.5 mm",
+     "length_mm": 100,
+     "qty": 1,
+     "type": "4-core + XH-4 to the USB lead just under the notch (the floor P-clip takes the tug)"
+    },
+    {
+     "size": "zip tie 2.5 mm",
+     "length_mm": 150,
+     "qty": 1,
+     "type": "XH-4 + USB bundle to the mast e-stop bracket TOP BAR (defined home: cannot dangle into the lift path or be pulled by an e-stop slap)"
+    }
+   ],
+   "tool": "flush cutters",
+   "direction": "XH-4 mated BELOW the floor notch, outside the drum, tied to the e-stop bracket top bar",
+   "warnings": [
+    "T7 (SO-100): LOOK pose = lift 300, SO-100 stowed, pan 0: the whole 60 mm tag on an item at depth 50/100/150 is in the frame at both boards (view_study 6/6; geometry.md s10)",
+    "the bundle must not cross the e-stop harness at the button (route it on the other side of the bar)"
+   ]
+  },
+  {
+   "step": 10,
+   "title": "(Option) iPhone clamp",
+   "parts": [
+    "printed phone clamp (later)",
+    "2x M3 nut"
+   ],
+   "fasteners": [
+    {
+     "size": "M3",
+     "length_mm": 10,
+     "qty": 2,
+     "type": "SHCS down into the nuts in the rim underside traps"
+    }
+   ],
+   "tool": "2.5 mm hex",
+   "direction": "clamp foot on the -Y half of the rim, centre line on the rim tick",
+   "warnings": [
+    "phone CG <= 15 mm from the axis (R-H1)",
+    "re-run T5 (ramp)"
+   ]
+  },
+  {
+   "step": 11,
+   "title": "(Only if the servo dies) pin the head at pan 0",
+   "parts": [
+    "M3x20 SHCS"
+   ],
+   "fasteners": [
+    {
+     "size": "M3",
+     "length_mm": 20,
+     "qty": 1,
+     "type": "through the hub pin hole into the captive nyloc"
+    }
+   ],
+   "tool": "2.5 mm hex",
+   "direction": "turn to pan 0, screw -Z",
+   "warnings": [
+    "unplug the XH-4 below the cradle first; HELLO head_pan = 0"
+   ]
+  }
+ ],
+ "envelope_check": {
+  "spec": {
+   "radius": 130.0,
+   "z": [
+    1110.0,
+    1300.0
+   ]
+  },
+  "pan_swept_deg": [
+   -120.0,
+   120.0
+  ],
+  "max_radius_about_mast_axis_mm": 103.0,
+  "worst": "cam_bracket @ pan 51",
+  "z_range_mm": [
+   1082.0,
+   1251.1
+  ],
+  "inside": true,
+  "note": "below z 1110 only: the M5 shanks/sleeves (in the mast), the 2 mm locating lip around the mast -X/-Y/+Y faces (z 1108), the P-clip ear (z 1108) and the mated XH-4 hanging under the -X floor notch (z 1082..1102, outside the mast footprint)."
+ },
+ "interference_results": {
+  "results": {
+   "DEFAULT": [],
+   "STOW": [],
+   "HIGH_REACH(spec pan 0)": [],
+   "pan-120": [],
+   "pan-90": [],
+   "pan-45": [],
+   "pan+45": [],
+   "pan+90": [],
+   "pan+120": []
+  },
+  "intended_contacts_skipped": [
+   "head_cradle <-> mast_sleeve_8x5x8_0",
+   "head_cradle <-> mast_sleeve_8x5x8_1",
+   "m5x20_shcs_mast_0 <-> mast_sleeve_8x5x8_0",
+   "m5x20_shcs_mast_1 <-> mast_sleeve_8x5x8_1"
+  ],
+  "note": "face contacts (horn/hub, camera/saddle 0.5 clearance, servo/pocket 0.4 clearance) are zero-volume by construction"
+ },
+ "printability_results": {
+  "head_cradle": {
+   "print_bbox_mm": [
+    77.7,
+    81.4,
+    58.0
+   ],
+   "problems": []
+  },
+  "cam_bracket": {
+   "print_bbox_mm": [
+    113.6,
+    88.0,
+    81.9
+   ],
+   "problems": []
+  },
+  "stop_sleeve_tpu": {
+   "print_bbox_mm": [
+    9.0,
+    9.0,
+    10.0
+   ],
+   "problems": []
+  }
+ },
+ "print_list": [
+  {
+   "part": "head_cradle",
+   "qty": 1,
+   "material": "PETG",
+   "settings": "0.2 mm, 4 walls, 30 % gyroid, 5 mm brim",
+   "orientation": "floor/pad down; skirt, stop lugs and pads grow straight up; stop-lug nyloc slots bridge 8.2 mm; mast socket ceiling bridges 20.6 mm; nut slots bridge 5.9 mm; no supports",
+   "est_hours": 7.6,
+   "est_g": 73.0,
+   "note": "DO NOT PRINT before the day-0 gate (step 1)"
+  },
+  {
+   "part": "cam_bracket",
+   "qty": 2,
+   "material": "PETG",
+   "settings": "0.2 mm, 4 walls, 30 % gyroid",
+   "orientation": "rim / base plate down (flat rim face lands on the pads); saddle leans 40 deg forward; key bar bridges 26 mm; no supports",
+   "est_hours": 5.7,
+   "est_g": 54.0,
+   "note": "1 spare: the bracket is the fuse. DO NOT PRINT before the day-0 gate (horn + C270 + USB plug measured, SV/CAM/CABLE_SLOT edited)"
+  },
+  {
+   "part": "stop_sleeve_tpu",
+   "qty": 6,
+   "material": "TPU 95A",
+   "settings": "0.2 mm, 100 %",
+   "orientation": "upright",
+   "est_hours": 0.6,
+   "est_g": 3.0,
+   "note": "CR-MECH1: 3 fitted (striker + 2 stop bolts) + 3 spares, in EVERY module configuration; print them in the TPU batch with the SO-100 bumper nose (not with the elbow parts, which are not printed when the SO-100 is fitted). Same part as the elbow stop sleeves."
+  }
+ ],
+ "print_list_total_hours_incl_spares": 19.6,
+ "view_study": {
+  "module": "so100",
+  "pan_repeatability": {
+   "module": "so100",
+   "farthest_grasp_tag_mm": 1057,
+   "lateral_mm_per_0p5deg": 9.2,
+   "grasp_tolerance": "SO-100 jaws along X: +-9.5 mm in X (66 mm can, 85 mm jaw), about +-15 mm in Y (geometry.md s10)",
+   "gate": "G-PAN (day 0/1, before G-P): fixed 60 mm tag at 1 m on the bench, pan 0 -> +90 -> 0 twenty times, ALWAYS approaching 0 from the same side (+), 0.5 s settle before each image; PASS = tag-pose spread <= 3 mm lateral. FAIL -> do not debug: fit the M3x20 pin at pan 0 and unplug J6 for grasp demos (pan is not needed to grasp; the +90 view only sees floor).",
+   "software": "LOOK image only after the pan has settled 0.5 s at its target, always approached from the + side (fixed backlash side)"
+  },
+  "camera_optical_centre_global_pan0": [
+   -127.7,
+   -55.0,
+   1202.0
+  ],
+  "view_dir": [
+   0.766,
+   0.0,
+   -0.643
+  ],
+  "tilt_fixed_deg": -40.0,
+  "mounting": "PORTRAIT: sensor long axis along image-up u (vertical plane)",
+  "fovs_deg_h_v": {
+   "C270_640x480_PORTRAIT (baseline)": [
+    34.7,
+    45.3
+   ],
+   "C270_640x480_landscape (rev3.0)": [
+    45.3,
+    34.7
+   ],
+   "C270_1280x720_portrait": [
+    28.6,
+    48.8
+   ],
+   "wide_UVC_100deg_portrait_720p": [
+    55.0,
+    87.0
+   ]
+  },
+  "baseline": "C270_640x480_PORTRAIT (baseline)",
+  "coverage_summary": {
+   "C270_640x480_PORTRAIT (baseline)": {
+    "grasp_whole_tag": "6/6",
+    "grasp_centre": "6/6",
+    "nice_whole_tag": "2/3"
+   },
+   "C270_640x480_landscape (rev3.0)": {
+    "grasp_whole_tag": "4/6",
+    "grasp_centre": "6/6",
+    "nice_whole_tag": "1/3"
+   },
+   "C270_1280x720_portrait": {
+    "grasp_whole_tag": "6/6",
+    "grasp_centre": "6/6",
+    "nice_whole_tag": "2/3"
+   },
+   "wide_UVC_100deg_portrait_720p": {
+    "grasp_whole_tag": "6/6",
+    "grasp_centre": "6/6",
+    "nice_whole_tag": "3/3"
+   }
+  },
+  "worst_grasp_target_baseline": {
+   "target": "SO-100 LOOK: tag on item front, high board, depth 150.0",
+   "margin_deg": {
+    "vertical": 3.1,
+    "horizontal": 10.7
+   }
+  },
+  "targets": [
+   {
+    "priority": "grasp",
+    "target": "SO-100 LOOK: tag on item front, low board, depth 50.0",
+    "xyz": [
+     470.0,
+     -110.0,
+     410.0
+    ],
+    "distance_mm": 994,
+    "elevation_from_horizontal_deg": -52.8,
+    "vertical_from_optical_axis_deg": -13.0,
+    "horizontal_from_optical_axis_deg": -3.3,
+    "tag60_half_angle_deg": 1.7,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 8.0,
+     "horizontal": 12.4
+    }
+   },
+   {
+    "priority": "grasp",
+    "target": "SO-100 LOOK: tag on item front, low board, depth 100.0",
+    "xyz": [
+     520.0,
+     -110.0,
+     410.0
+    ],
+    "distance_mm": 1025,
+    "elevation_from_horizontal_deg": -50.6,
+    "vertical_from_optical_axis_deg": -10.7,
+    "horizontal_from_optical_axis_deg": -3.1,
+    "tag60_half_angle_deg": 1.7,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 10.2,
+     "horizontal": 12.5
+    }
+   },
+   {
+    "priority": "grasp",
+    "target": "SO-100 LOOK: tag on item front, low board, depth 150.0",
+    "xyz": [
+     570.0,
+     -110.0,
+     410.0
+    ],
+    "distance_mm": 1057,
+    "elevation_from_horizontal_deg": -48.5,
+    "vertical_from_optical_axis_deg": -8.6,
+    "horizontal_from_optical_axis_deg": -3.0,
+    "tag60_half_angle_deg": 1.6,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 12.4,
+     "horizontal": 12.7
+    }
+   },
+   {
+    "priority": "grasp",
+    "target": "SO-100 LOOK: tag on item front, high board, depth 50.0",
+    "xyz": [
+     470.0,
+     -110.0,
+     910.0
+    ],
+    "distance_mm": 668,
+    "elevation_from_horizontal_deg": -25.9,
+    "vertical_from_optical_axis_deg": 14.0,
+    "horizontal_from_optical_axis_deg": -4.9,
+    "tag60_half_angle_deg": 2.6,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 6.1,
+     "horizontal": 9.9
+    }
+   },
+   {
+    "priority": "grasp",
+    "target": "SO-100 LOOK: tag on item front, high board, depth 100.0",
+    "xyz": [
+     520.0,
+     -110.0,
+     910.0
+    ],
+    "distance_mm": 713,
+    "elevation_from_horizontal_deg": -24.2,
+    "vertical_from_optical_axis_deg": 15.7,
+    "horizontal_from_optical_axis_deg": -4.6,
+    "tag60_half_angle_deg": 2.4,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 4.5,
+     "horizontal": 10.3
+    }
+   },
+   {
+    "priority": "grasp",
+    "target": "SO-100 LOOK: tag on item front, high board, depth 150.0",
+    "xyz": [
+     570.0,
+     -110.0,
+     910.0
+    ],
+    "distance_mm": 758,
+    "elevation_from_horizontal_deg": -22.6,
+    "vertical_from_optical_axis_deg": 17.3,
+    "horizontal_from_optical_axis_deg": -4.4,
+    "tag60_half_angle_deg": 2.3,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 3.1,
+     "horizontal": 10.7
+    }
+   },
+   {
+    "priority": "nice",
+    "target": "tall item (250) at the back of the top board",
+    "xyz": [
+     720.0,
+     -110.0,
+     1100.0
+    ],
+    "distance_mm": 856,
+    "elevation_from_horizontal_deg": -6.8,
+    "vertical_from_optical_axis_deg": 33.1,
+    "horizontal_from_optical_axis_deg": -4.4,
+    "tag60_half_angle_deg": 2.0,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": false,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": false,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": false,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": false,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": -12.5,
+     "horizontal": 10.9
+    }
+   },
+   {
+    "priority": "nice",
+    "target": "top board front edge",
+    "xyz": [
+     420.0,
+     -110.0,
+     850.0
+    ],
+    "distance_mm": 653,
+    "elevation_from_horizontal_deg": -32.6,
+    "vertical_from_optical_axis_deg": 7.3,
+    "horizontal_from_optical_axis_deg": -4.9,
+    "tag60_half_angle_deg": 2.6,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 12.8,
+     "horizontal": 9.9
+    }
+   },
+   {
+    "priority": "nice",
+    "target": "low board front edge",
+    "xyz": [
+     420.0,
+     -110.0,
+     350.0
+    ],
+    "distance_mm": 1014,
+    "elevation_from_horizontal_deg": -57.1,
+    "vertical_from_optical_axis_deg": -17.3,
+    "horizontal_from_optical_axis_deg": -3.3,
+    "tag60_half_angle_deg": 1.7,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": true,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": true,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": true,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": 3.7,
+     "horizontal": 12.4
+    }
+   },
+   {
+    "priority": "not_required",
+    "target": "basket centre",
+    "xyz": [
+     205.0,
+     -118.0,
+     204.0
+    ],
+    "distance_mm": 1054,
+    "elevation_from_horizontal_deg": -71.3,
+    "vertical_from_optical_axis_deg": -31.6,
+    "horizontal_from_optical_axis_deg": -4.0,
+    "tag60_half_angle_deg": 1.6,
+    "in_frame_centre": {
+     "C270_640x480_PORTRAIT (baseline)": false,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": false,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "whole_60mm_tag_in_frame": {
+     "C270_640x480_PORTRAIT (baseline)": false,
+     "C270_640x480_landscape (rev3.0)": false,
+     "C270_1280x720_portrait": false,
+     "wide_UVC_100deg_portrait_720p": true
+    },
+    "baseline_margin_deg": {
+     "vertical": -10.5,
+     "horizontal": 11.7
+    }
+   }
+  ],
+  "best_fixed_tilt_per_fov": {
+   "C270_640x480_PORTRAIT (baseline)": {
+    "best_tilt_deg": -37,
+    "grasp_whole_tag": "6/6",
+    "nice_whole_tag": "2/3",
+    "worst_grasp_margin_deg": 5.2
+   },
+   "C270_640x480_landscape (rev3.0)": {
+    "best_tilt_deg": -37,
+    "grasp_whole_tag": "5/6",
+    "nice_whole_tag": "1/3",
+    "worst_grasp_margin_deg": -0.1
+   },
+   "C270_1280x720_portrait": {
+    "best_tilt_deg": -37,
+    "grasp_whole_tag": "6/6",
+    "nice_whole_tag": "2/3",
+    "worst_grasp_margin_deg": 6.9
+   },
+   "wide_UVC_100deg_portrait_720p": {
+    "best_tilt_deg": -37,
+    "grasp_whole_tag": "6/6",
+    "nice_whole_tag": "3/3",
+    "worst_grasp_margin_deg": 26.0
+   }
+  },
+  "highreach_tcp_line_vs_arm_wheel": {
+   "applies_to": "elbow module only (informative)",
+   "line_at_wheel_x324": [
+    324.0,
+    -90.9,
+    991.7
+   ],
+   "wheel_y_range": [
+    -116.0,
+    -104.0
+   ],
+   "clearance_y_mm": 13.1,
+   "verdict": "CLEAR - informative only: the arm is being redesigned; grasping relies on a raised gripper TAG FLAG (change request to arm), not on this gap."
+  },
+  "driving_view_pan_plus90": {
+   "C270_640x480_PORTRAIT (baseline)": {
+    "floor_visible_from_m": 0.62,
+    "to_m": 3.85,
+    "top_ray_deg_from_horizontal": -17.4,
+    "highest_point_seen_at_2m_m": 0.58
+   },
+   "C270_640x480_landscape (rev3.0)": {
+    "floor_visible_from_m": 0.77,
+    "to_m": 2.88,
+    "top_ray_deg_from_horizontal": -22.6,
+    "highest_point_seen_at_2m_m": 0.37
+   },
+   "C270_1280x720_portrait": {
+    "floor_visible_from_m": 0.58,
+    "to_m": 4.31,
+    "top_ray_deg_from_horizontal": -15.6,
+    "highest_point_seen_at_2m_m": 0.64
+   },
+   "wide_UVC_100deg_portrait_720p": {
+    "floor_visible_from_m": 0.14,
+    "to_m": "horizon",
+    "top_ray_deg_from_horizontal": 3.5,
+    "highest_point_seen_at_2m_m": 1.32
+   }
+  },
+  "pan_purpose": "At -40 deg fixed tilt the top ray is -17.4 deg below horizontal: at 2 m the camera sees nothing above ~0.58 m (shins/feet). People and obstacle safety is a LIDAR function (stop zone, optional leg detection). Pan +90 = floor/cart-path view; pan 0 = all grasping. If the servo dies, pin the head at pan 0 (fallback pin) and the grasp demo runs.",
+  "rule": "T0 (day 0, before printing the bracket): caliper the C270 shell (edit CAM) and measure H and V FOV in 640x480 with the camera in PORTRAIT. Vertical FOV >= 43 -> keep -40 (all grasp targets incl. whole 60 mm tags). If it is a crop and smaller, re-run this study and pick the tilt in best_fixed_tilt_per_fov; never add a tilt axis. Changing the angle = edit TILT_FIXED_DEG and reprint cam_bracket.",
+  "software": "usb_cam at 640x480, then image_rotate (or a fixed 90 deg rotation node) BEFORE apriltag_ros; calibrate intrinsics in the rotated orientation. Lock exposure (v4l2-ctl exposure_auto=1, short exposure_absolute) and take grasp images with the base and the lift stopped (rolling shutter). Use 60 mm tag36h11 on items/shelves; a 40 mm tag at 1 m is ~30 px."
+ },
+ "self_occlusion": {
+  "lens_global": [
+   -127.7,
+   -55.0,
+   1202.0
+  ],
+  "fov_deg_h_v": [
+   34.7,
+   45.3
+  ],
+  "checks": {
+   "yaw-stop bolt head +Y top r41": {
+    "vertical_deg": -65.5,
+    "horizontal_deg": 1.9,
+    "in_front": true,
+    "visible": false
+   },
+   "yaw-stop bolt head +Y top r45": {
+    "vertical_deg": -61.4,
+    "horizontal_deg": 11.6,
+    "in_front": true,
+    "visible": false
+   },
+   "yaw-stop bolt head +Y top r49": {
+    "vertical_deg": -57.1,
+    "horizontal_deg": 18.8,
+    "in_front": true,
+    "visible": false
+   },
+   "stop lug +Y outer top r52": {
+    "vertical_deg": -53.1,
+    "horizontal_deg": 16.0,
+    "in_front": true,
+    "visible": false
+   },
+   "yaw-stop bolt head -Y top r41": {
+    "vertical_deg": -65.5,
+    "horizontal_deg": -75.2,
+    "in_front": true,
+    "visible": false
+   },
+   "yaw-stop bolt head -Y top r45": {
+    "vertical_deg": -61.4,
+    "horizontal_deg": -74.1,
+    "in_front": true,
+    "visible": false
+   },
+   "yaw-stop bolt head -Y top r49": {
+    "vertical_deg": -57.1,
+    "horizontal_deg": -73.2,
+    "in_front": true,
+    "visible": false
+   },
+   "stop lug -Y outer top r52": {
+    "vertical_deg": -53.1,
+    "horizontal_deg": -65.6,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a-60": {
+    "vertical_deg": -76.2,
+    "horizontal_deg": -81.1,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a-60": {
+    "vertical_deg": -80.2,
+    "horizontal_deg": -84.6,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a-45": {
+    "vertical_deg": -65.7,
+    "horizontal_deg": -74.4,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a-45": {
+    "vertical_deg": -67.6,
+    "horizontal_deg": -78.0,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a-30": {
+    "vertical_deg": -56.7,
+    "horizontal_deg": -67.3,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a-30": {
+    "vertical_deg": -56.5,
+    "horizontal_deg": -71.1,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a-15": {
+    "vertical_deg": -50.9,
+    "horizontal_deg": -59.6,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a-15": {
+    "vertical_deg": -49.2,
+    "horizontal_deg": -63.5,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a0": {
+    "vertical_deg": -48.9,
+    "horizontal_deg": -50.9,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a0": {
+    "vertical_deg": -46.7,
+    "horizontal_deg": -55.0,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a15": {
+    "vertical_deg": -50.9,
+    "horizontal_deg": -40.8,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a15": {
+    "vertical_deg": -49.2,
+    "horizontal_deg": -44.9,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a30": {
+    "vertical_deg": -56.7,
+    "horizontal_deg": -28.2,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a30": {
+    "vertical_deg": -56.5,
+    "horizontal_deg": -31.8,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a45": {
+    "vertical_deg": -65.7,
+    "horizontal_deg": -11.2,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a45": {
+    "vertical_deg": -67.6,
+    "horizontal_deg": -11.2,
+    "in_front": true,
+    "visible": false
+   },
+   "skirt top r38 a60": {
+    "vertical_deg": -76.2,
+    "horizontal_deg": 16.5,
+    "in_front": true,
+    "visible": false
+   },
+   "rim edge r39 a60": {
+    "vertical_deg": -80.2,
+    "horizontal_deg": 32.0,
+    "in_front": true,
+    "visible": false
+   },
+   "bracket front-bottom edge": {
+    "vertical_deg": -85.6,
+    "horizontal_deg": 0.0,
+    "in_front": true,
+    "visible": false
+   },
+   "key bar (front, y -13)": {
+    "vertical_deg": 86.6,
+    "horizontal_deg": -83.4,
+    "in_front": true,
+    "visible": false
+   },
+   "key bar (front, y +0)": {
+    "vertical_deg": 86.6,
+    "horizontal_deg": 0.0,
+    "in_front": true,
+    "visible": false
+   },
+   "key bar (front, y +13)": {
+    "vertical_deg": 86.6,
+    "horizontal_deg": 83.4,
+    "in_front": true,
+    "visible": false
+   },
+   "front lip bottom (centre)": {
+    "vertical_deg": -90.9,
+    "horizontal_deg": 180.0,
+    "in_front": false,
+    "visible": false
+   }
+  },
+  "any_visible": false,
+  "verdict": "CLEAR - no head part in the image"
+ },
+ "stop_check": {
+  "stop_deg": 120.0,
+  "servo_internal_stop_deg": 135.0,
+  "soft_limit_deg": 117.0,
+  "stop_bolt_axis_deg": 48.52,
+  "stop_radius_mm": 45.0,
+  "design": "CR-MECH1 / R-E1: M5x35 striker (head down, TPU sleeve) vs 2x M5x35 stop bolts (head up, TPU sleeve); one bolt length",
+  "distances": {
+   "-120.4": {
+    "striker_to_stop_mm": 0.0,
+    "steel_to_steel_mm": 1.99,
+    "striker_to_cradle_mm": 1.5,
+    "bracket_to_stop_bolts_mm": 1.5,
+    "bracket_to_cradle_mm": 0.5
+   },
+   "-120.0": {
+    "striker_to_stop_mm": 0.0,
+    "steel_to_steel_mm": 2.3,
+    "striker_to_cradle_mm": 1.5,
+    "bracket_to_stop_bolts_mm": 1.5,
+    "bracket_to_cradle_mm": 0.5
+   },
+   "-117.0": {
+    "striker_to_stop_mm": 2.34,
+    "steel_to_steel_mm": 4.51,
+    "striker_to_cradle_mm": 1.5,
+    "bracket_to_stop_bolts_mm": 1.5,
+    "bracket_to_cradle_mm": 0.5
+   },
+   "+0.0": {
+    "striker_to_stop_mm": 73.05,
+    "steel_to_steel_mm": 73.63,
+    "striker_to_cradle_mm": 2.5,
+    "bracket_to_stop_bolts_mm": 2.3,
+    "bracket_to_cradle_mm": 0.5
+   },
+   "+117.0": {
+    "striker_to_stop_mm": 2.34,
+    "steel_to_steel_mm": 4.51,
+    "striker_to_cradle_mm": 1.5,
+    "bracket_to_stop_bolts_mm": 1.5,
+    "bracket_to_cradle_mm": 0.5
+   },
+   "+120.0": {
+    "striker_to_stop_mm": 0.0,
+    "steel_to_steel_mm": 2.3,
+    "striker_to_cradle_mm": 1.5,
+    "bracket_to_stop_bolts_mm": 1.5,
+    "bracket_to_cradle_mm": 0.5
+   },
+   "+120.4": {
+    "striker_to_stop_mm": 0.0,
+    "steel_to_steel_mm": 1.99,
+    "striker_to_cradle_mm": 1.5,
+    "bracket_to_stop_bolts_mm": 1.5,
+    "bracket_to_cradle_mm": 0.5
+   }
+  },
+  "gap_at_soft_limit_mm": 2.34,
+  "rim_to_pad_gap_mm": 0.5,
+  "verdict": "PASS",
+  "note": "Sleeve meets sleeve at +-120 (distance ~0), then each steel head lands on the other column's TPU; the two steel heads are 3.5 mm apart in z, so steel never meets steel (min 2.0 mm, incl. 0.4 deg of TPU overtravel). Soft limit +-117: 2.3 mm gap (a 2 mm drill shank is the go-check). The lobe passes 1.5 mm over the stop-bolt heads; the striker head passes 1.5 mm over the lug tops."
+ },
+ "cable_check": {
+  "cables": [
+   {
+    "cable": "C270 USB (moving, crosses the pan joint)",
+    "route": "saddle boot -> bracket P-clip (tab at pan-frame 155 deg) -> down through the 18 x 10 rim slot (r 28.0; the USB-A plug passes) -> FREE LOOP inside the drum -> floor P-clip on the -X ear (r 26.3, tightened through the skirt window) -> floor notch (laid in from the window) -> zip tie with the 4-core below the floor -> mast -X face -> harness",
+    "free_length_mm": 100.0,
+    "drop_mm": 47.5,
+    "obstacle_radius_mm": 23.8,
+    "drum_radius_mm": 35.0,
+    "rows": [
+     {
+      "pan_deg": -135.0,
+      "in_mech_range": false,
+      "slot_to_clip_deg": 160.0,
+      "straight_mm": 71.5,
+      "shortest_around_servo_mm": 83.5,
+      "helix_mm": 89.5,
+      "slack_vs_helix_mm": 10.5,
+      "tension": false
+     },
+     {
+      "pan_deg": -120.0,
+      "in_mech_range": true,
+      "slot_to_clip_deg": 145.0,
+      "straight_mm": 70.3,
+      "shortest_around_servo_mm": 78.5,
+      "helix_mm": 83.6,
+      "slack_vs_helix_mm": 16.4,
+      "tension": false
+     },
+     {
+      "pan_deg": -117.0,
+      "in_mech_range": true,
+      "slot_to_clip_deg": 142.0,
+      "straight_mm": 70.0,
+      "shortest_around_servo_mm": 77.5,
+      "helix_mm": 82.4,
+      "slack_vs_helix_mm": 17.6,
+      "tension": false
+     },
+     {
+      "pan_deg": 0.0,
+      "in_mech_range": true,
+      "slot_to_clip_deg": 25.0,
+      "straight_mm": 49.0,
+      "shortest_around_servo_mm": 49.0,
+      "helix_mm": 49.0,
+      "slack_vs_helix_mm": 51.0,
+      "tension": false
+     },
+     {
+      "pan_deg": 25.0,
+      "in_mech_range": true,
+      "slot_to_clip_deg": 0.0,
+      "straight_mm": 47.5,
+      "shortest_around_servo_mm": 47.5,
+      "helix_mm": 47.5,
+      "slack_vs_helix_mm": 52.5,
+      "tension": false
+     },
+     {
+      "pan_deg": 117.0,
+      "in_mech_range": true,
+      "slot_to_clip_deg": 92.0,
+      "straight_mm": 61.5,
+      "shortest_around_servo_mm": 62.4,
+      "helix_mm": 64.5,
+      "slack_vs_helix_mm": 35.5,
+      "tension": false
+     },
+     {
+      "pan_deg": 120.0,
+      "in_mech_range": true,
+      "slot_to_clip_deg": 95.0,
+      "straight_mm": 62.1,
+      "shortest_around_servo_mm": 63.2,
+      "helix_mm": 65.5,
+      "slack_vs_helix_mm": 34.5,
+      "tension": false
+     },
+     {
+      "pan_deg": 135.0,
+      "in_mech_range": false,
+      "slot_to_clip_deg": 110.0,
+      "straight_mm": 65.1,
+      "shortest_around_servo_mm": 67.5,
+      "helix_mm": 70.5,
+      "slack_vs_helix_mm": 29.5,
+      "tension": false
+     }
+    ],
+    "pan0_loop": {
+     "bend_radius_mm": 26.1,
+     "bulge_mm": 34.9,
+     "note": "the loop bulges tangentially round the drum (free); 5 x D = 20 mm minimum bend for a 4 mm lead"
+    },
+    "pinch_points": "none: the rim underside is 0.5 mm over the pads and pin boss and 1.5 mm over the skirt top (a 4 mm lead cannot enter); the striker and the stop bolts are OUTSIDE the skirt; the servo horn is r <= 10 and the lead is held at r >= 23 by the slot; the skirt window (z <= 30, 11.5 mm under the striker head) is below the rim and the loop is inspected through it in step 7.",
+    "verdict": "PASS"
+   },
+   {
+    "cable": "4-core servo cable (+5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB)",
+    "route": "SER0044 pigtail from its end slot -> along the drum floor -> floor notch -> XH-4 mated BELOW the cradle (z 1082..1102 local -28..-8), zip-tied to the USB lead -> 4-core down the mast",
+    "free_length_mm": null,
+    "rows": [],
+    "verdict": "STATIC - does not cross the pan joint (the servo body is fixed); reachable without removing the bracket"
+   },
+   {
+    "cable": "Head harness below the cradle (USB + 4-core)",
+    "route": "down the mast to the tray",
+    "verdict": "STATIC (mast is fixed; lift umbilical is the mast owner's)",
+    "free_length_mm": null,
+    "rows": []
+   }
+  ]
+ },
+ "phone_check": {
+  "keepin_pan_frame": {
+   "phone": {
+    "x": [
+     -84.0,
+     84.0
+    ],
+    "y": [
+     -17.0,
+     -5.0
+    ],
+    "z": [
+     69.0,
+     150.0
+    ]
+   },
+   "clamp_foot": {
+    "x": [
+     -30.0,
+     30.0
+    ],
+    "y": [
+     -19.0,
+     -3.0
+    ],
+    "z": [
+     61.5,
+     69.0
+    ]
+   }
+  },
+  "clashes_with_pan_stage": [
+   [
+    "cam_bracket",
+    764.3
+   ]
+  ],
+  "phone_cg_offset_mm": 11.0,
+  "cg_rule": "<= 15 mm (R-H1)",
+  "cg_ok": true,
+  "max_radius_about_mast_axis_mm": 110.7,
+  "inertia_kgm2": 0.000556,
+  "interface": "2x M3 x 10 down through the clamp foot (5 mm) + rim (5 mm) into nuts pressed into the rim underside traps at ((-22.0, -10.0), (22.0, -10.0)); centre tick engraved on the rim top at x = 0 (pan axis) - line up the clamp's embossed centre line",
+  "note": "phone in LANDSCAPE beside the C270 on the -Y side, screen toward -X, rear camera/LiDAR toward +X; outside the C270 view; the clamp itself is a later print (not designed here). rev3.5: the lobe-to-rim RIB (x -36..-14, y -8..+1, 10 mm over the rim top) sits in the clamp-foot keep-in by design - notch the foot over it when the clamp is designed (the cam_bracket clash listed here)."
+ },
+ "pan_sim": {
+  "tool": "MuJoCo 3.3.7",
+  "servo": {
+   "hot_stall_Nm": 0.77,
+   "kp": 20.0,
+   "kv": 0.25
+  },
+  "joint": {
+   "damping": 0.2,
+   "frictionloss": 0.05
+  },
+  "stop": {
+   "deg": 120.0,
+   "soft_deg": 117.0,
+   "k_tpu_Nm_rad": 1185.0,
+   "design_torque_Nm": 2.5
+  },
+  "cases": [
+   {
+    "case": "sweep +-117 at contract limits 90 deg/s, 3 rad/s2 (C270)",
+    "I_kgm2": 0.0002118,
+    "peak_servo_Nm": 0.364,
+    "servo_SF_hot": 2.11,
+    "peak_track_err_deg": 2.12,
+    "peak_stop_torque_Nm": 0.05,
+    "peak_stop_force_N_at_r45": 1.1,
+    "max_abs_pan_deg": 117.0
+   },
+   {
+    "case": "sweep +-117 at 120 deg/s, 10 rad/s2 (misconfigured, info)",
+    "I_kgm2": 0.0002118,
+    "peak_servo_Nm": 0.469,
+    "servo_SF_hot": 1.64,
+    "peak_track_err_deg": 2.78,
+    "peak_stop_torque_Nm": 0.05,
+    "peak_stop_force_N_at_r45": 1.1,
+    "max_abs_pan_deg": 117.0
+   },
+   {
+    "case": "sweep +-117 contract limits, C270 + iPhone (CG 11 mm)",
+    "I_kgm2": 0.0007677999999999999,
+    "peak_servo_Nm": 0.364,
+    "servo_SF_hot": 2.11,
+    "peak_track_err_deg": 2.12,
+    "peak_stop_torque_Nm": 0.05,
+    "peak_stop_force_N_at_r45": 1.1,
+    "max_abs_pan_deg": 117.0
+   },
+   {
+    "case": "calibration error: commanded to 127 deg (drives into the stop)",
+    "I_kgm2": 0.0002118,
+    "peak_servo_Nm": 0.77,
+    "servo_SF_hot": 1.0,
+    "peak_track_err_deg": 7.0,
+    "peak_stop_torque_Nm": 1.091,
+    "peak_stop_force_N_at_r45": 24.2,
+    "max_abs_pan_deg": 120.02
+   },
+   {
+    "case": "yaw shove 2.5 N.m step for 0.4 s, head parked at the soft end 117 (backdrives onto the stop)",
+    "I_kgm2": 0.0002118,
+    "peak_servo_Nm": 0.77,
+    "servo_SF_hot": 1.0,
+    "peak_track_err_deg": 0.0,
+    "peak_stop_torque_Nm": 6.197,
+    "peak_stop_force_N_at_r45": 137.7,
+    "max_abs_pan_deg": 120.21
+   },
+   {
+    "case": "yaw shove 2.5 N.m step at 117, C270 + iPhone",
+    "I_kgm2": 0.0007677999999999999,
+    "peak_servo_Nm": 0.77,
+    "servo_SF_hot": 1.0,
+    "peak_track_err_deg": 0.0,
+    "peak_stop_torque_Nm": 7.907,
+    "peak_stop_force_N_at_r45": 175.7,
+    "max_abs_pan_deg": 120.24
+   },
+   {
+    "case": "base yaw jerk 10 rad/s2 to 1 rad/s and stop (pan held at 0)",
+    "I_kgm2": 0.0002118,
+    "peak_servo_Nm": 0.002,
+    "servo_SF_hot": 396.46,
+    "peak_track_err_deg": 0.01,
+    "peak_stop_torque_Nm": 0.001,
+    "peak_stop_force_N_at_r45": 0.0,
+    "max_abs_pan_deg": 0.01
+   }
+  ],
+  "shove_energy_bound": {
+   "work_J": 0.091,
+   "peak_stop_torque_Nm": 14.65,
+   "peak_force_N_at_r45": 326.0,
+   "note": "ignores the servo gear-train backdrive friction and the hand's own compliance: an upper bound"
+  },
+  "verdict": {
+   "pan_dynamic_SF_min": 2.11,
+   "dynamic_SF_ok": true,
+   "stop_holds": true,
+   "peak_stop_force_N_sim": 175.7,
+   "peak_stop_force_N_bound": 326.0
+  }
+ },
+ "decision_conflicts": [
+  "decision_head.md / rev3.1 said 'iPhone never on the pan servo'; spec FINAL FEATURE SET + actuators.md R-H1 allow it with CG <= 15 mm. Rev3.2 provides the clamp interface (nut traps + centre tick + checked keep-in), the clamp itself is not designed.",
+  "rev3.1 had a 1.0 mm 'stop ring' at r 15.5-18.5 and NO yaw stop; replaced by CR-H1 (pads at r 35-38) and the R-H2 external yaw stop.",
+  "actuators.md R-H2 asks for the stop at +-133 / soft +-130; rev3.3 uses +-120 / +-117 (head review H3): 2 deg of margin to the servo's own +-135 is less than the 7.2 deg horn-spline clocking error, so on one side the servo stop would come first. Driving (+90) and grasping (0) unaffected.",
+  "SER0044 stall was 1.47 N.m in rev3.1; now 0.90 nominal / 0.77 hot per actuators.md."
+ ],
+ "open_issues": [
+  "Day-0 gate (assembly step 1) is the only open input: horn type/height/hole circle, SER0044 tab-to-horn-top, C270 shell + clip removal, USB-A overmould size. All are parameters (SV, HUB, CAM, CABLE_SLOT); re-run head.py after editing, then print.",
+  "Servo output moment before the rim lands on a pad (0.8-1.1 deg with the 0.5 mm gap) is unrated by analysis; T5 as a ramp (feeler pinched by 15 N at the camera top) is the proof and is non-destructive.",
+  "CLOSED (review, mast rev3e C1): XH-4 vs carriage - 27.6 mm clear at the 971.6 hard top, cradle 8.4 mm clear. XH-4 is modelled 0.3 mm from the e-stop bracket (top z 1103): it now has a defined home (zip-tied to the bracket top bar, step 9; mast change request).",
+  "Renders (head_*.png) refreshed with rev3.5 geometry (head.py --render, 2026-11-22).",
+  "CR-MECH1 bolts must be class 12.9 (or 8.8: static SF >= 3 but the dynamic energy-bound SF drops below 2 on the bolts); A2 stainless is not allowed. Check the kit before day -2.",
+  "Pan-stop sim (head_pan_sim.json) is the rev3.3 single-sleeve stop; the rev3.4 stack is softer, so its 326 N bound is kept as a conservative input (optional re-run, not a gate).",
+  "Bench-only (not provable in CAD): SER0044 real travel (day 0) and pan repeatability (G-PAN), C270 lead stiffness at the window, kit bolt class, radial play after T5 (unrated 245-277 N on the shaft at the stop).",
+  "Head mass: 0.342 kg at z 1160 - integrator re-runs the tip check (MASS_EST['head'])."
+ ],
+ "change_requests": [
+  "spec.py: MASS_EST['head'] -> 0.34; PAN_RANGE_DEG (-130, 130) -> (-117, 117); HEAD note 'pan soft +-117, external stop +-120 (servo +-135), CR-H1 pads 0.5 mm gap'.",
+  "fw: PAN soft limit 2.269 -> 2.042 rad (+-117); two-point PAN_FB calibration at pan 0 / +90 (rim notch on the skirt grooves); follow-the-feedback 15 deg / 300 ms (SERVO_DEFLECTED); no pan motion during sill/elevator crossings (elevator.md).",
+  "URDF / sw/CONTRACT.md: head_pan_joint limit +-2.042 rad soft, +-2.094 mech (external stop); pan_vmax 1.57, pan_accel 3.0 (never raise). DELETE the stale rows: pan_pos soft limit +-2.967 (+-170 deg), pan_home_pos (+3.02), switch_bits bit2 pan home, HOME order 'lift, arm, pan' (pan is a servo: no homing) - actuators CR-ACT10.",
+  "integration (assembly.py) + robot_b.py: re-run checks/pan sweep with head rev3.5 (rib on the bracket top r 14..36 at pan-frame 180, z 1166.5..1181.5; CR-MECH1: the PETG lugs at +-30..41 deg are gone; 2 stop-bolt lugs at +-48.5 deg, r 37.5..52, z 1108..1150 + stop columns to z 1165; rim lobe 10 thick, striker nyloc top z 1182.5, M5x35 tip z 1191.5 at pan-frame 180; -X skirt window; XH-4 below the cradle at local (-30,-10), z -28..-8) for BOTH END_EFFECTOR values.",
+  "videos/checklists (step order): head steps 1-9 changed - day-0 gate before printing; M5 mast bolts captive at step 2; bracket on the horn BEFORE the floor P-clip (tightened through the window); XH-4 mated below the cradle; T5 as a ramp (15 N feeler check) not a 50 N hit.",
+  "sheet/parts.json line 42: SER0044 is 'gripper + elbow + head pan' (qty per actuators R-E0); note the team-bought 25T aluminium clamp horns (x3, outside the budget) - the head assumes one of them.",
+  "build_plan (NOT parts.json - BOM frozen), team-stock line: head yaw stop = 3x M5x35 ISO 4762 class 12.9 (black alloy; one length for striker + 2 stop bolts), 3x M5 nyloc DIN 985 (thin, 5.0 high; NOT ISO 7040), 1x DIN 125 M5; plus 1x M3x10 + 1 P-clip + 1 M3 nyloc (floor clip), 2x M3 nut (phone option). Check the kit TODAY: black 12.9 and DIN 985; if not, a bag is a few dollars (team purchase, plan note only). A2 on build day = fit and swap later (static SF 2.4), not a blocker.",
+  "build_plan Day -3 TPU batch: the head needs stop_sleeve_tpu x3 + 3 spares in EVERY configuration - print them with the SO-100 bumper_nose_5 (the elbow TPU parts are not printed when END_EFFECTOR = so100); replace 'stop sleeves x6 (+1 head)'. Day -2: head_cradle after the day-0 gate (servo travel, nyloc height, horn, C270, USB plug). Day 1: G-PAN repeatability gate before G-P.",
+  "spec.py / plan/crosscheck.md / plan/build_plan.md: head rev3.3 -> rev3.5 (rev3.4 CR-MECH1 + review); crosscheck FAIL 1 and build_plan R5 -> CLOSED in CAD (M5 striker + 2 M5 stop bolts, TPU 95A, +-120), the T5 yaw-shove bench check remains; T5 row 'per head rev3.3' -> rev3.5. spec PAN_RANGE_DEG comment: '+-117 soft, stop +-120 if the day-0 servo half-travel >= 128 (else half - 8)'.",
+  "build_plan / spec R7 (SO-100 default): head camera is the ONLY grasp sensor -> add gate G-PAN (60 mm tag at 1 m, pan 0 -> +90 -> 0 x20 from the + side, 0.5 s settle, spread <= 3 mm lateral) on day 0/1 before G-P; FAIL = pin at pan 0, J6 unplugged for grasp demos.",
+  "sw / fw (CONTRACT): LOOK image taken only after pan has settled 0.5 s at target, target always approached from the + side (overshoot +2 deg then return when coming from -); with END_EFFECTOR so100 the grasp pose comes from the head tag at pan 0 only.",
+  "mast (owner) + build_plan: the head XH-4 + USB bundle is zip-tied to the e-stop bracket TOP BAR (or add a 3 x 1.5 tie slot there): modelled XH-4 is 0.3 mm from the bracket (top z 1103) and the bundle crosses the e-stop harness - route it on the far side of the button.",
+  "sim (head_pan_sim.py / mechanisms.md s6 owner): optional re-run with the rev3.4 stop - contact at r 45, sleeve-on-sleeve first (two TPU 95A sleeves in series over 46.5..50, single elsewhere): softer than the rev3.3 single sleeve, so the energy bound used here (326 N) is conservative; actuators.md line 233 / mechanisms.md CR-MECH1 text 'r ~35 mm' -> 'r 45 (outside the CR-H1 skirt), 142 N design'.",
+  "plan/actuators.md R-E1 (elbow owner, FYI): the elbow striker hangs ~12 mm under its lug - check it in BENDING, not only shear (186 N x 12 mm on an M5 core = 350 MPa: SF 1.8 for 8.8, 3.1 for 12.9) -> specify class 12.9 there too."
+ ],
+ "review_resolution_rev3_3_rev3_4": [
+  {
+   "priority": "high",
+   "item": "USB plug cannot be threaded (rim slot 7x7, floor hole 6x7 closed)",
+   "status": "fixed",
+   "change": "Rim slot -> closed 18 x 10 at pan-frame 155 deg (plug ~16 x 8 estimate + 2; moved off the striker lobe root, which an open-to-edge slot at 180 would have cut); floor hole -> NOTCH open to the -X skirt window, so nothing is threaded there. CABLE_SLOT is a day-0 parameter.",
+   "check": "cable_check PASS at every pan incl. +-135 (min slack 10.5 mm); printability clean"
+  },
+  {
+   "priority": "high",
+   "item": "Drum sealed after the bracket goes on",
+   "status": "fixed",
+   "change": "(a) skirt window 160..207 deg, z 0..30 (10 mm under the striker nut, between the 135/225 pads, opposite the lugs): floor P-clip tightened after the bracket is on, USB loop visible in the sweep. (b) XH-4 mated below the cradle at the notch; +Y anchor ear deleted. Steps 6, 8, 9, 11 rewritten.",
+   "check": "skirt SF 10.0 with the window (numeric C-section); interference clean at all poses"
+  },
+  {
+   "priority": "high",
+   "item": "Yaw stop margin (2 deg) smaller than horn clocking (7.2 deg)",
+   "status": "fixed",
+   "change": "External stop +-120, soft +-117 (review said 115: 117 keeps the old 3 deg soft-to-stop gap, so the shove energy into the stop and the dynamic SF do not grow; tracking error peak is 2.1 deg). 15 deg to the servo's own stop. Lugs at +-42..54 deg.",
+   "check": "stop_check PASS; MuJoCo re-run: stop holds True, max |pan| 120.24 deg (< 127.8 = servo stop minus worst clocking)"
+  },
+  {
+   "priority": "high",
+   "item": "Prints depend on unmeasured horn / servo / C270",
+   "status": "fixed (process)",
+   "change": "Assembly step 1 is a DAY-0 GATE (horn, tab-to-horn-top, C270 shell + clip, USB overmould); print_list says DO NOT PRINT before it; late-camera fallback (no key bar, SAD c 1.0) documented.",
+   "check": "n/a (procedure)"
+  },
+  {
+   "priority": "medium",
+   "item": "Tilt catch engages late; T5 destructive",
+   "status": "fixed",
+   "change": "Rim-to-pad gap 1.0 -> 0.5 mm (accept 0.3-0.8): rim lands after 0.8-1.1 deg. T5 is a ramp: 0.05 mm feeler pinched by 15 N at the camera top, else stop. Step 3 checks the servo does not rock in its pocket.",
+   "check": "pad SF 8.1"
+  },
+  {
+   "priority": "medium",
+   "item": "Mast M5 bolts dropped blind through the rim",
+   "status": "fixed",
+   "change": "Bolts + washers go into the pad sleeves at step 2 (tape on the shank keeps them captive); step 8 only tightens them.",
+   "check": "n/a"
+  },
+  {
+   "priority": "low",
+   "item": "Horn index",
+   "status": "fixed (simple)",
+   "change": "1 mm rim-edge notch at pan-frame 0 + skirt grooves at 0 / +90: index check at step 6 and the 2-point calibration marks.",
+   "check": "n/a"
+  },
+  {
+   "priority": "low",
+   "item": "Doc drift (parts.json line 42, MASS_EST, CONTRACT pan rows)",
+   "status": "change requests raised",
+   "change": "see change_requests",
+   "check": "n/a"
+  },
+  {
+   "priority": "added",
+   "item": "Rim lobe root (striker -> rim) was not in the load-path table",
+   "status": "added",
+   "change": "new DYNAMIC load path row (bound and sim)",
+   "check": "SF 20.0"
+  },
+  {
+   "priority": "high (CR-MECH1)",
+   "item": "Yaw stop was a PETG lug (designed for 2.5 N.m; a hand shove reaches the stop at 5.6-6.4 N.m)",
+   "status": "fixed (rev3.4)",
+   "change": "R-E1 stop: M5x30 striker HEAD DOWN with a TPU sleeve under the 10 mm rim lobe (r 45, pan-frame 180) vs 2x M5x35 stop bolts head up with TPU sleeves in PETG lugs at +-48.5 deg (side-entry nylocs). Steel-TPU-steel everywhere, heads 3.5 mm apart in z. r 45 instead of ~35: a striker at r 35 would cut the CR-H1 skirt (r 35..38) on every pan.",
+   "check": "stop_check PASS; design 6.4 N.m static min SF 5.1, dynamic bound SF 2.1"
+  }
+ ],
+ "review_resolution": [
+  {
+   "priority": "high",
+   "item": "SO-100 default: head camera is the only grasp sensor -> pan repeatability matters",
+   "status": "fixed (gate + procedure)",
+   "change": "G-PAN gate in step 7 (60 mm tag at 1 m, pan 0 -> +90 -> 0 x20 from the + side, 0.5 s settle, spread <= 3 mm lateral; FAIL = M3x20 pin at pan 0 + J6 unplugged, no debugging); camera seated hard on the bottom stop and -Y wall before cinching (step 5); LOOK image after 0.5 s settle (sw/fw change request); re-run G-PAN after T5.",
+   "check": "view_study.pan_repeatability: farthest so100 grasp tag 1057 mm -> 9.2 mm lateral per 0.5 deg; SO-100 LOOK targets 6/6 whole-tag (baseline FOV)"
+  },
+  {
+   "priority": "high",
+   "item": "Head consumables tied to the elbow batch; bolt class unchecked",
+   "status": "fixed in head.py + change request (build_plan)",
+   "change": "print_list: stop_sleeve_tpu x6 (3 + 3 spares) in every configuration, printed with the SO-100 bumper nose; team-stock line 3x M5x35 12.9 + 3x M5 nyloc DIN 985 + 1x DIN 125 (plan note only, BOM frozen); check the kit today; A2 = fit and swap later.",
+   "check": "A2-70 striker static SF 2.4 (fallback only); 12.9 static SF 5.9"
+  },
+  {
+   "priority": "medium",
+   "item": "Lobe-to-rim junction unchecked (5 mm rim plate next to the USB slot)",
+   "status": "fixed (rib + new load-path row)",
+   "change": "Boss continued inboard as a RIB from r 36 to r 14 on pan-frame y -8..+1, 15 mm tall incl. the rim (10 mm gave SF 1.9 dynamic) (clear of the slot corner y +1.6, P-clip tab, phone M3 hole, horn screws); still prints rim-down, no supports. New numeric load-path row (cuts x -36..-12).",
+   "check": "junction SF 4.85 static / 2.12 dynamic bound with the rib (rev3.4 without: 3.43 / 1.50); printability clean; phone keep-in now touched by the rib (notch the later foot)"
+  },
+  {
+   "priority": "medium",
+   "item": "Two bolt lengths (M5x30 / M5x35) can be swapped silently",
+   "status": "fixed",
+   "change": "Striker is now M5x35 too: 3x identical M5x35 12.9. Optional hex pocket on the lobe top NOT done (it would cut the striker bearing length 10 -> 7 mm in the lobe); the DIN 125 + nyloc stay.",
+   "check": "stop_check PASS; interference at all poses: clean"
+  },
+  {
+   "priority": "medium",
+   "item": "'Just clamped, must not bulge' is a feel adjustment",
+   "status": "fixed (go/no-go)",
+   "change": "Sleeve OD 9.0-9.3 by caliper after tightening (steps 2, 5); 1 mm card between striker head and each lug top at +-117 (step 7); 2 mm drill shank at +-117 (kept); paint-mark the three nylocs.",
+   "check": "nominal striker-head-to-lug-top 1.5 mm, soft-limit gap 2.34 mm"
+  },
+  {
+   "priority": "medium",
+   "item": "Day-0 gate missing servo travel, nyloc height, C270 lead stiffness",
+   "status": "fixed",
+   "change": "Step 1: measure real half-travel -> SERVO_HALF_TRAVEL_DEG; YAW_STOP_DEG = min(120, half - 8) and PAN_SOFT = stop - 3 follow automatically (re-run before the cradle prints). DIN 985 nylocs required (5.5 slot). Step 6: USB loop vs window -> zip tie / tape band across the window if it bulges out; never shorten the loop.",
+   "check": "SERVO_HALF_TRAVEL_DEG 135 -> stop +-120, soft +-117"
+  },
+  {
+   "priority": "medium",
+   "item": "XH-4 / bundle has no defined home (0.3 mm from the e-stop bracket, crosses the e-stop harness)",
+   "status": "fixed (procedure) + change request (mast/build_plan)",
+   "change": "Step 9: XH-4 + USB zip-tied to the e-stop bracket top bar, routed on the far side of the button. Open issue 'XH-4 vs carriage' closed (27.6 mm at the 971.6 hard top, cradle 8.4 mm; mast rev3e C1, per review).",
+   "check": "n/a (mast geometry not owned here)"
+  },
+  {
+   "priority": "low",
+   "item": "head.py elbow-centric; stale text",
+   "status": "fixed",
+   "change": "MODULE = spec.END_EFFECTOR switches the view-study targets (so100: LOOK pose, tag at board + 60, depth 50/100/150, both boards) and the step-9 T7 check; interface rule -> 'nothing of either arm module inside the r 130 head envelope above z 1080'; '1.0 mm gap' -> STOP_GAP; '985 top stop' -> 971.6 hard top; 'stop load never passes through the horn' reworded + new radial-load row (unrated, 245-277 N, not in the SF minimum). Change requests: spec/crosscheck/build_plan head rev -> 3.5, FAIL 1 / R5 closed in CAD.",
+   "check": "module so100; view study {'grasp_whole_tag': '6/6', 'grasp_centre': '6/6', 'nice_whole_tag': '2/3'}"
+  },
+  {
+   "priority": "low",
+   "item": "head_pan_sim.json is the rev3.3 single-sleeve stop",
+   "status": "not re-run (optional)",
+   "change": "kept as a conservative input (the rev3.4 two-sleeve stack is softer); noted in the DYNAMIC row and open issues. Spotter rule kept.",
+   "check": "dynamic min SF 2.1"
+  }
+ ],
+ "rev3_5_changes": [
+  "Module-aware (spec.END_EFFECTOR = so100): view-study targets, step-9 T7 check and the arm interface rule; head hardware unchanged for either module.",
+  "Striker M5x30 -> M5x35 (one bolt length for all three yaw-stop bolts).",
+  "cam_bracket: lobe-to-rim RIB r 36 -> 14, pan-frame y -8..+1, 15 tall incl. the rim (z HORN_TOP..+15); new numeric junction load-path row.",
+  "SERVO_HALF_TRAVEL_DEG day-0 parameter drives YAW_STOP_DEG (min 120, half - 8) and PAN_SOFT (stop - 3).",
+  "Go/no-go checks (sleeve OD 9.0-9.3, 1 mm card, 2 mm shank, paint marks), G-PAN repeatability gate, camera seating, USB-loop window band, XH-4 tied to the e-stop bracket; TPU sleeves x6 independent of the elbow batch; DIN 985 nylocs.",
+  "Servo-shaft radial load at the stop reported (unrated); stale text fixed ('1.0 mm gap', '985', elbow-only rules)."
+ ],
+ "rev3_4_changes": [
+  "CR-MECH1: PETG yaw-stop lugs (+-30..41 deg, r 37.5..49) and their relief cuts deleted; 2 stop-bolt lugs at +-48.52 deg (\u00d814 boss + web, z -2..40, \u00d85.5 bore, side-entry M5 nyloc slot opening outward) carry M5x35 12.9 stop bolts head up with a TPU 95A sleeve (z 40..55).",
+  "Striker inverted: M5x30 12.9 HEAD DOWN, TPU sleeve under the lobe (z 41.5..56.5), DIN 125 + nyloc on the lobe top; rim lobe 12 x 5 -> 16 wide x 10 thick (boss grown up from the rim, bracket still prints rim-down).",
+  "Design load raised 2.5 -> 6.4 N.m at the stop (MuJoCo hand shove, mechanisms.md s6); load-path rows for striker, stop bolt, lug section, lug bore, TPU, lobe root and lobe torsion, static and dynamic bound; stop_check now checks steel-to-steel and striker-to-cradle distances.",
+  "3 TPU sleeves (was 1); fasteners M5x30 + 2x M5x35 + 1 DIN 125 + 3 nyloc (team stock)."
+ ],
+ "rev3_3_changes": [
+  "Rim cable slot 7 x 7 at 180 deg -> 18 x 10 closed slot at pan-frame 155 deg (USB-A plug passes; off the striker lobe root); P-clip tab moved inboard of it.",
+  "Floor cable hole (closed 6 x 7) -> floor NOTCH open to a -X skirt WINDOW (160..207 deg, z 0..30): leads are laid in, the floor P-clip is tightened and the loop inspected with the bracket on.",
+  "XH-4 mate moved out of the drum to below the floor notch; +Y anchor ear deleted.",
+  "Yaw stop +-133 -> +-120, soft +-130 -> +-117 (3 deg soft-to-stop gap kept, so the shove energy and its SF are unchanged) (15 deg margin to the servo's own stop > 7.2 deg spline clocking); lugs moved to +-42..54 deg.",
+  "Rim-to-pad gap 1.0 (0.5-1.5) -> 0.5 (0.3-0.8): rim lands after 0.8-1.1 deg; T5 is a ramp.",
+  "Index: 1 mm rim-edge notch at pan-frame 0 + skirt grooves at 0 / +90 (horn index check and 2-point calibration).",
+  "Mast M5 bolts captive in the pad sleeves from step 2; day-0 measuring gate before any print."
+ ],
+ "rev3_2_changes": [
+  "CR-H1: drum skirt r 35-38 with 4 raised pads (45/135/225/315), rim r 39 on the bracket, 1.0 mm gap -> tilt shove lands after 1.6-2.2 deg.",
+  "R-H2: external yaw stop at +-133: M5x25 striker + TPU sleeve on a rim lobe (r 45, pan-frame -X) against two PETG lugs on the skirt (+X wedge).",
+  "Keyed C270 saddle: boot slot in the back plate (upside-down impossible) + key bar across the front window top (backwards impossible).",
+  "iPhone provision: 2 nut traps + centre tick on the rim; keep-in checked against the pan stage and the view.",
+  "USB loop moved inside the drum (enclosed, no pinch points), free length 100 mm.",
+  "SER0044 numbers 0.90 nominal / 0.77 hot; pan slew at the contract limits 90 deg/s, 3 rad/s2 (MuJoCo check)."
+ ]
+}

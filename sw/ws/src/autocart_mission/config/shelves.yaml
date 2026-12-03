@@ -1,0 +1,35 @@
+# Shelf map for the mission (map frame of slam_toolbox, metres / rad). PLACEHOLDER numbers: re-measure on the demo map.
+#
+# Park pose = Nav2 goal where the robot stands PARALLEL to the shelf with its RIGHT side (arm, -y) facing it:
+#   * base centreline 0.40-0.45 m from the shelf FRONT FACE: the retracted gripper swing circle is ~0.33 m, so the robot
+#     can rotate there without touching the shelf (spec: no in-place turning closer than 450 mm). Items 50-120 mm
+#     behind the lip then need reach 0.21-0.33 m (arm_max 0.339).
+#   * TCP (x = -0.110 m in base_footprint) ~40 mm SHORT of the bay centre: nudges then only correct forward.
+# approach_dist: an approach waypoint this far behind the park pose on the same heading -> the last leg is straight.
+# lip_tags: two 40-50 mm tag36h11 tags on the front edge of the shelf board of this bay -> yaw check (optional).
+# slots: per-tag defaults for orders (items need no tags: order the LIP tag of the slot, grasp_offset moves the grasp
+#   point from the lip tag to the item, base axes: -y = into the shelf, +z = up).
+# look_pans: pans used only to FIND a tag; the planning measurement is always taken at plan_pan (0).
+# END_EFFECTOR so100 (default) - shelf STOCKING METADATA per slot (the item rule R5 rev 3 needs mass, depth AND size):
+#   board_tops: measured board-top heights (m above the floor; day-0 SHELF gate, >= 360 mm free above the high board)
+#   slots: {tag: {mass: kg (WEIGHED), depth: m (item centre behind the front face), size: [w along the face, d front-to-back
+#           (= jaw axis), h] m (MEASURED), tag_on: lip | item}}.  R5 rev 3: depth <= 0.100 -> <= 0.25 kg; 0.100-0.150 ->
+#           <= 0.05 kg (heavy items in the FRONT row); d 0.025-0.060 (grasp margin vs ~10 mm tag error), w <= 0.100,
+#           h 0.060-0.110 (h + the R7 loaded sag allowance <= 0.120). No size = refused (no guessed default).
+#           A 330 ml can (66 mm, 0.36 kg) is out: pick demo items to the rule and record them here.
+#   tag_on lip: the ordered tag sits on the board edge at the slot (gives face x and board); depth from the slot.
+#   tag_on item: the tag is on the item's front face (measured depth); the bay MUST have lip_tags (R8 docking check),
+#           else the item is refused (no_lip_tag).
+board_tops: [0.35, 0.85]
+home: {x: 0.0, y: 0.0, yaw: 0.0}
+shelves:
+  A:
+    {x: 2.0, y: 0.6, yaw: 0.0, approach_dist: 0.6, look_pans: [0.0, 0.35, -0.35]}
+    # SO-100 example (stocking metadata):
+    # {x: 2.0, y: 0.6, yaw: 0.0, approach_dist: 0.6, board_tops: [0.35, 0.85],
+    #  slots: {3: {mass: 0.25, depth: 0.08, size: [0.066, 0.055, 0.11]}, 4: {mass: 0.05, depth: 0.13, size: [0.06, 0.05, 0.10]}}}
+    # example with lip tags + slots:
+    # {x: 2.0, y: 0.6, yaw: 0.0, approach_dist: 0.6, look_pans: [0.0, 0.35, -0.35], lip_tags: [10, 11],
+    #  slots: {10: {grasp_offset: [0.0, -0.08, 0.06], width: 0.05}, 11: {grasp_offset: [0.0, -0.08, 0.06]}}}
+  B: {x: 3.0, y: 0.6, yaw: 0.0, approach_dist: 0.6, look_pans: [0.0, 0.35, -0.35]}
+  C: {x: 4.0, y: 0.6, yaw: 0.0, approach_dist: 0.6, look_pans: [0.0, 0.35, -0.35]}

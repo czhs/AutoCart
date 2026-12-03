@@ -1,0 +1,361 @@
+{
+ "note": "module_swap_check.py: shared carrier / harness / stage checks for the SO-100 (default) and elbow (fallback) modules",
+ "F_nose": {
+  "nose_tip_rev51": 407.0,
+  "nose_tip_rev3": 397.0,
+  "shelf_face_x": 420.0,
+  "gap_rev51": 13.0,
+  "gap_rev3": 23.0,
+  "note": "the nose is fixed stage, never past the face; shortening only adds clearance. The elbow window 938.5..960 is set by the moving bar / elbow / gripper past the face (integration v4), not the nose."
+ },
+ "G_tcp_check_pose": {
+  "pip": [
+   387.5,
+   -82.0,
+   426.0
+  ],
+  "tcp_target": [
+   387.5,
+   -82.0,
+   446.0
+  ],
+  "feasible": true,
+  "r": 230.0,
+  "z_arm": 300.0,
+  "q": [
+   0.2359,
+   1.491,
+   -0.6549,
+   0.3932,
+   -3.1416
+  ],
+  "box_min_mm": 9.6,
+  "pos_err_mm": 0.0,
+  "note": "box model (link mesh vertices vs part boxes), > 3 mm; the pip itself is not modelled"
+ },
+ "A_boss_vs_elbow_module": {
+  "worst": {
+   "r": -3.0,
+   "elbow_deg": 0.0,
+   "min_mm": 4.0,
+   "part": "ribbon_bridge_tray"
+  },
+  "rows": [
+   {
+    "r": -3.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 0.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 60.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 120.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 209.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 280.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 339.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 342.0,
+    "elbow_deg": 0.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": -3.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 0.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 60.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 120.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 209.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 280.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 339.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 342.0,
+    "elbow_deg": 45.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": -3.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 0.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 60.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 120.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 209.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 280.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 339.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 342.0,
+    "elbow_deg": 90.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": -3.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 0.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 60.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 120.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 209.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 280.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 339.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 342.0,
+    "elbow_deg": 135.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": -3.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 0.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 60.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 120.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 209.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 280.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 339.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   },
+   {
+    "r": 342.0,
+    "elbow_deg": 180.0,
+    "min_mm": 4.0,
+    "part": "ribbon_bridge_tray"
+   }
+  ]
+ },
+ "A_boss_vs_so100_stage": {
+  "r": 339.0,
+  "part": "end_cap",
+  "min_mm": 5.0
+ },
+ "B_home_striker_on_shared_carrier": {
+  "striker_volume_mm3": 1700.0,
+  "present_mm3": 1700.0,
+  "ok": true
+ },
+ "E_C1_vs_mast_top": {
+  "rows": [
+   {
+    "z_arm": 960.0,
+    "part": "C1 top wheel pair (+120)",
+    "min_mm": 11.5,
+    "vs": "lift_top_cap",
+    "zmax": 1087.6
+   },
+   {
+    "z_arm": 960.0,
+    "part": "C1 top wheel hardware",
+    "min_mm": 0.0,
+    "vs": "mast_2040x1000",
+    "zmax": 1087.5
+   },
+   {
+    "z_arm": 960.0,
+    "part": "C1 adapter extension (+88..+128)",
+    "min_mm": 0.9,
+    "vs": "mast_2040x1000",
+    "zmax": 1088.0
+   },
+   {
+    "z_arm": 971.6,
+    "part": "C1 top wheel pair (+120)",
+    "min_mm": 7.7,
+    "vs": "head/m5x20_shcs_mast_1@117",
+    "zmax": 1099.2
+   },
+   {
+    "z_arm": 971.6,
+    "part": "C1 top wheel hardware",
+    "min_mm": 0.0,
+    "vs": "mast_2040x1000",
+    "zmax": 1099.1
+   },
+   {
+    "z_arm": 971.6,
+    "part": "C1 adapter extension (+88..+128)",
+    "min_mm": 0.9,
+    "vs": "mast_2040x1000",
+    "zmax": 1099.6
+   }
+  ],
+  "mast_top_z": 1110.0,
+  "head_keepout_z": 1105.0,
+  "top_wheel_axle_at_hard_stop": 1091.6,
+  "wheel_on_rail": true,
+  "lift_stops_unchanged": {
+   "z_arm_soft": [
+    300.0,
+    960.0
+   ],
+   "hard": [
+    290.0,
+    971.6
+   ],
+   "elbow_high_board_window": [
+    938.5,
+    960.0
+   ]
+  }
+ },
+ "runtime_s": 171
+}

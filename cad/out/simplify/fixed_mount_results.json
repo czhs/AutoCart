@@ -1,0 +1,749 @@
+{
+ "model": "Quick feasibility study (simplify/arm_platform.md, option C): SO-100 on a FIXED mount (no telescoping stage).",
+ "runs": [
+  {
+   "r_f": 149.0,
+   "pan_x": 190.0,
+   "face_x": 230.0,
+   "riser_front_x": 223.0,
+   "stow": {
+    "top_z": 562.7,
+    "q": [
+     1.57,
+     3.5,
+     -3.14,
+     0.527,
+     0.0
+    ],
+    "clear_mm": 50.5,
+    "max_x": 225.4
+   },
+   "chains": [
+    {
+     "name": "rf149_low_d100_x270_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 18.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "elbow_flex",
+      3.41,
+      3.09,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      5.2,
+      4.41,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_low_d100_x290_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 18.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "shoulder_lift",
+      3.34,
+      2.97,
+      "L5"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.75,
+      4.03,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_low_d100_x250_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.1, 'stage/so100_deck')"
+      ],
+      "sample": 106
+     },
+     "min_link": 18.9,
+     "min_item": 8.1,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_low_d100_x230_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 104
+     },
+     "min_link": 18.9,
+     "min_item": -2.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_low_d100_x270_e-10",
+     "ok": true,
+     "fail": null,
+     "min_link": 15.2,
+     "min_item": 20.0,
+     "min_platform_shelf": 34.4,
+     "sf_025": [
+      "elbow_flex",
+      3.41,
+      3.09,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      5.2,
+      4.41,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_low_d100_x270_e10",
+     "ok": true,
+     "fail": null,
+     "min_link": 21.7,
+     "min_item": 20.0,
+     "min_platform_shelf": 48.8,
+     "sf_025": [
+      "elbow_flex",
+      3.41,
+      3.09,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      5.2,
+      4.41,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_low_d150_x270_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 13.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "shoulder_lift",
+      2.71,
+      2.45,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.3,
+      3.67,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_low_d150_x290_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 13.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "shoulder_lift",
+      2.71,
+      2.45,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.3,
+      3.67,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_low_d150_x250_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.3, 'stage/so100_deck')"
+      ],
+      "sample": 103
+     },
+     "min_link": 13.9,
+     "min_item": 8.3,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_low_d150_x230_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 101
+     },
+     "min_link": 13.9,
+     "min_item": -1.4,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_low_d150_x270_e-10",
+     "ok": true,
+     "fail": null,
+     "min_link": 11.1,
+     "min_item": 20.0,
+     "min_platform_shelf": 34.4,
+     "sf_025": [
+      "shoulder_lift",
+      2.93,
+      2.65,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.69,
+      4.01,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_low_d150_x270_e10",
+     "ok": true,
+     "fail": null,
+     "min_link": 17.2,
+     "min_item": 20.0,
+     "min_platform_shelf": 48.8,
+     "sf_025": [
+      "shoulder_lift",
+      2.52,
+      2.27,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      3.96,
+      3.38,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_high_d100_x270_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 18.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "elbow_flex",
+      3.41,
+      3.09,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      5.2,
+      4.41,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_high_d100_x290_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 18.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "shoulder_lift",
+      3.34,
+      2.97,
+      "L5"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.75,
+      4.03,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_high_d100_x250_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.1, 'stage/so100_deck')"
+      ],
+      "sample": 208
+     },
+     "min_link": 18.9,
+     "min_item": 8.1,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_high_d100_x230_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 206
+     },
+     "min_link": 18.9,
+     "min_item": -2.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_high_d100_x270_e-10",
+     "ok": true,
+     "fail": null,
+     "min_link": 15.2,
+     "min_item": 20.0,
+     "min_platform_shelf": 34.4,
+     "sf_025": [
+      "elbow_flex",
+      3.41,
+      3.09,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      5.2,
+      4.41,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_high_d100_x270_e10",
+     "ok": true,
+     "fail": null,
+     "min_link": 21.7,
+     "min_item": 20.0,
+     "min_platform_shelf": 48.8,
+     "sf_025": [
+      "elbow_flex",
+      3.41,
+      3.09,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      5.2,
+      4.41,
+      "L5"
+     ]
+    },
+    {
+     "name": "rf149_high_d150_x270_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 13.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "shoulder_lift",
+      2.71,
+      2.45,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.3,
+      3.67,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_high_d150_x290_e0",
+     "ok": true,
+     "fail": null,
+     "min_link": 13.9,
+     "min_item": 20.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": [
+      "shoulder_lift",
+      2.71,
+      2.45,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.3,
+      3.67,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_high_d150_x250_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.3, 'stage/so100_deck')"
+      ],
+      "sample": 203
+     },
+     "min_link": 13.9,
+     "min_item": 8.3,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_high_d150_x230_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 201
+     },
+     "min_link": 13.9,
+     "min_item": -1.4,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf149_high_d150_x270_e-10",
+     "ok": true,
+     "fail": null,
+     "min_link": 11.1,
+     "min_item": 20.0,
+     "min_platform_shelf": 34.4,
+     "sf_025": [
+      "shoulder_lift",
+      2.94,
+      2.65,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      4.69,
+      4.01,
+      "L1"
+     ]
+    },
+    {
+     "name": "rf149_high_d150_x270_e10",
+     "ok": true,
+     "fail": null,
+     "min_link": 17.2,
+     "min_item": 20.0,
+     "min_platform_shelf": 48.8,
+     "sf_025": [
+      "shoulder_lift",
+      2.52,
+      2.27,
+      "L1"
+     ],
+     "sf_005": [
+      "shoulder_lift",
+      3.97,
+      3.39,
+      "L1"
+     ]
+    }
+   ]
+  },
+  {
+   "r_f": 189.0,
+   "pan_x": 230.0,
+   "face_x": 270.0,
+   "riser_front_x": 263.0,
+   "stow": {
+    "top_z": 562.7,
+    "q": [
+     1.57,
+     3.5,
+     -3.14,
+     0.527,
+     0.0
+    ],
+    "clear_mm": 50.5,
+    "max_x": 265.4
+   },
+   "chains": [
+    {
+     "name": "rf189_low_d100_x290_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.1, 'stage/so100_deck')"
+      ],
+      "sample": 106
+     },
+     "min_link": 18.9,
+     "min_item": 8.1,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d100_x270_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 104
+     },
+     "min_link": 18.9,
+     "min_item": -2.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d100_x290_e-10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (7.5, 'stage/so100_deck')"
+      ],
+      "sample": 109
+     },
+     "min_link": 15.2,
+     "min_item": 7.5,
+     "min_platform_shelf": 34.4,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d100_x290_e10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.8, 'stage/so100_deck')"
+      ],
+      "sample": 105
+     },
+     "min_link": 21.7,
+     "min_item": 8.3,
+     "min_platform_shelf": 48.8,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d150_x290_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.3, 'stage/so100_deck')"
+      ],
+      "sample": 103
+     },
+     "min_link": 13.9,
+     "min_item": 8.3,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d150_x270_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 101
+     },
+     "min_link": 13.9,
+     "min_item": -1.4,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d150_x290_e-10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (9.9, 'stage/so100_deck')"
+      ],
+      "sample": 102
+     },
+     "min_link": 11.1,
+     "min_item": 8.3,
+     "min_platform_shelf": 34.4,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_low_d150_x290_e10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.3, 'stage/so100_deck')"
+      ],
+      "sample": 102
+     },
+     "min_link": 17.2,
+     "min_item": 8.3,
+     "min_platform_shelf": 48.8,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d100_x290_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.1, 'stage/so100_deck')"
+      ],
+      "sample": 208
+     },
+     "min_link": 18.9,
+     "min_item": 8.1,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d100_x270_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 206
+     },
+     "min_link": 18.9,
+     "min_item": -2.0,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d100_x290_e-10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (7.5, 'stage/so100_deck')"
+      ],
+      "sample": 208
+     },
+     "min_link": 15.2,
+     "min_item": 7.5,
+     "min_platform_shelf": 34.4,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d100_x290_e10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.8, 'stage/so100_deck')"
+      ],
+      "sample": 206
+     },
+     "min_link": 21.7,
+     "min_item": 8.3,
+     "min_platform_shelf": 48.8,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d150_x290_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.3, 'stage/so100_deck')"
+      ],
+      "sample": 203
+     },
+     "min_link": 13.9,
+     "min_item": 8.3,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d150_x270_e0",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (6.4, 'stage/so100_deck')"
+      ],
+      "sample": 201
+     },
+     "min_link": 13.9,
+     "min_item": -1.4,
+     "min_platform_shelf": 41.0,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d150_x290_e-10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (9.9, 'stage/so100_deck')"
+      ],
+      "sample": 201
+     },
+     "min_link": 11.1,
+     "min_item": 8.3,
+     "min_platform_shelf": 34.4,
+     "sf_025": null,
+     "sf_005": null
+    },
+    {
+     "name": "rf189_high_d150_x290_e10",
+     "ok": false,
+     "fail": {
+      "seg": "L4 out to y -200 (x -> drop x)",
+      "why": [
+       "item (8.3, 'stage/so100_deck')"
+      ],
+      "sample": 202
+     },
+     "min_link": 17.2,
+     "min_item": 8.3,
+     "min_platform_shelf": 48.8,
+     "sf_025": null,
+     "sf_005": null
+    }
+   ]
+  }
+ ]
+}

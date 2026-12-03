@@ -1,0 +1,30 @@
+# Logitech C270, 640x480 YUYV, mounted in PORTRAIT (head rev3.1): the RAW image stays 640x480; the URDF optical frame
+# carries the 90 deg roll (autocart_description arg head_cam_x_up). Intrinsics are in raw-image pixels.
+# PLACEHOLDER from Logitech's 55 deg DIAGONAL FOV: 640x480 -> 45.3 x 34.7 deg -> fx = 320 / tan(22.65 deg) = 767,
+# fy = 240 / tan(17.35 deg) = 768 (the old 554 = 60 deg HFOV guess was ~39 % off in range).
+# D = all zeros marks this file as UNCALIBRATED: tag_targets refuses to publish poses (throttled error) until it is
+# overwritten by a real calibration (a real calibration never returns exactly zero distortion).
+# CALIBRATE on day 1 IN THIS EXACT MODE (640x480 YUYV, same focus):
+#   ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.025 \
+#     --ros-args -r image:=/head_camera/image_raw -r camera:=/head_camera
+# and overwrite this file (keep the file name; hardware_sensors.launch.py points camera_info_url at it).
+image_width: 640
+image_height: 480
+camera_name: head_camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [767.0, 0.0, 319.5, 0.0, 767.0, 239.5, 0.0, 0.0, 1.0]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [767.0, 0.0, 319.5, 0.0, 0.0, 767.0, 239.5, 0.0, 0.0, 0.0, 1.0, 0.0]

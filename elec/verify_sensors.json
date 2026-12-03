@@ -1,0 +1,89 @@
+{
+  "area": "Sensors & buses (I2C addressing, bus topology, long runs, BNO085 interface, sensor power, laptop USB)",
+  "date": "2026-11-21",
+  "verdict": "works_with_changes",
+  "summary": "The sensors and buses can work with no new purchases, but the design doc's plan (all four I2C boards on one 100 kHz bus) must change. VL53L5CX and VL53L4CD are both 0x29. The BNO085 clock-stretches without limit when it has no data, which the ESP32 I2C controller cannot tolerate. Fix: run the BNO085 in UART-RVC mode and split the I2C boards across the ESP32's two controllers so no address changes are needed. Bus A (I2C0) carries the VL53L4CD and AMG8833; bus B (I2C1) carries the VL53L5CX alone. Power every breakout from 3.3 V, use twisted signal/ground pairs kept away from the stepper leads, plug the lidar straight into a laptop port, and check the laptop has 3 free USB ports.",
+  "i2c_address_map": {
+    "BNO085 (Adafruit 4754)": "0x4A default, 0x4B with DI/SA0 high. Recommended: not on I2C at all (UART-RVC).",
+    "VL53L5CX (SparkFun 18642)": "0x29 (7-bit; ST writes it as 0x52 8-bit). Changeable with vl53l5cx_set_i2c_address / setAddress(), but the change is volatile.",
+    "VL53L4CD (Adafruit 5396)": "0x29 (8-bit 0x52). Changeable only after power-up with XSHUT sequencing; volatile.",
+    "AMG8833 (Adafruit 3538)": "0x69 on the Adafruit board (library AMG88xx_ADDRESS 0x69). Panasonic: AD_SELECT to GND gives 0x68, to VDD gives 0x69.",
+    "conflicts": "VL53L5CX vs VL53L4CD (both 0x29) if they share a bus. That is the case in 'AutoCart Design.md' ('All four I2C boards share one bus'). There are no other conflicts.",
+    "fix": "Put them on different ESP32 I2C controllers (below). No address change, no XSHUT/LPn GPIO and no boot sequencing are needed."
+  },
+  "bus_topology": {
+    "UART2 (BNO085 UART-RVC)": "Wire the BNO085 P0 pad to 3V3 (P1 stays low), its TX/SDA pin to ESP32 GPIO16 (UART2 RX) at 115200 8N1. It sends a 19-byte packet at 100 Hz (yaw/pitch/roll in 0.01 deg, plus accel). This uses 1 GPIO and avoids I2C clock stretching entirely.",
+    "Bus A = I2C0 (Wire), SDA GPIO21 / SCL GPIO22, 100 kHz": "VL53L4CD 0x29 (base front, ~0.3 m) and AMG8833 0x69 (head, ~1.3 m through the pan joint). Pull-ups: 10k (L4CD) || 10k (AMG) = 5.0 k with both boards at Vin = 3.3 V. Bus C is about 1.6 m x 70 pF/m + ~40 pF of boards and pins = ~150 pF (200 pF worst case). tr = 0.8473*R*C = 635 ns (847 ns worst), under the 1000 ns standard-mode limit. For 400 kHz, add 2.2k at the ESP32 end (1.53 k total, 2.2 mA sink): tr = 194 ns (259 ns worst), under 300 ns.",
+    "Bus B = I2C1 (Wire1), SDA GPIO18 / SCL GPIO19, 400 kHz": "VL53L5CX alone (gripper, ~1.5 m up the mast and through the arm drag chain). Board pull-ups 2.2k. Bus C is about 1.5 m x 70 pF/m + ~30 pF = ~135 pF (175 pF at 100 pF/m). With 2.2k only, tr = 252 ns (326 ns worst): fine at 100 kHz, marginal at 400 kHz. Add 3.3k at the ESP32 end (2.2k||3.3k = 1.32 k, 2.5 mA sink, under 3 mA): tr = 151 ns (196 ns worst), so 400 kHz is OK. Do not attempt 1 MHz: the ST Fm+ table needs tr <= 120 ns, which means R*C <= 142 ns.",
+    "why_not_one_bus": "With both long branches on one bus (2.8 m of cable), C is ~246 pF. With 2.2k||10k pull-ups that gives tr = 376 ns, so the bus is stuck at 100 kHz. The firmware upload then takes ~8 s, 8x8 frames take 126 ms of bus time, and the VL53L5CX and VL53L4CD collide at 0x29.",
+    "alternative_if_pins_run_out": "Put the VL53L4CD on bus B. Hold its XSHUT low (1 GPIO), init the VL53L5CX and move it to 0x2A, then release XSHUT. At boot, probe 0x2A first, because the L5CX keeps its new address across an ESP32-only reset. This saves 1 GPIO net but puts the cliff sensor on the long arm cable."
+  },
+  "vl53l5cx_firmware_upload": {
+    "size": "~84-90 KB per power-up (UM2884: ~84 KB; SparkFun: ~90 KB). The sensor is RAM-based, so the upload repeats every power cycle.",
+    "time_100kHz_s": 7.97,
+    "time_400kHz_s": 1.99,
+    "time_1MHz_s": 0.80,
+    "method": "bytes*9 bits / f_SCL, +3% for ESP32 Wire 128-byte chunk overhead",
+    "verdict": "OK at either speed. 400 kHz on bus B (with the added 3.3k) gives a ~2 s boot. At 100 kHz the ~8 s boot is acceptable but annoying. Keep the L5CX 3.3 V supply outside the e-stop relay path, otherwise every e-stop forces a re-upload.",
+    "frame_bus_time": "An 8x8 frame with all default ULD outputs (~1.4 KB) takes 126 ms at 100 kHz (frame rate <= ~7 Hz) and 31.5 ms at 400 kHz (sensor max 15 Hz at 8x8). Disable unused outputs in platform.h to shrink frames."
+  },
+  "bno085": {
+    "datasheet_facts": "CEVA 1000-3927 v1.17. I2C is Fm only (<= 400 kb/s). 'The master device MUST support clock stretching.' 'If the BNO085 is polled and it has no data to send it will stretch the clock until it has data to send.' No repeated start. The host must answer H_INTN within ~10 ms.",
+    "esp32_problem": "The classic ESP32 I2C controller turns an SCL hold into a timeout. Its timeout register is 20 bits of 80 MHz APB cycles (max ~13 ms), and the driver default is ~10 SCL periods. An unbounded BNO085 stretch therefore causes ESP_ERR_TIMEOUT, bus resets and lost SHTP packets. Adafruit, SparkFun and ESP32 forum users all report BNO08x and ESP32 I2C failures.",
+    "recommendation": "UART-RVC (PS1=0, PS0=1): 1 wire, 100 Hz heading, needs the board's crystal (the Adafruit board demonstrates RVC). Fallback: full SH-2 over UART (P1 high, P0 low; 3 Mbaud, Adafruit_BNO08x begin_UART), which gives gyro rate and covariance at the cost of 2 pins. Avoid I2C. If you must use I2C, give it a bus of its own and read only on H_INTN, with RST wired."
+  },
+  "board_power": {
+    "rule": "Power every I2C breakout from 3.3 V. The DFR1015 has ONE output selected by solder bridge (factory 5 V), so there is no separate 3.3 V rail. The Adafruit boards pull SDA/SCL up to Vin through their level shifters, so a 5 V Vin would pull the bus to 5 V. That is above the ESP32's 3.6 V absolute maximum and the VL53L5CX's IOVDD limit.",
+    "VL53L5CX (SparkFun)": "3.3 V only. No regulator; AVDD and IOVDD are tied by the PSU jumper. ST DS13754 active ranging: AVDD 45 typ / 50 max mA plus IOVDD 50 typ / 80 max mA, and each has a +10 mA peak, so ~150 mA peak total (313 mW typ at 3V3/3V3). That exceeds the 100 mA from an Adafruit 3Vo pin, so feed it from the DevKitC 3V3. Cable drop over 1.5 m of 24 AWG is 0.25 ohm x 0.15 A = 38 mV.",
+    "VL53L4CD (Adafruit)": "Vin 3-5 V (on-board regulator and level shifting); run it at 3.3 V. ~22-25 mA typ, 40 mA peak.",
+    "AMG8833 (Adafruit)": "Vin 3-5 V (3.3 V regulator and level shifter); run it at 3.3 V. 4.5 mA typ (Panasonic). Bus Cb max 400 pF, fSCL max 400 kHz.",
+    "BNO085 (Adafruit)": "Vin 3-5 V (3.3 V regulator); run it at 3.3 V. ~15 mA (estimate).",
+    "3v3_budget": "ESP32 (no radio) ~80 mA + CP2102N 20 + VL53L5CX 150 peak + VL53L4CD 40 + AMG 4.5 + BNO 15 + encoders ~20 (estimate) = ~330 mA from the DevKitC AMS1117-3.3. The AMS1117 is fed ~4.6 V from USB through a BAT760 diode, so it dissipates 1.3 V x 0.33 A = 0.43 W. That is OK; the 1 A part has ~0.2 V of dropout margin left. Power the ESP32 ONLY from the laptop USB: Espressif says to use one and only one supply, so do not also feed the 5V pin from the DFR1015."
+  },
+  "cabling": {
+    "pairs": "Each long I2C run uses 6 conductors: SDA twisted with GND, SCL twisted with GND, 3V3 twisted with GND. Never twist SDA with SCL. Use stranded wire (a stranded Cat5e patch cord, ~52 pF/m per pair, or team 26-28 AWG stranded hand-twisted ~1 turn/cm), not solid, through the pan joint and the drag chain.",
+    "separation": "The mast report routes the ToF I2C in the same 16-way ribbon as the arm NEMA phases and the servo. With ~50 pF of adjacent-conductor mutual capacitance over 1.5 m, a 14.6 V TMC2209 phase edge in ~50 ns couples i = C dV/dt = 14.6 mA into a ~1.3 kohm pull-up node. That produces false SCL clocks and bus lock-ups. Put the stepper pairs at one edge of the ribbon, then >= 2 GND conductors, then SDA, GND, SCL, GND, 3V3. Better: run I2C in its own twisted cable.",
+    "ground": "Do not use the sensor GND conductors as the servo return. A SER0044 stall of ~2 A in 2 x 28 AWG over 1.5 m shifts ground by ~0.32 V (0.64 V loop), which eats I2C and ADC margin. Bring servo power and return in their own conductors and join grounds only at the base star point."
+  },
+  "usb": {
+    "rplidar_c1": "Slamtec C1 datasheet v1.1: 5 V (4.8-5.2 V), 230 mA typ / 260 mA max at 10 Hz, SYSTEM START 800 mA typ. 'Insufficient power ... insufficient motor speed during cold start.' UART is 460800 bps; the USB adapter uses a CP2102.",
+    "lidar_cable": "Voltage at the lidar = 5.0 V - I x (2 x L x R/m + ~0.1 ohm adapter/connectors). 1.0 m of 28 AWG: 4.86 V running, 4.58 V at start (FAIL). 1.5 m of 28 AWG: 4.41 V at start (FAIL). 0.5 m of 26 AWG: 4.81 V at start (borderline OK). 0.3 m of 24 AWG: 4.88 V (OK). Use the shortest cable that reaches, <= 0.5 m, with thick power wires (a phone charge cable). The lidar and laptop are both on the base.",
+    "ports": "Three devices with no hub: the lidar (CP2102), the stereo camera (Go1 head: Sunplus USB2.0 camera 1bcf:2cd1, UVC plus extension units, current not published, ~0.2-0.3 A estimated, measure with a USB meter) and the ESP32 (CP2102N, ~0.33 A including the 3V3 sensors). Total ~0.26/0.8 A (lidar running/start) + ~0.3 A + ~0.33 A = ~0.9 A steady, ~1.4 A at lidar start. Plug the lidar into its own USB 3 (900 mA) or USB-C port. Never put it behind an unpowered hub.",
+    "if_laptop_has_<3_ports": "First use a team-owned USB-C dock. Otherwise buy the Adafruit USB Mini Hub with Power Switch #2998 (4-port USB 2.0, unpowered), $4.95 at https://www.adafruit.com/product/2998, also at DigiKey 2998 (add it to the DigiKey order to avoid separate shipping; it fits the $6.73 remaining). Put the ESP32 and the camera on the hub (~0.6 A, so upstream from a USB3/USB-C port) and keep the lidar on a direct port.",
+    "udev": "The CP2102 (lidar) and CP2102N (ESP32) share VID:PID 10c4:ea60, so /dev/ttyUSB0/1 order is random. Use /dev/serial/by-path or by-id symlinks (or a udev rule) in the sllidar_ros2 and micro-ROS agent launch files.",
+    "camera_through_pan": "Keep the USB D+/D- as the original twisted pair at any splice. USB 2.0 HS tolerates the ~2 m run; use a thin high-flex cable as the head report says."
+  },
+  "esp32_gpio_budget": {
+    "available": "24 usable GPIO on a DevKitC WROOM-32E: 0,2,4,5,12-19,21-23,25-27,32-36,39. GPIO1/3 are the micro-ROS USB serial; 6-11 are flash; 34/35/36/39 are input-only with no pull-ups.",
+    "demand": "Encoders 4, DRV8871 4, STEP 3, DIR 3, servo PWM 2, gripper ADC 1, limit switches 3, e-stop sense 1, I2C 4, BNO RX 1 = 26, plus stepper EN, TMC UART and XSHUT if used. That is over budget.",
+    "fit_24": "34 gripper feedback (ADC1); 35/36 ENC_L A/B; 39/32 ENC_R A/B (external 10k pull-ups on 35/36/39 if the encoder is open-collector); 21/22 bus A; 18/19 bus B; 16 BNO RVC RX; 25/26 DRV_L IN1/IN2; 27/14 DRV_R IN1/IN2; 12/13/2 STEP lift/arm/pan (12 must be low at boot: OK, internal pull-down); 4/17/23 DIR lift/arm/pan; 5 gripper PWM; 0 tilt PWM (boot strap high, servo input is high-Z, OK); 33 three home switches wired in parallel (NO to GND, home one axis at a time); 15 e-stop NO sense. TMC2209 EN tied to GND (always enabled, which matches 'steppers keep holding'); TMC2209 in standalone mode (MS1/MS2 straps, VREF pot). 0 GPIO left over. If you want TMC UART or StallGuard, use the XSHUT single-bus alternative or drop a limit switch."
+  },
+  "firmware_notes": [
+    "Wire.begin(21,22,100000); Wire1.begin(18,19,400000); Wire.setTimeOut(20). On ESP_ERR_TIMEOUT, run bus recovery (9 SCL pulses) and re-init that bus only.",
+    "Treat any bus-A error or VL53L4CD timeout as 'cliff unknown' and stop the drive motors (fail safe), because the cliff sensor shares bus A with the head cable.",
+    "SparkFun VL53L5CX lib: call setWireMaxPacketSize(128) on ESP32 and begin(0x29, Wire1)."
+  ],
+  "sources": [
+    "https://learn.adafruit.com/adafruit-9-dof-orientation-imu-fusion-breakout-bno085/pinouts",
+    "https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf (CEVA 1000-3927 v1.17, sections 1.2.2, 1.2.5)",
+    "https://forum.arduino.cc/t/esp32-wroom-32-bno08x-imu-gy-bno080-fails-to-return-readings-i-c-setup-help-needed/1390255",
+    "https://esp32.com/viewtopic.php?p=113833 (ESP32 I2C timeout vs clock stretching)",
+    "https://mirrors.sustech.edu.cn/git/12411711/zephyr/-/commit/d5168a8d96607d9ca7a560b0c90d5e32be714ffc (ESP-IDF default 10-cycle SCL timeout)",
+    "https://cdn.sparkfun.com/assets/6/e/3/0/6/vl53l5cx-datasheet.pdf (ST DS13754 rev 2: Tables 7, 8, 12, 13)",
+    "https://st.com/resource/en/user_manual/um2884-a-guide-to-using-the-vl53l5cx-multizone-timeofflight-ranging-sensor-with-a-wide-field-of-view-ultra-lite-driver-uld-stmicroelectronics.pdf",
+    "https://learn.sparkfun.com/tutorials/qwiic-tof-imager---vl53l5cx-hookup-guide/hardware-overview (2.2k pull-ups, PSU jumper)",
+    "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html (3.3 V, ~90 KB firmware)",
+    "https://learn.adafruit.com/adafruit-vl53l4cd-time-of-flight-distance-sensor/pinouts",
+    "https://www.pololu.com/product/3692 (VL53L4CD 25 mA typ, 40 mA peak)",
+    "https://learn.adafruit.com/adafruit-amg8833-8x8-thermal-camera-sensor/pinouts",
+    "https://cdn-learn.adafruit.com/assets/assets/000/043/261/original/Grid-EYE_SPECIFICATIONS%28Reference%29.pdf (Panasonic Grid-EYE: 4.5 mA, 400 kHz, Cb 400 pF, AD_SELECT)",
+    "https://raw.githubusercontent.com/adafruit/Adafruit_AMG88xx/master/Adafruit_AMG88xx.h (0x69)",
+    "https://cdn.shopify.com/s/files/1/0058/3145/8904/files/SLAMTEC_rplidar_datasheet_C1_v1.1_en.pdf (Fig 2-7: 800 mA start, 230/260 mA)",
+    "https://cdn.robotshop.com/media/R/Rpk/RB-Rpk-41/pdf/slamtec-rplidar-c1-user-manual.pdf (CP2102 adapter)",
+    "https://www.dfrobot.com/product-2599.html (DFR1015: one selectable output, 5 V default)",
+    "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html (one supply only; GPIO notes)",
+    "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf (AMS1117-3.3, BAT760, CP2102N)",
+    "https://katie-hughes.github.io/cameras (Go1 head camera: Sunplus 1bcf:2cd1 UVC)",
+    "https://www.adafruit.com/product/2998 (USB Mini Hub, $4.95)"
+  ]
+}

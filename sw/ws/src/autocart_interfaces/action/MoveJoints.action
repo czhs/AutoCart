@@ -1,0 +1,21 @@
+# CONTRACT 2.5: per-joint ownership; a new goal preempts only goals sharing a joint with it.
+string[] joint_names
+float64[] positions             # SI, same units as /joint_states
+float64[] max_velocities        # optional, empty or 0 = default
+float64 timeout                 # s, 0 = auto (distance / vmax * 1.5 + 2)
+---
+int8 SUCCESS=0
+int8 INVALID_JOINT=1
+int8 OUT_OF_LIMITS=2
+int8 NOT_HOMED=3
+int8 NOT_ARMED=4
+int8 ESTOP=5
+int8 TIMEOUT=6
+int8 PREEMPTED=7
+int8 FAULT=8
+int8 GRIP_CONTACT=9             # gripper stopped on an object: success for a grasp
+int8 error_code
+string message
+float64[] final_positions
+---
+float64[] positions

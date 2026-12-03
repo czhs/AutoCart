@@ -1,0 +1,204 @@
+{
+ "window_C1a": {
+  "drop_mm": 180.0,
+  "z_arm": [
+   300.0,
+   960.0
+  ],
+  "z_ref": [
+   120.0,
+   780.0
+  ],
+  "base_bottom": [
+   252.0,
+   912.0
+  ],
+  "today": {
+   "z_arm": [
+    300.0,
+    960.0
+   ],
+   "base_bottom": [
+    432.0,
+    1092.0
+   ]
+  }
+ },
+ "window_C1b": {
+  "drop_mm": 120.0,
+  "z_arm": [
+   240.0,
+   960.0
+  ],
+  "z_ref": [
+   120.0,
+   840.0
+  ],
+  "base_bottom": [
+   252.0,
+   972.0
+  ],
+  "today": {
+   "z_arm": [
+    300.0,
+    960.0
+   ],
+   "base_bottom": [
+    432.0,
+    1092.0
+   ]
+  }
+ },
+ "lift_screw": {
+  "run_rpm": 360.0,
+  "whip_test_max_rpm": 400,
+  "today": {
+   "screw_z": [
+    288.0,
+    1067.6
+   ],
+   "length": 779.6,
+   "drive": "NEMA17 at the foot via 5->8 flexible coupler; top 2x 608 axially locked",
+   "span_mm": 766,
+   "fixed_pinned_rpm": 1799,
+   "fixed_free_rpm": 410
+  },
+  "C1a": {
+   "change": "none (same z_arm 300..960, motor stays at the foot)"
+  },
+  "C1b": {
+   "screw_z": [
+    255.0,
+    1105.0
+   ],
+   "length": 850.0,
+   "buy": "1x TR8x8 1000 mm + matching brass nut is NOT needed (same nut); cut to 850",
+   "drive": "NEMA17 moved to the mast top, coupler on the screw top above lift_top_cap; motor body z ~1100-1150 -> the head (base z 1110, envelope r 130 around (-165, -85); screw at (-148, -159) is 76 mm from the head axis) must rise ~70 mm on a printed spacer, or a GT2 belt offset drive is needed",
+   "span_free_mm": 785,
+   "fixed_free_rpm": 390,
+   "fixed_pinned_rpm_with_bottom_bushing": 1713,
+   "note": "free bottom end (fixed-free) is at/below the 360 rpm run speed -> a bottom steady bushing (printed sleeve or 608 on the foot cheek) is REQUIRED; with it the first whip mode is ~4x run speed"
+  }
+ },
+ "lift_umbilical": {
+  "rule": "rolling loop: constant length by construction while the moving straight run >= 0 (z_arm >= 232)",
+  "C1a": [
+   {
+    "z_arm": 300.0,
+    "moving_straight_run": 34.0,
+    "fixed_run": 386.0,
+    "bend_bottom_z": 269.0
+   },
+   {
+    "z_arm": 960.0,
+    "moving_straight_run": 364.0,
+    "fixed_run": 56.0,
+    "bend_bottom_z": 599.0
+   }
+  ],
+  "C1b": [
+   {
+    "z_arm": 240.0,
+    "moving_straight_run": 4.0,
+    "fixed_run": 416.0,
+    "bend_bottom_z": 239.0
+   },
+   {
+    "z_arm": 960.0,
+    "moving_straight_run": 364.0,
+    "fixed_run": 56.0,
+    "bend_bottom_z": 599.0
+   }
+  ],
+  "verdict_C1b": "OK but only 4 mm of moving run at z_arm 240; lower RIB_ZF 690 -> 670 (ribbon bracket) for 14 mm"
+ },
+ "lidar": {
+  "today_bin_uncut": 299.3,
+  "stow_zref150": {
+   "clear_deg": 340.2,
+   "blockers": []
+  },
+  "low_pick_zref120_r339": {
+   "clear_deg": 272.3,
+   "blockers": [
+    "stage/motor_plate",
+    "stage/carrier_u",
+    "stage/axle_strip_bottom",
+    "stage/wheel_rear_bottom",
+    "stage/wheel_front_bottom",
+    "stage/axle_rear_bottom",
+    "stage/axle_front_bottom",
+    "stage drag chain",
+    "stage root (new bracket)",
+    "stage hanger (new bracket)"
+   ]
+  },
+  "low_pick_zref120_r200": {
+   "clear_deg": 285.2,
+   "blockers": [
+    "stage/motor_plate",
+    "stage/carrier_u",
+    "stage/axle_strip_bottom",
+    "stage/wheel_rear_bottom",
+    "stage/wheel_front_bottom",
+    "stage/axle_rear_bottom",
+    "stage/axle_front_bottom",
+    "stage drag chain",
+    "stage root (new bracket)",
+    "stage hanger (new bracket)"
+   ]
+  }
+ },
+ "stow": {
+  "today": {
+   "z_ref": 300.0,
+   "z_arm": 300.0,
+   "lowest_stage_part_z": 345.0,
+   "lowest_arm_z": 420.9
+  },
+  "C1a": {
+   "z_ref": 150.0,
+   "z_arm": 330.0,
+   "lowest_stage_part_z": 195.0,
+   "lowest_arm_z": 270.9,
+   "robot_cg_z_change_mm": -23.4,
+   "robot_cg_z_mm": 307.1
+  },
+  "C1b": {
+   "z_ref": 150.0,
+   "z_arm": 270.0,
+   "lowest_stage_part_z": 195.0,
+   "lowest_arm_z": 270.9,
+   "robot_cg_z_change_mm": -24.7,
+   "robot_cg_z_mm": 305.8
+  },
+  "masses_kg": {
+   "stage": 1.214,
+   "so100": 0.829,
+   "carriage": 0.269
+  }
+ },
+ "push_tip": {
+  "today_N": 17.7,
+  "C1a_N": 17.81,
+  "C1b_N": 17.73,
+  "note": "horizontal push at the same TCP height / xy (high-board pose) -> F scales with W*d only; CG height does not enter"
+ },
+ "drag_chain": {
+  "R18": {
+   "chain_len_mm": 266,
+   "u_height_mm": 51,
+   "cable_extra_mm": 306
+  },
+  "R28": {
+   "chain_len_mm": 297,
+   "u_height_mm": 71,
+   "cable_extra_mm": 337
+  }
+ },
+ "static_cable_extra_mm": {
+  "C1a": 220.0,
+  "C1b": 160.0,
+  "what": "J12S 12 V lead + arm USB + wrist USB from the carriage panel down the hanger"
+ }
+}

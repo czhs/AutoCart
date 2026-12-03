@@ -1,0 +1,1636 @@
+[
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 110.0,
+"y": -175.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+110.0,
+-175.0,
+255.0
+],
+"secs": 332.5,
+"n_ik": 567,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+133
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+78
+],
+[
+[
+"robot",
+"jaw vs drop plate"
+],
+72
+],
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+65
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+63
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+41
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 150.0,
+"y": -175.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+150.0,
+-175.0,
+255.0
+],
+"secs": 43.8,
+"n_ik": 43,
+"ok": true,
+"approach": "top-down",
+"r": 11.5,
+"z_arm": 396.9,
+"q": [
+0.143,
+2.257,
+-0.269,
+-0.76,
+3.126
+],
+"sf": {
+"static": 5.67,
+"sj": "shoulder_lift",
+"dyn": 5.01,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 6.94,
+"sj": "shoulder_lift",
+"dyn": 6.45,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+20.4,
+"jaw vs drop plate"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 190.0,
+"y": -175.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+190.0,
+-175.0,
+255.0
+],
+"secs": 53.4,
+"n_ik": 42,
+"ok": true,
+"approach": "top-down",
+"r": 68.3,
+"z_arm": 363.2,
+"q": [
+0.202,
+1.495,
+-0.003,
+-0.261,
+-3.12
+],
+"sf": {
+"static": 10.0,
+"sj": "elbow_flex",
+"dyn": 6.94,
+"dj": "elbow_flex"
+},
+"sf05": {
+"static": 13.23,
+"sj": "elbow_flex",
+"dyn": 10.45,
+"dj": "elbow_flex"
+},
+"clear_robot": [
+6.9,
+"jaw vs drop plate"
+],
+"clear_env": [
+6.5,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 230.0,
+"y": -175.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+230.0,
+-175.0,
+255.0
+],
+"secs": 48.6,
+"n_ik": 41,
+"ok": true,
+"approach": "top-down",
+"r": 77.1,
+"z_arm": 413.3,
+"q": [
+0.088,
+2.458,
+-0.454,
+-0.776,
+2.978
+],
+"sf": {
+"static": 4.36,
+"sj": "shoulder_lift",
+"dyn": 3.88,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.4,
+"sj": "shoulder_lift",
+"dyn": 5.03,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+25.5,
+"upper_arm vs stage/spine_2020"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 270.0,
+"y": -175.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+270.0,
+-175.0,
+255.0
+],
+"secs": 48.5,
+"n_ik": 44,
+"ok": true,
+"approach": "top-down",
+"r": 119.5,
+"z_arm": 359.9,
+"q": [
+0.125,
+1.655,
+-0.236,
+-0.189,
+-3.142
+],
+"sf": {
+"static": 6.56,
+"sj": "shoulder_lift",
+"dyn": 5.91,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 9.08,
+"sj": "shoulder_lift",
+"dyn": 8.44,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+26.3,
+"upper_arm vs stage/spine_2020"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 300.0,
+"y": -175.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+300.0,
+-175.0,
+255.0
+],
+"secs": 488.2,
+"n_ik": 624,
+"ok": true,
+"approach": "top-down",
+"r": 57.8,
+"z_arm": 328.8,
+"q": [
+0.025,
+1.768,
+-0.769,
+0.23,
+0.34
+],
+"sf": {
+"static": 2.83,
+"sj": "shoulder_lift",
+"dyn": 2.65,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.28,
+"sj": "shoulder_lift",
+"dyn": 4.07,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+28.1,
+"shoulder vs drop 2020 post"
+],
+"clear_env": [
+3.3,
+"gripper vs bin wall -Y"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 110.0,
+"y": -145.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+110.0,
+-145.0,
+255.0
+],
+"secs": 359.6,
+"n_ik": 425,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+98
+],
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+78
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+49
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+47
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+37
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+31
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 150.0,
+"y": -145.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+150.0,
+-145.0,
+255.0
+],
+"secs": 46.9,
+"n_ik": 38,
+"ok": true,
+"approach": "top-down",
+"r": 0.0,
+"z_arm": 393.5,
+"q": [
+0.279,
+2.193,
+-0.283,
+-0.681,
+1.747
+],
+"sf": {
+"static": 4.84,
+"sj": "shoulder_lift",
+"dyn": 4.35,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 6.31,
+"sj": "shoulder_lift",
+"dyn": 5.9,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+14.6,
+"lower_arm vs stage/spine_2020"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 190.0,
+"y": -145.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+190.0,
+-145.0,
+255.0
+],
+"secs": 45.2,
+"n_ik": 39,
+"ok": true,
+"approach": "top-down",
+"r": 0.9,
+"z_arm": 336.3,
+"q": [
+0.228,
+1.478,
+-0.377,
+0.129,
+0.804
+],
+"sf": {
+"static": 3.92,
+"sj": "elbow_flex",
+"dyn": 3.37,
+"dj": "elbow_flex"
+},
+"sf05": {
+"static": 5.97,
+"sj": "elbow_flex",
+"dyn": 5.37,
+"dj": "elbow_flex"
+},
+"clear_robot": [
+12.4,
+"wrist vs stage/spine_2020"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 230.0,
+"y": -145.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+230.0,
+-145.0,
+255.0
+],
+"secs": 51.4,
+"n_ik": 40,
+"ok": true,
+"approach": "top-down",
+"r": 111.0,
+"z_arm": 349.0,
+"q": [
+0.468,
+1.13,
+-0.0,
+0.099,
+2.172
+],
+"sf": {
+"static": 4.43,
+"sj": "elbow_flex",
+"dyn": 3.76,
+"dj": "elbow_flex"
+},
+"sf05": {
+"static": 6.3,
+"sj": "elbow_flex",
+"dyn": 5.64,
+"dj": "elbow_flex"
+},
+"clear_robot": [
+6.0,
+"jaw vs drop plate"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 270.0,
+"y": -145.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+270.0,
+-145.0,
+255.0
+],
+"secs": 19.2,
+"n_ik": 42,
+"ok": true,
+"approach": "top-down",
+"r": 60.6,
+"z_arm": 329.9,
+"q": [
+0.165,
+1.66,
+-0.631,
+0.2,
+1.407
+],
+"sf": {
+"static": 3.38,
+"sj": "shoulder_lift",
+"dyn": 3.17,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.01,
+"sj": "shoulder_lift",
+"dyn": 4.76,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+13.6,
+"wrist vs stage/spine_2020"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 300.0,
+"y": -145.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+300.0,
+-145.0,
+255.0
+],
+"secs": 17.1,
+"n_ik": 43,
+"ok": true,
+"approach": "top-down",
+"r": 115.7,
+"z_arm": 368.5,
+"q": [
+0.204,
+1.876,
+-0.393,
+-0.253,
+1.274
+],
+"sf": {
+"static": 4.0,
+"sj": "shoulder_lift",
+"dyn": 3.69,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 5.75,
+"sj": "shoulder_lift",
+"dyn": 5.42,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+17.7,
+"lower_arm vs stage/spine_2020"
+],
+"clear_env": [
+6.6,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 110.0,
+"y": -115.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+110.0,
+-115.0,
+255.0
+],
+"secs": 302.9,
+"n_ik": 279,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+46
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+45
+],
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+40
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+39
+],
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+34
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+16
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 150.0,
+"y": -115.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+150.0,
+-115.0,
+255.0
+],
+"secs": 330.0,
+"n_ik": 420,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+129
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+67
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+49
+],
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+39
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+34
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+22
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 190.0,
+"y": -115.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+190.0,
+-115.0,
+255.0
+],
+"secs": 296.0,
+"n_ik": 418,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+123
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+87
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+44
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+40
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+33
+],
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+22
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 230.0,
+"y": -115.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+230.0,
+-115.0,
+255.0
+],
+"secs": 372.7,
+"n_ik": 411,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+119
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+87
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+51
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+33
+],
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+25
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+20
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 270.0,
+"y": -115.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+270.0,
+-115.0,
+255.0
+],
+"secs": 382.9,
+"n_ik": 426,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+111
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+69
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+58
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+41
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+25
+],
+[
+[
+"robot",
+"wrist vs drop plate"
+],
+20
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 300.0,
+"y": -115.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+300.0,
+-115.0,
+255.0
+],
+"secs": 334.9,
+"n_ik": 432,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+96
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+64
+],
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+59
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+53
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+43
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+32
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 110.0,
+"y": -85.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+110.0,
+-85.0,
+255.0
+],
+"secs": 273.7,
+"n_ik": 216,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+65
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+47
+],
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+32
+],
+[
+[
+"robot",
+"lower_arm vs stage/gt2_belt_6mm"
+],
+21
+],
+[
+[
+"robot",
+"gripper vs drop plate"
+],
+13
+],
+[
+[
+"robot",
+"lower_arm vs stage/carrier_u"
+],
+8
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 150.0,
+"y": -85.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+150.0,
+-85.0,
+255.0
+],
+"secs": 165.8,
+"n_ik": 390,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+124
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+91
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+47
+],
+[
+[
+"robot",
+"lower_arm vs stage/gt2_belt_6mm"
+],
+37
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+19
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+15
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 190.0,
+"y": -85.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+190.0,
+-85.0,
+255.0
+],
+"secs": 213.7,
+"n_ik": 425,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+134
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+119
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+40
+],
+[
+[
+"robot",
+"lower_arm vs stage/gt2_belt_6mm"
+],
+28
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+17
+],
+[
+[
+"robot",
+"wrist vs stage/spine_2020"
+],
+14
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 230.0,
+"y": -85.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+230.0,
+-85.0,
+255.0
+],
+"secs": 210.8,
+"n_ik": 436,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+127
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+112
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+43
+],
+[
+[
+"robot",
+"lower_arm vs stage/gt2_belt_6mm"
+],
+34
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+25
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+25
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 270.0,
+"y": -85.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+270.0,
+-85.0,
+255.0
+],
+"secs": 226.6,
+"n_ik": 447,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+137
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+114
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+50
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+29
+],
+[
+[
+"robot",
+"lower_arm vs stage/gt2_belt_6mm"
+],
+24
+],
+[
+[
+"robot",
+"wrist vs stage/spine_2020"
+],
+13
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 300.0,
+"y": -85.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+300.0,
+-85.0,
+255.0
+],
+"secs": 252.2,
+"n_ik": 472,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+106
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+91
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+79
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+43
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+35
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+30
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 110.0,
+"y": -55.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+110.0,
+-55.0,
+255.0
+],
+"secs": 59.3,
+"n_ik": 114,
+"ok": true,
+"approach": "tilt15@270",
+"r": 56.8,
+"z_arm": 300.5,
+"q": [
+1.577,
+1.724,
+-0.934,
+0.7,
+1.48
+],
+"sf": {
+"static": 3.25,
+"sj": "shoulder_lift",
+"dyn": 3.08,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.49,
+"sj": "shoulder_lift",
+"dyn": 4.28,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+6.1,
+"lower_arm vs stage/carrier_u"
+],
+"clear_env": [
+3.5,
+"shoulder vs bin wall -Y"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 150.0,
+"y": -55.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+150.0,
+-55.0,
+255.0
+],
+"secs": 73.6,
+"n_ik": 152,
+"ok": true,
+"approach": "tilt15@270",
+"r": 95.9,
+"z_arm": 305.1,
+"q": [
+1.571,
+1.744,
+-0.918,
+0.665,
+1.474
+],
+"sf": {
+"static": 3.23,
+"sj": "shoulder_lift",
+"dyn": 3.06,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.46,
+"sj": "shoulder_lift",
+"dyn": 4.25,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+6.9,
+"lower_arm vs stage/carrier_u"
+],
+"clear_env": [
+3.5,
+"shoulder vs bin wall -Y"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 190.0,
+"y": -55.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+190.0,
+-55.0,
+255.0
+],
+"secs": 52.3,
+"n_ik": 181,
+"ok": true,
+"approach": "tilt15@270",
+"r": 135.9,
+"z_arm": 326.8,
+"q": [
+1.571,
+1.864,
+-0.868,
+0.495,
+1.461
+],
+"sf": {
+"static": 3.12,
+"sj": "shoulder_lift",
+"dyn": 2.94,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.25,
+"sj": "shoulder_lift",
+"dyn": 4.05,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+6.2,
+"lower_arm vs stage/gt2_belt_6mm"
+],
+"clear_env": [
+7.3,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 230.0,
+"y": -55.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+230.0,
+-55.0,
+255.0
+],
+"secs": 171.0,
+"n_ik": 446,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+145
+],
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+134
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+56
+],
+[
+[
+"robot",
+"lower_arm vs stage/gt2_belt_6mm"
+],
+35
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+17
+],
+[
+[
+"pregrasp/liftout",
+null
+],
+12
+]
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 270.0,
+"y": -55.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+270.0,
+-55.0,
+255.0
+],
+"secs": 61.5,
+"n_ik": 197,
+"ok": true,
+"approach": "tilt15@270",
+"r": 182.1,
+"z_arm": 351.8,
+"q": [
+1.571,
+2.037,
+-0.852,
+0.307,
+-1.452
+],
+"sf": {
+"static": 3.14,
+"sj": "shoulder_lift",
+"dyn": 2.93,
+"dj": "shoulder_lift"
+},
+"sf05": {
+"static": 4.28,
+"sj": "shoulder_lift",
+"dyn": 4.05,
+"dj": "shoulder_lift"
+},
+"clear_robot": [
+5.9,
+"lower_arm vs stage/gt2_belt_6mm"
+],
+"clear_env": [
+7.4,
+"jaw vs bin floor"
+]
+},
+{
+"mount": "drop200y-75x30",
+"task": "bin",
+"x": 300.0,
+"y": -55.0,
+"h": 50.0,
+"F": 230.0,
+"depth": 40.0,
+"target": [
+300.0,
+-55.0,
+255.0
+],
+"secs": 157.2,
+"n_ik": 479,
+"ok": false,
+"reject": [
+[
+[
+"robot",
+"lower_arm vs stage/spine_2020"
+],
+139
+],
+[
+[
+"robot",
+"upper_arm vs stage/spine_2020"
+],
+103
+],
+[
+[
+"robot",
+"lower_arm vs stage/end_cap"
+],
+53
+],
+[
+[
+"robot",
+"upper_arm vs stage/carrier_u"
+],
+50
+],
+[
+[
+"robot",
+"upper_arm vs stage/end_cap"
+],
+36
+],
+[
+[
+"robot",
+"gripper vs drop 2020 post"
+],
+19
+]
+]
+}
+]

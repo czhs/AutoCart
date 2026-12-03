@@ -1,0 +1,40 @@
+# AutoCart udev rules -> /dev/autocart_esp32, /dev/autocart_lidar, /dev/autocart_cam, /dev/autocart_wristcam (alias
+# /dev/autocart_wrist_cam), /dev/autocart_so100 (END_EFFECTOR so100)
+# rev C6 (elec/electrical_design.md section 21): a user-owned USB hub sits on TB4 #2 and carries the SO-100 adapter (hub
+# port 1 'ARM' -> J17) and the wrist camera (hub port 2 'WRIST' -> J18). ESP32, lidar and head camera stay on direct
+# ports. Behind the hub the port paths gain a hub tier (e.g. ...-usb-0:3.1:1.0 / ...-usb-0:3.2:1.0): those two are
+# keyed on VID:PID (each is the only one of its kind on the robot).
+# Install on the laptop:  sudo cp 99-autocart.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+#
+# THE ONLY AutoCart udev rule file (the old autocart_hw_bridge template is deleted: it preferred serial keying, which
+# breaks the spare ESP32).
+# ESP32 and RPLIDAR C1 adapter are BOTH CP2102 (10c4:ea60): VID:PID cannot tell them apart, and keying on the serial
+# number ties the rule to ONE board (a swapped-in spare ESP32 would get no symlink). So both are keyed on the laptop
+# USB PORT ONLY (ENV{ID_PATH}): whatever board is in the port marked ESP32 is /dev/autocart_esp32. The ESP32 cable
+# ALWAYS goes in the laptop port marked ESP32, the lidar cable in the port marked LIDAR. No edit is needed to swap an
+# ESP32.
+# DAY 0 (once, on the demo laptop): plug the ESP32 into the port you mark ESP32 and the lidar into the port you mark
+# LIDAR, then read the two paths and replace the two XXX placeholders below (nothing works until they are filled):
+#     udevadm info -q property -n /dev/ttyUSB0 | grep ID_PATH=     (and /dev/ttyUSB1)
+# Mark the two laptop ports (tape + pen) the same moment. preflight.sh checks that all three symlinks exist.
+
+# ESP32 (any CP2102 / CH340 board) on the laptop port marked ESP32. -hupcl: CONTRACT 1.7.
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:XXX-usb-0:1:1.0", SYMLINK+="autocart_esp32", MODE="0666", RUN+="/bin/stty -F /dev/%k -hupcl"
+# RPLIDAR C1 (CP2102) on the laptop port marked LIDAR
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:XXX-usb-0:2:1.0", SYMLINK+="autocart_lidar", MODE="0666"
+# Logitech C270 (046d:0825): unique VID:PID, so no port needed; capture node only (index 0)
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", ATTR{index}=="0", SYMLINK+="autocart_cam", MODE="0666"
+# Wrist UVC board (38 x 38, OPTIONAL) on hub port 2 'WRIST' (J18).
+# Day 0: `lsusb` -> put its VID:PID in the first rule (preferred: unique on this robot unless it is a 2nd C270); the
+# second rule is the port-path fallback for the SO-100 (hub port 2: replace XXX and the hub tier from `udevadm info`).
+# If the wrist camera is a 2nd C270: use ONLY the port-path rule and ALSO key the head-cam rule above on its port path.
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="XXXX", ATTR{index}=="0", SYMLINK+="autocart_wristcam autocart_wrist_cam", MODE="0666"
+#SUBSYSTEM=="video4linux", ENV{ID_PATH}=="pci-0000:XXX-usb-0:3.2:1.0", ATTR{index}=="0", SYMLINK+="autocart_wristcam autocart_wrist_cam", MODE="0666"
+# SO-100 Waveshare Bus Servo Adapter (A), USB mode (expected CH343, 1a86; CONFIRM with lsusb) behind the ADuM3160, on
+# hub port 1 'ARM' (rev C6; was TB4 #2 direct). It is the only 1a86 tty on the robot unless the ESP32 is a CH340/CH9102:
+# then add ATTRS{serial}=="<CH343 serial>" (or the hub-port path ...-usb-0:3.1:1.0).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", SYMLINK+="autocart_so100", MODE="0666", ATTR{power/control}="on"
+# If `lsusb` shows the SO-100 adapter as FTDI (0403:6001/6014) instead of CH343: its default 16 ms latency timer makes the
+# 50 Hz sync read miss (23 ms read timeout in a 20 ms tick, 3 misses abort a path). Set it to 1 ms (uncomment; and change
+# ATTRS{idVendor} above to "0403"). so100_calibrate scan prints the read round-trip time to confirm.
+#ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"
