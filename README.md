@@ -34,7 +34,8 @@ Motor constants are estimates until the bench tests in `plan/build_plan.md`. Som
 | `sw/` | ROS 2 Humble workspace; `CONTRACT.md` defines interfaces, `constants.yaml` the shared numbers |
 | `sim/` | MuJoCo models, harness and reports |
 | `plan/` | `build_plan.md`, `MECH_BUILD_GUIDE.md` |
-| `sheet/` | Parts list data |
+| [`AutoCart Parts List.xlsx`](AutoCart%20Parts%20List.xlsx) | Frozen Build18 order, team purchases, and parts to confirm you own |
+| `sheet/` | Parts list data; rebuild the spreadsheet with `python3 sheet/build_team_sheet.py` |
 
 ## Common commands
 
