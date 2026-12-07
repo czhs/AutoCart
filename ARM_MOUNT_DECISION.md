@@ -22,7 +22,7 @@ All numbers come from `cad/out/floor_reach/arm_reach_down/` (box model: gripper 
 |---|---|---|---|---|
 | Upright on stage (current CAD) | no | no | yes | lowest gripper about 225 mm |
 | **Upside down under the stage carrier** | 12/12 | 30/30 | from the side only; SF 1.4-1.9 | simplest change; a small C-shaped hanger |
-| Front drop plate (180 mm down, 200 mm forward) | 12/12 | link-collision check unfinished | 6/6 at 800 mm; 50 mm items at 850 | long lever off the mast; seen as a bad move |
+| Front drop plate (180 mm down, 200 mm forward) | 12/12 | **0/30** (also 0/30 at 150 mm down) | 6/6 at 800 mm; 50 mm items at 850 | ruled out: the arm hits the stage belt, spine and end cap, and its own plate, reaching back into the basket; also a long lever off the mast |
 | Basket raised on feet | no | 29/30 | yes | doesn't solve the floor shelf |
 | Longer printed arm segments | no | yes at +60/+60 mm | - | still misses the floor at +100/+100 |
 | Mast at the front, no stage | depends on driving | basket must sit within about 20 cm of the arm | depends | deletes the stage; the robot drives to position the arm |
@@ -31,7 +31,7 @@ Rejected by the team: a drop hanger, a second arm, and mecanum wheels (two drive
 
 ## Visuals
 
-- `cad/out/floor_reach/arm_reach_down/reach3d/index.html` is a rotatable 3D reach volume for the front drop plate. Serve the folder (`python3 -m http.server`) and open it.
+- `cad/out/floor_reach/arm_reach_down/reach3d/index.html` is a rotatable 3D reach volume for the front drop plate (ruled out; it shows gripper reach only, not link collisions). Serve the folder (`python3 -m http.server`) and open it.
 - `cad/out/floor_reach/SUMMARY.md` and `reach_map_front.png` give the 2D maps.
 
 ## Suggested next step
