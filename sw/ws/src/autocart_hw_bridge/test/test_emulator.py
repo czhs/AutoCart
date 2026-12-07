@@ -77,7 +77,7 @@ def test_homing_and_move():
     assert abs(r.hw.phys[P.AX_LIFT] - 0.4) < 1e-4      # physical agrees with the reported joint
 
 
-def test_heartbeat_and_estop_rules():
+def test_heartbeat_and_battery_unplug_rules():
     r = Rig()
     r.configure()
     r.run(0.05)
@@ -91,14 +91,18 @@ def test_heartbeat_and_estop_rules():
     assert r.emu.wheel == [0.0, 0.0] or max(abs(w) for w in r.emu.wheel) < 1e-6
     assert r.state().fault_bits & (1 << P.F_HEARTBEAT)
     r.run(0.1)
-    r.hw.vsw_mV = 0                              # e-stop
+    assert r.state().vsw_mV == 0 and not r.state().fault_bits & (1 << P.F_ESTOP)   # elec rev C9: no VSW / e-stop
+    r.hw.vsw_mV = 0                              # battery J1 unplugged: both stepper drivers silent
     r.run(0.1)
     st = r.state()
-    assert st.mode == P.MODE_ESTOP and not st.homed_mask & 0x06
-    assert st.homed_mask & 0x01     # elec rev C8: the stationary lift stays powered (BUS_AO) and homed, any screw
+    assert st.mode == P.MODE_FAULT and st.fault_bits & (1 << P.F_DRIVER) and not st.homed_mask & 0x03
+    assert r.action(P.OP_CLEAR_FAULT).result == P.ACK_REFUSED_STATE                  # still unplugged
     r.hw.vsw_mV = 12600
     r.run(0.1)
-    assert r.state().mode == P.MODE_DISARMED
+    assert r.action(P.OP_CLEAR_FAULT).result == P.ACK_OK
+    r.run(0.05)
+    assert r.state().mode == P.MODE_DISARMED and not r.state().fault_bits & (1 << P.F_DRIVER)
+    assert r.action(P.OP_ARM).result == P.ACK_OK
 
 
 def test_cliff_block_and_override():
@@ -177,7 +181,8 @@ def test_elbow_flip_interlocks_and_drive_block():
 
 
 def test_estop_with_elbow_out_refuses_arm_until_stowed_by_hand():
-    """Firmware ARMR_ELBOW (detail 6): after an e-stop with the forearm out the elbow angle is unknown; ARM is refused
+    """Firmware ARMR_ELBOW (detail 6): after a power loss (rev C9: battery unplugged; was the e-stop) with the forearm out
+    the elbow angle is unknown; ARM is refused
     until the operator swings the unpowered forearm to the stow (ELBOW_STOWED closes), then ARM re-stows it at pi."""
     r = _homed_rig()
     r.cmd.update(joint_mask=(1 << P.AX_LIFT), lift_pos=0.50)
@@ -185,11 +190,14 @@ def test_estop_with_elbow_out_refuses_arm_until_stowed_by_hand():
     r.cmd.update(joint_mask=(1 << P.AX_LIFT) | (1 << P.AX_ELBOW), elbow_pos=0.0)
     r.run(2.5)
     assert abs(r.state().elbow_pos) < 1e-3
-    r.hw.vsw_mV = 0                              # e-stop with the elbow out
+    r.hw.vsw_mV = 0                              # battery unplugged with the elbow out
     r.run(0.1)
-    assert r.state().mode == P.MODE_ESTOP and not r.state().homed_mask & (1 << P.AX_ELBOW)
+    assert r.state().mode == P.MODE_FAULT and not r.state().homed_mask & (1 << P.AX_ELBOW)
     r.hw.vsw_mV = 12600
     r.run(0.1)
+    assert r.action(P.OP_CLEAR_FAULT).result == P.ACK_OK
+    assert r.state().mode in (P.MODE_FAULT, P.MODE_DISARMED)
+    r.run(0.05)
     assert r.state().mode == P.MODE_DISARMED
     ack = r.action(P.OP_ARM)
     assert ack.result == P.ACK_REFUSED_STATE and ack.detail == 6
@@ -202,9 +210,9 @@ def test_estop_with_elbow_out_refuses_arm_until_stowed_by_hand():
     assert st.mode == P.MODE_ARMED and abs(st.elbow_pos - 3.14159) < 1e-3 and st.homed_mask & (1 << P.AX_ELBOW)
 
 
-def test_no_nut_switch_override_gone_and_estop_while_lifting_unhomes():
-    """Elec rev C8: no nut switch (OVERRIDE -> BAD_ARG, lowering never refused); an e-stop while the lift steps
-    un-homes it (stopped dead), a stationary lift keeps its home."""
+def test_no_nut_switch_override_gone_and_disarm_while_lifting_keeps_home():
+    """Elec rev C8: no nut switch (OVERRIDE -> BAD_ARG, lowering never refused). Elec rev C9: no hardware e-stop; a
+    software DISARM while the lift steps ramps it down and it keeps its home."""
     r = _homed_rig()
     assert r.action(P.OP_OVERRIDE, P.OVERRIDE_NUT_SEATED).result == P.ACK_BAD_ARG
     r.cmd.update(joint_mask=(1 << P.AX_LIFT), lift_pos=0.40)
@@ -215,6 +223,28 @@ def test_no_nut_switch_override_gone_and_estop_while_lifting_unhomes():
     assert st.lift_pos < 0.33 and not st.fault_bits & (1 << P.F_NUT_SEPARATED)
     r.cmd.update(lift_pos=0.45)
     r.run(1.0)
-    r.hw.vsw_mV = 0
+    r.action(P.OP_DISARM)
     r.run(0.1)
-    assert r.state().mode == P.MODE_ESTOP and not r.state().homed_mask & 0x01
+    assert r.state().mode == P.MODE_DISARMED and r.state().homed_mask & 0x03 == 0x03
+
+
+def test_c10_pan_external_and_battery_sense():
+    """Elec rev C10 firmware: HELLO bit5 (and bit2), CMD pan ignored (no servo output), STATE pan_pos 0, vsw_mV measured."""
+    r = Rig(c10=True)
+    applied = []
+    real = r.hw.apply
+    r.hw.apply = lambda *a: (applied.append(dict(a[4])), real(*a))
+    r.configure()
+    r.run(0.05)
+    hello = [m for t, _, m in r.frames if t == P.HELLO][-1]
+    assert hello.features & P.FEAT_PAN_EXTERNAL and hello.features & P.FEAT_PAN_SERVO
+    r.action(P.OP_ARM)
+    r.action(P.OP_HOME)
+    r.run(15.0)
+    r.cmd.update(pan_pos=1.0, joint_mask=0x1F)
+    r.run(2.0)
+    st = r.state()
+    assert st.pan_pos == 0.0 and not st.moving_mask & (1 << P.AX_PAN)
+    assert all(P.AX_PAN not in s for s in applied)
+    assert st.vsw_mV == r.hw.vsw_mV > 9000
+    assert Rig().emu.features & P.FEAT_PAN_EXTERNAL == 0                  # pre-C10 default unchanged

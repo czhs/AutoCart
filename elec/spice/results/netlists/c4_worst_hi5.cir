@@ -1,0 +1,108 @@
+* AutoCart rev C - CHECK 4: FIT0185 Hall encoder -> ESP32 PCNT input at maximum wheel speed, for the four
+* interface options of section 6 (the output type is undocumented; bench test decides).
+* Max speed: 83 rpm x 131 x 16 PPR / 60 = 2.9 kHz per channel at 12 V; worst case (duty cap fails, 14.6 V,
+* unloaded wheel) 3.5 kHz -> simulate FENC = 4 kHz. A/B nominal 90 deg apart, worst Hall placement 60 deg.
+* Cable: J2/J3 lead ~0.5 m, simulate CABLE = 1 m at 100 pF/m (worst), 5-section RC; ESP32 pin 5 pF + 5 pF perfboard.
+* ESP32 input thresholds at VDD = 3.2 V: VIH = 0.75*VDD = 2.40 V, VIL = 0.25*VDD = 0.80 V; abs max VDD + 0.3 V.
+*  A  : open-collector, 4.7k pull-up to 3V3 at the ESP32 (section 6 step 2)
+*  A2 : open-collector with only an on-board 10k pull-up to a 3.3 V encoder supply ("wire directly")
+*  B  : open-collector with on-board 10k pull-up to 5 V + 15k to GND at the ESP32 (section 6 step 3)
+*  C  : push-pull 5 V output (100 ohm) -> 10k series + 20k to GND at the ESP32 (section 6 step 3)
+*BEGIN_PARAMS
+.param FENC=4k PHASE=60 CPM=100p CABLE=1.0 V5=5.25 V33=3.2
+*END_PARAMS
+.param TP={1/FENC} TD={TP*PHASE/360}
+.model SOC SW(VT=0.5 VH=0.05 RON=30 ROFF=1e9)
+V33 v33 0 {V33}
+V5 v5 0 {V5}
+* logic-level Hall state for channel A (1 = output LOW, transistor on)
+Vha ha 0 PULSE(0 1 {TP/4} 100n 100n {TP/2-100n} {TP})
+Vhb hb 0 PULSE(0 1 {TP/4+TD} 100n 100n {TP/2-100n} {TP})
+.subckt CAB in out PARAMS: CT=100p RT=0.2
+R1 in a1 {RT/5}
+C1 a1 0 {CT/5}
+R2 a1 a2 {RT/5}
+C2 a2 0 {CT/5}
+R3 a2 a3 {RT/5}
+C3 a3 0 {CT/5}
+R4 a3 a4 {RT/5}
+C4 a4 0 {CT/5}
+R5 a4 out {RT/5}
+C5 out 0 {CT/5}
+.ends
+* ---- A: OC + 4.7k at ESP32 ----
+SAa oa 0 ha 0 SOC
+XcA oa pA CAB CT={CPM*CABLE} RT=0.2
+RpuA pA v33 4.7k
+CinA pA 0 10p
+* ---- A2: OC + on-board 10k to 3.3 V encoder supply ----
+SA2 oa2 0 ha 0 SOC
+Rpu2 oa2 v33 10k
+Xc2 oa2 pA2 CAB CT={CPM*CABLE} RT=0.2
+Cin2 pA2 0 10p
+* ---- B: OC + on-board 10k to 5 V, 15k to GND at the ESP32 (channel A and B for edge spacing) ----
+SB oB 0 ha 0 SOC
+RpuB oB v5 10k
+XcB oB pB CAB CT={CPM*CABLE} RT=0.2
+RgB pB 0 15k
+CinB pB 0 10p
+SBb oBb 0 hb 0 SOC
+RpuBb oBb v5 10k
+XcBb oBb pBb CAB CT={CPM*CABLE} RT=0.2
+RgBb pBb 0 15k
+CinBb pBb 0 10p
+* ---- C: push-pull 5 V -> 10k series + 20k at the ESP32 (inverted logic of ha: output high when ha=0) ----
+BdrvC dC 0 V = {V5}*(1-V(ha))
+RoC dC oC 100
+XcC oC cC CAB CT={CPM*CABLE} RT=0.2
+RsC cC pC 10k
+RgC pC 0 20k
+CinC pC 0 10p
+.tran 20n {3*TP} 0 50n
+.control
+run
+* rise/fall 10-90 % on the 2nd edges, threshold delays from the Hall edge (Hall output edge at 0.5 of ha)
+meas tran trA trig v(pA) val=0.33 rise=2 targ v(pA) val=2.97 rise=2
+meas tran trA2 trig v(pA2) val=0.33 rise=2 targ v(pA2) val=2.97 rise=2
+meas tran trB trig v(pB) val=0.30 rise=2 targ v(pB) val=2.70 rise=2
+meas tran trC trig v(pC) val=0.33 rise=2 targ v(pC) val=3.0 rise=2
+meas tran dRA trig v(ha) val=0.5 fall=2 targ v(pA) val=2.40 rise=2
+meas tran dFA trig v(ha) val=0.5 rise=2 targ v(pA) val=0.80 fall=2
+meas tran dRA2 trig v(ha) val=0.5 fall=2 targ v(pA2) val=2.40 rise=2
+meas tran dFA2 trig v(ha) val=0.5 rise=2 targ v(pA2) val=0.80 fall=2
+meas tran dRB trig v(ha) val=0.5 fall=2 targ v(pB) val=2.40 rise=2
+meas tran dFB trig v(ha) val=0.5 rise=2 targ v(pB) val=0.80 fall=2
+meas tran dRC trig v(ha) val=0.5 fall=2 targ v(pC) val=2.40 rise=2
+meas tran dFC trig v(ha) val=0.5 rise=2 targ v(pC) val=0.80 fall=2
+meas tran vhA max v(pA) from=5.000000e-04 to=7.500000e-04
+meas tran vlA min v(pA) from=5.000000e-04 to=7.500000e-04
+meas tran vhA2 max v(pA2) from=5.000000e-04 to=7.500000e-04
+meas tran vhB max v(pB) from=5.000000e-04 to=7.500000e-04
+meas tran vlB min v(pB) from=5.000000e-04 to=7.500000e-04
+meas tran vhC max v(pC) from=5.000000e-04 to=7.500000e-04
+meas tran vlC min v(pC) from=5.000000e-04 to=7.500000e-04
+* A/B edge spacing as seen by PCNT (option B, rising A -> rising B at the logic thresholds)
+meas tran sepB trig v(pB) val=2.40 rise=2 targ v(pBb) val=2.40 rise=2
+echo RESULT trise_A $&trA
+echo RESULT trise_A2 $&trA2
+echo RESULT trise_B $&trB
+echo RESULT trise_C $&trC
+echo RESULT drise_A $&dRA
+echo RESULT dfall_A $&dFA
+echo RESULT drise_A2 $&dRA2
+echo RESULT dfall_A2 $&dFA2
+echo RESULT drise_B $&dRB
+echo RESULT dfall_B $&dFB
+echo RESULT drise_C $&dRC
+echo RESULT dfall_C $&dFC
+echo RESULT vhigh_A $&vhA
+echo RESULT vlow_A $&vlA
+echo RESULT vhigh_A2 $&vhA2
+echo RESULT vhigh_B $&vhB
+echo RESULT vlow_B $&vlB
+echo RESULT vhigh_C $&vhC
+echo RESULT vlow_C $&vlC
+echo RESULT edge_sep_B $&sepB
+wrdata ~/autocart/runs/spice/final/c4_worst_hi5.dat v(pA) v(pA2) v(pB) v(pC) v(pBb)
+.endc
+.end

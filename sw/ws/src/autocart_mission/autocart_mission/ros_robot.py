@@ -201,9 +201,17 @@ class RosRobot(R.RobotInterface):
         return g is not None and g < 0.03
 
     def battery_mV(self):
+        """Elec rev C10: the ESP32 measures the battery again (/autocart/status battery_voltage, valid >= 9 V; 0 = not
+        sensed, e.g. rev C9 firmware). Fallback: the SO-100 servo bus voltage from /so100/status (F7 on the always-on
+        battery bus; reads a little LOW under load = conservative). None = unknown (the elevator battery check is then
+        skipped)."""
         with self._lock:
             s = self._status
-        return None if s is None or not s.battery_voltage else 1000.0 * s.battery_voltage
+            so = self._so100 if time.monotonic() - self._so100_t <= 1.0 else {}
+        if s is not None and s.battery_voltage >= 9.0:
+            return 1000.0 * s.battery_voltage
+        v = so.get('volt')
+        return 1000.0 * float(v) if isinstance(v, (int, float)) and v > 1.0 else None
 
     def corridor_distance(self):
         with self._lock:

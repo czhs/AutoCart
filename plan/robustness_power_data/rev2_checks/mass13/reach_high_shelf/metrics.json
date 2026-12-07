@@ -1,0 +1,230 @@
+{
+ "name": "reach_high_shelf",
+ "scenario": "reach_high_shelf",
+ "ok": false,
+ "error": null,
+ "params": {},
+ "mods": {
+  "mass_scale": 1.17
+ },
+ "mods_applied": {
+  "mass_scale": 1.17
+ },
+ "robot": {
+  "source": "integration",
+  "xml": "~/autocart/proj/sim/model/autocart.xml",
+  "joints": {
+   "left_wheel_joint": {
+    "actuator": "robot/left_wheel_motor",
+    "kind": "torque"
+   },
+   "right_wheel_joint": {
+    "actuator": "robot/right_wheel_motor",
+    "kind": "torque"
+   },
+   "lift_joint": {
+    "actuator": "robot/lift_act",
+    "kind": "position"
+   },
+   "arm_joint": {
+    "actuator": "robot/arm_act",
+    "kind": "position"
+   },
+   "head_pan_joint": {
+    "actuator": "robot/pan_act",
+    "kind": "position"
+   },
+   "gripper_joint": {
+    "actuator": "robot/grip_act",
+    "kind": "position"
+   }
+  },
+  "missing_joints": [],
+  "unactuated": [],
+  "wheel_radius": 0.045,
+  "track": 0.37999999999999995,
+  "sites": {
+   "laser": true,
+   "gripper_tcp": true,
+   "imu": true,
+   "grasp_centre": true
+  },
+  "mass_kg": 13.064921999999997
+ },
+ "mass_com": {
+  "sim": {
+   "mass_kg": 13.065,
+   "com_m": [
+    -0.0318,
+    0.0287,
+    0.3311
+   ]
+  },
+  "refs": {
+   "subsystem_reports": {
+    "mass_kg": 11.042,
+    "com_m": [
+     -0.0314,
+     0.0313,
+     0.2403
+    ],
+    "mass_diff_frac": 0.183,
+    "com_diff_m": 0.0909
+   },
+   "integration_rev2": {
+    "mass_kg": 11.3,
+    "com_m": [
+     -0.0455,
+     0.041299999999999996,
+     0.2717
+    ],
+    "mass_diff_frac": 0.156,
+    "com_diff_m": 0.0623
+   }
+  },
+  "warnings": [
+   "sim vs subsystem_reports: mass 18 %, CoM 91 mm apart",
+   "sim vs integration_rev2: mass 16 %, CoM 62 mm apart"
+  ]
+ },
+ "duration_s": 24.0,
+ "finished_script": true,
+ "tipped": false,
+ "tip_time_s": null,
+ "min_static_margin_m": 0.0878,
+ "min_dynamic_margin_m": 0.0677,
+ "min_contact_static_margin_m": 0.0318,
+ "min_contact_dynamic_margin_m": 0.0216,
+ "rocking_s": 0.0,
+ "contact_support_lost_s": 0.04,
+ "drive_wheel_airborne_s": 0.0,
+ "drive_wheel_airborne_max_episode_s": 0.0,
+ "max_tilt_deg": 0.04,
+ "battery_peak_A": 0.467,
+ "battery_mean_A": 0.354,
+ "battery_Ah": 0.00236,
+ "drive_ilim_time_s": 0.0,
+ "stepper_min_sf": {
+  "lift_joint": 2.72,
+  "arm_joint": 3.21
+ },
+ "servo_max_load_frac": {
+  "head_pan_joint": 0.003,
+  "gripper_joint": 0.015
+ },
+ "actuator_max_abs_force": {
+  "left_wheel_joint": 0.433,
+  "right_wheel_joint": 0.363,
+  "lift_joint": 37.547,
+  "arm_joint": 2.494,
+  "head_pan_joint": 0.004,
+  "gripper_joint": 1.106
+ },
+ "contact_counts": {
+  "item": 248
+ },
+ "contact_max_force_N": {
+  "item": 518.5
+ },
+ "lidar_min_front_m": 0.4642,
+ "lidar_self_blocked_deg": 58.0,
+ "final_pose": [
+  1.235,
+  -0.345,
+  -0.0001
+ ],
+ "marks": {
+  "reach_needed_m": 0.225,
+  "reach_available_m": 0.339,
+  "grasp_err_m": 0.0037,
+  "goal_reached": true
+ },
+ "phases": [
+  [
+   0.0,
+   "lift to item height"
+  ],
+  [
+   4.9,
+   "extend arm"
+  ],
+  [
+   7.24,
+   "grasp (0.5 kg payload on)"
+  ],
+  [
+   8.74,
+   "retract"
+  ],
+  [
+   11.08,
+   "lower 0.05"
+  ]
+ ],
+ "aborted_early": false,
+ "max_rest_tilt_deg": 0.038,
+ "odom_max_pos_err_m": 0.0,
+ "odom_max_yaw_err_deg": 0.01,
+ "odom_max_jump_m": 0.0,
+ "odom_err_per_m": null,
+ "lidar_shelf_face_max_err_m": null,
+ "stepper_stalls": {},
+ "stepper_f_avail_N": {
+  "lift_joint": 56.1,
+  "arm_joint": 6.1
+ },
+ "checks": [
+  {
+   "check": "no_tip",
+   "ok": true,
+   "value": 0.04,
+   "level": "gate"
+  },
+  {
+   "check": "min_static_margin",
+   "ok": true,
+   "value": 0.0878,
+   "level": "gate"
+  },
+  {
+   "check": "min_stepper_sf",
+   "ok": false,
+   "value": 2.72,
+   "level": "gate"
+  },
+  {
+   "check": "reach_goal",
+   "ok": true,
+   "value": true,
+   "level": "gate"
+  },
+  {
+   "check": "no_person_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  },
+  {
+   "check": "no_shelf_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  },
+  {
+   "check": "no_wall_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  },
+  {
+   "check": "no_scrape_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  }
+ ],
+ "passed": false,
+ "tier": "fail",
+ "expect_fail": false,
+ "wall_s": 4.0
+}

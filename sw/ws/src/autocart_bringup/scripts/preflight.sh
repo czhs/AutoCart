@@ -15,6 +15,12 @@ if [ "${EE:-so100}" = "so100" ]; then
   if [ -e /dev/autocart_so100 ]; then echo "ok   /dev/autocart_so100 -> $(readlink -f /dev/autocart_so100) (END_EFFECTOR so100)"
   else echo "FAIL /dev/autocart_so100 missing (END_EFFECTOR so100: Waveshare adapter on the ARM port?)"; fail=1; fi
 fi
+# elec rev C10: head pan bus (hub port 3 'HEAD'); missing = the head stays put, the demo runs on (not a FAIL)
+if [ -e /dev/autocart_head ]; then
+  echo "ok   /dev/autocart_head -> $(readlink -f /dev/autocart_head) (head pan STS3215 ID 7, 7.0 V)"
+  [ "$(readlink -f /dev/autocart_head)" = "$(readlink -f /dev/autocart_so100 2>/dev/null)" ] && \
+    { echo "FAIL /dev/autocart_head and /dev/autocart_so100 are the same tty (udev: key both on the hub port path)"; fail=1; }
+else echo "note /dev/autocart_head missing: head pan fixed where it is (Waveshare head adapter on hub port 3 'HEAD'?)"; fi
 [ $fail -ne 0 ] && { echo "PREFLIGHT FAILED (devices)"; exit 1; }
 if [ "$1" != "--no-wait" ]; then read -r -p "Start 'ros2 launch autocart_bringup demo.launch.py map:=<venue map>' now, then press Enter "; fi
 python3 "$(dirname "$0")/stack_check.py" preflight --camera --timeout 90 || fail=1

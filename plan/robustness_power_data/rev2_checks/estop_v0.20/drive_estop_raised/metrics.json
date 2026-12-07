@@ -1,0 +1,205 @@
+{
+ "name": "drive_estop_raised",
+ "scenario": "drive_estop_raised",
+ "ok": true,
+ "error": null,
+ "params": {
+  "v": 0.2
+ },
+ "mods": {},
+ "mods_applied": {},
+ "robot": {
+  "source": "integration",
+  "xml": "~/autocart/proj/sim/model/autocart.xml",
+  "joints": {
+   "left_wheel_joint": {
+    "actuator": "robot/left_wheel_motor",
+    "kind": "torque"
+   },
+   "right_wheel_joint": {
+    "actuator": "robot/right_wheel_motor",
+    "kind": "torque"
+   },
+   "lift_joint": {
+    "actuator": "robot/lift_act",
+    "kind": "position"
+   },
+   "arm_joint": {
+    "actuator": "robot/arm_act",
+    "kind": "position"
+   },
+   "head_pan_joint": {
+    "actuator": "robot/pan_act",
+    "kind": "position"
+   },
+   "gripper_joint": {
+    "actuator": "robot/grip_act",
+    "kind": "position"
+   }
+  },
+  "missing_joints": [],
+  "unactuated": [],
+  "wheel_radius": 0.045,
+  "track": 0.3799999999999999,
+  "sites": {
+   "laser": true,
+   "gripper_tcp": true,
+   "imu": true,
+   "grasp_centre": true
+  },
+  "mass_kg": 11.1666
+ },
+ "mass_com": {
+  "sim": {
+   "mass_kg": 11.167,
+   "com_m": [
+    -0.0318,
+    0.0287,
+    0.3326
+   ]
+  },
+  "refs": {
+   "subsystem_reports": {
+    "mass_kg": 11.042,
+    "com_m": [
+     -0.0314,
+     0.0313,
+     0.2403
+    ],
+    "mass_diff_frac": 0.011,
+    "com_diff_m": 0.0923
+   },
+   "integration_rev2": {
+    "mass_kg": 11.3,
+    "com_m": [
+     -0.0455,
+     0.041299999999999996,
+     0.2717
+    ],
+    "mass_diff_frac": 0.012,
+    "com_diff_m": 0.0637
+   }
+  },
+  "warnings": [
+   "sim vs subsystem_reports: mass 1 %, CoM 92 mm apart",
+   "sim vs integration_rev2: mass 1 %, CoM 64 mm apart"
+  ]
+ },
+ "duration_s": 15.0,
+ "finished_script": true,
+ "tipped": false,
+ "tip_time_s": null,
+ "min_static_margin_m": 0.0877,
+ "min_dynamic_margin_m": 0.0627,
+ "min_contact_static_margin_m": 0.0319,
+ "min_contact_dynamic_margin_m": 0.005,
+ "rocking_s": 0.0,
+ "contact_support_lost_s": 0.338,
+ "drive_wheel_airborne_s": 0.024,
+ "drive_wheel_airborne_max_episode_s": 0.024,
+ "max_tilt_deg": 0.66,
+ "battery_peak_A": 1.604,
+ "battery_mean_A": 0.374,
+ "battery_Ah": 0.00156,
+ "drive_ilim_time_s": 0.0,
+ "stepper_min_sf": {
+  "arm_joint": 30.68
+ },
+ "servo_max_load_frac": {
+  "head_pan_joint": 0.01,
+  "gripper_joint": 0.001
+ },
+ "actuator_max_abs_force": {
+  "left_wheel_joint": 1.18,
+  "right_wheel_joint": 1.18,
+  "lift_joint": 36.802,
+  "arm_joint": 0.485,
+  "head_pan_joint": 0.014,
+  "gripper_joint": 0.071
+ },
+ "contact_counts": {},
+ "contact_max_force_N": {},
+ "lidar_min_front_m": 1.2377,
+ "lidar_self_blocked_deg": 58.0,
+ "final_pose": [
+  -1.8529,
+  -2.2,
+  -0.002
+ ],
+ "marks": {
+  "x_at_stop": -1.8625847292551978,
+  "v_at_stop": 0.19998724226039521,
+  "stop_distance_m": 0.0096,
+  "goal_reached": true
+ },
+ "phases": [
+  [
+   0.0,
+   "accelerate, then cruise 1.5 s"
+  ],
+  [
+   1.88,
+   "e-stop (active)"
+  ]
+ ],
+ "aborted_early": false,
+ "max_rest_tilt_deg": 0.655,
+ "odom_max_pos_err_m": 0.0009,
+ "odom_max_yaw_err_deg": 0.07,
+ "odom_max_jump_m": 0.0004,
+ "odom_err_per_m": 0.0025,
+ "lidar_shelf_face_max_err_m": null,
+ "stepper_stalls": {},
+ "stepper_f_avail_N": {
+  "lift_joint": 56.1,
+  "arm_joint": 6.1
+ },
+ "checks": [
+  {
+   "check": "no_tip",
+   "ok": true,
+   "value": 0.66,
+   "level": "gate"
+  },
+  {
+   "check": "min_dynamic_margin",
+   "ok": true,
+   "value": 0.0627,
+   "level": "gate"
+  },
+  {
+   "check": "reach_goal",
+   "ok": true,
+   "value": true,
+   "level": "gate"
+  },
+  {
+   "check": "no_person_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  },
+  {
+   "check": "no_shelf_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  },
+  {
+   "check": "no_wall_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  },
+  {
+   "check": "no_scrape_contact",
+   "ok": true,
+   "value": 0,
+   "level": "gate"
+  }
+ ],
+ "passed": true,
+ "tier": "pass",
+ "expect_fail": false,
+ "wall_s": 2.9
+}

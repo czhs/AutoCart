@@ -38,7 +38,8 @@ class Robot {
   float cfg(uint16_t k) const { return cfg_[k]; }
   float liftPos() const;
   float armPos() const;
-  float panCmd() const { return pan_cmd_; }
+  uint16_t vbatMv() const { return vbat_mv_; }  // filtered battery voltage (STATE vsw_mV)
+  float driveCap() const;
   float wheelRef(int s) const { return w_ref_[s]; }
   float wheelDuty(int s) const { return duty_[s]; }
   uint8_t switchBits() const { return switch_bits_; }
@@ -78,11 +79,11 @@ class Robot {
   // --- control tick (200 Hz) ---
   void controlTick();
   void sensorsTick();
+  void batteryTick();
   void wheelsTick(float dt);
   void steppersTick();
   void homingTick();
   void servosTick(float dt);
-  void batteryTick();
   void updateFaults();
   void retainTick();
   void tmcTick();
@@ -100,8 +101,6 @@ class Robot {
   void unhome(Stepper a, const char* why);
   float gripGapFromFb(uint16_t mv) const;
   float gripUsFromGap(float gap) const;
-  float panFromFb(uint16_t mv) const;
-  float panUsFromAngle(float a) const;
   float elbowUsFromAngle(float a) const;
   void elbowTick(float dt);
   bool elbowMayStart() const;
@@ -149,17 +148,11 @@ class Robot {
   float cfg_[K_COUNT];
   uint32_t cfg_rx_ = 0;
 
-  // VSW / e-stop / battery
-  uint16_t vsw_mv_ = 0;
-  uint8_t vsw_low_n_ = 0;
-  uint32_t vsw_ok_since_ = 0;
-  bool vsw_ok_ = false;  // > 11.0 V for 20 ms
-  uint8_t es_n_ = 0;     // consecutive digital e-stop sense samples
-  bool estop_now_ = false;
-  uint32_t lift_run_ms_ = 0;
-  bool lift_ran_ = false;
+  // battery sense (elec rev C10, GPIO35; no e-stop meaning). STATE vsw_mV = vbat_mv_.
+  float vbat_f_ = 0;
+  uint16_t vbat_mv_ = 0;
   uint16_t batt_ring_[50] = {0};
-  uint8_t batt_n_ = 0, batt_i_ = 0;
+  uint8_t batt_n_ = 0, batt_i_ = 0;  // valid samples in the 5 s window (reset by an invalid reading)
   float batt_mean_ = 0;
 
   // ladder
@@ -190,11 +183,6 @@ class Robot {
   uint32_t h_deadline_ = 0;
 
   // servos
-  float pan_cmd_ = 0, pan_vel_ = 0, pan_target_ = 0, pan_meas_ = 0;
-  uint16_t pan_fb_mv_ = 0;
-  float pan_last_meas_ = 0;
-  float pan_stall_block_ = 1e9f;  // CMD target that stalled; ignored until it changes
-  uint32_t pan_still_since_ = 0;
   float grip_target_ = P::GRIP_GAP_MAX, grip_out_ = P::GRIP_GAP_MAX, grip_meas_ = 0;
   uint16_t grip_fb_mv_ = 0;
   uint8_t grip_flags_ = 0;
@@ -203,8 +191,8 @@ class Robot {
   uint32_t grip_hist_t_ = 0;
   uint32_t grip_closing_since_ = 0;
   bool servos_on_ = false;
-  bool grip_kept_ = false;  // gripper kept holding through DISARMED / FAULT (never ESTOP: servo power is cut)
-  float grip_fb_f_ = 0, pan_fb_f_ = 0;
+  bool grip_kept_ = false;  // gripper kept holding through DISARMED / FAULT
+  float grip_fb_f_ = 0;
   bool fb_init_ = false;
 
   // wheels
@@ -260,8 +248,7 @@ class Robot {
 
   // TMC2209 UART (elec rev C7)
   tmc::Bus tmc_;
-  bool tmc_vm_ = false;       // stage driver VM (BUS_SW, relay)
-  bool tmc_lift_vm_ = false;  // lift driver VM (BUS_AO, rev C8): set when the relay closes, cleared on a power loss
+  uint8_t tmc_last_err_[2] = {0, 0};  // last error logged per driver (a battery left out repeats E_NO_REPLY every 2 s)
 
   // log rate limit
   uint32_t log_window_ = 0;

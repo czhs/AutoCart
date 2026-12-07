@@ -1,7 +1,8 @@
 """fake_esp32: the ESP32 emulator on a pty with an ideal kinematic world (no MuJoCo, no ROS).
 
 Bench use: run the real bridge without a robot (`ros2 launch autocart_hw_bridge fake_robot.launch.py`), and the
-hw_bridge launch tests. Signals: SIGUSR1 toggles the e-stop (VSW 0 V <-> 12.6 V), SIGUSR2 = cliff drop on/off.
+hw_bridge launch tests. Signals: SIGUSR1 toggles the battery plug J1 (elec rev C9: no hardware e-stop; unplugged = both stepper drivers
+silent -> F_DRIVER 1), SIGUSR2 = cliff drop on/off.
 """
 import argparse
 import signal
@@ -21,6 +22,9 @@ def main(argv=None):
     # --stepper-pan gives the contract v1.1 head (NEMA 17 pan with home switch); --no-elbow drops axis 3.
     ap.add_argument('--no-elbow', action='store_true')
     ap.add_argument('--stepper-pan', action='store_true')
+    # --c10: elec rev C10 firmware (HELLO bit5: pan on the laptop head_driver, run `head_driver fake:=true` with it;
+    # STATE vsw_mV measured again)
+    ap.add_argument('--c10', action='store_true')
     args, _ = ap.parse_known_args(argv)
 
     t0 = time.monotonic()
@@ -31,17 +35,17 @@ def main(argv=None):
     pan_servo = not args.stepper_pan
     emu = Esp32Emulator(hw, link.write, arm_max=args.arm_max, elbow_fitted=not args.no_elbow,
                         pan_servo=pan_servo, thermal_fitted=False, log=log,
-                        pan_limit=2.0420 if pan_servo else 2.967)
+                        pan_limit=2.0420 if pan_servo else 2.967, c10=args.c10)
 
-    def toggle_estop(*_):
+    def toggle_battery(*_):
         hw.vsw_mV = 0 if hw.vsw_mV > 0 else 12600
-        log('VSW -> %d mV' % hw.vsw_mV)
+        log('battery J1 %s' % ('plugged' if hw.vsw_mV else 'UNPLUGGED'))
 
     def toggle_cliff(*_):
         hw.cliff_mm = 67 if hw.cliff_mm != 67 else 250
         log('cliff -> %d mm' % hw.cliff_mm)
 
-    signal.signal(signal.SIGUSR1, toggle_estop)
+    signal.signal(signal.SIGUSR1, toggle_battery)
     signal.signal(signal.SIGUSR2, toggle_cliff)
     stop = []
     signal.signal(signal.SIGTERM, lambda *_: stop.append(1))

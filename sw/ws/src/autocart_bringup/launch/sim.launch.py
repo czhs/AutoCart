@@ -7,7 +7,9 @@ launch falls back to `stub:=true` behaviour: fake_esp32 (kinematic emulator, aut
 autocart_perception/scan_stub (ray-cast a rectangular room from odom -> /scan) so SLAM and Nav2 can be exercised
 without MuJoCo. The stub runs on wall time (no /clock).
 END_EFFECTOR so100 (default): so100_driver fake:=true (simulated STS bus) publishes the so100_* joints; the MuJoCo model
-has no SO-100 yet (SIM2), so the arm is kinematic only."""
+has no SO-100 yet (SIM2), so the arm is kinematic only.
+Elec rev C10: head_driver fake:=true is the ONE head_pan_joint source (the sim emulator / fake_esp32 run as C10 firmware,
+HELLO bit5); the MuJoCo head follows its /joint_states."""
 import os
 import sys
 
@@ -38,6 +40,12 @@ def _so100(context, sim_time):
         return []
     so = get_package_share_directory('autocart_so100')
     return [IncludeLaunchDescription(PythonLaunchDescriptionSource(os.path.join(so, 'launch', 'so100.launch.py')),
+                                     launch_arguments={'fake': 'true', 'use_sim_time': sim_time}.items())]
+
+
+def _head(sim_time):
+    so = get_package_share_directory('autocart_so100')
+    return [IncludeLaunchDescription(PythonLaunchDescriptionSource(os.path.join(so, 'launch', 'head.launch.py')),
                                      launch_arguments={'fake': 'true', 'use_sim_time': sim_time}.items())]
 
 
@@ -75,8 +83,8 @@ def _setup(context):
                                                        'end_effector': ee}.items()),
             # fake_esp32 + bridge (same as autocart_hw_bridge/fake_robot.launch.py, with the port resolved here so
             # this works inside scoped groups)
-            ExecuteProcess(cmd=['ros2', 'run', 'autocart_hw_bridge', 'fake_esp32', '--link', link], output='screen',
-                           name='fake_esp32'),
+            ExecuteProcess(cmd=['ros2', 'run', 'autocart_hw_bridge', 'fake_esp32', '--link', link, '--c10'],
+                           output='screen', name='fake_esp32'),
             TimerAction(period=1.0, actions=[IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(os.path.join(bridge_share, 'launch', 'bridge.launch.py')),
                 launch_arguments={'port': link, 'use_sim_time': 'false',
@@ -84,7 +92,8 @@ def _setup(context):
             Node(package='autocart_perception', executable='scan_stub', name='lidar', output='screen',
                  parameters=[{'room': [-2.0, 6.0, -2.5, 2.5]}]),
         ]
-    return actions + _so100(context, 'true' if sim_path else 'false')
+    sim_time = 'true' if sim_path else 'false'
+    return actions + _so100(context, sim_time) + _head(sim_time)
 
 
 def generate_launch_description():

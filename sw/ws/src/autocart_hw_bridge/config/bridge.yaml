@@ -39,13 +39,15 @@ bridge:
     hello_limit_tol: 0.002        # ARM refused while HELLO arm_max differs from arm_max_fallback by more (0 = off)
     gripper_gap_max: 0.107        # close-out 2026-11-22: CAD hard range = fw GRIP_GAP_MAX
     pan_limit: 2.967              # NEMA 17 pan (HELLO bit2 = 0); soft limit +-170 deg (contract v1.1 head)
-    pan_servo_limit: 2.042        # SER0044 pan (HELLO bit2 = 1): +-130 deg soft = fw PAN_LIMIT (mech +-135)
+    pan_servo_limit: 2.042        # servo pan (HELLO bit2 = 1): +-117 deg soft = constants pan.limit. Elec rev C10 (HELLO
+                                  # bit5): STS3215 on the head_driver's bus; pan goals go out on /head/pan_cmd
+    head_status_stale_s: 1.0      # rev C10: pan goals fail (FAULT) at once without a /head/status this fresh
     elbow_min: 0.0                # elbow_joint (PROTO 1.2, HELLO bit0): 0 = forearm along the reach (picking)
     elbow_max: 3.14159            #   pi = forearm back over the basket (stowed; base may move only stowed)
     # ---- default = maximum joint speeds (LIVE). MoveJoints max_velocities can only go slower. Always sent in CMD.
     vmax_lift: 0.048              # sw/constants.yaml lift_screws[lift_screw] ship speed (TR8x8; fw cap 0.050; no faster on 12 V (sim/reports/lift_tr8x8.md))
     vmax_arm: 0.05
-    vmax_pan: 1.57
+    vmax_pan: 1.57                # rev C10: timeout estimate only (the head_driver runs at its own pan.vmax)
     vmax_elbow: 2.618             # timeout estimate only (firmware ramp: config.elbow_rate, 10 rad/s^2)
     vmax_grip: 0.15               # timeout estimate only
     config:
@@ -54,7 +56,7 @@ bridge:
       wheel_accel: 12.0
       lift_accel: 0.1
       arm_accel: 0.2
-      pan_accel: 3.0
+      pan_accel: 3.0              # rev C10: fw accepts and ignores the pan keys (still sent)
       heartbeat_timeout_ms: 250.0
       grip_hold_squeeze: 0.003
       cliff_drop_mm: 80.0
@@ -62,14 +64,14 @@ bridge:
       elbow_rate: 2.618           # CONFIG 11 (PROTO 1.2; was tilt_rate): elbow slew, <= 150 deg/s (actuators R-E4)
       lift_home_pos: 0.297
       arm_home_pos: -0.003
-      pan_home_pos: 3.02          # unused with the SER0044 pan servo (no homing); still sent
+      pan_home_pos: 3.02          # unused with a servo pan (no homing); still sent
       grip_us_open: 2000.0        # MEASURE (two-point gripper calibration)
       grip_us_closed: 1000.0      # MEASURE
       grip_fb_open_mV: 2500.0     # MEASURE
       grip_fb_closed_mV: 500.0    # MEASURE
       lift_steps_per_m: 200000.0  # lift_screw (TR8x8: 200 steps/mm; TR8x2: 800), 1/8 step
       # optional keys 20-25 (sent when present; firmware keeps its compiled defaults otherwise)
-      pan_us_neg90: 833.0         # MEASURE (two-point pan calibration)
+      pan_us_neg90: 833.0         # SER0044 pan only (superseded by rev C10, ignored by the fw)
       pan_us_pos90: 2167.0
       pan_fb_neg90_mV: 275.0
       pan_fb_pos90_mV: 1375.0

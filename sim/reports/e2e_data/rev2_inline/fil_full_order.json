@@ -1,0 +1,286 @@
+{
+ "job": "full_order",
+ "mode": "fil_udp",
+ "started": "2026-11-21 22:33:57",
+ "ready_wall_s": 10.9,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "A",
+   "tag_id": 10,
+   "name": "soup_can",
+   "width": 0.05
+  },
+  {
+   "shelf_id": "A",
+   "tag_id": 13,
+   "name": "juice_can",
+   "width": 0.05
+  },
+  {
+   "shelf_id": "B",
+   "tag_id": 12,
+   "name": "tea_box",
+   "width": 0.05
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 3
+  }
+ ],
+ "order_sim_s": 80.5,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "aborted",
+  "note": "could not stow the arm after skipping item 0: motion_failed: open before retract: timeout 6 timeout after 4.0 s; arm stowed, robot not driven home",
+  "picked": 0,
+  "skipped": 1,
+  "not_attempted": 2,
+  "items": [
+   {
+    "index": 0,
+    "name": "soup_can",
+    "shelf_id": "A",
+    "tag_id": 10,
+    "status": "skipped",
+    "reason": "motion_failed",
+    "detail": "lift to 0.377: timeout 6 timeout after 19.1 s",
+    "grip_attempts": 0,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1619179.945689972,
+    "finished": 1619235.743494943
+   },
+   {
+    "index": 1,
+    "name": "juice_can",
+    "shelf_id": "A",
+    "tag_id": 13,
+    "status": "pending",
+    "reason": "",
+    "detail": "",
+    "grip_attempts": 0,
+    "interruptions": 0,
+    "holds": 0,
+    "started": null,
+    "finished": null
+   },
+   {
+    "index": 2,
+    "name": "tea_box",
+    "shelf_id": "B",
+    "tag_id": 12,
+    "status": "pending",
+    "reason": "",
+    "detail": "",
+    "grip_attempts": 0,
+    "interruptions": 0,
+    "holds": 0,
+    "started": null,
+    "finished": null
+   }
+  ],
+  "finished": 1619235.74421076,
+  "wall_time": 1795329329.6406949
+ },
+ "outcome": "aborted",
+ "picked": 0,
+ "items": [
+  {
+   "name": "soup_can",
+   "tag_id": 10,
+   "status": "skipped",
+   "reason": "motion_failed",
+   "detail": "lift to 0.377: timeout 6 timeout after 19.1 s",
+   "grip_attempts": 0,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1619179.945689972,
+   "finished": 1619235.743494943,
+   "duration_s": 55.8
+  },
+  {
+   "name": "juice_can",
+   "tag_id": 13,
+   "status": "pending",
+   "reason": "",
+   "detail": "",
+   "grip_attempts": 0,
+   "interruptions": 0,
+   "holds": 0,
+   "started": null,
+   "finished": null
+  },
+  {
+   "name": "tea_box",
+   "tag_id": 12,
+   "status": "pending",
+   "reason": "",
+   "detail": "",
+   "grip_attempts": 0,
+   "interruptions": 0,
+   "holds": 0,
+   "started": null,
+   "finished": null
+  }
+ ],
+ "in_basket": {
+  "item10": false,
+  "item11": false,
+  "item12": false,
+  "item13": false,
+  "item14": false
+ },
+ "home_err_m": 1.653,
+ "loc_err_max_m": 0.018,
+ "loc_err_mean_m": 0.01,
+ "home_err_yaw": 0.061,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1619179.95,
+   "dur": 25.0
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1619204.94,
+   "dur": 7.7
+  }
+ ],
+ "events": [
+  {
+   "t": 1619152.43,
+   "level": "warn",
+   "msg": "safety STOP link_lost"
+  },
+  {
+   "t": 1619152.51,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1619157.28,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1619157.32,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1619174.13,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1619175.5,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.975 arm_max 0.339 vmax lift 0.0120 arm 0.100 (hardware: none reported)"
+  },
+  {
+   "t": 1619179.95,
+   "level": "warn",
+   "msg": "gripper calibration failed (motion_failed: open (calibration): timeout 6 timeout after 4.0 s): using min_hold_gap 0.0040"
+  },
+  {
+   "t": 1619179.95,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1619179.95,
+   "level": "info",
+   "msg": "item 0 (soup_can) start: shelf A tag 10"
+  },
+  {
+   "t": 1619179.95,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1619183.21,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1619195.41,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1619195.61,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1619195.71,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1619196.61,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1619204.94,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1619204.94,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1619207.65,
+   "level": "info",
+   "msg": "nudge base 0.181 m"
+  },
+  {
+   "t": 1619212.61,
+   "level": "info",
+   "msg": "plan lift 0.377 reach 0.314 (pre 0.214) open 0.074"
+  },
+  {
+   "t": 1619212.61,
+   "level": "info",
+   "msg": "item 0: LIFT"
+  },
+  {
+   "t": 1619231.73,
+   "level": "warn",
+   "msg": "item 0 skipped: motion_failed lift to 0.377: timeout 6 timeout after 19.1 s"
+  },
+  {
+   "t": 1619235.74,
+   "level": "info",
+   "msg": "item 0 skipped motion_failed"
+  },
+  {
+   "t": 1619235.74,
+   "level": "info",
+   "msg": "order order-1 aborted: 0 picked, 1 skipped"
+  },
+  {
+   "t": 1619235.81,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  }
+ ],
+ "checks": {
+  "outcome_completed": false,
+  "picked_3": false,
+  "all_in_basket": false,
+  "home": false
+ },
+ "pass": false,
+ "wall_s": 80.5,
+ "video": "~/autocart/runs/e2e/out/fil_full_order/full_order.mp4"
+}

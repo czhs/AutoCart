@@ -1,0 +1,3413 @@
+{
+ "cables": {
+  "module": "so100",
+  "rows": [
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "so100": "stow",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 228.5,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "so100": "stow",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 228.5,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "so100": "pick",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 228.5,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "so100": "pick",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 228.5,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "so100": "place",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 228.5,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "so100": "place",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 228.5,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "so100": "stow",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 300.3,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 110.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "so100": "stow",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 300.3,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 110.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "so100": "pick",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 300.3,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 124.5,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "so100": "pick",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 300.3,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 124.5,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "so100": "place",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 300.3,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 123.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "so100": "place",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 300.3,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 123.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "so100": "stow",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 910.1,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "so100": "stow",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 910.1,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "so100": "pick",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 910.1,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "so100": "pick",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 910.1,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "so100": "place",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 910.1,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "so100": "place",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 83.2,
+      "slack_mm": 246.8,
+      "lowest_z": 910.1,
+      "sag_below_fixed_clip_mm": 135.5,
+      "x_span": [
+       -91.0,
+       -17.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 88.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "so100": "stow",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 981.9,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 110.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "so100": "stow",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 981.9,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 110.3,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "so100": "pick",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 981.9,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 124.5,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "so100": "pick",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 981.9,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 124.5,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "so100": "place",
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 981.9,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 123.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "so100": "place",
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "stage_loop": {
+      "segment": "stage service loop (330 mm free-hanging, flat-laced: J12S 2x18 AWG doubled + USB + J15 ladder B pair)",
+      "joint": "reach",
+      "installed_mm": 330.0,
+      "polyline_mm": 330.0,
+      "taut_mm": 273.7,
+      "slack_mm": 56.3,
+      "lowest_z": 981.9,
+      "sag_below_fixed_clip_mm": 63.7,
+      "x_span": [
+       -17.0,
+       254.0
+      ],
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "SO-100 12 V: J12 ARM-12V (lift pwr loop) -> F7 -> J12S panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_pwr",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "SO-100 USB: J17 USB-A extension (lift sig loop) -> panel -> service loop -> bus adapter": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "ladder B: J5 ribbon (lift sig loop) -> J15 -> service loop -> SO100_STOWED lever": {
+      "segments": [
+       "lift_sig",
+       "stage_loop"
+      ],
+      "min_slack_mm": 56.3,
+      "tension": false,
+      "loose": false
+     },
+     "J14 stage motor 4x22 AWG (lift pwr loop)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "arm/stage_service_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "so100_links_vs_service_loop": {
+      "min_mm": 123.2,
+      "nearest": "stage_service_loop (centreline - 9 mm bundle radius)",
+      "hits": []
+     },
+     "so100_links_vs_mast_loops": {
+      "min_mm": null,
+      "nearest": "> 40 mm",
+      "hits": []
+     }
+    }
+   }
+  ],
+  "n_combos": 24,
+  "no_tension_no_loose": true,
+  "no_cad_hits": true,
+  "nearest": [
+   3.5,
+   "mast/ribbon_moving_run",
+   "arm/stage_bracket",
+   290.0,
+   -3.0,
+   "stow"
+  ],
+  "servo_stop_pan_135": [
+   {
+    "segment": "pan loop in the drum (C270 USB)",
+    "joint": "pan",
+    "installed_mm": 100.0,
+    "taut_mm": 83.5,
+    "slack_mm": 16.5,
+    "slack_vs_helix_mm": 10.5,
+    "at_pan": -135.0,
+    "tension": false,
+    "loose": false
+   },
+   {
+    "segment": "pan loop in the drum (C270 USB)",
+    "joint": "pan",
+    "installed_mm": 100.0,
+    "taut_mm": 67.5,
+    "slack_mm": 32.5,
+    "slack_vs_helix_mm": 29.5,
+    "at_pan": 135.0,
+    "tension": false,
+    "loose": false
+   }
+  ],
+  "so100_internal": "the SO-100's own 3-pin servo daisy chain is the vendor harness, routed through the links by the kit; it is only safe inside the vendor joint ranges. Every sample of the 30 verified chains stays inside the vendor URDF limits (sweep.chains joint_range_ok); the driver clamps teleop to the same limits.",
+  "static": {
+   "bus_adapter_lead": "adapter -> base servo 3-pin lead: both on the deck, ride the stage together (no relative motion)",
+   "stowed_switch": "SO100_STOWED lever on the deck rest: deck-side end of the service loop",
+   "head_4core": "does not cross the pan joint (servo body fixed)",
+   "estop_J6_head_usb_static_run": "static in the mast spine channel",
+   "nut_switch_lead": "rides on the carriage with J5's carriage end",
+   "lift_motor_home": "fixed at the mast foot",
+   "battery_lead": "moves only when the battery is removed (J1 unplugged first)",
+   "drawer": "no cable on the drawer"
+  }
+ }
+}

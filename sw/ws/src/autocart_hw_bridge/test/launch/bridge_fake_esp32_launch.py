@@ -184,24 +184,24 @@ class TestHwBridge(unittest.TestCase):
         os.kill(proc_info[fake].pid, signal.SIGUSR2)
         time.sleep(1.2)
 
-        # --- contract test 5: e-stop aborts goals; arm un-homed, pan kept; lift kept only with a self-locking screw
+        # --- contract test 5 (elec rev C9: no hardware e-stop): battery unplugged mid-goal -> drivers silent ->
+        # F_DRIVER latches FAULT, the goal aborts with FAULT; lift + arm un-homed, pan kept; /estop stays false
         _, f = c.send_goal(['lift_joint'], [0.6])
         time.sleep(0.5)
         os.kill(proc_info[fake].pid, signal.SIGUSR1)
         t0 = time.monotonic()
         res = c.wait_result(f, 2.0)
-        assert res.error_code == R.ESTOP, res.message
+        assert res.error_code == R.FAULT, res.message
         assert time.monotonic() - t0 < 0.5
-        assert c.wait_for(lambda: c.last['/estop'].data, 1.0)
+        assert not c.last['/estop'].data
         os.kill(proc_info[fake].pid, signal.SIGUSR1)
+        time.sleep(0.2)
+        assert c.trigger('/autocart/clear_fault').success
         assert c.wait_for(lambda: c.status().mode == RobotStatus.MODE_DISARMED, 2.0)
-        assert c.wait_for(lambda: not c.last['/estop'].data, 2.0)
         assert c.set_bool('/autocart/arm', True).success
         st = c.status()
-        # pan is a servo (always "homed" while powered); the arm is un-homed; the lift is un-homed by every e-stop with
-        # the TR8x8 (not self-locking, CONTRACT 11) and kept with the TR8x2 fallback
-        assert ('lift_joint' in st.homed_joints) == bool(_C['lift']['self_locking']) \
-            and 'arm_joint' not in st.homed_joints and 'head_pan_joint' in st.homed_joints, st.homed_joints
+        assert 'lift_joint' not in st.homed_joints and 'arm_joint' not in st.homed_joints \
+            and 'head_pan_joint' in st.homed_joints, st.homed_joints
         assert c.move_joints(['arm_joint'], [0.05], timeout=5).error_code == R.NOT_HOMED
         assert c.status().link_rtt_ms < 30.0
 

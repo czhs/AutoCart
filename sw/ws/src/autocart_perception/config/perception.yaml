@@ -9,7 +9,7 @@ tag_targets:
     require_calibration: true     # placeholder camera_info (D = 0) -> no poses (launch sets false in sim)
     default_normal: [0.0, 1.0, 0.0]   # shelf front normal in base_footprint when no map yaw: shelf on the RIGHT (arm side)
     pan_joint: head_pan_joint
-    pan_still_s: 0.3              # pan must be still this long (servo backlash + analog pot); grasp views use ONE fixed
+    pan_still_s: 0.3              # pan must be still this long (servo settle; rev C10: head_driver STS3215); grasp views use ONE fixed
                                   # pan angle (+pi/2 detent toward the shelf), where the extrinsic is calibrated
     avg_frames: 5
     min_samples: 3

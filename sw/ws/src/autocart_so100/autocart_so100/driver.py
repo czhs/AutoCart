@@ -4,15 +4,15 @@ The rclpy node (driver_node.py) only wires this to topics, services and the acti
 elec_sw.md 5, applied identically to teleop and missions):
   * NO write at all while the bus is not answering ("powered" false) or the gate is closed at enable time; enabling is
     snap-free: Torque_Limit + Acceleration first, Goal_Position = Present_Position, then Torque_Enable = 1.
-  * Gate = ESP32 ARMED, no e-stop, 10.5 V < V_bus < 13.8 V (surface charge: wait), calibrated (real bus).
+  * Gate = ESP32 ARMED, no e-stop (elec rev C9: there is no hardware e-stop any more, the flag stays false), 10.5 V < V_bus < 13.8 V (surface charge: wait), calibrated (real bus).
   * Gate closes while enabled (DISARMED / FAULT / tilt): one freeze write (goal = present), the running path is aborted.
     A freeze never relaxes a grip: while the last gripper command was a close, the gripper keeps its close goal (only the
     five arm joints are frozen), so a people-HOLD / cancel / stop with an item in the jaws keeps the squeeze.
-    E-stop (elec rev C8): the SO-100 12 V bus is on the ALWAYS-ON battery bus (F7), so an e-stop does NOT cut it: the
-    gate closes, the running path is aborted with one freeze write (goal = present) and the torque STAYS ON: the arm
-    holds its pose (and the item) instead of folding. No further goal is written until the gate re-opens (re-ARM).
-    Only a real power loss (J1 out, F7 blown) silences the servos -> comm lost -> no writes until they answer again,
-    then the next enable re-runs the snap-free sequence.
+    Software stop (DISARM / STOP; elec rev C9: no hardware e-stop): the SO-100 12 V bus is on the ALWAYS-ON battery bus
+    (F7): the gate closes, the running path is aborted with one freeze write (goal = present) and the torque STAYS ON:
+    the arm holds its pose (and the item) instead of folding. No further goal is written until the gate re-opens.
+    Unplugging the battery (J1) or F7 blown silences the servos -> comm lost -> no writes until they answer again, then
+    the next enable re-runs the snap-free sequence (the arm goes limp: support it before pulling J1 with it raised).
   * Stowed (rev C8: the SO100_STOWED lever switch is deleted): `is_seated()` = every arm joint within stow_tol of
     stow_q, from the encoders. Published as `stowed` (and `seated`) in /so100/status; the bridge uses it for the base
     interlock and R9 (TCP_CLEAR), the mission before every drive and stage HOME.
@@ -26,7 +26,8 @@ elec_sw.md 5, applied identically to teleop and missions):
     while the arm is seated at the stow pose and idle (driving); gripper grip_hold_torque_limit (25 %) once a close stalled
     on an item (deterministic hold, independent of the EEPROM overload registers), back to its close limit for the next close.
   * R4: Acceleration register ~20 on every joint; shoulder_pan Torque_Limit 35 %, wrist_roll 50 %.
-  * Ground-fault guard: |Present_Voltage - ESP32 battery voltage| > 1 V while moving -> relax + fault.
+  * Ground-fault guard: |Present_Voltage - ESP32 battery voltage| > 1 V while moving -> relax + fault. Elec rev C9: the
+    ESP32 no longer measures the battery (vbus_ref None), so this guard is skipped; undervoltage (v_min_run) stays.
 """
 import math
 import time

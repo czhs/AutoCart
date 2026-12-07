@@ -1,0 +1,258 @@
+[
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 310.0,
+"n_grasp_ik": 13,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "IK at P2 retract under mid [512.0, 125.0, 70.0]",
+"min_link": 13.6,
+"min_item": 95.71,
+"min_sf": 3.05,
+"min_dyn": 2.79,
+"n": 3,
+"why_link": "jaw vs low board (plinth)",
+"why_item": "helper plate 8 mm",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 310.0,
+"n_grasp_ik": 13,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "link upper_arm vs mid board at P0",
+"min_link": -8.98,
+"min_item": 101.71,
+"min_sf": 3.06,
+"min_dyn": 2.8,
+"n": 0,
+"why_link": "upper_arm vs mid board",
+"why_item": "helper plate 8 mm",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 380.0,
+"n_grasp_ik": 13,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "IK at P2 retract under mid [497.0, 125.0, 140.0]",
+"min_link": 30.21,
+"min_item": 15.0,
+"min_sf": 3.3,
+"min_dyn": 2.94,
+"n": 5,
+"why_link": "upper_arm vs bin tray wall +X",
+"why_item": "low board (plinth)",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 380.0,
+"n_grasp_ik": 13,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "link lower_arm vs mid board at P0",
+"min_link": -8.93,
+"min_item": 90.2,
+"min_sf": 3.64,
+"min_dyn": 3.17,
+"n": 0,
+"why_link": "lower_arm vs mid board",
+"why_item": "helper base (lower 30 mm)",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 310.0,
+"n_grasp_ik": 12,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "IK at P2 retract under mid [512.0, 125.0, 95.0]",
+"min_link": 13.6,
+"min_item": 90.47,
+"min_sf": 3.29,
+"min_dyn": 3.03,
+"n": 3,
+"why_link": "jaw vs low board (plinth)",
+"why_item": "helper plate 8 mm",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 310.0,
+"n_grasp_ik": 12,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "link upper_arm vs mid board at P0",
+"min_link": -9.0,
+"min_item": 92.84,
+"min_sf": 3.29,
+"min_dyn": 3.03,
+"n": 0,
+"why_link": "upper_arm vs mid board",
+"why_item": "helper plate 8 mm",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 380.0,
+"n_grasp_ik": 12,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "item vs helper base (lower 30 mm) at P2 retract under mid (4.6 mm)",
+"min_link": 29.25,
+"min_item": 4.64,
+"min_sf": 3.0,
+"min_dyn": 2.79,
+"n": 13,
+"why_link": "jaw vs helper base (lower 30 mm)",
+"why_item": "helper base (lower 30 mm)",
+"samples": null
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 125.0,
+"zb": 130.0,
+"yaw": 0.0
+},
+"mode": "tray",
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"spot": [
+354.0,
+17.0
+],
+"carry_z": 380.0,
+"n_grasp_ik": 12,
+"sf_at_grasp": null,
+"result": {
+"ok": false,
+"fail": "link lower_arm vs mid board at P0",
+"min_link": -8.85,
+"min_item": 90.2,
+"min_sf": 3.34,
+"min_dyn": 2.99,
+"n": 0,
+"why_link": "lower_arm vs mid board",
+"why_item": "helper base (lower 30 mm)",
+"samples": null
+}
+}
+]

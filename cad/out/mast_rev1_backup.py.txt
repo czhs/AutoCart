@@ -1,0 +1,1161 @@
+"""AutoCart - MAST subsystem (rev 2, after design review).
+
+2040 mast + clamped foot (metal-bolted moment couple in X), skewed 2020 fore-aft brace, MGN12 lift rail with TWO
+butted MGN12H blocks, solid carriage plate with real GT2 tooth clamps, GT2 elevator loop driven by a NEMA17 at the
+foot, captured steel-bar counterweight with T-shoes in the mast -X slot, catcher, guard, hard stops, side-actuated
+homing switch, ribbon umbilical loop, cable spine and a shoulder-height e-stop.
+
+All geometry is in the GLOBAL frame of spec.py (X right/arm side, Y forward, Z up, mm).
+Belt plane y = BELT_Y = -134 (belt y -137..-131), beside the mast (mast y -120..-100).
+Loop (CCW seen from +Y): carriage clamp (top) -> up x=-140.3 -> idler A -> idler B -> down x=-200 -> CW top pin ...
+CW bottom pin -> down x=-200 -> motor pulley P -> diagonal -> idler D (Z-slot tensioner) -> up x=-140.3 -> carriage clamp (bottom).
+"""
+import math, os, sys, json
+sys.path.insert(0, os.path.dirname(__file__))
+import cadquery as cq
+import spec
+from common import (vendor, bbox, vslot, mgn12_rail, mgn12h_block, gt2_pulley, gt2_idler, placed, render,
+                    interferences, check_printable, export_subsystem, OUT,
+                    C_BOUGHT, C_OWNED, C_PRINTED, C_ALU, C_DARK)
+
+NAME = "mast"
+
+# ------------------------------------------------------------------ arm mass (read from the arm subsystem's report)
+def _arm_mass():
+    try:
+        with open(os.path.join(OUT, "arm_report.json")) as f:
+            a = json.load(f)
+        mb = a.get("mass_breakdown", {})
+        s = mb.get("with_structural_print_density_075", {})
+        if "total" in s:
+            return float(s["total"]), mb, f"out/arm_report.json mass_breakdown.with_structural_print_density_075 ({s['total']} kg; nominal total_mass_kg {a['total_mass_kg']}), SER0044 gripper version"
+        return float(a["total_mass_kg"]), mb, "out/arm_report.json total_mass_kg (SER0044 gripper version)"
+    except Exception:
+        return spec.MASS_EST["arm_carriage"] + spec.MASS_EST["arm_moving"], {}, "spec.MASS_EST (arm report missing)"
+
+
+ARM_MASS, ARM_BREAKDOWN, ARM_MASS_SRC = _arm_mass()
+
+
+def _arm_reach():
+    try:
+        with open(os.path.join(OUT, "arm_report.json")) as f:
+            return float(json.load(f)["reach"]["achieved_mm"])
+    except Exception:
+        return spec.REACH_MAX
+
+
+ARM_REACH = _arm_reach()
+CABLE_ALLOW = 0.05                    # umbilical share carried by the carriage (ribbon loop half + cable ties)
+
+# ------------------------------------------------------------------ key layout numbers
+MX0, MX1 = spec.MAST["x"]; MY0, MY1 = spec.MAST["y"]; MZ0, MZ1 = spec.MAST["z"]
+RAIL_LEN = 850.0; RAIL_Z0 = 225.0     # MGN12 x 850, z 225..1075
+BLK_L = 45.4; BLK_DZ = BLK_L / 2      # two butted MGN12H, centres z_arm -+ 22.7
+FACE_X = spec.CARRIAGE_FACE_X         # -125
+PLATE_X0 = -132.0                     # MGN12H top face (rail face -145 + 13)
+BELT_Y = -134.0; BELT_W = 6.0; BELT_T = 1.4
+R_I = 6.5 + BELT_T / 2                # 7.2 belt centreline radius on a 13 mm idler
+R_P = 20 * 2 / math.pi / 2 + 0.43     # 20T GT2: pitch radius 6.37 (+ belt centreline)
+XA = XD = -147.5; ZA = ZB = 1095.0    # top idlers A, B (axes along Y)
+XB = -192.8
+XP, ZP = -193.2, 140.0                # motor pulley (NEMA17 shaft)
+ZD = 200.0                            # lower idler D (nominal, Z-slot +-8)
+X_CAR_RUN = XA + R_I                  # -140.3
+X_CW_RUN = XB - R_I                   # -200.0
+STOP_LO_Z = spec.Z_ARM_MIN - 10 - 50  # 240 plate bottom on the bottom foam
+STOP_HI_Z = spec.Z_ARM_MAX + 10 + 50  # 1060 plate top on the top foam
+CL_H = 16.0                           # belt clamp height (8 GT2 teeth)
+# counterweight: printed box + steel flat bar 20 x 80 + washer trim
+CW_X = (-213.6, -188.0); CW_Y = (-183.0, -85.0); CW_H = 186.0; CW_BOT_MIN = 175.0
+CW_WALL, CW_FLOOR, CW_LID = 2.4, 3.0, 2.5
+BAR_T, BAR_W = 20.0, 90.0; STEEL = 7.85e-3      # g/mm3
+WASHER_STACK_DENS = 4.7e-3                      # g/mm3, M8 washers stacked in the 20 x 68 well (~60 % fill)
+PIN_X = X_CW_RUN + 2.5 + BELT_T / 2              # -196.8: belt run tangent to the M5 pins
+PRINT_FACTOR = 1.24e-3 * 0.55                   # g/mm3 (brief: 1.24 g/cc x 0.55 infill)
+SOLID_FACTOR = 1.24e-3                          # parts printed 100 % solid / all-perimeter
+SOLID_PARTS = {"carriage_plate", "clamp_cover_top", "clamp_cover_bottom", "foot_tie_mx", "foot_cheek_px", "cw_box"}
+
+# brace (2020 offcut 172.5 mm, skewed): bottom-end centre and top-end centre
+BR_BOT = (-157.0, -176.0, 122.0)
+BR_TOP_XY = (-162.0, -137.0); BR_LEN = 172.5
+_d = (BR_TOP_XY[0] - BR_BOT[0], BR_TOP_XY[1] - BR_BOT[1])
+BR_TOP = (BR_TOP_XY[0], BR_TOP_XY[1], BR_BOT[2] + math.sqrt(BR_LEN ** 2 - _d[0] ** 2 - _d[1] ** 2))
+BR_U = tuple((BR_TOP[i] - BR_BOT[i]) / BR_LEN for i in range(3))
+BR_ANG = math.degrees(math.acos(BR_U[2]))
+
+# ribbon umbilical loop
+RIB_Y = (-80.0, -59.7); RIB_XF, RIB_XM = -150.0, -128.0; RIB_R = (RIB_XF - RIB_XM) / -2.0   # 11
+RIB_ZF = 680.0; RIB_LP = 376.0         # straight length (fixed run + moving run); total = LP + pi R
+GUARD_Z = (170.0, 1098.0); CLIP_Z = (420.0, 720.0, 990.0); SPINE_Z = (300.0, 560.0, 850.0)
+ESTOP = dict(x=-164.0, z=940.0)
+
+
+def cw_bot(z_arm):
+    return CW_BOT_MIN + (spec.Z_ARM_MAX + 10 - z_arm)
+
+
+# ------------------------------------------------------------------ geometry helpers
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").add(cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, y0, z0)))
+
+
+def cyl(p, d, h, direction):
+    return cq.Workplane("XY").add(cq.Solid.makeCylinder(d / 2, h, cq.Vector(*p), cq.Vector(*direction)))
+
+
+def hole_x(x0, x1, y, z, d):
+    return cyl((x0, y, z), d, x1 - x0, (1, 0, 0))
+
+
+def hole_y(y0, y1, x, z, d):
+    return cyl((x, y0, z), d, y1 - y0, (0, 1, 0))
+
+
+def hole_z(z0, z1, x, y, d):
+    return cyl((x, y, z0), d, z1 - z0, (0, 0, 1))
+
+
+def hex_x(x0, x1, y, z, af):
+    return cq.Workplane("YZ").workplane(offset=x0).center(y, z).polygon(6, af / math.cos(math.pi / 6)).extrude(x1 - x0)
+
+
+def hex_y(y0, y1, x, z, af):
+    w = cq.Workplane("XY").center(x, -z).polygon(6, af / math.cos(math.pi / 6)).extrude(y1 - y0)
+    return w.rotate((0, 0, 0), (1, 0, 0), -90).translate((0, y0, 0))
+
+
+def prism_y(pts_xz, y0, y1):
+    """Polygon in the XZ plane extruded from y0 to y1."""
+    w = cq.Workplane("XY").polyline([(x, z) for x, z in pts_xz]).close().extrude(y1 - y0)
+    return w.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, y1, 0))
+
+
+def prism_x(pts_yz, x0, x1):
+    return cq.Workplane("YZ").workplane(offset=x0).polyline(pts_yz).close().extrude(x1 - x0)
+
+
+def along(wp, origin, u):
+    """Rotate local +Z onto unit vector u (about origin of wp), then move to origin."""
+    ax = (-u[1], u[0], 0.0)
+    ang = math.degrees(math.acos(max(-1.0, min(1.0, u[2]))))
+    if abs(ang) > 1e-9:
+        wp = wp.rotate((0, 0, 0), ax, ang)
+    return wp.translate(origin)
+
+
+def xz_solid(wp):
+    """2D sketch in XY (x->X, y->Z) extruded 0..BELT_W -> belt plane."""
+    return wp.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, BELT_Y + BELT_W / 2, 0))
+
+
+def belt_seg(p1, p2):
+    (x1, z1), (x2, z2) = p1, p2
+    L = math.hypot(x2 - x1, z2 - z1)
+    if L < 0.05:
+        return None
+    nx, nz = -(z2 - z1) / L * BELT_T / 2, (x2 - x1) / L * BELT_T / 2
+    pts = [(x1 + nx, z1 + nz), (x2 + nx, z2 + nz), (x2 - nx, z2 - nz), (x1 - nx, z1 - nz)]
+    return xz_solid(cq.Workplane("XY").polyline(pts).close().extrude(BELT_W)), L
+
+
+def belt_arc(c, r, a0, a1):
+    ro, ri = r + BELT_T / 2, r - BELT_T / 2
+    a0r, a1r, am = math.radians(a0), math.radians(a1), math.radians((a0 + a1) / 2)
+    P = lambda rr, a: (c[0] + rr * math.cos(a), c[1] + rr * math.sin(a))
+    w = (cq.Workplane("XY").moveTo(*P(ro, a0r)).threePointArc(P(ro, am), P(ro, a1r))
+         .lineTo(*P(ri, a1r)).threePointArc(P(ri, am), P(ri, a0r)).close().extrude(BELT_W))
+    return xz_solid(w), math.radians(a1 - a0) * r
+
+
+def tangent_angle_lower(c1, r1, c2, r2):
+    vx, vz = c2[0] - c1[0], c2[1] - c1[1]
+    L = math.hypot(vx, vz); phi = math.atan2(vz, vx)
+    d = math.acos(-(r2 - r1) / L)
+    return math.degrees(phi - d) % 360.0
+
+
+TH_PD = tangent_angle_lower((XP, ZP), R_P, (XD, ZD), R_I)
+
+
+def cw_levels(z_arm):
+    b0 = cw_bot(z_arm); rim = b0 + CW_H - CW_LID
+    return dict(b0=b0, rim=rim, top=b0 + CW_H, pin_lo=b0 + 12.0, pin_hi=rim - 12.0,
+                bar0=b0 + 18.0, bar_max=rim - 19.0)
+
+
+def belt_paths(z_arm):
+    """(upper_solid, lower_solid, upper_len, lower_len), centreline lengths clamp-to-pin (no fold allowances)."""
+    L = cw_levels(z_arm)
+    up = [belt_seg((X_CAR_RUN, z_arm + 34), (X_CAR_RUN, ZA)),
+          belt_arc((XA, ZA), R_I, 0, 90),
+          belt_seg((XA, ZA + R_I), (XB, ZB + R_I)),
+          belt_arc((XB, ZB), R_I, 90, 180),
+          belt_seg((X_CW_RUN, ZB), (X_CW_RUN, L["pin_hi"]))]
+    t = math.radians(TH_PD)
+    pP = (XP + R_P * math.cos(t), ZP + R_P * math.sin(t))
+    pD = (XD + R_I * math.cos(t), ZD + R_I * math.sin(t))
+    lo = [belt_seg((X_CW_RUN, L["pin_lo"]), (XP - R_P, ZP)),
+          belt_arc((XP, ZP), R_P, 180, TH_PD),
+          belt_seg(pP, pD),
+          belt_arc((XD, ZD), R_I, TH_PD, 360),
+          belt_seg((XD + R_I, ZD), (X_CAR_RUN, z_arm - 34))]
+    out = []
+    for items in (up, lo):
+        items = [i for i in items if i is not None]
+        s = items[0][0]
+        for i in items[1:]:
+            s = s.union(i[0])
+        out.append((s, sum(i[1] for i in items)))
+    return out[0][0], out[1][0], out[0][1], out[1][1]
+
+
+# ------------------------------------------------------------------ bought / owned parts
+def mast_extrusion():
+    return placed(vslot("2040", spec.MAST["length"]), rot=[((0, 0, 1), 90)], pos=(spec.MAST_AXIS_XY[0], spec.MAST_AXIS_XY[1], MZ0))
+
+
+def lift_rail():
+    return placed(mgn12_rail(RAIL_LEN), rot=[((0, 1, 0), 90)], pos=(spec.LIFT_RAIL_FACE_X, spec.ARM_Y, RAIL_Z0 + RAIL_LEN))
+
+
+def lift_block(z_arm, k):
+    return placed(mgn12h_block(), rot=[((0, 1, 0), 90)], pos=(spec.LIFT_RAIL_FACE_X, spec.ARM_Y, z_arm + k * BLK_DZ))
+
+
+def brace_extrusion():
+    return along(vslot("2020", BR_LEN), BR_BOT, BR_U)
+
+
+NEMA_FACE_Y = -152.0
+def nema17():
+    # vendor local: shaft along +Y, mounting face at y=+16.5, 22 mm boss to 18.5, shaft tip y=38.5 (bbox checked)
+    return placed(vendor("nema17"), pos=(XP, NEMA_FACE_Y - 16.5, ZP))
+
+
+def motor_pulley():
+    return placed(gt2_pulley(20, 5.0, 6.0), rot=[((1, 0, 0), -90)], pos=(XP, BELT_Y - 11.5, ZP))
+
+
+def idler(x, z):
+    return placed(gt2_idler(5.0), rot=[((1, 0, 0), -90)], pos=(x, BELT_Y - 4.25, z))
+
+
+SW = dict(x_face=-137.0, y=(-91.0, -71.0), z0=242.8, roller_z=246.0, roller_d=4.8)
+def limit_switch(z_arm):
+    """Pololu #1404 (20.0 x 6.4 x 10.2 body, 16.3 mm roller lever): body 20 along Y, 6.4 along Z, 10.2 along X;
+    lever on the +X (20 x 6.4) face, roller axis along Z, actuated sideways (-X) by the plate's back-edge ramp."""
+    xf = SW["x_face"]; y0, y1 = SW["y"]; z0 = SW["z0"]
+    body = box(xf - 10.2, xf, y0, y1, z0, z0 + 6.4)
+    pressed = z_arm <= 296.0
+    rc = (-132.0 if pressed else -130.0) - SW["roller_d"] / 2        # roller +X point: -130 free, -132 pressed
+    lever = box(xf, xf + 0.8, -89.0, -73.0, z0 + 1.7, z0 + 4.7)
+    lever = lever.union(box(xf, rc, -89.0, -87.0, z0 + 1.7, z0 + 4.7))
+    roller = hole_z(SW["roller_z"] - 1.5, SW["roller_z"] + 1.5, rc, -88.0, SW["roller_d"])
+    return body.union(lever).union(roller)
+
+
+def foam(x0, x1, y0, y1, z0, z1):
+    return box(x0, x1, y0, y1, z0, z1)
+
+
+def cw_bar(z_arm, bar_len):
+    L = cw_levels(z_arm); xc = (CW_X[0] + CW_X[1]) / 2; yc = (CW_Y[0] + CW_Y[1]) / 2
+    return box(xc - BAR_T / 2, xc + BAR_T / 2, yc - BAR_W / 2, yc + BAR_W / 2, L["bar0"], L["bar0"] + bar_len)
+
+
+def cw_washers(z_arm, bar_len, trim_kg):
+    L = cw_levels(z_arm); xc = (CW_X[0] + CW_X[1]) / 2
+    h = max(0.5, trim_kg * 1e6 / (WASHER_STACK_DENS * 1e3 * BAR_T * 78.0))
+    z0 = L["bar0"] + bar_len
+    return box(xc - BAR_T / 2, xc + BAR_T / 2, -173.0, -95.0, z0, z0 + h), h
+
+
+def cw_pins(z_arm):
+    L = cw_levels(z_arm); s = None
+    for z in (L["pin_lo"], L["pin_hi"]):
+        p = hole_y(CW_Y[0] + 5.5, CW_Y[1] - 0.5, PIN_X, z, 5.0)                      # M5x80 shank
+        p = p.union(hole_y(CW_Y[0] + 0.5, CW_Y[0] + 5.5, PIN_X, z, 8.5))             # head, recessed
+        p = p.union(hex_y(CW_Y[1] - 4.5, CW_Y[1] - 0.5, PIN_X, z, 8.0))              # nut, recessed
+        s = p if s is None else s.union(p)
+    return s
+
+
+def guard_sheet():
+    z0, z1 = GUARD_Z; xo, xi = -217.35, -216.6
+    g = box(xo, xi, -186.75, -81.25, z0, z1)
+    g = g.union(box(xi, -181.0, -186.75, -186.0, z0, z1))
+    g = g.union(box(xi, -181.0, -82.0, -81.25, z0, 1000.0))
+    g = g.union(box(xi, -189.0, -82.0, -81.25, 1000.0, z1))      # notched: head cable zone x(-188,-166), y(-100,-80), z>1000
+    return g
+
+
+def ribbon(z_arm):
+    """16-way 1.27 mm ribbon umbilical, rolling U-loop in the XZ plane at y -80..-59.7."""
+    z_tab = z_arm + 42.0
+    zb = (RIB_ZF + z_tab - RIB_LP) / 2.0
+    t = 1.5; y0, y1 = RIB_Y
+    a = box(RIB_XF - t / 2, RIB_XF + t / 2, y0, y1, zb, max(RIB_ZF, zb + 0.5))
+    b = box(RIB_XM - t / 2, RIB_XM + t / 2, y0, y1, zb, max(z_tab, zb + 0.5))
+    c = (-139.0, zb); ro, ri = RIB_R + t / 2, RIB_R - t / 2
+    arc = (cq.Workplane("XZ").workplane(offset=-y0).moveTo(c[0] - ro, c[1]).threePointArc((c[0], c[1] - ro), (c[0] + ro, c[1]))
+           .lineTo(c[0] + ri, c[1]).threePointArc((c[0], c[1] - ri), (c[0] - ri, c[1])).close().extrude(-(y1 - y0)))
+    return a.union(b).union(arc), zb
+
+
+def estop():
+    x, z = ESTOP["x"], ESTOP["z"]
+    s = hole_y(-206.0, -197.0, x, z, 40.0)                          # mushroom
+    s = s.union(hole_y(-197.0, -191.0, x, z, 30.0))                 # bezel / collar
+    s = s.union(box(x - 14, x + 14, -187.0, -147.0, z - 14, z + 14))  # contact block + latch body (28 sq)
+    return s
+
+
+# ------------------------------------------------------------------ printed parts (built in place)
+def clamp_body(z_arm, top):
+    zc0 = z_arm + 34 if top else z_arm - 50
+    b = box(-139.6, PLATE_X0, -147.0, -128.5, zc0, zc0 + CL_H)
+    zs = zc0 + CL_H / 2
+    b = b.cut(hole_x(-140, PLATE_X0, -141.0, zs, spec.M3_CLEAR))
+    zslot = (zs, zc0 + CL_H + 1) if top else (zc0 - 1, zs)
+    b = b.cut(box(-137.2, -134.6, -141.0 - 2.85, -141.0 + 2.85, *zslot))       # side-entry M3 nut slot
+    b = b.cut(hex_x(-137.2, -134.6, -141.0, zs, spec.M3_NUT_FLATS))
+    return b
+
+
+def carriage_plate(z_arm):
+    p = box(PLATE_X0, FACE_X, -140, -80, z_arm - 50, z_arm + 50)
+    p = p.union(box(PLATE_X0, FACE_X, -80, -59.7, z_arm + 42, z_arm + 50))     # ribbon anchor tab
+    for top in (True, False):
+        p = p.union(clamp_body(z_arm, top))
+        zs = z_arm + (42 if top else -42)
+        p = p.cut(hole_x(PLATE_X0 - 1, FACE_X + 1, -126.5, zs, spec.M3_CLEAR))   # +Y clamp screw (M3x20)
+        p = p.cut(hex_x(FACE_X - 2.4, FACE_X + 0.1, -126.5, zs, 5.5))            # press-fit nut, front
+    # 8x M3x6 to the two MGN12H (20 x 65.4), counterbore 7.2 x 4.0 from the +X face (washer under head)
+    for dy in (-10, 10):
+        for dz in (-32.7, -12.7, 12.7, 32.7):
+            p = p.cut(hole_x(PLATE_X0 - 1, FACE_X + 1, spec.ARM_Y + dy, z_arm + dz, spec.M3_CLEAR))
+            p = p.cut(hole_x(FACE_X - 4.0, FACE_X + 1, spec.ARM_Y + dy, z_arm + dz, 7.2))
+    # 4x M3 arm interface 40 x 60, press-fit nuts (5.5 AF, 2.6 deep) from the back face
+    by, bz = spec.CARRIAGE_BOLT_PATTERN_YZ
+    for dy in (-by / 2, by / 2):
+        for dz in (-bz / 2, bz / 2):
+            p = p.cut(hole_x(PLATE_X0 - 1, FACE_X + 1, spec.ARM_Y + dy, z_arm + dz, spec.M3_CLEAR))
+            p = p.cut(hex_x(PLATE_X0 - 0.1, PLATE_X0 + 2.6, spec.ARM_Y + dy, z_arm + dz, 5.5))
+    # arm request: M5 clearance at (y=-110, z_arm) for a DIN 7984 low-head M5x12 from the back into the fixed 2020's
+    # tapped centre bore; head flush in a 9.0 x 3.6 counterbore under the butted MGN12H blocks (fit before the blocks)
+    p = p.cut(hole_x(PLATE_X0 - 1, FACE_X + 1, spec.ARM_Y, z_arm, spec.M5_CLEAR))
+    p = p.cut(hole_x(PLATE_X0 - 0.1, PLATE_X0 + 3.6, spec.ARM_Y, z_arm, 9.0))
+    # ribbon clamp: 2x M3 along X, nuts from the back
+    for y in (-75.0, -64.7):
+        p = p.cut(hole_x(PLATE_X0 - 1, FACE_X + 1, y, z_arm + 46, spec.M3_CLEAR))
+        p = p.cut(hex_x(PLATE_X0 - 0.1, PLATE_X0 + 2.6, y, z_arm + 46, spec.M3_NUT_FLATS))
+    # homing ramp: 3 x 45 deg on the lower back edge, y -96..-80
+    zb = z_arm - 50
+    p = p.cut(prism_y([(PLATE_X0 - 0.1, zb - 0.1), (PLATE_X0 + 3.0, zb - 0.1), (PLATE_X0 - 0.1, zb + 3.1)], -96.0, -80.0))
+    return p
+
+
+def clamp_cover(z_arm, top):
+    zc0 = z_arm + 34 if top else z_arm - 50
+    c = box(-145.0, -142.0, -146.0, -121.0, zc0, zc0 + CL_H)
+    c = c.union(box(-142.0, -141.0, BELT_Y - 3.5, BELT_Y + 3.5, zc0, zc0 + CL_H))            # 7.0 tooth bed pad
+    for i in range(8):                                                                    # GT2 tooth ridges, 2 mm pitch
+        z = zc0 + 0.5 + 2.0 * i
+        c = c.union(box(-141.0, -140.25, BELT_Y - 3.5, BELT_Y + 3.5, z + 0.3, z + 1.3))
+    zs = zc0 + CL_H / 2
+    for y in (-141.0, -126.5):
+        c = c.cut(hole_x(-146, -140, y, zs, spec.M3_CLEAR))
+    return c
+
+
+def top_idler_block():
+    y0, y1 = -129.5, MY0
+    b = box(-185.0, -139.0, y0, y1, 1066.0, 1104.0)
+    b = b.union(box(-200.0, -185.0, y0, y1, 1087.0, 1104.0))
+    b = b.cut(prism_y([(-200.1, 1086.9), (-195.0, 1086.9), (-200.1, 1092.0)], y0 - 0.1, y1 + 0.1))   # CW lead-in
+    for x in (XA, XB):
+        b = b.cut(hole_y(y0 - 0.1, y1 + 0.1, x, ZA, 5.3))
+        b = b.cut(hex_y(y1 - 4.2, y1 + 0.1, x, ZA, 8.1))
+    for x, z in ((-175.0, 1084.0), (-155.0, 1072.0)):               # staggered M5 into mast -Y slots
+        b = b.cut(hole_y(y0 - 0.1, y1 + 0.1, x, z, spec.M5_CLEAR))
+        b = b.cut(hole_y(y0 - 0.1, y0 + 4.0, x, z, 9.5))
+    return b
+
+
+def lower_idler_block():
+    y0, y1 = -129.5, MY0
+    b = box(-180.0, -139.0, y0, y1, 172.0, 236.0)
+    b = b.cut(hole_y(y0 - 0.1, y1 + 0.1, XD, ZD - 8, 5.3)).cut(hole_y(y0 - 0.1, y1 + 0.1, XD, ZD + 8, 5.3))
+    b = b.cut(box(XD - 2.65, XD + 2.65, y0 - 0.1, y1 + 0.1, ZD - 8, ZD + 8))                 # axle Z-slot +-8
+    b = b.cut(box(XD - 4.05, XD + 4.05, y1 - 4.2, y1 + 0.1, ZD - 8 - 4.7, ZD + 8 + 4.7))     # M5 nut channel (mast side)
+    b = b.cut(hole_z(ZD + 8, 236.1, XD, -124.75, spec.M3_CLEAR))                            # M3 jack screw (pushes axle down)
+    b = b.cut(box(XD - 2.85, XD + 2.85, y0 - 0.1, -122.0, 228.0, 230.6))                    # captive M3 nut, side entry
+    for x, z in ((-175.0, 185.0), (-155.0, 216.0)):
+        b = b.cut(hole_y(y0 - 0.1, y1 + 0.1, x, z, spec.M5_CLEAR))
+        b = b.cut(hole_y(y0 - 0.1, y0 + 5.5, x, z, 9.5))
+    return b
+
+
+def motor_mount():
+    yf0, yf1 = NEMA_FACE_Y, NEMA_FACE_Y + 6.0                           # 6 mm faceplate y -152..-146
+    m = box(-215.0, -170.5, yf0, yf1, 110.0, 165.0)
+    m = m.union(box(-215.0, -175.0, yf0, yf1, 80.0, 110.0))
+    m = m.union(box(-180.0, -175.0, -162.5, yf1, 72.0, 116.0))         # flange on the side-rail outer face
+    m = m.union(box(-176.0, -158.0, -160.0, yf1, 110.0, 116.0))        # tab on the rail top
+    m = m.union(box(-215.0, -212.6, yf1, yf1 + 6.0, 80.0, 160.0))      # rib 1 (full height)
+    m = m.union(box(-174.5, -170.5, yf1, yf1 + 6.0, 122.0, 165.0))     # rib 2
+    m = m.cut(hole_y(yf0 - 1, yf1 + 1, XP, ZP, 23.0))
+    for dx in (-15.5, 15.5):
+        for dz in (-15.5, 15.5):
+            m = m.cut(hole_y(yf0 - 1, yf1 + 1, XP + dx, ZP + dz, spec.M3_CLEAR))
+    for z in (80.0, 100.0):                                            # 2x M5 into side-rail outer-face slots
+        m = m.cut(hole_x(-180.1, -174.9, -157.5, z, spec.M5_CLEAR))
+    m = m.cut(hole_z(109.9, 116.1, -165.0, -154.0, spec.M5_CLEAR))     # 1x M5 into rail top slot
+    return m
+
+
+def pulley_cap():
+    y0 = NEMA_FACE_Y + 6.0                                             # -146
+    c = box(-212.6, -174.5, y0, y0 + 2.4, ZP - 21.0, ZP + 21.0)
+    c = c.cut(hole_y(y0 - 0.1, y0 + 2.5, XP, ZP, 23.0))
+    for dx in (-15.5, 15.5):
+        for dz in (-15.5, 15.5):
+            c = c.cut(hole_y(y0 - 0.1, y0 + 2.5, XP + dx, ZP + dz, spec.M3_CLEAR))
+    ring = hole_y(y0 + 2.4, -126.6, XP, ZP, 28.0).cut(hole_y(y0 + 2.3, -129.0, XP, ZP, 23.0))
+    c = c.union(ring)
+    c = c.cut(box(X_CW_RUN - 2.5, X_CW_RUN + 2.5, BELT_Y - 4.0, BELT_Y + 4.0, ZP, ZP + 20))   # belt in (from CW)
+    t = math.radians(TH_PD); pP = (XP + R_P * math.cos(t), ZP + R_P * math.sin(t))
+    dvec = (math.cos(t + math.pi / 2), math.sin(t + math.pi / 2))
+    ang = math.degrees(math.atan2(dvec[1], dvec[0]))
+    slot = (cq.Workplane("XY").rect(40.0, 6.0).extrude(BELT_W + 2.0).translate((20.0 - 2.0, 0, 0))
+            .rotate((0, 0, 0), (0, 0, 1), ang).translate((pP[0], pP[1], 0)))
+    c = c.cut(slot.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, BELT_Y + BELT_W / 2 + 1.0, 0)))
+    return c
+
+
+def foot_tie_mx():
+    """-X tension tie: rail outer face (2x M5 @ z 80/100) -> mast -X slot (2x M5 @ z 120/136); carries the CW catcher."""
+    y0, y1 = MY0, MY1
+    t = box(-195.0, -175.0, y0, y1, 70.0, 110.0)
+    t = t.union(box(-195.0, MX0, y0, y1, 110.0, 161.0))
+    t = t.union(box(-213.0, -195.0, y0, y1, 145.0, 161.0))                 # catcher shelf
+    for z in (80.0, 100.0):
+        t = t.cut(hole_x(-195.1, -174.9, spec.ARM_Y, z, spec.M5_CLEAR)).cut(hole_x(-195.1, -187.0, spec.ARM_Y, z, 9.5))
+    for z in (120.0, 136.0):
+        t = t.cut(hole_x(-195.1, MX0 + 0.1, spec.ARM_Y, z, spec.M5_CLEAR)).cut(hole_x(-195.1, -191.0, spec.ARM_Y, z, 9.5))
+    return t
+
+
+def foot_cheek_px():
+    """+X compression cheek: rail inner face (2x M5 @ z 80/100) + mast +X slot (2x M5 @ z 122/140); bears the mast overhang."""
+    y0, y1 = MY0, MY1
+    c = box(-155.0, -135.0, y0, y1, 70.0, 110.0)
+    c = c.union(box(MX1, -135.0, y0, y1, 110.0, 150.0))
+    for z in (80.0, 100.0):
+        c = c.cut(hole_x(-155.1, -134.9, spec.ARM_Y, z, spec.M5_CLEAR)).cut(hole_x(-143.0, -134.9, spec.ARM_Y, z, 9.5))
+    for z in (122.0, 140.0):
+        c = c.cut(hole_x(MX1 - 0.1, -134.9, spec.ARM_Y, z, spec.M5_CLEAR)).cut(hole_x(-139.0, -134.9, spec.ARM_Y, z, 9.5))
+    return c
+
+
+def mast_foot_front():
+    y0 = MY1
+    f = box(MX0, MX1, y0, y0 + 5, 110, 170)
+    f = f.cut(box(-181.0, -169.0, y0 - 0.1, y0 + 5.1, 125.0, 170.1))       # cable-spine notch (slot x=-175)
+    f = f.union(box(-175, -155, y0 + 5, -62, 110, 119))
+    f = f.union(prism_x([(y0 + 5, 119), (-62, 119), (y0 + 5, 142)], -158.0, -155.0))
+    for z in (140.0, 160.0):
+        f = f.cut(hole_y(y0 - 0.1, y0 + 5.1, -155.0, z, spec.M5_CLEAR))
+    for y in (-84.0, -70.0):
+        f = f.cut(hole_z(109, 120, -165, y, spec.M5_CLEAR))
+    return f
+
+
+def mast_foot_rear():
+    y1 = MY0
+    f = box(MX0, MX1, y1 - 5, y1, 110, 150)
+    f = f.union(box(-175, -155, -145, y1 - 5, 110, 118))
+    f = f.union(prism_x([(y1 - 5, 118), (-145, 118), (y1 - 5, 140)], -158.0, -155.0))
+    for x in (-175, -155):
+        f = f.cut(hole_y(y1 - 5.1, y1 + 0.1, x, 132, spec.M5_CLEAR))
+    f = f.cut(hole_z(109, 119, -165, -137, spec.M5_CLEAR))
+    return f
+
+
+def _brace_pocket(extra_len=0.0, below=0.0):
+    return along(box(-10.2, 10.2, -10.2, 10.2, -below, BR_LEN + extra_len), BR_BOT, BR_U)
+
+
+def _pt(s):
+    return tuple(BR_BOT[i] + BR_U[i] * s for i in range(3))
+
+
+def brace_foot():
+    f = box(-180.0, -131.8, -190.0, -163.0, 110.0, 118.0)                 # base plate on both rail tops
+    f = f.union(box(-170.0, -144.0, -190.0, -163.0, 110.0, 140.0))        # pocket body
+    f = f.union(box(-180.0, -175.0, -190.0, -163.0, 72.0, 110.0))         # skirt on the side-rail outer face
+    f = f.cut(_brace_pocket())
+    neg = tuple(-c for c in BR_U)
+    f = f.cut(cyl(_pt(0.5), spec.M5_CLEAR, 40, neg))                      # axial M5x16 into tapped brace end
+    f = f.cut(cyl(_pt(-8.0), 9.5, 40, neg))                               # head counterbore from the underside
+    for z in (80.0, 100.0):                                               # 2x M5 into side-rail outer slots
+        f = f.cut(hole_x(-180.1, -174.9, -176.0, z, spec.M5_CLEAR))
+    f = f.cut(hole_z(109.9, 118.1, -139.0, -180.0, spec.M5_CLEAR))         # end-rail top slot
+    return f
+
+
+def brace_top_gusset():
+    g = box(-185.0, -149.0, -157.0, MY0, 262.0, 335.0)
+    g = g.cut(_brace_pocket(0.2, 1.0))
+    g = g.cut(cyl(_pt(BR_LEN - 1.0), spec.M5_CLEAR, 12, BR_U))           # axial M5 into tapped brace top
+    g = g.cut(cyl(_pt(BR_LEN + 8.0), 9.5, 80, BR_U))                      # head counterbore / key access
+    for z in (305.0, 325.0):                                              # 2x M5 into mast -Y slot x=-175
+        g = g.cut(hole_y(-157.1, MY0 + 0.1, -175.0, z, spec.M5_CLEAR)).cut(hole_y(-157.1, -128.0, -175.0, z, 9.5))
+    for z0, sgn in ((262.0, 1), (335.0, -1)):                             # 5 mm 45 deg lead-ins on the CW side
+        g = g.cut(prism_y([(-185.1, z0 - sgn * 0.1), (-180.0, z0 - sgn * 0.1), (-185.1, z0 + sgn * 5.0)], -157.1, MY0 + 0.1))
+    return g
+
+
+def stop_block(top):
+    """Hard stop on the mast +X face in line with the rail, notched over the rail, 2x M5 into the +X slot."""
+    x0, x1, y0, y1 = MX1, -127.0, -119.0, -91.0
+    if not top:
+        s = box(x0, x1, y0, y1, 195.0, 235.0)
+        s = s.cut(box(x0 - 0.1, -137.0 + 0.5, -116.5, -103.5, RAIL_Z0, 235.1))
+        bolts = (203.0, 218.0)
+        # switch ledge (+Y side): body 20 x 10.2 x 6.4 sits on z 242.8; 2x M2 @ 9.5 pitch
+        s = s.union(box(x0, SW["x_face"], y1, SW["y"][1], 236.0, SW["z0"]))
+        s = s.union(box(x0, SW["x_face"], -94.0, y1, 220.0, SW["z0"]))
+        for y in (-86.25, -76.75):
+            s = s.cut(hole_z(235.9, SW["z0"] + 0.1, SW["x_face"] - 5.1, y, 2.2))
+    else:
+        s = box(x0, x1, y0, y1, 1065.0, 1100.0)
+        s = s.cut(box(x0 - 0.1, -137.0 + 0.5, -116.5, -103.5, 1064.9, RAIL_Z0 + RAIL_LEN))
+        bolts = (1083.0, 1095.0)
+    for z in bolts:
+        s = s.cut(hole_x(x0 - 0.1, x1 + 0.1, spec.ARM_Y, z, spec.M5_CLEAR)).cut(hole_x(-133.0, x1 + 0.1, spec.ARM_Y, z, 9.5))
+    return s
+
+
+def cw_box(z_arm):
+    L = cw_levels(z_arm); b0, rim = L["b0"], L["rim"]
+    x0, x1 = CW_X; y0, y1 = CW_Y; w = CW_WALL
+    b = box(x0, x1, y0, y1, b0, rim)
+    b = b.cut(box(x0 + w, x1 - w, y0 + w, y1 - w, b0 + CW_FLOOR, rim + 1))
+    for zlo, zhi in ((b0 + CW_FLOOR, L["bar0"]), (L["bar_max"], rim)):     # pin bosses (y ends)
+        b = b.union(box(x0 + w, x1 - w, y0 + w, -173.0, zlo, zhi)).union(box(x0 + w, x1 - w, -95.0, y1 - w, zlo, zhi))
+    for z in (L["pin_lo"], L["pin_hi"]):
+        b = b.cut(hole_y(y0 - 0.1, y1 + 0.1, PIN_X, z, spec.M5_CLEAR))
+        b = b.cut(hole_y(y0 - 0.1, y0 + 5.5, PIN_X, z, 9.5))              # recessed head
+        b = b.cut(hex_y(y1 - 4.5, y1 + 0.1, PIN_X, z, 8.0))               # recessed nut
+    b = b.cut(box(-202.0, -192.0, BELT_Y - 3.5, BELT_Y + 3.5, b0 - 0.1, b0 + CW_FLOOR + 0.1))   # belt slot (2 layers)
+    for x, y in ((-206.0, -177.0), (-194.0, -91.0)):                      # lid self-tap pilots in the bosses
+        b = b.cut(hole_z(rim - 8.0, rim + 0.1, x, y, 2.5))
+    # 2 captive T-shoes (neck 5.6, head 10 x 3.5, 20 long, 45 deg start) running in the mast -X slot
+    for z0 in (b0 + 8.0, rim - 28.0):
+        z1 = z0 + 20.0
+        prof = [(x1, z0), (-179.7, z0 + 8.3), (-179.7, z1), (x1, z1)]
+        neck = prism_y(prof, -112.8, -107.2).intersect(box(x1 - 0.1, -183.2, -113, -107, z0 - 1, z1 + 1))
+        head = prism_y(prof, -115.0, -105.0).intersect(box(-183.2, -179.7, -116, -104, z0 - 1, z1 + 1))
+        b = b.union(neck).union(head)
+    return b
+
+
+def cw_lid(z_arm):
+    L = cw_levels(z_arm); rim = L["rim"]
+    x0, x1 = CW_X; y0, y1 = CW_Y
+    l = box(x0, x1, y0, y1, rim, rim + CW_LID)
+    l = l.cut(box(-202.0, -192.0, BELT_Y - 3.5, BELT_Y + 3.5, rim - 0.1, rim + CW_LID + 0.1))
+    for x, y in ((-206.0, -177.0), (-194.0, -91.0)):
+        l = l.cut(hole_z(rim - 0.1, rim + CW_LID + 0.1, x, y, spec.M3_CLEAR))
+    return l
+
+
+def guard_clip(z, side):
+    """Clip carrying the PC guard sheet: foot on the mast +-Y face slot x=-175 (M5), arm out to the sheet."""
+    if side < 0:
+        f = box(-186.0, -165.0, -126.0, MY0, z - 10, z + 10).union(box(-186.0, -180.0, -186.0, -126.0, z - 10, z + 10))
+        f = f.cut(hole_y(-126.1, MY0 + 0.1, -175.0, z, spec.M5_CLEAR)).cut(hole_y(-186.1, -176.0, -183.0, z, 2.5))
+    else:
+        f = box(-186.0, -149.0, MY1, -88.0, z - 10, z + 10).union(box(-186.0, -180.0, -88.0, -82.0, z - 10, z + 10))
+        f = f.cut(box(-181.0, -169.0, MY1 - 0.1, -92.0, z - 10.1, z + 10.1))        # cable-spine channel (slot x=-175)
+        f = f.cut(hole_y(MY1 - 0.1, -87.9, -155.0, z, spec.M5_CLEAR)).cut(hole_y(-92.0, -81.9, -183.0, z, 2.5))
+    return f
+
+
+def spine_clip(z):
+    c = box(-186.0, -149.0, MY1, -88.0, z - 5, z + 5)
+    c = c.cut(box(-181.0, -169.0, MY1 - 0.1, -92.0, z - 5.1, z + 5.1))   # cable channel 12 x 8 over the x=-175 slot
+    c = c.cut(hole_y(MY1 - 0.1, -87.9, -155.0, z, spec.M5_CLEAR))
+    return c
+
+
+def ribbon_bracket():
+    z = RIB_ZF
+    c = box(-180.5, -146.0, MY1, -59.7, z, z + 10.0)
+    c = c.cut(box(-181.0, -169.0, MY1 - 0.1, -92.0, z - 0.1, z + 10.1))  # spine (x=-175 slot) passes behind
+    c = c.cut(hole_y(MY1 - 0.1, -59.6, -155.0, z + 5, spec.M5_CLEAR))
+    for y in (-75.0, -64.7):
+        c = c.cut(hole_z(z - 0.1, z + 10.1, -149.0, y, 2.5))             # ribbon strain-relief bar screws
+    return c
+
+
+def estop_bracket():
+    x, z = ESTOP["x"], ESTOP["z"]
+    b = box(-181.0, -150.0, -126.0, MY0, z - 26, z + 25)                 # plate on mast -Y face (stops 2 mm short of the clamp-screw path)
+    b = b.union(box(-181.0, -150.0, -191.0, -126.0, z - 26, z - 14))     # shelf (12 thick)
+    b = b.union(box(-181.0, -150.0, -191.0, -187.0, z - 26, z + 25))     # panel
+    b = b.cut(hole_y(-191.1, -186.9, x, z, 22.5))
+    for xx in (-175.0, -155.0):
+        b = b.cut(hole_y(-126.1, MY0 + 0.1, xx, z + 15, spec.M5_CLEAR))
+    return b
+
+
+# ------------------------------------------------------------------ fastener heads (for interference / mass)
+def head_x(x_seat, sgn, y, z, d=8.5, h=5.0):
+    return cyl((x_seat, y, z), d, h, (sgn, 0, 0))
+
+
+def head_y(y_seat, sgn, x, z, d=8.5, h=5.0):
+    return cyl((x, y_seat, z), d, h, (0, sgn, 0))
+
+
+def head_z(z_seat, x, y, d=8.5, h=5.0):
+    return cyl((x, y, z_seat), d, h, (0, 0, 1))
+
+
+def fixed_heads():
+    H = []
+    for z in (80.0, 100.0):
+        H.append(head_x(-187.0, -1, spec.ARM_Y, z))                    # tie lower
+        H.append(head_x(-143.0, 1, spec.ARM_Y, z))                     # cheek lower
+    for z in (120.0, 136.0):
+        H.append(head_x(-191.0, -1, spec.ARM_Y, z))
+    for z in (122.0, 140.0):
+        H.append(head_x(-139.0, 1, spec.ARM_Y, z))
+    for z in (203.0, 218.0, 1083.0, 1095.0):
+        H.append(head_x(-133.0, 1, spec.ARM_Y, z))                     # stop blocks
+    for dx in (-15.5, 15.5):
+        for dz in (-15.5, 15.5):
+            H.append(head_y(-143.6, 1, XP + dx, ZP + dz, d=5.7, h=1.65))   # NEMA M3 button heads on the cap
+    H.append(head_z(116.0, -165.0, -154.0))                            # motor tab
+    for z in (80.0, 100.0):
+        H.append(head_x(-180.0, -1, -157.5, z))                        # motor flange
+        H.append(head_x(-180.0, -1, -176.0, z))                        # brace-foot skirt
+    H.append(head_z(118.0, -139.0, -180.0))                            # brace foot -> end rail
+    for x, z in ((-175.0, 1084.0), (-155.0, 1072.0)):
+        H.append(head_y(-125.5, -1, x, z))                             # top idler block
+    for x, z in ((-175.0, 185.0), (-155.0, 216.0)):
+        H.append(head_y(-124.0, -1, x, z))                             # lower idler block (flush)
+    for x, z in ((XA, ZA), (XB, ZB), (XD, ZD)):
+        H.append(head_y(BELT_Y - 4.25 - 0.5, -1, x, z))                # idler axles (M5x30), heads outboard
+    for z in (305.0, 325.0):
+        H.append(head_y(-128.0, -1, -175.0, z))                        # gusset
+    s = H[0]
+    for h in H[1:]:
+        s = s.union(h)
+    return s
+
+
+def carriage_heads(z_arm):
+    H = []
+    for top in (True, False):
+        zs = z_arm + (42 if top else -42)
+        for y in (-141.0, -126.5):
+            H.append(head_x(-145.0, -1, y, zs, d=5.5, h=3.0))           # clamp cover screws
+    for dy in (-10, 10):
+        for dz in (-32.7, -12.7, 12.7, 32.7):
+            H.append(head_x(FACE_X - 4.0, 1, spec.ARM_Y + dy, z_arm + dz, d=5.5, h=3.0))   # block screws (in cbore)
+    s = H[0]
+    for h in H[1:]:
+        s = s.union(h)
+    return s
+
+
+# ------------------------------------------------------------------ masses / counterweight sizing
+def vol(wp):
+    return wp.val().Volume()
+
+
+def printed_mass(name, wp):
+    return vol(wp) * (SOLID_FACTOR if name in SOLID_PARTS else PRINT_FACTOR) / 1000.0
+
+
+_cache = {}
+def cw_sizing():
+    if "cw" in _cache:
+        return _cache["cw"]
+    z = spec.DEFAULT_POSE["z_arm"]
+    m_plate = printed_mass("carriage_plate", carriage_plate(z))
+    m_covers = 2 * printed_mass("clamp_cover_top", clamp_cover(z, True))
+    m_blocks = 2 * 0.054
+    m_screws = 0.012                                    # 8x M3x6, 4x M3x12/20 + nuts, ribbon clamp
+    m_car = m_plate + m_covers + m_blocks + m_screws + ARM_MASS + CABLE_ALLOW
+    target = m_car + 0.25
+    m_box = printed_mass("cw_box", cw_box(z)); m_lid = printed_mass("cw_lid", cw_lid(z))
+    m_pins = 2 * 0.016                                  # 2x M5x80 SHCS + nut
+    fixed = m_box + m_lid + m_pins + 0.004              # + 2x M3 lid screws, zip ties
+    steel = target - fixed
+    g_per_mm = BAR_T * BAR_W * STEEL                    # 12.56 g/mm
+    L = cw_levels(z); usable = L["bar_max"] - L["bar0"]
+    bar_len = math.floor((steel - 0.05) * 1000 / g_per_mm / 5.0) * 5.0
+    m_bar = bar_len * g_per_mm / 1000
+    trim = steel - m_bar
+    cap = usable * g_per_mm / 1000
+    _cache["cw"] = dict(m_plate=m_plate, m_covers=m_covers, m_blocks=m_blocks, m_screws=m_screws, m_car=m_car, target=target,
+                        m_box=m_box, m_lid=m_lid, m_pins=m_pins, fixed=fixed, steel=steel, bar_len=bar_len, m_bar=m_bar,
+                        trim=trim, usable=usable, capacity_steel=cap, margin=cap / steel - 1.0, g_per_mm=g_per_mm)
+    return _cache["cw"]
+
+
+# ------------------------------------------------------------------ parts / build
+SRC = {
+    "mast_2040x1000": "V-slot 2040 x 1000 (bought), 0.85 kg/m",
+    "brace_2020x172": "2020 offcut 172.5 mm (base's reserved 2020x200), ends tapped M5, 0.50 kg/m",
+    "mgn12_rail_850": "team-owned MGN12 rail 850 mm (HIWIN MGNR12 dims, 0.65 kg/m) - https://www.hiwin.com/pdf/linear_guideways.pdf",
+    "mgn12h_block_upper": "team-owned MGN12H (HIWIN catalogue, 0.054 kg)",
+    "mgn12h_block_lower": "team-owned MGN12H (HIWIN catalogue, 0.054 kg)",
+    "nema17_lift": "vendor/adafruit_324_nema17.step (team-owned spare, 0.35 kg)",
+    "gt2_20t_pulley": "GT2 20T 5 mm bore, 6 mm belt (kit), common.gt2_pulley",
+    "idler_A_top": "13 mm toothless idler (F625ZZ pair), common.gt2_idler; use toothed 20T idler if the kit has one",
+    "idler_B_top": "13 mm toothless idler (F625ZZ pair), common.gt2_idler",
+    "idler_D_low": "13 mm toothless idler (F625ZZ pair), common.gt2_idler; use toothed 20T if available",
+    "belt_upper": "GT2 6 mm belt from 5 m kit (6 g/m)",
+    "belt_lower": "GT2 6 mm belt from 5 m kit (6 g/m)",
+    "limit_switch_home": "Pololu #1404 snap-action, 16.3 mm roller lever, body 20.0 x 6.4 x 10.2 - https://www.pololu.com/product/1404",
+    "foam_stop_low": "5 mm EVA/neoprene foam, adhesive-backed",
+    "foam_stop_high": "5 mm EVA/neoprene foam, adhesive-backed",
+    "foam_cw_catcher": "5 mm EVA/neoprene foam, adhesive-backed",
+    "cw_steel_bar": "steel flat bar 20 x 80 (EN 10058), cut to length, 7.85 g/cc",
+    "cw_trim_washers": "M8 steel washers stacked on the bar for trim (~4.7 g/cc as stacked)",
+    "cw_pins": "2x M5x80 SHCS + M5 nut as belt pins (recessed)",
+    "guard_pc_sheet": "0.75 mm polycarbonate sheet, U-bent, 1.2 g/cc",
+    "ribbon_umbilical": "16-way 1.27 mm IDC ribbon (28 AWG), ~30 g/m",
+    "estop_mast": "22 mm mushroom e-stop with NC contact block (same type as base), 0.09 kg",
+    "fastener_heads_fixed": "M5 SHCS/T-nuts, M3 button heads (modelled heads only)",
+    "fastener_heads_carriage": "M3 SHCS heads on carriage (modelled heads only)",
+}
+OTHER_MASS = {"mast_2040x1000": 0.85, "brace_2020x172": 0.5 * BR_LEN / 1000, "mgn12_rail_850": 0.65 * RAIL_LEN / 1000,
+              "mgn12h_block_upper": 0.054, "mgn12h_block_lower": 0.054, "nema17_lift": 0.35, "gt2_20t_pulley": 0.008,
+              "idler_A_top": 0.008, "idler_B_top": 0.008, "idler_D_low": 0.008, "limit_switch_home": 0.003,
+              "foam_stop_low": 0.001, "foam_stop_high": 0.001, "foam_cw_catcher": 0.001, "cw_pins": 0.032,
+              "estop_mast": 0.09, "fastener_heads_fixed": 0.110, "fastener_heads_carriage": 0.012}
+
+
+def parts(pose=spec.DEFAULT_POSE):
+    z = pose["z_arm"]
+    cw = cw_sizing()
+    bu, bl, _, _ = belt_paths(z)
+    wsh, _ = cw_washers(z, cw["bar_len"], cw["trim"])
+    rib, _ = ribbon(z)
+    P = [
+        ("mast_2040x1000", "bought", mast_extrusion()),
+        ("brace_2020x172", "owned", brace_extrusion()),
+        ("mgn12_rail_850", "owned", lift_rail()),
+        ("mgn12h_block_upper", "owned", lift_block(z, 1)),
+        ("mgn12h_block_lower", "owned", lift_block(z, -1)),
+        ("nema17_lift", "vendor-model", nema17()),
+        ("gt2_20t_pulley", "bought", motor_pulley()),
+        ("idler_A_top", "bought", idler(XA, ZA)),
+        ("idler_B_top", "bought", idler(XB, ZB)),
+        ("idler_D_low", "bought", idler(XD, ZD)),
+        ("belt_upper", "bought", bu),
+        ("belt_lower", "bought", bl),
+        ("limit_switch_home", "bought", limit_switch(z)),
+        ("foam_stop_low", "bought", foam(-133.0, -127.0, -119.0, -91.0, STOP_LO_Z - 5, STOP_LO_Z)),
+        ("foam_stop_high", "bought", foam(-133.0, -127.0, -119.0, -91.0, STOP_HI_Z, STOP_HI_Z + 5)),
+        ("foam_cw_catcher", "bought", foam(-213.0, -188.0, MY0, MY1, 161.0, 166.0)),
+        ("cw_steel_bar", "bought", cw_bar(z, cw["bar_len"])),
+        ("cw_trim_washers", "bought", wsh),
+        ("cw_pins", "bought", cw_pins(z)),
+        ("guard_pc_sheet", "bought", guard_sheet()),
+        ("ribbon_umbilical", "bought", rib),
+        ("estop_mast", "bought", estop()),
+        ("fastener_heads_fixed", "bought", fixed_heads()),
+        ("fastener_heads_carriage", "bought", carriage_heads(z)),
+        ("carriage_plate", "printed", carriage_plate(z)),
+        ("clamp_cover_top", "printed", clamp_cover(z, True)),
+        ("clamp_cover_bottom", "printed", clamp_cover(z, False)),
+        ("top_idler_block", "printed", top_idler_block()),
+        ("lower_idler_block", "printed", lower_idler_block()),
+        ("motor_mount", "printed", motor_mount()),
+        ("pulley_cap", "printed", pulley_cap()),
+        ("foot_tie_mx", "printed", foot_tie_mx()),
+        ("foot_cheek_px", "printed", foot_cheek_px()),
+        ("mast_foot_front", "printed", mast_foot_front()),
+        ("mast_foot_rear", "printed", mast_foot_rear()),
+        ("brace_top_gusset", "printed", brace_top_gusset()),
+        ("brace_foot", "printed", brace_foot()),
+        ("stop_bottom_switch_mount", "printed", stop_block(False)),
+        ("stop_top", "printed", stop_block(True)),
+        ("cw_box", "printed", cw_box(z)),
+        ("cw_lid", "printed", cw_lid(z)),
+        ("ribbon_bracket", "printed", ribbon_bracket()),
+        ("estop_bracket", "printed", estop_bracket()),
+    ]
+    for i, zc in enumerate(CLIP_Z):
+        P.append((f"guard_clip_ny_{i}", "printed", guard_clip(zc, -1)))
+        P.append((f"guard_clip_py_{i}", "printed", guard_clip(zc, 1)))
+    for i, zc in enumerate(SPINE_Z):
+        P.append((f"spine_clip_{i}", "printed", spine_clip(zc)))
+    return P
+
+
+def colour(name, prov):
+    if name.startswith(("mast_2040", "brace_2020", "mgn12_rail")):
+        return C_ALU
+    if name.startswith(("belt", "nema17", "cw_steel", "cw_trim", "foam", "ribbon", "fastener", "cw_pins")):
+        return C_DARK
+    if name.startswith("guard_pc"):
+        return cq.Color(0.75, 0.85, 0.95, 0.35)
+    if name.startswith("estop_mast"):
+        return cq.Color(0.85, 0.1, 0.1)
+    return {"bought": C_BOUGHT, "owned": C_OWNED, "printed": C_PRINTED}.get(prov, C_DARK)
+
+
+def build(pose=spec.DEFAULT_POSE, only=None, clip=None, context=False):
+    a = cq.Assembly(name=NAME)
+    for n, prov, wp in parts(pose):
+        if only and not only(n):
+            continue
+        if clip is not None:
+            bb = wp.val().BoundingBox()
+            if bb.zmax < clip[0] or bb.zmin > clip[1]:
+                continue
+            if bb.zmin < clip[0] - 1 or bb.zmax > clip[1] + 1:
+                try:
+                    wp = wp.intersect(box(-400, 200, -400, 200, clip[0], clip[1]))
+                    if wp.val().Volume() < 1e-3:
+                        continue
+                except Exception:
+                    continue
+        a.add(wp, name=f"{NAME}/{n}", color=colour(n, prov))
+    if context:   # base rails for review renders only (NOT mast parts, not exported)
+        cz = clip if clip is not None else (0, 2000)
+        if cz[0] < 110:
+            a.add(placed(vslot("2040", 380.0), rot=[((1, 0, 0), 90)], pos=(-165.0, 190.0, 90.0))
+                  .intersect(box(-400, 200, -400, 200, cz[0], cz[1])), name="context/base_side_rail_L", color=cq.Color(0.9, 0.9, 0.9, 0.5))
+            a.add(placed(vslot("2020", 310.0), rot=[((0, 1, 0), 90)], pos=(-155.0, -180.0, 100.0))
+                  .intersect(box(-400, 200, -400, 200, cz[0], cz[1])), name="context/base_end_rail_B", color=cq.Color(0.9, 0.9, 0.9, 0.5))
+    return a
+
+
+def to_print(wp, rot=()):
+    w = placed(wp, rot=rot)
+    b = w.val().BoundingBox()
+    return w.translate((-(b.xmin + b.xmax) / 2, -(b.ymin + b.ymax) / 2, -b.zmin))
+
+
+def _printed():
+    z = spec.DEFAULT_POSE["z_arm"]
+    return {
+        "carriage_plate": to_print(carriage_plate(z), [((0, 1, 0), 90)]),         # +X arm face down, clamps up
+        "clamp_cover_top": to_print(clamp_cover(z, True), [((0, 1, 0), -90)]),     # flat back (x=-145) down, teeth up
+        "clamp_cover_bottom": to_print(clamp_cover(z, False), [((0, 1, 0), -90)]),
+        "top_idler_block": to_print(top_idler_block(), [((1, 0, 0), -90)]),       # mast-side face down
+        "lower_idler_block": to_print(lower_idler_block(), [((1, 0, 0), -90)]),
+        "motor_mount": to_print(motor_mount(), [((0, 1, 0), -90)]),               # x=-215 face down (layers along the plate)
+        "pulley_cap": to_print(pulley_cap(), [((1, 0, 0), 90)]),                  # flange (y=-146) down
+        "foot_tie_mx": to_print(foot_tie_mx(), [((1, 0, 0), 90)]),               # y face down (profile in XZ)
+        "foot_cheek_px": to_print(foot_cheek_px(), [((1, 0, 0), 90)]),
+        "mast_foot_front": to_print(mast_foot_front()),                           # rail-side face (z=110) down
+        "mast_foot_rear": to_print(mast_foot_rear()),
+        "brace_top_gusset": to_print(brace_top_gusset(), [((1, 0, 0), -90)]),    # mast-side face down
+        "brace_foot": to_print(brace_foot(), [((0, 1, 0), -90)]),                 # x=-180 face (skirt + plate edge) down
+        "stop_bottom_switch_mount": to_print(stop_block(False), [((0, 1, 0), -90)]),   # mast-side (x=-145) face down
+        "stop_top": to_print(stop_block(True), [((0, 1, 0), -90)]),
+        "cw_box": to_print(cw_box(z)),                                            # floor down, open top up
+        "cw_lid": to_print(cw_lid(z)),
+        "guard_clip_ny": to_print(guard_clip(CLIP_Z[0], -1)),
+        "guard_clip_py": to_print(guard_clip(CLIP_Z[0], 1)),
+        "spine_clip": to_print(spine_clip(SPINE_Z[0])),
+        "ribbon_bracket": to_print(ribbon_bracket()),
+        "estop_bracket": to_print(estop_bracket(), [((0, 1, 0), -90)]),           # x=-181 face down (L profile in YZ)
+    }
+
+
+PRINTED = _printed()
+
+
+# ------------------------------------------------------------------ analysis
+SEC_2040 = dict(A=315.0, I_strong=4.5e4, I_weak=1.4e4,
+                src="catalogue-class values for 20x40 slot-6 profile (Misumi HFS5-2040 / OpenBuilds V-Slot 2040 family): "
+                    "Ix ~4.3-5.0e4 mm4 (strong), Iy ~1.4e4 mm4; A from 0.85 kg/m / 2.7 g/cc. Verify against the purchased profile's sheet.")
+E_AL = 69000.0
+
+
+def arm_loads(reach):
+    """Arm masses and lever arms (x relative to mast axis) from arm_report mass_breakdown."""
+    mb = ARM_BREAKDOWN
+    fx = mb.get("carried_by_lift_carriage", {}); mv = mb.get("moving_stage_plus_gripper", {})
+    m_f, x_f = fx.get("mass_kg", 0.705), fx.get("cg_global_mm", [-23.5])[0]
+    m_m, x_m150 = mv.get("mass_kg", 0.516), mv.get("cg_global_mm", [240.3])[0]
+    x_m = x_m150 - 150.0 + reach
+    tcp = spec.TCP_RETRACTED_X + reach
+    ax = spec.MAST_AXIS_XY[0]
+    return [(m_f, x_f - ax), (m_m, x_m - ax), (spec.MASS_EST["payload"], tcp - ax)], tcp
+
+
+def report_data():
+    P = parts(spec.DEFAULT_POSE)
+    cw = cw_sizing()
+    rows = []; tot = 0.0; mom = [0.0, 0.0, 0.0]
+    z = spec.DEFAULT_POSE["z_arm"]
+    _, _, lu, ll = belt_paths(z)
+    for n, prov, wp in P:
+        if prov == "printed":
+            m = printed_mass(n, wp)
+            src = "designed, printed PETG " + ("100 % solid / all-perimeter (1.24 g/cc)" if n in SOLID_PARTS else "(1.24 g/cc x 0.55)")
+        elif n.startswith("belt"):
+            L = lu if n == "belt_upper" else ll
+            m = (L + 80) * 0.006 / 1000; src = SRC[n]
+        elif n == "cw_steel_bar":
+            m = cw["m_bar"]; src = SRC[n] + f", {cw['bar_len']:.0f} mm long"
+        elif n == "cw_trim_washers":
+            m = cw["trim"]; src = SRC[n]
+        elif n == "guard_pc_sheet":
+            m = vol(wp) * 1.2e-3 / 1000; src = SRC[n]
+        elif n == "ribbon_umbilical":
+            m = (RIB_LP + math.pi * RIB_R) * 0.03 / 1000; src = SRC[n]
+        else:
+            m = OTHER_MASS[n]; src = SRC[n]
+        try:
+            c = cq.Shape.centerOfMass(wp.val()) if n != "nema17_lift" else wp.val().BoundingBox().center
+        except Exception:
+            c = wp.val().BoundingBox().center
+        tot += m
+        for i, v in enumerate((c.x, c.y, c.z)):
+            mom[i] += m * v
+        rows.append(dict(name=n, provenance=prov, source=src, mass_kg=round(m, 4), bbox=bbox(wp)))
+    cg = [round(v / tot, 1) for v in mom]
+    return rows, tot, cg, lu, ll
+
+
+def deflection_budget():
+    I = SEC_2040["I_strong"]; Iw = SEC_2040["I_weak"]
+    out = {}
+    for zarm, reach in ((600.0, ARM_REACH), (880.0, ARM_REACH), (1000.0, ARM_REACH)):
+        loads, tcp = arm_loads(reach)
+        M = 9.81 * sum(m * x for m, x in loads) + 9.81 * 0.17 * 35.0      # + plate/blocks at ~35 mm
+        a = zarm - MZ0
+        theta_mast = M * a / (E_AL * I)
+        lever = tcp - spec.MAST_AXIS_XY[0]
+        # foot: 2-bolt-pair couple 40 mm; assume 0.05 mm bearing/slip compliance per side (PETG holes, T-nuts)
+        F = M / 40.0
+        theta_foot = (2 * 0.05 * min(1.0, F / 200.0)) / 40.0
+        theta_block = math.radians(0.03)                                 # 2 butted blocks, clone preload
+        plate = 0.10                                                     # mm at TCP, 7 mm solid PETG plate
+        d = dict(arm_moment_Nm=round(M / 1000, 2), tcp_x=tcp,
+                 mast_slope_mm=round(theta_mast * lever, 2), foot_rotation_mm=round(theta_foot * lever, 2),
+                 block_pitch_mm=round(theta_block * lever, 2), plate_mm=plate)
+        d["tcp_droop_total_mm"] = round(d["mast_slope_mm"] + d["foot_rotation_mm"] + d["block_pitch_mm"] + plate, 2)
+        d["mast_tip_x_mm"] = round(M * a * (a / 2 + (MZ1 - MZ0 - a)) / (E_AL * I), 2)
+        out[f"z_arm={zarm:.0f}, reach={reach}"] = d
+    # fore-aft sway at 0.2 g braking (weak axis), point masses on a cantilever from z=110 (brace ignored = upper bound)
+    cw = cw_sizing()
+    masses = [(0.85, 610.0), (0.76, 1171.0), (ARM_MASS + 0.2, 600.0), (cw["target"], cw_bot(600.0) + CW_H / 2),
+              (0.6, 1090.0)]   # last: top idler block + rail share + guard top half
+    L = MZ1 - MZ0; d_top = 0.0
+    for m, zz in masses:
+        a = zz - MZ0; F = 0.2 * 9.81 * m
+        d_top += F * a ** 2 * (3 * L - a) / (6 * E_AL * Iw)
+    k_mast_290 = 3 * E_AL * Iw / (290.0 - MZ0) ** 3
+    k_brace_axial = 1000.0                                               # N/mm, printed-joint dominated
+    k_brace_h = k_brace_axial * math.sin(math.radians(BR_ANG)) ** 2
+    sway = dict(braking_g=0.2, top_deflection_y_mm_no_brace=round(d_top, 2),
+                brace_horizontal_stiffness_N_per_mm=round(k_brace_h, 1),
+                mast_stiffness_at_brace_point_N_per_mm=round(k_mast_290, 1),
+                brace_benefit=f"~{100 * k_brace_h / (k_brace_h + k_mast_290):.0f} % extra stiffness at z=290 -> top sway reduced only ~10-15 %",
+                note="Brace is 13 deg from vertical because the mast -Y face is 50 mm from the rear rail; fore-aft stiffness is set mostly by the 2040 weak axis and the front/rear feet + cheeks. Printed-joint compliance not included.")
+    return out, sway
+
+
+def main():
+    poses = {"default": spec.DEFAULT_POSE, "stow": spec.POSE_STOW, "high": spec.POSE_HIGH_REACH,
+             "hard_stop_low_z290": dict(spec.DEFAULT_POSE, z_arm=spec.Z_ARM_MIN - 10),
+             "hard_stop_high_z1010": dict(spec.DEFAULT_POSE, z_arm=spec.Z_ARM_MAX + 10)}
+    skip_pairs = [
+        ("mgn12_rail_850", "mgn12h_block_upper", "blocks wrap the rail"),
+        ("mgn12_rail_850", "mgn12h_block_lower", "blocks wrap the rail"),
+        ("brace_2020x172", "brace_top_gusset", "brace end in pocket (cut clearance 0.2)"),
+        ("brace_2020x172", "brace_foot", "brace end in pocket"),
+        ("mast_2040x1000", "cw_box", "T-shoe heads (10 wide) sit in the real V-slot's ~11 mm inner channel; common.vslot models a plain 6.2 x 6 slot"),
+        ("belt_upper", "clamp_cover_top", "cover tooth ridges mesh with belt teeth (belt modelled as plain strip)"),
+        ("belt_lower", "clamp_cover_bottom", "cover tooth ridges mesh with belt teeth"),
+        ("mast_2040x1000", "fastener_heads_fixed", "none expected; listed only if a head is modelled touching the slot"),
+    ]
+    skip = {frozenset(p[:2]) for p in skip_pairs}
+    inter = {}
+    for k, pose in poses.items():
+        P = parts(pose)
+        inter[k] = [list(t) for t in interferences([(n, w) for n, _, w in P], skip=skip)]
+        print(k, "interferences:", inter[k], flush=True)
+    pr = {}
+    for n, w in PRINTED.items():
+        probs = check_printable(n, w)
+        b = w.val().BoundingBox()
+        pr[n] = dict(print_bbox=[round(b.xlen, 1), round(b.ylen, 1), round(b.zlen, 1)], ok=not probs, problems=probs,
+                     min_z=round(b.zmin, 3))
+    print("printability:", pr, flush=True)
+
+    rows, tot, cg, lu, ll = report_data()
+    cw = cw_sizing()
+    defl, sway = deflection_budget()
+    belt_len = lu + ll + 4 * 40.0
+    # clearances at the hard stops
+    Lhi = cw_levels(spec.Z_ARM_MAX + 10); Llo = cw_levels(spec.Z_ARM_MIN - 10)
+    m_car = cw["m_car"]; m_cw = cw["target"]
+    ie = m_cw - m_car; ip = m_cw - (m_car + spec.MASS_EST["payload"])
+    rib_var = 0.03 * 0.37   # kg: ribbon weight transferred over full travel (upper bound)
+    rep = dict(
+        parts=rows, total_mass_kg=round(tot, 3), cg_global_mm=cg,
+        lift=dict(z_arm_hard_stops=[spec.Z_ARM_MIN - 10, spec.Z_ARM_MAX + 10], travel_mm=spec.Z_ARM_MAX - spec.Z_ARM_MIN + 20,
+                  working_range=[spec.Z_ARM_MIN, spec.Z_ARM_MAX],
+                  rail=f"MGN12 x {RAIL_LEN:.0f} mm at z {RAIL_Z0:.0f}..{RAIL_Z0 + RAIL_LEN:.0f} with 2 butted MGN12H (block span z_arm-45.4..+45.4); block-to-rail-end margin {spec.Z_ARM_MIN - 10 - BLK_L - RAIL_Z0:.1f} mm bottom / {RAIL_Z0 + RAIL_LEN - (spec.Z_ARM_MAX + 10 + BLK_L):.1f} mm top. Team must confirm an 850 rail + 2 blocks (fallback in open_questions).",
+                  homing="Pololu #1404 on the bottom stop's +Y ledge, actuated sideways by a 3x45 ramp on the plate's lower back edge; roller free +X point x=-130 (2 mm proud of plate back x=-132), roller centre z=246 -> contact starts at plate bottom 245 (z_arm 295), trip ~z_arm 294 (assumed 1 mm operating travel); over-travel unlimited (roller rides on the plate back). Trip height set with shims under the switch.",
+                  belt_length_m=dict(upper_centreline=round(lu / 1000, 3), lower_centreline=round(ll / 1000, 3),
+                                     fold_and_clamp_allowance=0.16, total=round(belt_len / 1000, 3),
+                                     with_arm_and_head_belts=round(belt_len / 1000 + 1.2, 3), kit=5.0,
+                                     verdict="fits" if belt_len / 1000 + 1.2 <= 5.0 else "DOES NOT FIT"),
+                  motor_pulley_wrap_deg=round(TH_PD - 180, 1), teeth_in_mesh=round((TH_PD - 180) / 18, 1),
+                  steps_per_mm=round(200 * 16 / 40.0, 1),
+                  belt_tension="lower run: idler D axle in a +-8 mm Z-slot pushed down by an M3 jack screw (~1.9 mm of belt per mm of slot); upper run tensioned by gravity",
+                  expected_speed="Adafruit #324 (12 V, 0.35 A, ~0.2 N*m hold) loses torque fast: expect 70-100 mm/s -> 7-10 s full travel; load needed ~6 N (2.45 N imbalance + ~2 N friction + accel) = 40 mN*m at the pulley",
+                  clearances_at_hard_stops=dict(
+                      cw_bottom_at_z_arm_1010=Lhi["b0"], motor_mount_top=165.0, pulley_cap_top=round(ZP + 14.0, 1), catcher_foam_top=166.0,
+                      cw_top_at_z_arm_290=Llo["top"], idler_B_flange_bottom=ZB - 9.0, top_block_arm_bottom=1086.0,
+                      top_clamp_top_at_1010=spec.Z_ARM_MAX + 10 + 50, top_idler_block_bottom=1066.0,
+                      lower_clamp_bottom_at_290=spec.Z_ARM_MIN - 10 - 50, lower_idler_block_top=236.0)),
+        counterweight=dict(
+            target_kg=round(cw["target"], 3), carriage_side_kg=round(m_car, 3),
+            carriage_side_breakdown=dict(plate=round(cw["m_plate"], 3), clamp_covers=round(cw["m_covers"], 3), blocks=cw["m_blocks"],
+                                         screws=cw["m_screws"], arm=ARM_MASS, arm_source=ARM_MASS_SRC, cable_allowance=CABLE_ALLOW),
+            fixed_parts_kg=dict(box=round(cw["m_box"], 3), lid=round(cw["m_lid"], 3), pins=cw["m_pins"], misc=0.004),
+            steel_needed_kg=round(cw["steel"], 3),
+            steel_bar=f"{BAR_T:.0f} x {BAR_W:.0f} flat bar x {cw['bar_len']:.0f} mm = {cw['m_bar']:.3f} kg ({BAR_T * BAR_W * cw['bar_len'] / 1000:.0f} cc)",
+            trim_washers_kg=round(cw["trim"], 3),
+            capacity=f"bar well {cw['usable']:.1f} mm tall -> max {cw['capacity_steel']:.2f} kg of bar; margin {100 * cw['margin']:.0f} % over the steel needed",
+            loose_fill_alternative=f"{cw['steel'] * 1000 / 4.5:.0f} cc at 4.5 g/cc ({cw['steel'] * 1000 / 3.8:.0f} cc at a realistic 3.8 g/cc) - does NOT fit the {BAR_T + 0.8:.1f} x {BAR_W + 3.2:.1f} x {cw['usable']:.0f} well ({(BAR_T + 0.8) * (BAR_W + 3.2) * cw['usable'] / 1000:.0f} cc); use the bar",
+            box_outer_mm=[round(CW_X[1] - CW_X[0], 1), CW_Y[1] - CW_Y[0], CW_H],
+            bottom_z_range=[CW_BOT_MIN, cw_bot(spec.Z_ARM_MIN - 10)],
+            hang="belt pins in the box walls 12 mm above the floor / 12 mm below the rim (>=10 mm wall above), centred on the belt plane y=-134 = box centre; T-shoes capture it in the mast -X slot",
+            print_note="PETG, 4 perimeters (walls are all-perimeter), 3 mm fillets at the pin bosses recommended"),
+        static_balance=dict(carriage_side_kg=round(m_car, 3), counterweight_kg=round(m_cw, 3),
+                            imbalance_empty_kg=round(ie, 3), imbalance_with_0p5kg_payload_kg=round(ip, 3),
+                            ribbon_transfer_kg=round(rib_var, 3), belt_shift_kg_max=round(0.006 * 0.72, 4),
+                            holding_force_needed_N=round(max(abs(ie), abs(ip)) * 9.81, 2),
+                            holding_torque_needed_mNm=round(max(abs(ie), abs(ip)) * 9.81 * R_P, 1),
+                            verdict=f"|imbalance| = 0.25 kg (2.45 N, {2.45 * R_P:.1f} mN*m at the 20T belt-centreline radius {R_P:.2f} mm) <= criterion. Detent of the spare NEMA17 is unknown (typ. 10-25 mN*m) -> bench-test; recommended: e-stop relay SHORTS the lift motor phases (dynamic braking) and the lift driver keeps hold current on its own rail."),
+        tcp_droop_budget=dict(section=SEC_2040, by_pose=defl,
+                              note=f"reach = arm's achieved {ARM_REACH} (TCP x {spec.TCP_RETRACTED_X + ARM_REACH}), payload 0.5 kg at TCP; arm masses/CGs from arm_report mass_breakdown. Foot rotation assumes 0.05 mm bearing/slip per side of the 40 mm bolt couple; block pitch 0.03 deg for 2 butted preloaded blocks (measure!)."),
+        fore_aft_sway=sway,
+        interfaces=dict(
+            provides=dict(
+                carriage_face=dict(plane_x=FACE_X, y=[-140, -80], z="z_arm +- 50",
+                                   bolts="4x M3 on 40 (Y) x 60 (Z) centred (y=-110, z_arm); press-fit M3 nuts (5.5 AF x 2.6) in the plate back. ARM SCREW = M3x14 for the arm's 10 mm flange with 4 mm counterbores (6 under head + 7 plate + 1 proud); >= 13 mm free behind the plate at those holes. Plus 1x M5 clearance at (y -110, z_arm) for a DIN 7984 low-head M5x12 from the back into the fixed 2020 centre bore (head flush under the MGN12H blocks)",
+                                   note="8x M3x6 block screws in 7.2 x 4.0 counterbores under the arm bracket: assemble plate->blocks first. Plate also has a ribbon anchor tab y -80..-60 at z_arm+42..+50 (x -132..-125) and two clamp nuts in the +X face at (y -126.5, z_arm+-42) under the bracket."),
+                mast_top=dict(top_face_z=MZ1, bores=list(spec.MAST_TOP_BORES_XY), clear_above_z=1104.0,
+                              note="top idler block z 1066..1104 on the mast -Y face (y -129.5..-120, x -200..-139); top stop z 1065..1100 on the +X face (x -145..-127, y -119..-91)"),
+                cable_spine=dict(slot="mast +Y face slot x=-175 (as requested by head): spine clips at z " + ", ".join(f"{z:.0f}" for z in SPINE_Z) + " and the +Y guard clips at z " + ", ".join(f"{z:.0f}" for z in CLIP_Z) + " carry a 12 x 8 channel x -181..-169, y -100..-92; clips bolt into the x=-155 slot",
+                                 head_zone="x(-188,-166), y(-100,-80), z 1000..1110 kept free for the head cable exit at (-177,-90); guard +Y wall notched to x<=-189 above z 1000"),
+                carriage_umbilical=dict(type="16-way 1.27 mm ribbon rolling loop", plane="y -80..-60, runs x=-150 (fixed) / -128 (moving)",
+                                        fixed_end=[-150, -70, RIB_ZF], moving_end="plate tab (-128, -70, z_arm+42)", length_mm=round(RIB_LP + math.pi * RIB_R),
+                                        conductors="arm NEMA 4, arm home switch 2, SER0044 V+ x2 / GND x2 / PWM / analog feedback, ToF I2C 4 (V,G,SDA,SCL) = 16"),
+                estop=dict(type="22 mm mushroom, faces -Y (rear)", centre=[ESTOP["x"], -205.0, ESTOP["z"]], note="second series e-stop requested by base; outside the counterweight guard, on the mast -Y face slots"),
+                lift_z_arm_range=[spec.Z_ARM_MIN - 10, spec.Z_ARM_MAX + 10]),
+            consumes=dict(
+                base_left_side_rail=dict(top_slot_x=-165, tnuts_y=[-137, -154, -84, -70], outer_face_slots_z=[80, 100], outer_tnuts_y=[-110, -157.5, -176],
+                                         inner_face_slots_z=[80, 100], inner_tnuts_y=[-110],
+                                         note="M5 drop-in T-nuts; inner-face (x=-155) pair at y=-110 for the +X cheek (region x -155..-135, y -120..-100, z 70..110 must be free)"),
+                base_rear_end_rail_top=dict(z=110, slot_y=-180, tnut_x=-139),
+                arm_mass_kg=ARM_MASS, arm_mass_source=ARM_MASS_SRC),
+            keepouts_used=dict(x=[-217.35, -125], y=[-190, -59.7], z=[70, 1104],
+                               note="guard sheet reaches x=-217.35 (2.35 mm beyond the -215 keep-out); e-stop mushroom reaches y=-205 at z~940")),
+        interference_results=dict(by_pose=inter, intended_contacts_skipped=[dict(pair=list(p[:2]), why=p[2]) for p in skip_pairs],
+                                  intended_but_zero_volume=["feet/cheeks/tie/gusset/stops/idler blocks/clips on mast or rail faces (face contact)",
+                                                            "belt on idlers/pulley (wrap contact)", "plate on both MGN12H tops", "foam on stop / plate at hard stops",
+                                                            "steel bar on the CW pin bosses; washers on bar", "switch roller on plate back when pressed (z_arm<=296)",
+                                                            "fastener heads in their counterbores"]),
+        printability_results=pr,
+    )
+    tok = dict(ARM=f"{ARM_MASS:.3f}", ARMSRC=ARM_MASS_SRC, CAR=f"{cw['m_car']:.2f}", TGT=f"{cw['target']:.2f}", STEEL=f"{cw['steel']:.2f}",
+               BARLEN=f"{cw['bar_len']:.0f}", MBAR=f"{cw['m_bar']:.2f}", TRIM=f"{cw['trim']:.2f}", USABLE=f"{cw['usable']:.1f}",
+               CAP=f"{cw['capacity_steel']:.2f}", MARGIN=f"{100 * cw['margin']:.0f}", MASTNOCW=f"{tot - cw['target']:.2f}")
+    def sub(o):
+        if isinstance(o, str):
+            for k, v in tok.items():
+                o = o.replace("{" + k + "}", v)
+            return o
+        if isinstance(o, list):
+            return [sub(i) for i in o]
+        if isinstance(o, dict):
+            return {k: sub(v) for k, v in o.items()}
+        return o
+    rep.update(sub(ASSUMPTIONS_ETC))
+    os.makedirs(OUT, exist_ok=True)
+    export_subsystem(NAME, build(spec.DEFAULT_POSE), PRINTED, rep)
+    render(build(spec.DEFAULT_POSE), os.path.join(OUT, NAME), views=("iso", "front", "right", "top", "rear_iso"))
+    render(build(spec.POSE_STOW), os.path.join(OUT, NAME + "_stow"), views=("front",))
+    render(build(spec.POSE_HIGH_REACH), os.path.join(OUT, NAME + "_high"), views=("front",))
+    render(build(dict(spec.DEFAULT_POSE, z_arm=spec.Z_ARM_MAX + 10), clip=(60, 380), context=True), os.path.join(OUT, NAME + "_foot_z1010"), views=("iso", "rear_iso", "front"))
+    render(build(dict(spec.DEFAULT_POSE, z_arm=spec.Z_ARM_MIN - 10), clip=(60, 380), context=True), os.path.join(OUT, NAME + "_foot_z290"), views=("iso", "right"))
+    render(build(dict(spec.DEFAULT_POSE, z_arm=spec.Z_ARM_MIN - 10), clip=(950, 1115)), os.path.join(OUT, NAME + "_top_z290"), views=("iso", "rear_iso", "front"))
+    render(build(spec.DEFAULT_POSE, clip=(500, 700)), os.path.join(OUT, NAME + "_carriage"), views=("iso", "rear_iso", "top"))
+    print(json.dumps({k: rep[k] for k in ("total_mass_kg", "cg_global_mm", "lift", "counterweight", "static_balance", "tcp_droop_budget", "fore_aft_sway")}, indent=1))
+
+
+ASSUMPTIONS_ETC = dict(
+    assumptions=[
+        "Arm mass {ARM} kg from {ARMSRC}, which already uses the SER0044 gripper servo the user asked about; CG split from its mass_breakdown (fixed side / moving stage, moving CG shifted 1:1 with reach). +0.05 kg umbilical allowance on the carriage side.",
+        "MGN12H 54 g each, MGN12 rail 0.65 kg/m (HIWIN catalogue); 20T pulley 8 g; idler 8 g; GT2 6 mm belt 6 g/m; Pololu #1404 3 g; 22 mm e-stop 90 g; 16-way ribbon 30 g/m; PC sheet 1.2 g/cc; steel 7.85 g/cc; stacked M8 washers ~4.7 g/cc.",
+        "NEMA17 vendor model (Adafruit 324): body 42.3 sq x 33, mounting face at local y=+16.5, 22 mm boss to 18.5, shaft tip 38.5 (STEP bbox). Placed with the face at y=-152 (6 mm faceplate y -152..-146).",
+        "Pololu #1404: body 20.0 x 6.4 x 10.2 and 16.3 mm roller lever from pololu.com/product/1404. NOT on the page and assumed: M2 holes 9.5 apart through the 6.4 thickness (Omron SS-5GL2 class), roller 4.8 dia, free position puts the roller 2 mm proud of the plate back, ~1 mm operating travel. Trip height is set by shims on assembly; sideways actuation makes over-travel unlimited, so the assumption only affects the trip height (~z_arm 294-295).",
+        "2040 section for deflection: catalogue-class I_strong 4.5e4 mm4, I_weak 1.4e4 mm4, A 315 mm2 (not the simplified CAD section, which overstated I by ~1.4x). Verify with the purchased profile's sheet.",
+        "Printed mass = volume x 1.24 g/cc x 0.55, except parts printed solid / all-perimeter (carriage plate, clamp covers, foot tie, foot cheek, CW box walls) at 1.24 g/cc x 1.0. All printed parts PETG.",
+        "Counterweight fill is a steel flat bar 20 x 90 (EN 10058 size; a US 3/4 x 3-1/2 in. bar, 19.05 x 88.9, also fits the 20.8 x 93.2 well) cut to length, trimmed with M8 washers. Loose nuts are not used: they would need ~370-440 cc, more than the well holds.",
+        "Belt fold-back / clamp allowance 40 mm per belt end (4 ends). Belt ends at the counterweight wrap an M5x80 pin and are meshed tooth-to-tooth back on themselves + zip tie inside the box; carriage ends are held in 8-tooth printed clamps.",
+        "Real V-slot 2040 inner channel ~11 mm wide behind the 6.2 opening (common.vslot models a plain 6.2 x 6 slot), so the 10 mm T-shoe heads are captured; shoes printed integral with the box (box printed upright, shoes start with a 45 deg chamfer).",
+        "Foot joint compliance 0.05 mm bearing/slip per side of the 40 mm bolt couple; 2 butted MGN12H pitch play 0.03 deg; plate bending 0.1 mm at the TCP: estimates, not measured.",
+        "Guard sheet (non-structural) and CW lid fixed with M3 self-tapping screws into 2.5 mm pilots, as allowed by the review for non-structural covers; every load-bearing joint uses M5 T-nuts or captive M3/M5 nuts.",
+        "Lift speed 70-100 mm/s with the Adafruit #324 at 12 V is the reviewer's estimate, not measured.",
+    ],
+    interface_change_requests=[
+        "COUNTERWEIGHT_ZONE: change to x (-213.6, -188), y (-183, -85) (was x -215..-185, y -140..-80). The {TGT} kg target (carriage side {CAR} kg incl. the {ARM} kg SER0044 arm, +0.25) needs {STEEL} kg of steel; the old 30 x 60 zone holds at most ~1.3 kg within the 720 mm travel. The box is now centred on the belt plane (y=-134), so the belt hangs it through its CG; it passes over the lift motor (motor top z 161, CW bottom >= 175) and stays inside the mast base keep-out y (-190,-60). The 3 mm gap to the mast face (x -188) clears the gusset and idler blocks.",
+        "Mast keep-out / BASE_ENVELOPE: the counterweight guard (0.75 mm PC) sits 3 mm outside the box at x -217.35..-216.6 for z 170..1098, 2.35 mm past the -215 keep-out. Please allow x >= -218 above z=170 (the lift motor already reaches x=-215 at z 119..161, 15 mm outside BASE_ENVELOPE and 18 mm outside the wheel).",
+        "MASS_EST: mast 1.15 -> {MASTNOCW} kg (mast subsystem without the counterweight) and counterweight 1.0 -> {TGT} kg (see total_mass_kg / cg_global_mm and counterweight.target_kg). The tip-over check must use these numbers.",
+        "Head: your revised exit at (-177,-90) and the mast +Y slot x=-175 spine are ADOPTED. The mast keeps x(-188,-166), y(-100,-80), z 1000..1110 free: the +Y guard wall is notched to x<=-189 above z 1000, and all mast clips bolt into the x=-155 slot with a channel over x=-175. Your anchor-2 clip at z ~1040-1050 is yours; the mast clips stop at z 1000.",
+        "Arm: carriage-interface screws are M3x14 for your 10 mm flange with 4 mm counterbores (6 + 7 plate + 1 proud); M3x12 would only reach 1.6 mm into the 2.6 mm nut. Your M5 request is accepted: 5.5 mm hole at (y -110, z_arm) with a 9.0 x 3.6 counterbore in the plate back for a DIN 7984 low-head M5x12. Assembly order: (1) plate to arm (M5 + 4x M3), (2) plate onto the two MGN12H with 8x M3x6 driven through 7 mm access holes in your flange at (y -120/-100, z_arm +-12.7/+-32.7). Please add these holes; the screws at z +-12.7 clear your 2020's top/bottom faces by 2.7 mm. Behind the plate at (y -130/-90, z_arm+-30) there is >= 13 mm free. The plate's +Y edge carries a ribbon tab (x -132..-125, y -80..-59.7, z_arm+42..+50) outside the arm bracket (y <= -80).",
+        "Base: left side rail M5 T-nuts used by the mast: top slot y = -154, -137, -84, -70; outer-face slots (z 80 and 100) y = -110, -157.5, -176; inner-face slots (z 80 and 100) y = -110; rear end-rail top slot at x=-139. Keep x -155..-135, y -120..-100, z 70..110 free for the +X foot cheek. Optional upgrade: a 2020 stub x -155..-82 at y -120..-100 (z 90..110) under the mast's +X overhang would allow a standard 2020 corner bracket (mast +X slot -> stub top) to replace the printed cheek's upper half.",
+        "Base e-stop: the requested second series e-stop is on the mast (22 mm mushroom facing -Y, centre (-164, -206, 940), bracket on the mast -Y slots, outside the counterweight guard). 2 wires come down the spine. Recommended: the e-stop relay also SHORTS the lift NEMA phases (dynamic braking) instead of only opening them.",
+        "Spec note: the lift needs MGN12 >= 850 mm with 2 MGN12H for the +-10 mm hard-stop over-travel. With an 800 mm rail and 2 blocks, the over-travel drops to +-4 mm (stops move 6 mm inward).",
+    ],
+    open_questions=[
+        "Team: confirm an MGN12 rail >= 850 mm and TWO MGN12H blocks. Single-block fallback: print the plate solid in PETG with 5 perimeters, use M3x6 + threadlocker, and add ~0.1-0.3 deg of block pitch play (1.2-3.7 mm at the TCP) to the droop budget.",
+        "Detent torque of the spare NEMA17 (Adafruit #324 model): holding the 0.25 kg imbalance needs 15.6 mN*m at the pulley. Bench-test +-0.25 kg before committing, and decide on phase-shorting braking at e-stop.",
+        "Source of the 20 x 90 steel flat bar ({BARLEN} mm piece, {MBAR} kg). The trim is +-0.1 kg of M8 washers; re-trim after weighing the as-built arm.",
+        "Pololu #1404 operating point: measure the roller free and operating positions and shim the switch so it trips at z_arm 295 +- 1.",
+        "Base owner: OK with the inner-face T-nut pair at y=-110 and the e-stop wiring? The arm asks for its fixed side to reach z_arm-58 (232 at the 290 bottom stop): the mast has nothing at x > -125, so no mast change is needed; it is a base/keep-out question.",
+        "Relayed user request (SER0044 instead of SER0038): the arm adopted it ({ARM} kg in arm_report). The mast sizes the counterweight from that mass (the servo difference vs SER0038 is well inside the washer trim), and the 16-way ribbon carries the servo's 4th analog-feedback wire. Keep a GND conductor between the feedback wire and the arm stepper pairs to limit ADC noise.",
+        "Toothed 20T idlers for A and D, if the kit has them (quieter than running teeth on smooth 13 mm idlers).",
+    ],
+    review_resolution=[
+        {"issue": "CRITICAL foot / load path (40 mm mast on a 20 mm rail, one bolt line)", "change": "Added a metal-bolted moment couple ~40 mm wide in X: foot_tie_mx (-X tension tie: 2x M5 into the side-rail outer-face slots z 80/100 + 2x M5 into the mast -X slot z 120/136) and foot_cheek_px (+X: 2x M5 into the rail inner-face slots + 2x M5 into the mast +X slot z 122/140). Both cheeks also carry the mast's 10 mm overhangs in bearing. Bolt load ~180 N static. Printed front/rear feet now handle fore-aft only. Used the reviewer's fallback (b + mirrored cheek), so the base needs no cross-member (offered as an optional upgrade)."},
+        {"issue": "CRITICAL counterweight box/lid retention", "change": "Load now hangs from the box body: M5x80 steel pins through both box walls 12 mm above the floor and 12 mm below the rim (>= 10 mm wall above), heads and nuts recessed in 10 mm wall+boss pads, belt wrapped and meshed back + zip tie inside the box. The lid is a 2.5 mm dust cover on 2x M3 self-tappers. The box hangs centred on the belt plane."},
+        {"issue": "CRITICAL carriage belt anchors", "change": "Each anchor is now an 8-tooth GT2 clamp: a printed body integral with the solid plate (bed 7.6 mm behind the belt) plus a separate 3 mm cover with a 7.0 mm wide toothed pad (8 ridges, 2 mm pitch, 0.75 deep). Two M3 screws straddle the belt 14.5 mm apart: the -Y screw goes into a captive nut in the body (2.4+ mm walls), the +Y screw (M3x20) passes beside the MGN block into a press-fit nut in the plate front. The carriage idlers moved to x=-147.5 to make room for the clamp body. Tensioning moved to idler D (see the motor-mount item)."},
+        {"issue": "CRITICAL stale counterweight sizing", "change": "ARM_MASS is read from out/arm_report.json ({ARM} kg) + 0.05 kg cable allowance. Carriage side {CAR} kg, target {TGT} kg, steel needed {STEEL} kg = 20x90x{BARLEN} bar ({MBAR} kg) + {TRIM} kg washers. The bar well ({USABLE} mm) holds {CAP} kg of bar: {MARGIN} % capacity margin. Loose-fill volumes reported for comparison. The zone widening is still requested (centred on the belt plane) because a 30 x 60 zone cannot hold this mass."},
+        {"issue": "MAJOR counterweight guidance/capture/guarding", "change": "Two integral T-shoes (neck 5.6, head 10 x 3.5, 20 long, 45 deg start) run in the mast -X slot (inserted from the top before the head goes on). Box-to-mast gap is 3 mm. 5 mm 45 deg lead-ins on the gusset and on the top-block B arm. Hang is on the CG (belt plane = box centre). Catcher shelf on foot_tie_mx with 5 mm foam, top z=166, 9 mm below the box at the top hard stop, above the pulley cap (154) and motor mount (165). U-shaped 0.75 mm PC guard 3 mm off the box over z 170..1098 on 6 printed clips (mast +-Y slots x=-175). Printed pulley_cap over the foot pulley, held by the NEMA screws."},
+        {"issue": "MAJOR top-of-travel clearance CW vs motor mount", "change": "CW_BOT_MIN=175 at z_arm 1010: 10 mm above the motor mount top (165) and 9 mm above the catcher foam (166). The CW now overlaps the motor in plan, so clearance is in Z. NEMA screws are button heads on the cap (top z 158). CW pin heads and nuts are recessed. Fastener heads are modelled as solids and included in the interference check at both hard stops."},
+        {"issue": "MAJOR hard stops and homing switch", "change": "Stops moved onto the mast +X face in line with the rail, notched over the rail, each with 2x M5 into the +X slot (bottom z 203/218, top 1083/1095). Contact is a 28 x 5 strip on the plate. Foam faces at plate z 240 / 1060. y is -119..-91 (clear of the idler blocks), so the strip is 5 mm off the rail centre. Switch re-modelled per the Pololu page (20 x 6.4 x 10.2, lever along the 20 mm face) on a ledge at the stop's +Y side, with 2x M2 at 9.5 pitch. It is actuated sideways by a 3x45 ramp on the plate's lower back edge, so over-travel is unlimited and the switch never sees the plate's travel to the foam."},
+        {"issue": "MAJOR single MGN12H / fasteners / arm interface", "change": "Two butted MGN12H (8x M3x6 on a 20 x 65.4 pattern, 7.2 x 4.0 counterbores with washers, 3 mm thread engagement), plate printed 100 % solid PETG. Rail is 850 mm (z 225..1075, 14.6/19.6 mm end margins). Arm interface uses press-fit 5.5 AF nut pockets; M3x14 (for the arm's current 10 mm flange) and the requested M5 are in the ICR."},
+        {"issue": "MAJOR motor mount and belt tension", "change": "Mount now hangs on the side-rail OUTER face (5 mm flange, 2x M5 at z 80/100) plus one top bolt with washer room. Faceplate is 6 mm with two 4/2.4 mm ribs (full-height rib 1, rib 2 above the tab), printed on its x=-215 edge so the layers run along the plate. Plain round M3 motor holes. Tension comes from the idler D axle in a +-8 mm Z-slot, pushed by an M3 jack screw through a captive nut, with a captive M5 nut channel."},
+        {"issue": "MAJOR diagonal brace joints", "change": "Both brace ends are tapped M5. Bottom: axial M5x16 from a counterbore in the foot underside (assemble foot to brace, then drop on the rails). The cross-bolt is deleted. Foot x -180..-131.8, y -190..-163: skirt with 2x M5 into the outer-face slots (y=-176, 14 mm from the rail end) and 1x M5 into the end-rail top slot. Top: brace skewed 5 mm in X (top centre (-162,-137,290)) so the gusset clears the passing clamp screws (gusset x <= -149). Closed pocket (>= 2.5 mm walls), axial M5 with a counterbore and straight key access along the brace axis (~70 mm before the mast face), 2x M5 into the mast -Y slot x=-175 above the brace end. Angle 13.2 deg. Fore-aft stiffness reported honestly: the brace adds only ~10 %."},
+        {"issue": "MAJOR cable routing and e-stop / head conflict", "change": "Cable spine is the mast +Y slot x=-175 (as the head now requests), with 3 spine clips + 3 guard clips carrying a 12 x 8 channel, and a notch in the front foot. The carriage umbilical is a 16-way ribbon rolling loop (406 mm, R 11) in y -80..-60, between a ribbon_bracket at z 680 and a tab on the plate. It carries the arm NEMA, arm home switch, SER0044 (incl. analog feedback) and ToF I2C. The head's revised exit (-177,-90) is adopted and its zone is kept free. A 22 mm e-stop on a printed bracket is at z 940 on the mast -Y slots, outside the guard."},
+        {"issue": "MAJOR report credibility (deflection, mass)", "change": "Uses catalogue-class 2040 section values (4.5e4 / 1.4e4 mm4) and arm masses/CGs from arm_report at reach 280.6 (TCP x 540.6). Reports the TCP droop budget (mast slope + foot rotation + block pitch + plate) at z_arm 600/880/1000, plus fore-aft sway under 0.2 g braking. Updated MASS_EST requested."},
+        {"issue": "MINOR idler mounts", "change": "Idler blocks are now 9.5 mm thick at the axles (y -129.5..-120), so the idlers run 0.25 mm off the block face on a shim washer, with 5.3 mm of plastic in front of the captive nut. Top-block bolts staggered (x -175 @ z 1084, x -155 @ 1072). PETG. Toothed idlers suggested."},
+        {"issue": "MINOR unpowered holding / speed / envelope", "change": "Reported: 15.6 mN*m hold needed, bench test, dynamic braking via the e-stop relay, 70-100 mm/s expected speed, and an envelope ICR for the left overhang."},
+    ],
+)
+
+if __name__ == "__main__":
+    main()

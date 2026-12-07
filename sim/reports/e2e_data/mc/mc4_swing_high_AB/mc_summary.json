@@ -1,0 +1,46 @@
+{
+ "full_order": {
+  "runs": 14,
+  "passed": 9,
+  "infra_failures": 0,
+  "rate": 0.6428571428571429,
+  "ci95": [
+   0.3876400468214042,
+   0.8365550926279727
+  ],
+  "valid_runs": 0,
+  "valid_passed": 0,
+  "valid_ci95": [
+   0.0,
+   0.0
+  ],
+  "failed_valid_runs": [],
+  "failed_checks": {
+   "all_in_basket": 5
+  },
+  "item_outcomes": {
+   "picked": 42
+  },
+  "order_s": {
+   "median": 201.3,
+   "min": 197.0,
+   "max": 205.3
+  },
+  "grip_lat_err_mm": {
+   "n": 42,
+   "mean": 0.4833333333333334,
+   "sd": 12.227757584919468,
+   "max_abs": 22.3,
+   "p95_abs": 19.599999999999998
+  },
+  "loc_err_max_m": 0.072,
+  "rtf_min": 0.44,
+  "failed_runs": [
+   "full_order_s04",
+   "full_order_s05",
+   "full_order_s07",
+   "full_order_s08",
+   "full_order_s09"
+  ]
+ }
+}

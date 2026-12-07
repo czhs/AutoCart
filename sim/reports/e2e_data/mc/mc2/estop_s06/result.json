@@ -1,0 +1,244 @@
+{
+ "job": "estop",
+ "mode": "emulator",
+ "started": "2026-11-22 01:21:12",
+ "seed": 6,
+ "robot": "rev3",
+ "person_mode": "ideal",
+ "aim_dx": 0.028499999999999998,
+ "ready_wall_s": 12.0,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "A",
+   "tag_id": 13,
+   "name": "juice_can",
+   "width": 0.05
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 1
+  }
+ ],
+ "order_sim_s": 64.7,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "completed",
+  "note": "",
+  "picked": 0,
+  "skipped": 1,
+  "not_attempted": 0,
+  "items": [
+   {
+    "index": 0,
+    "name": "juice_can",
+    "shelf_id": "A",
+    "tag_id": 13,
+    "status": "skipped",
+    "reason": "tag_not_found",
+    "detail": "tag 13 at shelf A, pans [0.0, 0.35, -0.35]",
+    "grip_attempts": 0,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1629205.317862093,
+    "finished": 1629267.889088763
+   }
+  ],
+  "finished": 1629293.836910546,
+  "wall_time": 1795339387.7333944
+ },
+ "outcome": "completed",
+ "picked": 0,
+ "items": [
+  {
+   "name": "juice_can",
+   "tag_id": 13,
+   "status": "skipped",
+   "reason": "tag_not_found",
+   "detail": "tag 13 at shelf A, pans [0.0, 0.35, -0.35]",
+   "grip_attempts": 0,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1629205.317862093,
+   "finished": 1629267.889088763,
+   "duration_s": 62.6
+  }
+ ],
+ "in_basket": {
+  "item10": false,
+  "item11": false,
+  "item12": false,
+  "item13": false,
+  "item14": false
+ },
+ "home_err_m": 0.101,
+ "loc_err_max_m": 0.042,
+ "loc_err_mean_m": 0.012,
+ "home_err_yaw": 0.198,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1629205.32,
+   "dur": 52.5
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1629257.78,
+   "dur": 10.1
+  }
+ ],
+ "events": [
+  {
+   "t": 1629187.46,
+   "level": "warn",
+   "msg": "safety STOP link_lost"
+  },
+  {
+   "t": 1629187.68,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629193.33,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1629193.39,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1629200.22,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1629201.78,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.975 arm_max 0.339 vmax lift 0.0200 arm 0.100 (hardware: none reported)"
+  },
+  {
+   "t": 1629205.32,
+   "level": "info",
+   "msg": "gripper calibration: empty gap 0.0000 -> hold threshold 0.0030 m; ToF finger zones 0"
+  },
+  {
+   "t": 1629205.32,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1629205.32,
+   "level": "info",
+   "msg": "item 0 (juice_can) start: shelf A tag 13"
+  },
+  {
+   "t": 1629205.32,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1629211.76,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629236.53,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629239.68,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629257.78,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1629257.78,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629267.89,
+   "level": "warn",
+   "msg": "item 0 skipped: tag_not_found tag 13 at shelf A, pans [0.0, 0.35, -0.35]"
+  },
+  {
+   "t": 1629267.89,
+   "level": "info",
+   "msg": "item 0 skipped tag_not_found"
+  },
+  {
+   "t": 1629267.89,
+   "level": "info",
+   "msg": "state RETURNING"
+  },
+  {
+   "t": 1629267.89,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629272.86,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629293.84,
+   "level": "info",
+   "msg": "home reached"
+  },
+  {
+   "t": 1629293.84,
+   "level": "info",
+   "msg": "order order-1 completed: 0 picked, 1 skipped"
+  }
+ ],
+ "estop": {
+  "wheel_power_any": false,
+  "servo_power_any": false,
+  "max_base_speed": 0,
+  "lift_drift_mm": 0,
+  "arm_drift_mm": 0,
+  "resumes_needed": 1,
+  "recovery_s": null,
+  "pressed_s": 0
+ },
+ "checks": {
+  "pressed_mid_pick": false,
+  "drive_cut": true,
+  "servo_cut": true,
+  "base_still": true,
+  "lift_holds": true,
+  "mission_paused": false,
+  "resumed_and_picked": false,
+  "outcome_completed": true,
+  "home": true
+ },
+ "pass": false,
+ "wall_s": 102.5,
+ "video": "",
+ "rtf": [
+  1.0,
+  0.97,
+  0.55,
+  0.56,
+  0.57,
+  0.6,
+  0.62,
+  0.62,
+  0.65,
+  0.8,
+  0.54
+ ]
+}

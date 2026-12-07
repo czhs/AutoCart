@@ -1,0 +1,20 @@
+  gal100y120 {'board': 25.0, 'h': 50.0, 'd': 60.0} OK   tilt15@315 r  335.4 z  419.5 SF0.25 3.11/2.63 (elbow_) SF0.05 4.80 clr 25.4/38.3 [jaw vs floor] 231.9s
+  gal100y120 {'board': 25.0, 'h': 50.0, 'd': 100.0} OK   tilt30@315 r  338.4 z  415.1 SF0.25 2.77/2.45 (elbow_) SF0.05 4.64 clr 26.0/28.7 [gripper vs floor] 301.2s
+  gal100y120 {'board': 25.0, 'h': 120.0, 'd': 100.0} OK   tilt30@315 r  338.6 z  481.2 SF0.25 2.69/2.40 (elbow_) SF0.05 4.50 clr 26.0/98.7 [gripper vs floor] 367.0s
+  gal100y120 {'board': 50.0, 'h': 50.0, 'd': 150.0} OK     top-down r  338.0 z  382.1 SF0.25 1.68/1.48 (should) SF0.05 2.34 clr 34.0/61.6 [jaw vs floor] 395.8s
+  gal100y120 {'board': 25.0, 'h': 50.0, 'd': 150.0} OK     top-down r  327.9 z  337.8 SF0.25 1.62/1.44 (should) SF0.05 2.25 clr 32.6/36.6 [jaw vs floor] 260.4s
+  gal100y120 {'board': 800.0, 'h': 50.0, 'd': 60.0} FAIL (n_ik 9) 134.4s  rejects [(('pregrasp/liftout', None), 9)]
+  gal100y120 {'board': 800.0, 'h': 120.0, 'd': 60.0} FAIL (n_ik 0) 30.6s  rejects []
+  gal100y120 {'board': 800.0, 'h': 50.0, 'd': 100.0} FAIL (n_ik 7) 158.3s  rejects [(('pregrasp/liftout', None), 7)]
+  gal100y120 {'board': 800.0, 'h': 120.0, 'd': 100.0} FAIL (n_ik 0) 58.5s  rejects []
+  gal100y120 {'board': 800.0, 'h': 120.0, 'd': 150.0} FAIL (n_ik 0) 63.8s  rejects []
+  gal150y120 {'board': 25.0, 'h': 50.0, 'd': 60.0} OK   tilt15@315 r  333.8 z  371.7 SF0.25 3.15/2.59 (elbow_) SF0.05 4.86 clr 17.5/38.3 [jaw vs floor] 166.3s
+  gal150y120 {'board': 25.0, 'h': 50.0, 'd': 100.0} OK   tilt15@315 r  339.0 z  333.6 SF0.25 2.67/2.22 (elbow_) SF0.05 4.08 clr 17.7/38.5 [jaw vs floor] 243.1s
+  gal150y120 {'board': 25.0, 'h': 120.0, 'd': 100.0} OK   tilt30@315 r  338.7 z  430.9 SF0.25 2.69/2.39 (elbow_) SF0.05 4.49 clr 17.4/98.7 [gripper vs floor] 233.8s
+  gal150y120 {'board': 50.0, 'h': 50.0, 'd': 150.0} OK     top-down r  331.5 z  314.8 SF0.25 1.65/1.46 (should) SF0.05 2.30 clr 18.0/61.6 [jaw vs floor] 230.1s
+  gal150y120 {'board': 25.0, 'h': 50.0, 'd': 150.0} FAIL (n_ik 5) 201.2s  rejects [(('pregrasp/liftout', None), 5)]
+  gal150y120 {'board': 800.0, 'h': 50.0, 'd': 60.0} FAIL (n_ik 19) 85.2s  rejects [(('pregrasp/liftout', None), 18), (('env', 'gripper vs high board'), 1)]
+  gal150y120 {'board': 800.0, 'h': 120.0, 'd': 60.0} FAIL (n_ik 6) 67.6s  rejects [(('robot', 'lower_arm vs stage/bumper_nose_5'), 5), (('robot', 'lower_arm vs stage/end_cap'), 1)]
+  gal150y120 {'board': 800.0, 'h': 50.0, 'd': 100.0} OK     top-down r  250.5 z  960.0 SF0.25 1.43/1.32 (should) SF0.05 1.98 clr 18.6/137.0 [gripper vs shelf back] 92.0s
+  gal150y120 {'board': 800.0, 'h': 120.0, 'd': 100.0} FAIL (n_ik 5) 43.5s  rejects [(('pregrasp/liftout', None), 5)]
+  gal150y120 {'board': 800.0, 'h': 120.0, 'd': 150.0} FAIL (n_ik 7) 60.3s  rejects [(('pregrasp/liftout', None), 7)]

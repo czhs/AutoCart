@@ -71,13 +71,12 @@ struct B {
   uint32_t ms = 0;
   std::vector<Event> ev;
   B() { bus.begin(); }
-  // vm_on = the stage driver's VM (relay); the lift driver's VM follows it unless vm_lift says otherwise (rev C8:
-  // the lift driver is on the always-on bus)
-  void run(uint32_t n, bool vm_on = true, bool surely_off = false, int vm_lift = -1) {
+  // vm_on = VM known present on both drivers (rev C9: the robot always passes true; false = known off, tests only)
+  void run(uint32_t n, bool vm_on = true) {
     for (uint32_t i = 0; i < n; ++i) {
       hal.advance(1000);
       ++ms;
-      bus.tick(hal, ms, vm_lift < 0 ? vm_on : vm_lift != 0, vm_on, surely_off);
+      bus.tick(hal, ms, vm_on, vm_on);
       Event e;
       while (bus.pollEvent(e)) ev.push_back(e);
     }
@@ -113,12 +112,12 @@ static void test_configures_and_verifies_both() {
 
 static void test_no_vm_no_traffic_then_config_on_vm() {
   B b;
-  b.hal.vsw_bus_mV = 0;
-  b.run(200, false, false);
+  b.hal.bat_connected = false;
+  b.run(200, false);
   TEST_ASSERT_FALSE(b.bus.ready());
   TEST_ASSERT_EQUAL(S_OFF, b.bus.state(0));
   TEST_ASSERT_EQUAL(0, b.count(EV_ERROR));
-  b.hal.vsw_bus_mV = 13000;
+  b.hal.bat_connected = true;
   b.run(80);
   TEST_ASSERT_TRUE(b.bus.ready());
 }
@@ -127,12 +126,10 @@ static void test_vm_loss_resets_registers_and_reconfigures() {
   B b;
   b.run(80);
   TEST_ASSERT_TRUE(b.bus.ready());
-  b.hal.vsw_bus_mV = 0;  // power loss (J1 out): VM gone on both buses, the chips lose everything
-  b.hal.bat_connected = false;
-  b.run(20, false, true);
+  b.hal.bat_connected = false;  // power loss (J1 out): the chips lose everything
+  b.run(20, false);
   TEST_ASSERT_FALSE(b.bus.ready());
   b.hal.bat_connected = true;
-  b.hal.vsw_bus_mV = 13000;
   b.run(80);
   TEST_ASSERT_TRUE(b.bus.ready());
   TEST_ASSERT_EQUAL(2, b.bus.configCount(0));
@@ -140,7 +137,7 @@ static void test_vm_loss_resets_registers_and_reconfigures() {
 }
 
 static void test_vm_dip_seen_by_gstat_reset() {
-  // VM dips (brownout) without the firmware seeing VSW fall: the next GSTAT poll shows reset -> event + re-config
+  // VM dips (brownout) without the firmware noticing: the next GSTAT poll shows reset -> event + re-config
   B b;
   b.run(80);
   b.hal.tmc[1].reset();  // the arm driver restarted on its own
@@ -245,37 +242,28 @@ static void test_drv_status_faults_and_prewarning() {
   TEST_ASSERT_EQUAL(1, b.count(EV_ERROR, E_SHORT));
 }
 
-static void test_welded_relay_detected() {
+// Rev C9: no VM sense in the firmware: VM is always assumed. Battery unplugged = the drivers stop answering (3 missed
+// polls -> E_NO_REPLY), the configure program is retried every 2 s, and they re-configure by themselves when the battery
+// is back (registers reset with VM).
+static void test_battery_out_assumed_vm_no_reply_then_reconfigure() {
   B b;
   b.run(80);
-  // e-stop pressed (coil side 0 V) but the main contact is welded: the STAGE driver keeps VM and keeps answering.
-  // The lift driver is on the always-on bus (rev C8): it keeps VM in every e-stop and is never probed.
-  b.hal.vsw_bus_mV = 0;
-  b.hal.tmc_vm_welded = true;
-  b.run(2500, false, true, 1);
-  TEST_ASSERT_FALSE(b.bus.weld());  // not before 3 s (bulk capacitors may still hold VM up)
-  b.run(1500, false, true, 1);
-  TEST_ASSERT_TRUE(b.bus.weld());
-  TEST_ASSERT_EQUAL(1, b.count(EV_WELD, E_VM_WHILE_ESTOP));
-  // a healthy e-stop stays silent: the lift driver answers its polls all along, the stage driver is silent
-  B c;
-  c.run(80);
-  c.hal.vsw_bus_mV = 0;
-  uint32_t reads = c.hal.tmc_reads;
-  c.run(6000, false, true, 1);
-  TEST_ASSERT_FALSE(c.bus.weld());
-  TEST_ASSERT_EQUAL(0, c.count(EV_WELD));
-  TEST_ASSERT_EQUAL(S_OK, c.bus.state(0));
-  TEST_ASSERT_EQUAL(S_OFF, c.bus.state(1));
-  TEST_ASSERT_TRUE(c.hal.tmc_reads >= reads + 100);  // lift GSTAT + DRV_STATUS kept going
-  TEST_ASSERT_EQUAL(0, c.count(EV_ERROR));
-  TEST_ASSERT_EQUAL(1, c.bus.configCount(0));       // the lift driver kept its registers
-  // release: only the stage driver is re-configured
-  c.hal.vsw_bus_mV = 13000;
-  c.run(80);
-  TEST_ASSERT_TRUE(c.bus.ready());
-  TEST_ASSERT_EQUAL(1, c.bus.configCount(0));
-  TEST_ASSERT_EQUAL(2, c.bus.configCount(1));
+  TEST_ASSERT_TRUE(b.bus.ready());
+  b.hal.bat_connected = false;  // J1 pulled with VM assumed on
+  b.run(1000);
+  TEST_ASSERT_FALSE(b.bus.ready());
+  TEST_ASSERT_EQUAL(S_ERROR, b.bus.state(0));
+  TEST_ASSERT_EQUAL(S_ERROR, b.bus.state(1));
+  TEST_ASSERT_EQUAL(E_NO_REPLY, b.bus.err(0));
+  TEST_ASSERT_TRUE(b.count(EV_ERROR, E_NO_REPLY) >= 2);
+  b.run(4000);  // still out: retried every 2 s, still no reply
+  TEST_ASSERT_FALSE(b.bus.ready());
+  b.hal.bat_connected = true;
+  b.run(2500);  // next retry configures both
+  TEST_ASSERT_TRUE(b.bus.ready());
+  TEST_ASSERT_EQUAL(2, b.bus.configCount(0));
+  TEST_ASSERT_EQUAL(2, b.bus.configCount(1));
+  TEST_ASSERT_EQUAL_HEX32(axisConfig(ST_ARM).ihold_irun, b.hal.tmc[1].regs[IHOLD_IRUN]);
 }
 
 int main() {
@@ -294,6 +282,6 @@ int main() {
   RUN_TEST(test_readback_mismatch_and_lost_write);
   RUN_TEST(test_one_lost_write_is_retried);
   RUN_TEST(test_drv_status_faults_and_prewarning);
-  RUN_TEST(test_welded_relay_detected);
+  RUN_TEST(test_battery_out_assumed_vm_no_reply_then_reconfigure);
   return UNITY_END();
 }

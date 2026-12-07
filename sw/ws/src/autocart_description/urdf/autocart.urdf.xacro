@@ -13,7 +13,8 @@
                    is vertical in the world. false = image x points DOWN (a tag held ABOVE the lens shows at the LEFT of the
                    raw image), true = image x points UP (it shows at the RIGHT). Check on day 1 and set it.
     arm_two_stage  false | true (adds arm_stage2_joint as a 0.5 mimic of arm_joint, contract 2.2)
-    pan_limit      2.356 (SER0044 servo, +-135 deg, spec baseline) | 2.967 (stepper pan)
+    pan_limit      2.042 (servo pan, +-117 deg soft = constants pan.limit; elec rev C10: STS3215 7.4 V, ID 7, own bus,
+                   autocart_so100 head_driver; was SER0044) | 2.967 (stepper pan)
     arm_max        URDF upper limit of arm_joint (default generated from sw/constants.yaml)
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="autocart">
@@ -197,7 +198,7 @@
   <xacro:finger side="left" sign="1"/>
   <xacro:finger side="right" sign="-1"/>
 
-  <!-- ===== head rev3.1: SER0044 pan servo on the mast top, fixed -40 deg tilt, portrait C270 =====
+  <!-- ===== head rev3.1: pan servo on the mast top (elec rev C10: STS3215 7.4 V, was SER0044), fixed -40 deg tilt, portrait C270 =====
        pan axis CAD (-165, -85) at z 1110 => ROS (-0.085, 0.165, 1.110); optical centre at pan 0 CAD (-127.7, -55.0, 1202)
        (cad/out/head_report.json view_study) => in head_pan_link (x = view direction at pan 0): (0.0373, 0.030, 0.092) -->
   <link name="head_pan_link">

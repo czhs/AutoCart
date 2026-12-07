@@ -1,0 +1,291 @@
+{
+ "contact_loads_N": {
+  "stow+0.5": {
+   "L": 49.7,
+   "R": 39.8,
+   "caster": 24.9
+  },
+  "high_reach+0.5": {
+   "L": 40.3,
+   "R": 49.2,
+   "caster": 25.0
+  },
+  "max_wheel_static": 49.7,
+  "max_caster_static": 25.0
+ },
+ "drive_shaft": {
+  "static": {
+   "F_N": 49.7,
+   "M_Nm": 1.24,
+   "sigma_MPa": 69.0,
+   "SF_yield": 8.7
+  },
+  "3g_bump": {
+   "F_N": 149.2,
+   "M_Nm": 3.73,
+   "sigma_MPa": 207.0,
+   "SF_yield": 2.9
+  }
+ },
+ "lift_downward_stall": {
+  "0.40A": {
+   "stall_thrust_N": 126.0,
+   "motor_axial_SF_now": 0.12,
+   "thrust_cap_with_friction_collar_N": {
+    "mu0.15": 60.2,
+    "mu0.3": 39.6
+   }
+  },
+  "0.55A": {
+   "stall_thrust_N": 173.0,
+   "motor_axial_SF_now": 0.09,
+   "thrust_cap_with_friction_collar_N": {
+    "mu0.15": 82.7,
+    "mu0.3": 54.4
+   }
+  },
+  "0.80A": {
+   "stall_thrust_N": 251.0,
+   "motor_axial_SF_now": 0.06,
+   "thrust_cap_with_friction_collar_N": {
+    "mu0.15": 120.3,
+    "mu0.3": 79.1
+   }
+  }
+ },
+ "lift_coupler_stretch_mm_at_200N": [
+  1.3,
+  4.0
+ ],
+ "screw_whip": {
+  "span_773": {
+   "n_crit_rpm": 1072,
+   "ratio_12mm_s": 0.34,
+   "ratio_20mm_s": 0.56
+  },
+  "span_788": {
+   "n_crit_rpm": 1032,
+   "ratio_12mm_s": 0.35,
+   "ratio_20mm_s": 0.58
+  }
+ },
+ "screw_euler_pinned_N": {
+  "span_773": 143.0,
+  "span_788": 138.0
+ },
+ "mast_foot_about_Y": {
+  "M_static_Nm": 8.17,
+  "M_3g_Nm": 24.5,
+  "tie_tension_static_N": 146.0,
+  "tie_tension_3g_N": 438.0,
+  "tie_capacity_N": 1000.0,
+  "SF_static": 6.9,
+  "SF_3g": 2.3,
+  "SF_3g_with_4_bolts": 4.6,
+  "angle_railtop_bolt_if_alone_N": 408.0
+ },
+ "arm_carriage_joint": {
+  "normal_7.5Nm": {
+   "M3_40x60_tension_N": 62.0,
+   "SF_M3_captive": 7.2,
+   "M5_40x120_tension_N": 31.0,
+   "SF_M5_nut_in_PETG": 38.4,
+   "M5_strip_backed_tension_N": 31.0,
+   "SF_M5_strip_backed": 38.4
+  },
+  "3g_bump_22.5Nm": {
+   "M3_40x60_tension_N": 188.0,
+   "SF_M3_captive": 2.4,
+   "M5_40x120_tension_N": 94.0,
+   "SF_M5_nut_in_PETG": 12.8,
+   "M5_strip_backed_tension_N": 94.0,
+   "SF_M5_strip_backed": 12.8
+  },
+  "lift_crash_23Nm (arm_report)": {
+   "M3_40x60_tension_N": 192.0,
+   "SF_M3_captive": 2.3,
+   "M5_40x120_tension_N": 96.0,
+   "SF_M5_nut_in_PETG": 12.5,
+   "M5_strip_backed_tension_N": 96.0,
+   "SF_M5_strip_backed": 12.5
+  }
+ },
+ "hard_stop_crash": {
+  "drive_wall_0.39m_s": {
+   "KE_J": 0.89,
+   "stop": "lidar-stand foam 10 mm + L-foot (base: SF 7.4)",
+   "F_peak_N": 181
+  },
+  "lift_top_12mm_s": {
+   "KE_rotor_mJ": 3.8,
+   "KE_carriage_mJ": 0.14,
+   "F_stall_N": "170-200 (current-limited; sim 175)",
+   "stop": "coaxial EVA pad inside lift_top_block (SF 9-67)"
+  },
+  "lift_top_20mm_s": {
+   "KE_rotor_mJ": 10.7,
+   "KE_carriage_mJ": 0.4,
+   "F_stall_N": "170-200 (current-limited; sim 175)",
+   "stop": "coaxial EVA pad inside lift_top_block (SF 9-67)"
+  },
+  "arm_out_in_100mm_s": {
+   "KE_rotor_mJ": 0.67,
+   "KE_stage_mJ": 3.3,
+   "F_cap_N": "8-10 (Vref), sim 10.3; mis-set Vref 63",
+   "stop": "TPU pads rated 210 N (SF 3.3 at 63 N)"
+  },
+  "gripper_closed_open_stop": {
+   "F_N": 60,
+   "stop": "printed tab, SF 16 (arm_report)"
+  },
+  "head_pan": {
+   "note": "no mechanical stop; servo pot limit; shove = the governing case (SF 0.44, head_report)"
+  }
+ },
+ "v_wheels": {
+  "lift_carriage_N": 25.4,
+  "lift_SF_vs_30N": 1.18,
+  "arm_front_top_N": 22.1,
+  "arm_SF_vs_30N": 1.36,
+  "bearing_static_SF": ">13 (625ZZ C0 ~340 N per wheel)"
+ },
+ "estop_slap_tip_force_N": {
+  "stow_minus_Y": 10.5,
+  "stow_minus_X": 12.5
+ },
+ "caster_threshold": {
+  "contact_angle_deg": 61.3,
+  "push_to_climb_over_weight": 1.83,
+  "F_push_N": 45.6,
+  "caster_rating_N": "~200-300 per 2-in rubber caster (ESTIMATE)",
+  "SF_static": 8.0,
+  "SF_3g": 2.7
+ },
+ "head_servo_shove": {
+  "M_50N_at_cam_centre_Nm": 2.29,
+  "M_50N_at_cam_top_Nm": 4.23,
+  "servo_radial_moment_allow_Nm": "1.0 (GUESS)",
+  "SF": 0.44
+ },
+ "head_catch_pads_rev2": {
+  "3_pads": {
+   "r_eff_mm": 17.5,
+   "land_angle_deg_best": 1.64,
+   "land_angle_deg_worst": 3.27,
+   "pad_load_worst_N": 242.0
+  },
+  "4_pads": {
+   "r_eff_mm": 24.7,
+   "land_angle_deg_best": 1.64,
+   "land_angle_deg_worst": 2.31,
+   "pad_load_worst_N": 171.0
+  }
+ },
+ "regen_vs_standing_load_W": {
+  "regen_W": 1.27,
+  "standing_W": 4.59,
+  "pumps": false
+ },
+ "stepper_convention_bracket": {
+  "0.40A": {
+   "T_rms_Nm": 0.095,
+   "T_peak_Nm": 0.135,
+   "thrust_N": {
+    "eta0.3": [
+     90,
+     127
+    ],
+    "eta0.42": [
+     126,
+     178
+    ],
+    "eta0.5": [
+     150,
+     212
+    ]
+   }
+  },
+  "0.55A": {
+   "T_rms_Nm": 0.131,
+   "T_peak_Nm": 0.185,
+   "thrust_N": {
+    "eta0.3": [
+     123,
+     175
+    ],
+    "eta0.42": [
+     173,
+     244
+    ],
+    "eta0.5": [
+     206,
+     291
+    ]
+   }
+  },
+  "0.80A": {
+   "T_rms_Nm": 0.19,
+   "T_peak_Nm": 0.269,
+   "thrust_N": {
+    "eta0.3": [
+     180,
+     254
+    ],
+    "eta0.42": [
+     251,
+     355
+    ],
+    "eta0.5": [
+     299,
+     423
+    ]
+   }
+  }
+ },
+ "lift_design_thrust_N": 300.0,
+ "CR_M1_rev2": {
+  "plate_sigma_MPa": 47.0,
+  "plate_SF_6063": 3.1,
+  "plate_SF_6061": 5.1,
+  "standoff_M3_brass_strip_per_N": "~1500 N each, 4 in parallel",
+  "standoff_SF": 20.0,
+  "motor_endbell_M3_pullout_SF": 27.0,
+  "coupler_setscrews_in_thread_groove_SF": 6.0,
+  "shelf_bending_MPa_inlayer": 13.6,
+  "shelf_SF": 3.3,
+  "lift_foot_2xM5_slip_SF": 3.3,
+  "motor_shaft_axial_N_at_gap": {
+   "0.1mm": [
+    5.0,
+    15.0
+   ],
+   "0.3mm": [
+    15.0,
+    45.0
+   ],
+   "0.5mm": [
+    25.0,
+    75.0
+   ]
+  },
+  "note": "gap 0.1 mm (one sheet of printer paper) keeps the helix preload on the motor shaft at 5-15 N, inside the 15 N guess; 0.3-0.5 mm would allow 15-75 N"
+ },
+ "arm_sill_step_loss": {
+  "sim_SF": {
+   "threshold_13mm": 1.32,
+   "threshold_13mm_fast": 1.38,
+   "threshold_13mm_yaw15": 1.0,
+   "threshold_13mm_yaw30": 1.47,
+   "threshold_13mm_13kg": 1.14
+  },
+  "f_hold_N": 6.1,
+  "f_run_cap_N": 8.0,
+  "SF_if_full_current_hold": "x1.3 (8/6.1): still < 3 -> detect and recover (re-home), not prevent"
+ },
+ "runtime_h": {
+  "sim_demo_mix_0.51A_upper_bound": 16.7,
+  "sim_x2_for_rolling_gearbox_losses_1.0A": 8.5,
+  "elec_typical_1.9A": 4.5,
+  "plan": "4-10 h robot; session limited by the laptop 1.5-2.5 h"
+ }
+}

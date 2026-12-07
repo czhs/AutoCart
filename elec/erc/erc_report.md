@@ -1,4 +1,11 @@
-# AutoCart electrical rule check (ERC), rev C → … → C7 → C8
+# AutoCart electrical rule check (ERC), rev C → … → C8 → C9
+
+> **Rev C9 (2026-12-05, no hardware e-stop): 0 FAIL / 10 WARN / 213 PASS / 18 INFO** over 117 rows. C10 is now **stop /
+> power-off**: no relay / button / J7 / F5 / GPIO35 sense left, BUS_SW merged into BUS_AO, every actuator branch has its
+> own fuse behind F1/J1, J1 documented as the reachable stop, outputs safe through reset, no laptop-USB back-power into the
+> motor rails. C07 lost the F5 / e-stop contact / relay contact items; C11 hot-plug now uses every bulk cap (1820 uF) and
+> adds one WARN (J1 plug-in inrush: day-0 gate B5); C12 "no relays". `devices.yaml`: RELAY, ESTOP and the relay
+> pass-throughs removed.
 
 > **Rev C8 (2026-11-23, demo simplification): 0 FAIL / 9 WARN / 235 PASS / 27 INFO** over 126 rows. C12 is now **lift
 > back-EMF clamp** (no brake relays left, lift VM on BUS_AO, TVS 1.5KE22A on the lift VM: stand-off, clamp vs the TMC2209,
@@ -134,20 +141,19 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 
 **Arm module variant: `so100`** (`python3 erc.py --variant so100`; common rows + so100 rows of `wiring_table.csv`).
 
-**0 FAIL, 9 WARN, 234 PASS, 27 INFO** over 126 wiring rows and 21 GPIOs.
+**0 FAIL, 13 WARN, 229 PASS, 18 INFO** over 119 wiring rows and 21 GPIOs.
 
-### C01 pinmap==wiring  (PASS 28)
+### C01 pinmap==wiring  (PASS 26)
 
 | Status | Item | Detail |
 |---|---|---|
-| PASS | counts | 19 used + spare [14, 36] consistent |
+| PASS | counts | 17 used + spare [14, 16, 34, 36] consistent |
 | PASS | GPIO4 STEP_ARM | wiring W204 signal STEP_ARM |
 | PASS | GPIO5 DIR_LIFT | wiring W205 signal DIR_LIFT |
 | PASS | GPIO13 TMC_UART_RX | wiring W231 signal TMC_UART_RX |
 | PASS | GPIO14 SPARE | no wire, nothing fitted |
 | PASS | GPIO15 IMU_RVC_RX | wiring W703 signal IMU_RVC_RX |
-| PASS | GPIO16 PWM_PAN | wiring W6030 signal PWM_PAN |
-| PASS | GPIO16 connector | J6:3 matches ['W6030'] |
+| PASS | GPIO16 SPARE | no wire, nothing fitted |
 | PASS | GPIO17 ENC_R_B | wiring W3R6 signal ENC_R_B |
 | PASS | GPIO17 connector | J3:4 matches ['W3R6'] |
 | PASS | GPIO18 STEP_LIFT | wiring W202 signal STEP_LIFT |
@@ -163,22 +169,20 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | PASS | GPIO32 connector | J2:3 matches ['W3L5'] |
 | PASS | GPIO33 ENC_L_B | wiring W3L6 signal ENC_L_B |
 | PASS | GPIO33 connector | J2:4 matches ['W3L6'] |
-| PASS | GPIO34 ADC_PAN_FB | wiring W6040 signal PAN_FB |
-| PASS | GPIO34 connector | J6:4 matches ['W6040'] |
-| PASS | GPIO35 ADC_VSW | wiring W031 signal ADC_VSW |
+| PASS | GPIO34 SPARE | no wire, nothing fitted |
+| PASS | GPIO35 ADC_VBAT | wiring W031 signal ADC_VBAT |
 | PASS | GPIO36 SPARE | no wire, nothing fitted |
 | PASS | GPIO39 ADC_HOME | wiring W391 signal ADC_HOME |
 
-### C02 ESP32 pin usage  (PASS 2, WARN 2)
+### C02 ESP32 pin usage  (PASS 2, WARN 1)
 
 | Status | Item | Detail |
 |---|---|---|
-| **WARN** | GPIO16 | unusable on WROVER/PSRAM modules: day-0 module check (pinmap day0_identification) required |
 | **WARN** | GPIO17 | unusable on WROVER/PSRAM modules: day-0 module check (pinmap day0_identification) required |
 | PASS | GPIO5 strap any | either level boots |
 | PASS | GPIO15 strap any | either level boots |
 
-### C03 ESP32 pin <= 3.3 V  (PASS 22)
+### C03 ESP32 pin <= 3.3 V  (PASS 21)
 
 | Status | Item | Detail |
 |---|---|---|
@@ -187,8 +191,7 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | PASS | GPIO13 TMC_UART_RX | bus driven by a TMC2209 PDN_UART (VIO = ESP32 3V3) or by GPIO19 through 1k: 3.300 V (rail-referenced: every driver on the bus has VIO = ESP32 3V3 (W220)) |
 | PASS | GPIO14 SPARE | unconnected: 0.000 V (pad only) |
 | PASS | GPIO15 IMU_RVC_RX | BNO085 VIN = ESP32 3V3: 3.300 V (TX driven from the board LDO fed by 3V3 (<= rail)) |
-| PASS | GPIO16 PWM_PAN | ESP32 drives HIGH: 3.300 V (output) |
-| PASS | GPIO16 PWM_PAN | ESP32 in reset, servo input pull-up to V+ (ASSUMPTION >= 10k): 2.606 V (servo 10k+1k vs 10k pull-down) |
+| PASS | GPIO16 SPARE | unconnected: 0.000 V (pad only) |
 | PASS | GPIO17 ENC_R_B | encoder powered from the ESP32 3V3 rail only (rev C7, W3L3/W3R3): 3.300 V (rail-referenced, push-pull or open-collector with the internal pull-up) |
 | PASS | GPIO18 STEP_LIFT | push-pull output into a high-Z input on a 3.3 V-logic device: 3.300 V (TMC VIO = 3V3; DRV8871 IN has a 100k pull-down) |
 | PASS | GPIO19 TMC_UART_TX | push-pull output into a high-Z input on a 3.3 V-logic device: 3.300 V (TMC VIO = 3V3; DRV8871 IN has a 100k pull-down) |
@@ -200,12 +203,12 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | PASS | GPIO27 DRV_R_IN1 | push-pull output into a high-Z input on a 3.3 V-logic device: 3.300 V (TMC VIO = 3V3; DRV8871 IN has a 100k pull-down) |
 | PASS | GPIO32 ENC_L_A | encoder powered from the ESP32 3V3 rail only (rev C7, W3L3/W3R3): 3.300 V (rail-referenced, push-pull or open-collector with the internal pull-up) |
 | PASS | GPIO33 ENC_L_B | encoder powered from the ESP32 3V3 rail only (rev C7, W3L3/W3R3): 3.300 V (rail-referenced, push-pull or open-collector with the internal pull-up) |
-| PASS | GPIO34 ADC_PAN_FB | servo FB at its supply rail (pot powered from V+): 2.730 V (10k/10k divider, FB <= servo V+ 5.20 V (ASSUMPTION, design says 0-3.3 V)) |
-| PASS | GPIO35 ADC_VSW | battery full 14.6 V, relay closed: 2.076 V (100k/15k divider from BUS_SW) |
+| PASS | GPIO34 SPARE | unconnected: 0.000 V (pad only) |
+| PASS | GPIO35 ADC_VBAT | battery full 14.6 V: 2.076 V (100k/15k divider from BUS_AO (5 % parts)) |
 | PASS | GPIO36 SPARE | unconnected: 0.000 V (pad only) |
 | PASS | GPIO39 ADC_HOME | any switch state / bottom resistor open: 3.300 V (ladder fed only from the ESP32 3V3 rail (rail-referenced)) |
 
-### C04 fault injection  (INFO 1, PASS 38, WARN 1)
+### C04 fault injection  (INFO 1, PASS 37, WARN 1)
 
 | Status | Item | Detail |
 |---|---|---|
@@ -213,38 +216,37 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | INFO | so100 module loop: USB cable beside the 12 V pair | jacketed + shielded USB 2.0 cable; a crush through both jackets onto VBUS/D+/D- would reach laptop TB4 #2. Covered by the loop geometry (bend R >= 25 mm, no pinch point, P-clips both ends; geometry.md) and the drive test. Optional insurance: ADuM3160 USB isolator at the deck (team purchase). |
 | PASS | J5 adjacency | no conductor above 3.3 V sits next to a conductor that reaches a GPIO |
 | PASS | J5 same-cable worst case | no conductor above 3.3 V in this cable/connector |
-| PASS | J6 pin 3 PWM_PAN next to pin 1 +5V_SERVO (header row) | short injects 1.30 mA (limit 2.0 mA) |
-| PASS | J6 worst NON-adjacent same-cable short (residual) | 5.2 V conductor (pin 1 +5V_SERVO) onto pin 3 PWM_PAN: 1.30 mA into the ESP32 (limit 2.0 mA) |
+| PASS | J6 adjacency | no conductor above 3.3 V sits next to a conductor that reaches a GPIO |
 | PASS | J14 (stepper phases) plugged into J4H | phase voltage on the ladder reaches GPIO39 through 10k: 1.07 mA |
 | PASS | J4M (stepper phases) plugged into J4H | phase voltage on the ladder reaches GPIO39 through 10k: 1.07 mA |
 | PASS | J14 swap | main-board screw terminal, landed once and checked at the ring-out (B1), never unplugged: no mating to get wrong |
 | PASS | J4M swap | main-board screw terminal, landed once and checked at the ring-out (B1), never unplugged: no mating to get wrong |
 | PASS | J12 reversal | XT30 is polarized: VBAT_AO_ARM cannot be reversed |
 | PASS | J12S reversal | XT30 is polarized: VBAT_AO_ARM cannot be reversed |
-| PASS | J6 reversal | 4-pin polarized is polarized: +5V_SERVO/+5V_SERVO_PAN cannot be reversed |
-| PASS | J7 reversal | screw terminal carries only the e-stop loop (a switch): reversal harmless |
+| PASS | J19 reversal | JST-XH 4 is polarized: +7V_HEAD cannot be reversed |
+| PASS | J6 reversal | 4-pin polarized is polarized: +7V_HEAD cannot be reversed |
 | PASS | J12 <-> J12S swap | same housing (XT30) but the same supply class on both: swap harmless |
+| PASS | J12 <-> J19 swap | physically impossible: XT30 vs JST-XH 4 |
 | PASS | J12 <-> J2 swap | physically impossible: XT30 vs Dupont 1x5 keyed |
 | PASS | J12 <-> J3 swap | physically impossible: XT30 vs Dupont 1x5 keyed |
 | PASS | J12 <-> J4H swap | physically impossible: XT30 vs Dupont 1x2 |
 | PASS | J12 <-> J5 swap | physically impossible: XT30 vs 2x8 box header |
 | PASS | J12 <-> J6 swap | physically impossible: XT30 vs 4-pin polarized |
-| PASS | J12 <-> J7 swap | physically impossible: XT30 vs screw terminal |
+| PASS | J12S <-> J19 swap | physically impossible: XT30 vs JST-XH 4 |
 | PASS | J12S <-> J2 swap | physically impossible: XT30 vs Dupont 1x5 keyed |
 | PASS | J12S <-> J3 swap | physically impossible: XT30 vs Dupont 1x5 keyed |
 | PASS | J12S <-> J4H swap | physically impossible: XT30 vs Dupont 1x2 |
 | PASS | J12S <-> J5 swap | physically impossible: XT30 vs 2x8 box header |
 | PASS | J12S <-> J6 swap | physically impossible: XT30 vs 4-pin polarized |
-| PASS | J12S <-> J7 swap | physically impossible: XT30 vs screw terminal |
+| PASS | J19 <-> J2 swap | physically impossible: JST-XH 4 vs Dupont 1x5 keyed |
+| PASS | J19 <-> J3 swap | physically impossible: JST-XH 4 vs Dupont 1x5 keyed |
+| PASS | J19 <-> J4H swap | physically impossible: JST-XH 4 vs Dupont 1x2 |
+| PASS | J19 <-> J5 swap | physically impossible: JST-XH 4 vs 2x8 box header |
+| PASS | J19 <-> J6 swap | physically impossible: JST-XH 4 vs 4-pin polarized |
 | PASS | J2 <-> J6 swap | physically impossible: Dupont 1x5 keyed vs 4-pin polarized |
-| PASS | J2 <-> J7 swap | physically impossible: Dupont 1x5 keyed vs screw terminal |
 | PASS | J3 <-> J6 swap | physically impossible: Dupont 1x5 keyed vs 4-pin polarized |
-| PASS | J3 <-> J7 swap | physically impossible: Dupont 1x5 keyed vs screw terminal |
 | PASS | J4H <-> J6 swap | physically impossible: Dupont 1x2 vs 4-pin polarized |
-| PASS | J4H <-> J7 swap | physically impossible: Dupont 1x2 vs screw terminal |
 | PASS | J5 <-> J6 swap | physically impossible: 2x8 box header vs 4-pin polarized |
-| PASS | J5 <-> J7 swap | physically impossible: 2x8 box header vs screw terminal |
-| PASS | J6 <-> J7 swap | physically impossible: 4-pin polarized vs screw terminal |
 | PASS | encoder LA: motor lead chafed onto it | W3L5: 14.6 V through 6.8k -> 1.57 mA into the pin (limit 2.0 mA) |
 | PASS | encoder LB: motor lead chafed onto it | W3L6: 14.6 V through 6.8k -> 1.57 mA into the pin (limit 2.0 mA) |
 | PASS | encoder RA: motor lead chafed onto it | W3R5: 14.6 V through 6.8k -> 1.57 mA into the pin (limit 2.0 mA) |
@@ -256,38 +258,33 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 |---|---|---|
 | PASS | ESP32 5V pin | only laptop USB (J9) feeds VBUS / the 5V pin |
 | PASS | +3V3 rail | single source: DevKitC LDO |
-| PASS | summary | 62 nets with <= 1 push-pull/power driver (open-drain I2C and passive pulls not counted) |
+| PASS | summary | 57 nets with <= 1 push-pull/power driver (open-drain I2C and passive pulls not counted) |
 
-### C06 fusing & gauge  (INFO 2, PASS 61, WARN 2)
+### C06 fusing & gauge  (INFO 1, PASS 52, WARN 6)
 
 | Status | Item | Detail |
 |---|---|---|
 | **WARN** | W5302 | VBAT_AO_ARM 24 AWG (max fuse 3 A) behind F7 10.0 A: accepted, the first stock lead carries the whole arm current behind F7 10 A (stock SO-100 limitation); normal peaks are seconds long (servo overload protection + driver 2 A / 2 s relax) and a hard short opens F7 in milliseconds. |
+| **WARN** | W6010 | +7V_HEAD 24 AWG (max fuse 3 A) behind buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A: accepted, stock ~24 AWG lead behind the LM2596 current limit (<= 5.3 A reflected from F4); 15 cm. |
+| **WARN** | W690 | +7V_HEAD 24 AWG (max fuse 3 A) behind buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A: accepted, stock ~24 AWG lead behind the LM2596 current limit; the servo overload protection ends a stall. |
 | **WARN** | W5303 (return) | GND_ARM 24 AWG (max 3 A): returns J12:+ (F7 10.0 A) - accepted: as W5302. |
-| INFO | fuses parsed | F1 15.0 A, F2 10.0 A, F3 5.0 A, F4 3.0 A, F5 2.0 A, F6 5.0 A, F7 10.0 A |
-| INFO | pan servo return | no parallel return conductor (the 18-20 AWG pair is the only return) |
+| **WARN** | W6020 (return) | GND_HEAD 24 AWG (max 3 A): returns BUCK:VOUT+ (buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A) - accepted: as W6010. |
+| **WARN** | W691 (return) | GND_HEAD 24 AWG (max 3 A): returns BUCK:VOUT+ (buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A) - accepted: as W690. |
+| INFO | fuses parsed | F1 15.0 A, F2 10.0 A, F3 5.0 A, F4 3.0 A, F7 10.0 A |
 | PASS | W001 | VBAT 14 AWG: short tap 10 cm before its fuse, upstream battery BMS trip (30 A @ 1 s) only (tap rule) |
 | PASS | W002 | VBAT_F 14 AWG (max fuse 20 A) protected by F1 15.0 A |
 | PASS | W004 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
-| PASS | W010 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
-| PASS | W011 | VBAT_SW 14 AWG (max fuse 20 A) protected by F1 15.0 A (via RLY) |
-| PASS | W013 | VBAT_SW 14 AWG (max fuse 20 A) protected by F1 15.0 A (via RLY) |
+| PASS | W013 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
 | PASS | W014 | VM_DRIVE 18 AWG (max fuse 10 A) protected by F2 10.0 A |
 | PASS | W015 | VM_DRIVE 18 AWG (max fuse 10 A) protected by F2 10.0 A |
 | PASS | W018 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
-| PASS | W019 | VM_LIFT 18 AWG (max fuse 10 A) protected by F3 5.0 A |
+| PASS | W019 | VM_LIFT_IN 18 AWG (max fuse 10 A) protected by F3 5.0 A |
 | PASS | W019S | VM_STAGE 18 AWG (max fuse 10 A) protected by F4 3.0 A |
-| PASS | W021 | VBAT_SW 14 AWG (max fuse 20 A) protected by F1 15.0 A (via RLY) |
+| PASS | W021 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
 | PASS | W022 | VBUCK_IN 18 AWG (max fuse 10 A) protected by F4 3.0 A |
-| PASS | W024 | +5V_BUCK 14 AWG (max fuse 20 A) protected by buck output: F4 3.0 A reflected to 5 V = 7.9 A (DFR1015 OCP not documented) |
-| PASS | W038 | +5V_SERVO 20 AWG (max fuse 7.5 A) protected by F6 5.0 A |
+| PASS | W024 | +7V_HEAD 18 AWG (max fuse 10 A) protected by buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A |
 | PASS | W045 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
 | PASS | W046 | VBAT_AO_ARM 16 AWG (max fuse 15 A) protected by F7 10.0 A |
-| PASS | W026 | VBAT_AO 14 AWG (max fuse 20 A) protected by F1 15.0 A |
-| PASS | W027 | ESTOP_LOOP 22 AWG (max fuse 5 A) protected by F5 2.0 A |
-| PASS | W029 | COIL+ 22 AWG (max fuse 5 A) protected by F5 2.0 A (via ESTOP_MAST) |
-| PASS | W040 | ESTOP_LOOP 22 AWG (max fuse 5 A) protected by F5 2.0 A |
-| PASS | W041 | ESTOP_LOOP 22 AWG (max fuse 5 A) protected by F5 2.0 A (via ESTOP_MAST) |
 | PASS | W3L1 | MOT_L+ 20 AWG (max fuse 7.5 A) protected by DRV8871 ILIM 3.25 A (fallback 21.4k, +tol) |
 | PASS | W3L2 | MOT_L- 20 AWG (max fuse 7.5 A) protected by DRV8871 ILIM 3.25 A (fallback 21.4k, +tol) |
 | PASS | W3R1 | MOT_R+ 20 AWG (max fuse 7.5 A) protected by DRV8871 ILIM 3.25 A (fallback 21.4k, +tol) |
@@ -310,25 +307,24 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | PASS | W5041 | ARM_2B 22 AWG (max fuse 5 A) protected by TMC2209 chopper ceiling 0.8 A + short-to-GND protection |
 | PASS | W5200 | VBAT_AO_ARM 16 AWG (max fuse 15 A) protected by F7 10.0 A |
 | PASS | W5300 | VBAT_AO_ARM 16 AWG (max fuse 15 A) protected by F7 10.0 A |
-| PASS | W6010 | +5V_SERVO 18 AWG (max fuse 10 A) protected by F6 5.0 A |
-| PASS | W6011 | +5V_SERVO_PAN 20 AWG (max fuse 7.5 A) protected by F6 5.0 A |
+| PASS | W6011 | +7V_HEAD 20 AWG (max fuse 7.5 A) protected by buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A |
 | PASS | W003 (return) | GND_PWR 14 AWG (max 20 A): returns J1:+ (F1 15.0 A) |
 | PASS | W005 (return) | GND_PWR 14 AWG (max 20 A): returns J1:+ (F1 15.0 A) |
 | PASS | W007 (return) | FRAME_BOND 14 AWG (max 20 A): frame bond: any chafed + conductor returns through it (largest upstream fuse 15.0 A) |
 | PASS | W016 (return) | GND_PWR 18 AWG (max 10 A): returns DRV_L:VM+ (F2 10.0 A) |
 | PASS | W017 (return) | GND_PWR 18 AWG (max 10 A): returns DRV_R:VM+ (F2 10.0 A) |
-| PASS | W020 (return) | GND_PWR 18 AWG (max 10 A): returns both TMC VM feeds (worst: PERF:VM_LIFT, F3 5.0 A) |
+| PASS | W020 (return) | GND_PWR 18 AWG (max 10 A): returns both TMC VM feeds (worst: PERF:VM_LIFT, F3 5.0 A (via D3)) |
 | PASS | W023 (return) | GND_PWR 18 AWG (max 10 A): returns BUCK:VIN+ (F4 3.0 A) |
 | PASS | W047 (return) | GND_ARM 16 AWG (max 15 A): returns J12:+ (F7 10.0 A) |
-| PASS | W025 (return) | GND_SERVO 18 AWG (max 10 A): returns BUCK:VOUT+ (buck output: F4 3.0 A reflected to 5 V = 7.9 A (DFR1015 OCP not documented)) |
-| PASS | W030 (return) | GND_PWR 22 AWG (max 5 A): returns RLY:86 (F5 2.0 A (via ESTOP_MAST)) |
+| PASS | W025 (return) | GND_HEAD 18 AWG (max 10 A): returns BUCK:VOUT+ (buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A) |
 | PASS | W150 (return) | GND_LOGIC 22 AWG (max 5 A): parallels the DRV power ground: carries <= DRV ILIM if W016/W017 works loose |
 | PASS | W151 (return) | GND_LOGIC 22 AWG (max 5 A): parallels the DRV power ground: carries <= DRV ILIM if W016/W017 works loose |
 | PASS | W5201 (return) | GND_ARM 16 AWG (max 15 A): returns J12:+ (F7 10.0 A) |
 | PASS | W5301 (return) | GND_ARM 16 AWG (max 15 A): returns J12:+ (F7 10.0 A) |
+| PASS | W6021 (return) | GND_HEAD 20 AWG (max 7.5 A): returns BUCK:VOUT+ (buck output: F4 3.0 A reflected to 7.0 V, capped by the LM2596 current limit = 5.3 A) |
 | PASS | SO-100 return open (J12/J12S '-' contact) | USB ground isolated at the deck (W5321, ADuM3160): an open servo return only un-powers the bus (comm loss -> driver relaxes, mission stops); no current through the USB grounds or the laptop. Day 0: the isolator must be IN HAND before the first SO-100 ARM; without it this check is a WARN (remove the row) and the driver guard (CR-C4-SW3) is the only protection. |
 
-### C07 rail loads  (INFO 8, PASS 34, WARN 4)
+### C07 rail loads  (INFO 7, PASS 33, WARN 4)
 
 | Status | Item | Detail |
 |---|---|---|
@@ -336,48 +332,46 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | **WARN** | VBUS at the ADuM3160 (deck) | 4.44 V worst (port 4.75 V, hub out 4.60 V, 1.63 ohm W8010 28 AWG + W5320) vs 4.5 V; typical port 5.0 V -> 4.69 V. Bring-up B14: meter VBUS at the isolator plug while the arm streams; < 4.5 V -> swap W8010 for a >= 24 AWG power-core extension |
 | **WARN** | VBUS at the SO-100 wrist camera | 4.37 V worst (hub out 4.60 V, 1.18 ohm) vs 4.4 V; typical port 5.0 V -> 4.62 V. Bring-up: meter VBUS at the deck socket while streaming |
 | **WARN** | STS3215 12 V supply rating vs the pack | robot-side max 14.0 V (charged only with J1 disconnected; surface charge 13.6-14.0 V) vs ratings {'waveshare_wiki': 12.6, 'servodatabase': 14.0, 'dfrobot': 14.0}: sources conflict, register NOT READ. G0 (BEFORE build week, kit adapter + any 12 V supply, 5 min): read Max_Voltage_Limit on all six, enter the lowest in devices.yaml STS3215.v_limit_read_V and re-run. Decided now: >= 14.0 V -> direct feed (this WARN closes); 12.6 V -> order the D42V110F12 the same day (team purchase) and run 'diode2' (lab stock) only as the bench bridge; elbow module stays the go/no-go fallback |
-| INFO | gripper servo supply | not fitted in the so100 variant |
 | INFO | laptop USB total | 1.57 A at 5 V (7.9 W from the laptop battery; lidar counted at its 0.8 A spin-up) |
 | INFO | SO-100 servo supply during a 3-joint jam (fault, <= 2 s) | 10.69 V at the adapter at 9.6 A (servos keep their EEPROM; driver relaxes) |
 | INFO | SO-100 supply option 'direct' (FITTED) | servo max 13.97 V (pack 14.0 V, idle); hold at the 12.0 V stop 11.50 V; jam 10.69 V |
 | INFO | SO-100 supply option 'diode2' | servo max 12.53 V (pack 14.0 V, idle); hold at the 12.0 V stop 9.80 V; jam 8.74 V |
 | INFO | SO-100 supply option 'buck' | servo max 12.00 V (pack 14.0 V, idle); hold at the 12.0 V stop 10.90 V; jam 9.69 V |
-| INFO | SO-100 ground-fault guard budget (CR-C4-SW3) | normal vsw - V_servo: 0.45 V at a 3.5 A hold, 1.23 V in a 9.6 A jam, +/- 0.35 V meter error -> an absolute 1.0 V trip can fire on a hold. Open return without isolator: 1.5 V at 1.5 A moving (~1.0 ohm USB path). Guard: zero the offset at enable (arm idle), trip on > 1.5 V below baseline for >= 0.3 s, outside a reported jam |
-| INFO | both at once (excluded by the base interlock) | 18.5 A: above the BMS 15 A / 5 s, below its 30 A trip; F1 15 A ATC carries 125 % for minutes. Each stall is ended by firmware or the servo in <= 2 s |
-| PASS | pan servo voltage at stall | network supply 63 + return 63 + contacts 20 mOhm = 146 mOhm: 4.82 V at 1.2 A (min 4.8 V) |
+| INFO | SO-100 ground-fault guard budget (CR-C4-SW3; rev C10: active again, GPIO35 sense back) | normal vsw - V_servo: 0.45 V at a 3.5 A hold, 1.23 V in a 9.6 A jam, +/- 0.35 V meter error -> an absolute 1.0 V trip can fire on a hold. Open return without isolator: 1.5 V at 1.5 A moving (~1.0 ohm USB path). Guard: zero the offset at enable (arm idle), trip on > 1.5 V below baseline for >= 0.3 s, outside a reported jam |
+| INFO | both at once (excluded by the base interlock) | 19.6 A: above the BMS 15 A / 5 s, below its 30 A trip; F1 15 A ATC carries 125 % for minutes. Each stall is ended by firmware or the servo in <= 2 s |
+| PASS | head servo voltage at a full stall | network supply 93 + return 93 + contacts 30 mOhm = 215 mOhm: 6.32 V at 2.7 A (buck 6.9 V min; servo min 6.0 V) |
 | PASS | ESP32 3V3 LDO | 150 mA (ESP32 module (Wi-Fi/BT off) 80, USB bridge 20, TMC2209 VIO x3 15, BNO085 15, encoders x2 (if on 3V3) 20, pull-ups (lines low) + ladder 0.3) vs thermal limit 472 mA at VBUS 5.5 V/40 C (Tj 67 C), 80 % = 378 mA |
 | PASS | USB hub bus-power budget | downstream 0.30 A vs 0.9 A a bus-powered USB 3.x hub may hand out (model unknown, ASSUMED bus-powered); 80 % = 0.72 A -> a powered hub is not needed |
 | PASS | laptop TB4_1 | ESP32 DevKitC 0.17 A vs 3.0 A port (PSREF: TB4 ports 5V/3A (15 W) without PD) |
 | PASS | laptop USBC_10G | RPLIDAR C1 start 0.80 A vs 1.5 A port (PSREF: USB-C 10 Gbps; Type-C current 1.5 A assumed) |
 | PASS | laptop USBA_5G | C270 0.20 A vs 0.9 A port (USB 3.x port 900 mA) |
 | PASS | laptop TB4_2 | USB hub (0.1) + ADuM3160 isolator + Waveshare adapter (CH343) 0.10 + wrist camera (UVC, SO-100, on J18) 0.20 0.40 A vs 3.0 A port (PSREF) |
-| PASS | USB topology | direct: ESP32 TB4 #1, lidar USB-C 10G, head C270 USB-A; hub on TB4 #2: W8010, W8020 (1 UVC camera behind the hub: no isochronous bandwidth contention; the full-speed isolator goes through the hub TT). Hub dropout = arm comm loss (servos hold, driver relaxes, mission stops) + wrist view lost (fallback head cam + sag offset): no safety function behind the hub |
+| PASS | USB topology | direct: ESP32 TB4 #1, lidar USB-C 10G, head C270 USB-A; hub on TB4 #2: W8010, W8020, W8030 (1 UVC camera behind the hub: no isochronous bandwidth contention; the full-speed isolator goes through the hub TT). Hub dropout = arm comm loss (servos hold, driver relaxes, mission stops) + wrist view lost (fallback head cam + sag offset): no safety function behind the hub |
 | PASS | wrist camera USB length | 4.4 m passive hub -> camera (USB 2.0 HS 5.0 m per tier) |
-| PASS | DFR1015 5 V | 1 x SER0044 stall 1.2 A at 5 V = 1.2 A vs 5.0 A heatsinked (R-P1) (80 % = 4.0 A) |
+| PASS | LM2596 head buck, full stall (peak) | STS3215 stall 2.7 A at 100 % torque (power-up, before head_driver writes Torque_Limit) vs 3.0 A module rating; the servo overload protection ends it |
+| PASS | LM2596 head buck, continuous | torque-limited stall 30 % = 0.86 A vs 0.8 x 2.0 A (no heatsink) = 1.6 A |
 | PASS | F2 10.0 A vs load | 2 x DRV8871 at fallback ILIM (transient <= 2 s): 6.51 A x 1.0 = 6.51 A |
 | PASS | F2 10.0 A vs load | 2 x FIT0185 continuous (<= 25 % stall): 3.50 A x 1.25 = 4.38 A |
 | PASS | F3 5.0 A vs load | lift TMC2209 VM (rev C8: F3 on BUS_AO, lift only): 0.80 A x 1.25 = 1.00 A |
-| PASS | F4 3.0 A vs load | buck input at 1 servos stalled, 12.0 V + stage TMC2209 VM (rev C8): 1.38 A x 1.25 = 1.72 A |
-| PASS | F5 2.0 A vs load | 1 relay coil(s) at 14.6 V: 0.17 A x 1.25 = 0.21 A |
-| PASS | F6 5.0 A vs load | 1 servos stalled: 1.20 A x 1.25 = 1.50 A |
-| PASS | battery BMS peak | every load at its limit at once 8.9 A vs BMS 15 A for 5 s (each stall ends <= 1 s by firmware) |
-| PASS | battery BMS continuous | 2 x 1.8 A drive mean (R-D2) + TMC VM + servo rail 2.5 A planned (R-P2) + coil = 6.6 A vs 10 A |
-| PASS | F1 main | 15.0 A vs 8.9 A all-limits peak; BMS trip 30 A is above F1 (F1 is the real protection) |
-| PASS | e-stop contact | NC contact 3.0 A >= F5 2.0 A |
-| PASS | e-stop loop current | 1 coils x 14.6 V / 85 ohm = 0.17 A: <= 50 % of the 3.0 A button contact (each coil clamped by its own 1N4007, so the button breaks a resistive current) and fits even the 1 A F5 option (0.21 A x 1.25) |
-| PASS | relay contact | 40 A >= F1 15.0 A |
+| PASS | F4 3.0 A vs load | head buck input, head servo at its Torque_Limit, 12.0 V + stage TMC2209 VM (rev C10): 1.40 A x 1.25 = 1.75 A |
+| PASS | F4 3.0 A vs load | head buck input, head servo FULL stall (<= 2 s, overload protection), 12.0 V + stage TMC2209 VM (rev C10): 2.68 A x 1.0 = 2.68 A |
+| PASS | battery BMS peak | every load at its limit at once 10.0 A vs BMS 15 A for 5 s (each stall ends <= 1 s by firmware) |
+| PASS | battery BMS continuous | 2 x 1.8 A drive mean (R-D2) + TMC VM + head buck 0.60 A (torque-limited) = 5.8 A vs 10 A |
+| PASS | no F6 (rev C10) | the 5 V servo rail fuse is gone with the DFR1015 |
+| PASS | F1 main | 15.0 A vs 10.0 A all-limits peak; BMS trip 30 A is above F1 (F1 is the real protection) |
+| PASS | no F5 (rev C9) | the e-stop loop fuse is gone with the loop |
 | PASS | TMC2209 VM range | 12.0-14.6 V inside 4.75-28 V |
 | PASS | DRV8871 VM range | inside [6.5, 45] V |
-| PASS | DFR1015 VIN | 14.6 V <= 30 V |
-| PASS | SER0044 supply | 5.0-5.2 V inside 4.8-7.2 V (drop checked per servo) |
+| PASS | LM2596 VIN | 14.6 V <= 40 V |
+| PASS | STS3215 7.4 V head supply | buck set 6.9-7.1 V inside the servo's 6.0-8.4 V (drop at stall: servo_paths) |
 | PASS | F7 10.0 A vs SO-100 hold | 3.5 A grasp hold (0.30-0.35 kg, 2 joints near 55 % stall) x 1.25 = 4.38 A |
 | PASS | F7 10.0 A vs SO-100 jam | 3-joint jam 9.6 A for <= 2 s (servo overload protection + driver 2 A / 2 s relax) x 1.0 = 9.6 A |
 | PASS | J12 / J12S XT30 contact | 15 A continuous rating >= 9.6 A jam peak |
 | PASS | SO-100 servo supply at a grasp hold | loop 72 mOhm (supply 29 + return 29 + XT30/F7 14); pack at the 12.0 V stop, 60 mOhm source, 4.2 A battery side -> 11.50 V at the adapter (loads_b designs at 11.0 V) |
-| PASS | battery peak, manipulating (base still by interlock) | SO-100 jam 9.6 A + steppers/head/logic 0.65 A + coil 0.17 A = 10.4 A vs BMS 15 A for 5 s |
-| PASS | battery peak, driving (arm seated, 30 % torque) | rev C3 all-limits 8.9 A + seated arm bumped 2.7 A = 11.6 A vs BMS 15 A for 5 s |
-| PASS | F1 main vs SO-100 modes | 15.0 A >= 11.6 A |
-| PASS | battery continuous, manipulating | hold 3.5 A + 0.65 A + coil = 4.3 A vs 10 A |
+| PASS | battery peak, manipulating (base still by interlock) | SO-100 jam 9.6 A + steppers/head/logic 0.65 A = 10.2 A vs BMS 15 A for 5 s |
+| PASS | battery peak, driving (arm seated, 30 % torque) | rev C3 all-limits 10.0 A + seated arm bumped 2.7 A = 12.7 A vs BMS 15 A for 5 s |
+| PASS | F1 main vs SO-100 modes | 15.0 A >= 12.7 A |
+| PASS | battery continuous, manipulating | hold 3.5 A + 0.65 A = 4.2 A vs 10 A |
 
 ### C08 I2C  (PASS 1)
 
@@ -394,62 +388,56 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | PASS | J2 | 4 pins, one net each: 1=ENC_L_V, 2=ENC_L_GND, 3=ENC_L_A, 4=ENC_L_B |
 | PASS | J3 | 4 pins, one net each: 1=ENC_R_V, 2=ENC_R_GND, 3=ENC_R_A, 4=ENC_R_B |
 | PASS | J5 | 16 pins, one net each: 1=NC (SPARE RIBBON CONDUCTORS), 2=NC (SPARE RIBBON CONDUCTORS), 3=NC (SPARE RIBBON CONDUCTORS), 4=NC (SPARE RIBBON CONDUCTORS), 5=NC (SPARE RIBBON CONDUCTORS), 6=NC (SPARE RIBBON CONDUCTORS), 7=NC (SPARE RIBBON CONDUCTORS), 8=NC (SPARE RIBBON CONDUCTORS), 9=NC (SPARE RIBBON CONDUCTORS), 10=NC (SPARE RIBBON CONDUCTORS), 11=NC (SPARE RIBBON CONDUCTORS), 12=NC (SPARE RIBBON CONDUCTORS), 13=NC (SPARE RIBBON CONDUCTORS), 14=NC (SPARE RIBBON CONDUCTORS), 15=HOME_ARM_C, 16=HOME_ARM_NC |
-| PASS | J6 | 4 pins, one net each: 1=+5V_SERVO, 2=GND_SERVO, 3=PWM, 4=PAN_FB |
-| PASS | J7 | 2 pins, one net each: 1=ESTOP_LOOP, 2=COIL+/ESTOP_LOOP |
+| PASS | J6 | 3 pins, one net each: 1=+7V_HEAD, 2=GND_HEAD, 3=SCS_HEAD |
 | PASS | J12 | 2 pins, one net each: +=VBAT_AO_ARM, -=GND_ARM |
 | PASS | J14 | 4 pins, one net each: 1=ARM_1A, 2=ARM_1B, 3=ARM_2A, 4=ARM_2B |
+| PASS | J19 | 3 pins, one net each: 1=+7V_HEAD, 2=GND_HEAD, 3=SCS_HEAD |
 | PASS | J4H | 2 pins, one net each: 1=HOME_LIFT_C, 2=HOME_LIFT_NC |
 | PASS | J4M | 4 pins, one net each: 1=LIFT_1A, 2=LIFT_1B, 3=LIFT_2A, 4=LIFT_2B |
 | PASS | J12S | 2 pins, one net each: +=VBAT_AO_ARM, -=GND_ARM |
 | PASS | J5 completeness | all 16 pins defined |
-| PASS | J6 completeness | all 4 pins defined |
+| PASS | J6 completeness | all 3 pins defined |
 | PASS | J14 completeness | all 4 pins defined |
 
-### C10 e-stop logic  (INFO 10, PASS 12)
+### C10 stop / power-off (rev C9)  (INFO 1, PASS 12)
 
 | Status | Item | Detail |
 |---|---|---|
-| INFO | supply chain: drive DRV8871 L/R (VM) | DRV_L:VM+ <- F2 <- RLY:87 <- F1 <- BAT |
-| INFO | supply chain: servo buck DFR1015 (head pan SER0044) | BUCK:VIN+ <- F4 <- RLY:87 <- F1 <- BAT |
-| INFO | supply chain: stage TMC2209 VM | PERF:VM_STAGE <- F4 <- RLY:87 <- F1 <- BAT |
-| INFO | supply chain: lift TMC2209 VM | PERF:VM_LIFT <- F3 <- F1 <- BAT |
-| INFO | supply chain: relay coil loop | RLY:86 <- ESTOP_MAST:NC-b <- F5 <- F1 <- BAT |
-| INFO | supply chain: SO-100 bus (F7, J12 ARM-12V) | F7:in <- F1 <- BAT |
-| INFO | cut by relay (87 -> BUS_SW) | drive DRV8871 L/R (VM), servo buck DFR1015 (head pan SER0044), stage TMC2209 VM |
-| INFO | always-on (BUS_AO) | lift TMC2209 VM, relay coil loop, SO-100 bus (F7, J12 ARM-12V) |
-| INFO | lift on e-stop | rev C8: VM kept (BUS_AO, F3): the driver holds at full current (IHOLD = IRUN) while firmware stops STEP; a stationary lift stays homed. Power loss: see C12 (TVS) |
-| INFO | kept alive through an e-stop | ESP32 + all 3V3 sensors + encoders (laptop USB), lidar, webcam, laptop; GPIO35 reads the e-stop state |
-| PASS | loop topology | fuse -> J7 -> mast e-stop NC -> J7 -> relay 86, 85 -> GND; no GPIO/software in the loop; open loop (press, broken wire, unplugged J7, blown F5, dead battery) = relay off |
-| PASS | buttons | 1 e-stop button(s) in the loop (spec: ONE, mast-mounted) |
-| PASS | drive DRV8871 L/R (VM) | power removed by the e-stop |
-| PASS | servo buck DFR1015 (head pan SER0044) | power removed by the e-stop |
-| PASS | stage TMC2209 VM | power removed by the e-stop |
-| PASS | lift TMC2209 VM always-on (rev C8) | the lift driver holds the Tr8x8 carriage through an e-stop (no brake, stays homed) |
-| PASS | SO-100 bus (F7, J12 ARM-12V) always-on (rev C8) | the SO-100 keeps torque and holds pose + item; the so100 driver stops commanding motion |
-| PASS | TMC EN | tied to GND: each driver enabled whenever its VM is present (stage: relay; lift: always) |
-| PASS | e-stop state sensed | relay coil + (86) -> ADC1 GPIO35 (W031): falls to ~0 V within 1 ms of a press (coil clamped by the 1N4007), so every press is seen; armed it reads the pack voltage |
-| PASS | welded relay contact | detected in firmware: > 3 s into an e-stop (GPIO35 ~0 V) the STAGE TMC2209 (BUS_SW) still answers on the UART = BUS_SW still live -> F_DRIVER 9 (latched), ARM refused. The lift driver is on BUS_AO and is not probed (rev C8) |
-| PASS | coil flyback | 1N4007 across 86/85 |
-| PASS | outputs safe through reset | STEP pins: external 10k pull-downs; DRV inputs: DRV8871 internal 100k; servo PWM: no pulses = no motion (rev C7: 5 resistors removed) |
+| INFO | stop paths | software STOP / DISARM: firmware stops STEP and drives the DRV inputs LOW (coast); the steppers, the SO-100 and the head servo keep torque (hold; their laptop drivers stop commanding). Heartbeat 250 ms: same. J1 out: every actuator loses power; the lift TVS brakes a raised carriage to ~0.2 m/s (C12), the SO-100 goes limp. No hardware path stops the motors while J1 is in and the firmware is hung (task WDT 200 ms resets it: the outputs fall to their reset state below) |
+| PASS | no e-stop hardware left | no relay, e-stop button, J7, F5, coil diode or GPIO35 sense in the wiring table |
+| PASS | one actuator bus | BUS_SW merged into BUS_AO |
+| PASS | GPIO35 = battery sense only (rev C10) | pinmap net ADC_VBAT, wires ['W031']: 100k from BUS_AO at the source end; pack voltage only (no e-stop meaning, firmware never stops on it) |
+| PASS | drive DRV8871 L/R (VM): own fuse, behind J1 | DRV_L:VM+ <- F2 <- F1 <- BAT |
+| PASS | head servo buck LM2596 (head pan STS3215 7.4 V): own fuse, behind J1 | BUCK:VIN+ <- F4 <- F1 <- BAT |
+| PASS | stage TMC2209 VM: own fuse, behind J1 | PERF:VM_STAGE <- F4 <- F1 <- BAT |
+| PASS | lift TMC2209 VM: own fuse, behind J1 | PERF:VM_LIFT <- D3:K <- F3 <- F1 <- BAT |
+| PASS | SO-100 bus (J12 ARM-12V): own fuse, behind J1 | J12:+ <- F7 <- F1 <- BAT |
+| PASS | J1 is the stop | W004: J1 XT60 on the open tray top behind the laptop, plugged from +X, red PULL tag on the battery half, robot half zip-tied to the tray; nothing may cover it |
+| PASS | TMC EN | tied to GND: each driver enabled whenever J1 is in |
+| PASS | outputs safe through reset | STEP pins: external 10k pull-downs; DRV inputs: DRV8871 internal 100k; servo PWM: no pulses = no motion. With the actuators always powered (rev C9) this is what keeps a resetting / unplugged ESP32 from moving anything |
+| PASS | no laptop-USB back-power into the motor rails (J1 out) | W125 DRV IN (logic input, abs max 7 V, no clamp to VM); W126 DRV IN (logic input, abs max 7 V, no clamp to VM); W127 DRV IN (logic input, abs max 7 V, no clamp to VM); W112 DRV IN (logic input, abs max 7 V, no clamp to VM); W202 TMC2209 VIO domain; W205 TMC2209 VIO domain; W204 TMC2209 VIO domain; W200 TMC2209 VIO domain; W220 TMC2209 VIO domain; W230 TMC2209 VIO domain; W233 TMC2209 VIO domain. SO-100 USB through the ADuM3160; head adapter USB powers only its CH343 (servo power from the buck, rev C10); GPIO35 sense through 100k (input only); lidar / cameras laptop-only; encoders, IMU, ladder 3V3-only. Nothing on the ESP32 / USB side can lift BUS_AO, so unplugging J1 with the laptop connected is safe |
 
-### C11 misc  (PASS 3)
+### C11 misc  (PASS 3, WARN 1)
 
 | Status | Item | Detail |
 |---|---|---|
+| **WARN** | J1 plug-in inrush into ~1700 uF (rev C9/C10) | no relay: plugging J1 charges every bulk cap at once (spice 2d, relay close into 880 uF: 86 A peak, > 30 A for 120 us; 2e, J1 into 470 uF: 120-132 A for us). Expect a similar peak for ~2x longer: an XT60 spark is normal; a BMS short-circuit trip is possible (it recovers, nothing is damaged). Day-0 gate B5: 10 J1 plug-ins on the real pack, the BMS never cuts out; fallback (spice 2d): DRV caps 220 -> 100 uF (rev C10: the LM2596 module has no external cap to remove) |
 | PASS | W031 100k | 0.13 mA, 2 mW (<= 50 % of 1/4 W) |
-| PASS | J1 hot-plug / relay-close overshoot on the bulk-capacitor buses | L 1.0 uH, bulk 940 uF, ESR >= 0.05 ohm: zeta 0.77, peak 14.9 V (VM max 28 V, abs 29 V). Keep general-purpose electrolytics (not low-ESR polymer) on the VM bus. |
-| PASS | ESP32/TMC unpowered, battery on | GPIO35 via 100k: 0.14 mA; EN net not driven from the battery (tied to GND); servo PWM inputs via 1k only if the servo pulls its input up (day-0: measure servo signal-pin open voltage <= 3.3 V) |
+| PASS | J1 hot-plug overshoot on BUS_AO (every bulk cap, rev C9) | L 1.0 uH, bulk 1700 uF, ESR >= 0.05 ohm: zeta 1.03, peak 14.6 V (VM max 28 V, abs 29 V). Keep general-purpose electrolytics (not low-ESR polymer) on the VM bus. |
+| PASS | ESP32/TMC unpowered, battery on | GPIO35 via 100k from BUS_AO: <= 0.14 mA into the clamp of an unpowered ESP32; EN net not driven from the battery (tied to GND); no servo PWM pins (rev C10: the head servo is on its own bus) |
 
-### C12 lift back-EMF clamp (rev C8)  (INFO 3, PASS 6)
+### C12 lift back-EMF clamp (rev C8)  (INFO 3, PASS 8)
 
 | Status | Item | Detail |
 |---|---|---|
 | INFO | lift screw | Tr8x8 (4-start, P2, lead 8 mm), brass/POM nut, cut to 780 mm (z 288-1068): lead angle 20.0 deg vs friction angle 3.0 deg at mu 0.05 -> NOT self-locking (back-drives under the carriage weight) |
 | INFO | power loss with the lift raised | the TVS clamp also brakes the drop: impact 0.24 m/s (0.9-1.2 m/s with nothing on VM, sim/lift8/tvs_clamp.py); a TVS that fails short blows F3 and leaves the phases on the body diodes into ~0 V (a strong brake). Accepted residual (user decision 2026-11-23): a lift motor lead unplugged or a phase open with the lift up = no hold (catch it by hand) |
-| INFO | arm stage stepper | horizontal GT2 axis on BUS_SW: no gravity load, limp during an e-stop; re-homes after it |
-| PASS | no brake relays | relays on the e-stop loop: ['RLY']; 1 of the 5-pack used, 4 spare |
-| PASS | lift VM on the always-on bus | PERF:VM_LIFT <- F3 <- F1 <- BAT: an e-stop leaves the lift driver powered (it holds) |
-| PASS | TVS on the lift VM | 1.5KE22A noted on ['W019'] (across the TMC1 VM/GND socket pins) |
+| INFO | arm stage stepper | horizontal GT2 axis, rev C9 on the always-on bus via F4: holds whenever J1 is in; no gravity load; re-homes after a power loss |
+| PASS | no relays | rev C9: no brake relays (C8) and no main relay (the relay 5-pack is not bought) |
+| PASS | lift VM on the always-on bus | PERF:VM_LIFT <- D3:K <- F3 <- F1 <- BAT: the lift driver holds whenever J1 is in |
+| PASS | TVS on the lift VM | 1.5KE22A noted on ['W019D'] (across the TMC1 VM/GND socket pins) |
+| PASS | lift back-EMF blocked from BUS_AO (D3, rev C10) | F3:out -> D3 (Schottky) -> PERF:VM_LIFT is the only feed of the lift VM: on a power loss the back-driven motor can lift VM_LIFT only (TVS-clamped); the DRVs, the stage driver, the head buck and the SO-100 (F7) never see it |
+| PASS | D3 rating | required >= 2.0 A (lift supply <= 0.8 A) and >= 30 V (reverse <= TVS V_BR max 23.1 V on a J1 pull); assumed 3.0 A / 40 V until the marking is read (B0). Drop ~0.45 V: VM_LIFT 11.6 V at the 12.0 V stop (TMC2209 min 4.75 V) |
 | PASS | TVS stand-off vs the full pack | V_RWM 18.8 V >= 14.6 V: never conducts in normal operation (charging is off-robot) |
 | PASS | clamp vs TMC2209 VM | <= 2.24 A from the motor (2 x Ke/(Nr L)): V_BR max 23.1 V + 0.15 ohm x 2.24 A = 23.4 V (TMC2209 max 28 V, abs 29 V; sim peak 23.1 V at 0.2 A). Unclamped: 64-137 V (sim/reports/lift_tr8x8.md) |
 | PASS | TVS power / energy | sim (top of travel, 3.35 kg, mu 0.10-0.20): 10.8 J over ~3 s, 4.1 W average <= 6.5 W steady rating; bound: all 26 J of a full-stroke drop in 2 s = 13 W <= ~50 W (pulse curve at 1 s). It absorbs about half of the released energy (friction and the windings take the rest) |
@@ -459,7 +447,7 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 | Status | Item | Detail |
 |---|---|---|
 | INFO | bus load | 115200 baud; polling 480 B/s = 4.2 % of the wire; configure program 7 writes + 7 reads per driver (~20 ms) |
-| INFO | VM loss | a TMC2209 forgets every register when VM goes: the STAGE driver at every e-stop (BUS_SW), the LIFT driver only on a power loss (BUS_AO, rev C8). Firmware re-configures + reads back (IOIN chip/straps, IFCNT +7, GCONF/CHOPCONF/PWMCONF, GSTAT) whenever a driver regains VM, before ARM; GSTAT.reset polled every 100 ms catches a VM dip it did not see; a silent / reset lift driver un-homes the lift |
+| INFO | VM loss | a TMC2209 forgets every register when VM goes: rev C9 both drivers are on BUS_AO, so only on a power loss (J1 out, a fuse) - a silent driver = battery out (F_DRIVER 1, ARM refused). Firmware re-configures + reads back (IOIN chip/straps, IFCNT +7, GCONF/CHOPCONF/PWMCONF, GSTAT) whenever a driver regains VM, before ARM; GSTAT.reset polled every 100 ms catches a VM dip it did not see; a silent / reset lift driver un-homes the lift |
 | PASS | TX series resistor | 1k in W230 (single-wire bus: 0.47k-2.2k lets a driver override the idle TX; datasheet 1k) |
 | PASS | RX direct | W231: RX on the bus node without series resistor |
 | PASS | one bus node | TX, RX and the PDN_UART run meet at ['PERF:TMC_UART'] |
@@ -474,6 +462,20 @@ Day-0 assumptions the checker relies on (`devices.yaml` `verify: true`) are on t
 
 | Status | Item | Detail |
 |---|---|---|
-| PASS | W-id references | every W-id named in the 126 rows exists |
+| PASS | W-id references | every W-id named in the 119 rows exists |
+
+### C15 head servo bus (rev C10)  (INFO 2, PASS 7)
+
+| Status | Item | Detail |
+|---|---|---|
+| INFO | head servo's own 3-pin plug | the stock 3-pin plug at the servo body only mates inside the cradle (J19 below it); the arm adapter's 3-pin ports are on the deck. Rules: YELLOW tape '7.4 V HEAD ONLY - ID 7' on the servo body; never fit a 12 V arm servo in the head or the head servo in the arm (the bench ID / model check in head_calibrate shows which one it is) |
+| INFO | buck failure (residual) | a shorted high-side switch or a turned pot passes VIN to VOUT: pot locked, metered at bring-up, head_driver over-voltage relax. A buck that fails shorted would put up to 14.6 V on the head servo only (never the arm or anything else); the head is the cheapest part to lose: the fallback pin fixes the head at pan 0 and the demo runs |
+| PASS | only supply = LM2596 7.0 V buck | STS3215_HEAD:V+ <- BUCK:VOUT+ <- F4 <- F1 <- BAT (F4 on BUS_AO feeds only the buck input; nothing at battery level joins the head side) |
+| PASS | no 12 V conductor on the head bus | head supply component ['BUCK:VOUT+', 'HEAD_ADP:V+', 'J19:1', 'J6:1', 'STS3215_HEAD:V+']...: no VBAT / VM / VBUCK row lands on it or on HEAD_ADP |
+| PASS | J6 keying vs every 12 V connector | J6 = 4-pin polarized; battery-level connectors J12 (XT30), J12S (XT30): none shares the housing, so the head leg cannot be plugged into a 12 V bus leg |
+| PASS | J19 keying vs every 12 V connector | J19 = JST-XH 4; battery-level connectors J12 (XT30), J12S (XT30): none shares the housing, so the head leg cannot be plugged into a 12 V bus leg |
+| PASS | buck setpoint vs the 7.4 V servo | set 6.9-7.1 V (pot locked, metered before the adapter is connected) <= 7.4 V nominal, rating 6.0-8.4 V |
+| PASS | head servo ID | ID 7 on its own bus (HEAD_ADP, /dev/autocart_head); arm IDs [1, 2, 3, 4, 5, 6] on the SO-100 bus: a head servo plugged into the arm chain cannot alias an arm joint |
+| PASS | own USB | W8030: HEAD_ADP -> hub port 3 'HEAD' (udev by port path) |
 
 <!-- ERC:END -->

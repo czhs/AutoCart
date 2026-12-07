@@ -94,14 +94,16 @@ class TestFil(unittest.TestCase):
         time.sleep(1.0)
         o2, g2 = c.last['/odom'], c.last['/sim/ground_truth']
         assert abs(wrap((yaw_of(o2) - yaw_of(o1)) - (yaw_of(g2) - yaw_of(g1)))) < math.radians(3.0)
-        # e-stop cuts VSW in the sim: the firmware goes to ESTOP, arm/pan un-homed, lift kept only if self-locking (TR8x2)
-        assert c.set_bool('/sim/estop', True).success
-        assert c.wait_for(lambda: c.status().mode == RobotStatus.MODE_ESTOP, 2.0)
+        # battery J1 unplugged: drivers silent -> F_DRIVER, lift + arm un-homed (elec rev C9)
+        assert c.set_bool('/sim/estop', True).success   # elec rev C9: = battery unplugged (no hardware e-stop)
+        assert c.wait_for(lambda: 'DRIVER' in c.status().active_faults, 2.0)
+        assert c.status().mode != RobotStatus.MODE_ESTOP
         assert c.set_bool('/sim/estop', False).success
+        time.sleep(0.2)
+        c.trigger('/autocart/clear_fault')
         assert c.wait_for(lambda: c.status().mode == RobotStatus.MODE_DISARMED, 2.0)
         st = c.status()
-        assert ('lift_joint' in st.homed_joints) == bool(_C['lift']['self_locking']) \
-            and 'head_pan_joint' not in st.homed_joints
+        assert 'lift_joint' not in st.homed_joints and 'arm_joint' not in st.homed_joints, st.homed_joints
         # power cycle via /sim/reset respawns the firmware with POWERON; the bridge re-sends CONFIG
         assert c.trigger('/sim/reset').success
         time.sleep(1.0)

@@ -131,7 +131,9 @@ static void test_boot_hello_and_disarmed() {
   memcpy(&he, h.out[0].p.data(), sizeof(he));
   TEST_ASSERT_EQUAL(1, he.proto_major);
   TEST_ASSERT_EQUAL(3, he.proto_minor);
-  TEST_ASSERT_EQUAL_HEX8(FEAT_PAN_SERVO, he.features);  // default module: SO-100 (no elbow, no gripper feedback)
+  // default module: SO-100 (no elbow, no gripper feedback); rev C10: the pan is on the laptop (bit5)
+  TEST_ASSERT_EQUAL_HEX8(FEAT_PAN_SERVO | FEAT_PAN_EXTERNAL, he.features);
+  TEST_ASSERT_EQUAL_HEX8(0x20, FEAT_PAN_EXTERNAL);
   TEST_ASSERT_FLOAT_WITHIN(1e-6, P::ARM_MAX, he.arm_max);
   TEST_ASSERT_FLOAT_WITHIN(1, G::LIFT_STEPS_PER_M, he.lift_steps_per_m);  // TR8x8 200000 / TR8x2 800000
   TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());
@@ -190,54 +192,40 @@ static void test_config_ack_codes() {
   h.config(K_WHEEL_KP, NAN);
   h.run(2);
   TEST_ASSERT_EQUAL(ACK_BAD_ARG, h.ack().result);
-  h.config(K_PAN_US_POS90, 2100.0f);  // pan calibration extension
+  h.config(K_PAN_US_POS90, 2100.0f);  // pan calibration: accepted and ignored since rev C10
   h.run(2);
   TEST_ASSERT_EQUAL(ACK_OK, h.ack().result);
   TEST_ASSERT_FLOAT_WITHIN(1e-3, 2100.0f, h.r->cfg(K_PAN_US_POS90));
   h.action(OP_THERMAL, 1);
   TEST_ASSERT_EQUAL(ACK_BAD_ARG, h.ack().result);
+  size_t n0 = h.out.size();
   h.action(OP_HELLO_REQ);
   TEST_ASSERT_EQUAL(ACK_OK, h.ack().result);
-  TEST_ASSERT_EQUAL(PKT_HELLO, h.out.back().type);
+  bool hello = false;  // a LOG (e.g. "TMC2209 configured") may follow it in the same ms
+  for (size_t i = n0; i < h.out.size(); ++i) hello = hello || h.out[i].type == PKT_HELLO;
+  TEST_ASSERT_TRUE(hello);
 }
 
-static void test_estop_and_recovery() {
+// Elec rev C9: no hardware e-stop. The stop is software DISARM (or the heartbeat timeout, or unplugging J1). Both
+// stepper drivers stay powered and holding, so both axes stay homed; MODE_ESTOP / F_ESTOP / battery faults never
+// appear. Rev C10: STATE vsw_mV is the battery voltage again (sim 13.2 V, no battery flags).
+static void test_software_stop_keeps_both_homed_no_estop() {
   H h;
   h.armReady();
   h.homeAll();
-  h.run(400);            // lift stationary > 300 ms
-  h.hal.vsw_bus_mV = 0;  // e-stop pressed
-  h.run(5);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_FALSE(h.hal.wheel_en[0] || h.hal.wheel_en[1]);
-  TEST_ASSERT_EQUAL_FLOAT(0, h.hal.servo_us[SV_GRIP]);
-  TEST_ASSERT_TRUE(h.faultEdge(F_ESTOP, 1));
-  // elec rev C8: arm (BUS_SW) cleared; the stationary lift is still powered from BUS_AO, holding: it stays homed
-  TEST_ASSERT_EQUAL(J_LIFT, h.r->homedMask() & (J_LIFT | J_ARM));
-  h.action(OP_ARM);
-  TEST_ASSERT_EQUAL(ARMR_VSW_LOW, h.ack().detail);
-  h.hal.vsw_bus_mV = 13000;
-  h.run(30);
-  TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());  // needs a fresh ARM
-  // rev C7/C8: the stage TMC2209 lost its registers with VM; ARM waits until it is re-written and read back (~10-50 ms)
-  h.action(OP_ARM);
-  TEST_ASSERT_EQUAL(ARMR_DRIVER, h.ack().detail);
+  h.run(400);
+  h.action(OP_DISARM);
   h.run(50);
-  TEST_ASSERT_TRUE(h.r->tmc().ready());
+  TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());
+  TEST_ASSERT_FALSE(h.hal.wheel_en[0] || h.hal.wheel_en[1]);
+  TEST_ASSERT_EQUAL(J_LIFT | J_ARM, h.r->homedMask() & (J_LIFT | J_ARM));
+  TEST_ASSERT_UINT_WITHIN(60, 13200, h.state().vsw_mV);
+  TEST_ASSERT_BITS_LOW((1u << F_ESTOP) | (1u << F_BATTERY_WARN) | (1u << F_BATTERY_LOW) | (1u << F_DRIVER),
+                       h.r->faultBits());
+  TEST_ASSERT_FALSE(h.faultEdge(F_ESTOP, 1));
+  TEST_ASSERT_EQUAL(1, h.r->tmc().configCount(1));  // the stage driver never lost VM
   h.action(OP_ARM);
-  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
-}
-
-static void test_single_noisy_vsw_sample_is_not_an_estop() {
-  H h;
-  h.armReady();
-  // one 1 ms dip below 10 V
-  h.hal.vsw_bus_mV = 9000;
-  h.hal.advance(1000);
-  h.r->tick();
-  h.hal.vsw_bus_mV = 13000;
-  h.run(10);
-  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
+  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());  // no re-configure, no re-home
 }
 
 static void test_homing_arm_then_lift_and_positions() {
@@ -496,28 +484,71 @@ static void test_gripper_contact_and_release() {
   TEST_ASSERT_FLOAT_WITHIN(0.002, 0.10f, h.state().grip_gap);
 }
 
-static void test_pan_servo_slew_limit_and_stall() {
+// Elec rev C10: the head pan is on the laptop. CMD pan_pos / pan_vmax / joint_mask bit2 are ignored (no SOFT_LIMIT,
+// no gate, nothing moves), STATE pan_pos is 0, moving_mask bit2 is never set.
+static void test_pan_cmd_ignored() {
   H h;
-  float start = (float)h.hal.pan;
   h.armReady();
-  // at ARM the pan is commanded to where it is (no snap)
-  TEST_ASSERT_FLOAT_WITHIN(0.02, start, h.r->panCmd());
   h.cmd.joint_mask = J_PAN;
-  h.cmd.pan_pos = -1.0f;
-  h.run(300);
-  float moved = start - h.r->panCmd();
-  TEST_ASSERT_TRUE(moved < 1.57f * 0.3f + 0.01f);  // slew limited
-  h.run(2000);
-  TEST_ASSERT_FLOAT_WITHIN(0.02, -1.0f, h.state().pan_pos);
-  h.cmd.pan_pos = 3.0f;  // beyond +-130 deg
+  h.cmd.pan_pos = 3.0f;  // beyond the old soft limit
+  h.cmd.pan_vmax = 99.0f;
+  h.run(1000);
+  pkt_state_t s = h.state();
+  TEST_ASSERT_EQUAL_FLOAT(0.0f, s.pan_pos);
+  TEST_ASSERT_BITS_LOW(J_PAN, s.moving_mask);
+  TEST_ASSERT_BITS_LOW(1u << F_SOFT_LIMIT, s.fault_bits);
+  TEST_ASSERT_FALSE(h.faultEdge(F_SOFT_LIMIT, 1));
+  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
+  h.action(OP_HOME, J_PAN);  // pan-only HOME: no-op
+  TEST_ASSERT_EQUAL(ACK_OK, h.ack().result);
+  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
+}
+
+// Elec rev C10: battery sense on GPIO35. Valid reading: STATE vsw_mV, duty cap 12 / V, 5 s means -> WARN / LOW (ARM
+// refused, detail 3). Below vbat_valid_min_mV: still reported, but no battery flags and the fixed 12 / 14 cap.
+static void test_battery_sense_flags_and_duty_cap() {
+  H h;
+  h.configAll();
+  h.stream = true;
+  h.run(6000);
+  TEST_ASSERT_UINT_WITHIN(60, 13200, h.state().vsw_mV);
+  TEST_ASSERT_FLOAT_WITHIN(0.005, 12.0f / 13.2f, h.r->driveCap());
+  TEST_ASSERT_BITS_LOW((1u << F_BATTERY_WARN) | (1u << F_BATTERY_LOW), h.r->faultBits());
+  h.hal.bat_mV = 12200;  // below warn: info only once the 5 s mean is below
   h.run(3000);
-  TEST_ASSERT_FLOAT_WITHIN(0.03, P::PAN_LIMIT, h.state().pan_pos);
-  // stall: obstacle at 1.0 rad, command -1.5
-  h.hal.pan_obstacle = 1.0;
-  h.cmd.pan_pos = -1.5f;
-  h.run(3000);
-  TEST_ASSERT_FLOAT_WITHIN(0.05, 1.0f, h.r->panCmd());  // target dropped to the measured angle
-  TEST_ASSERT_BITS_HIGH(J_PAN, h.state().homed_mask);
+  TEST_ASSERT_BITS_LOW(1u << F_BATTERY_WARN, h.r->faultBits());
+  h.run(2500);
+  TEST_ASSERT_BITS_HIGH(1u << F_BATTERY_WARN, h.state().fault_bits);
+  TEST_ASSERT_BITS_LOW(1u << F_BATTERY_LOW, h.r->faultBits());
+  TEST_ASSERT_FLOAT_WITHIN(0.005, 12.0f / 12.2f, h.r->driveCap());
+  h.hal.bat_mV = 11500;  // below low: latched, ARM refused with detail 3; the cap clamps V at 12.0 V -> 1.0
+  h.run(5500);
+  TEST_ASSERT_BITS_HIGH(1u << F_BATTERY_LOW, h.r->faultBits());
+  TEST_ASSERT_FLOAT_WITHIN(1e-6, 1.0f, h.r->driveCap());
+  h.action(OP_ARM);
+  TEST_ASSERT_EQUAL(ACK_REFUSED_STATE, h.ack().result);
+  TEST_ASSERT_EQUAL(ARMR_BATTERY_LOW, h.ack().detail);
+  h.action(OP_CLEAR_FAULT);
+  TEST_ASSERT_EQUAL(ACK_REFUSED_STATE, h.ack().result);
+  h.hal.bat_mV = 13200;  // charged pack back: clears after a new 5 s window
+  h.run(5500);
+  h.action(OP_CLEAR_FAULT);
+  TEST_ASSERT_EQUAL(ACK_OK, h.ack().result);
+  h.action(OP_ARM);
+  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
+  h.action(OP_DISARM);
+  // invalid reading (broken divider / J1 out on laptop USB): reported as measured, no flags, fixed cap
+  h.hal.bat_mV = 5000;
+  h.run(6000);
+  TEST_ASSERT_UINT_WITHIN(60, 5000, h.state().vsw_mV);
+  TEST_ASSERT_BITS_LOW((1u << F_BATTERY_WARN) | (1u << F_BATTERY_LOW), h.r->faultBits());
+  TEST_ASSERT_FLOAT_WITHIN(1e-5, 12.0f / 14.0f, h.r->driveCap());
+  h.action(OP_ARM);
+  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
+  h.hal.bat_connected = false;  // J1 out: 0 V
+  h.run(200);
+  TEST_ASSERT_UINT_WITHIN(5, 0, h.state().vsw_mV);
+  TEST_ASSERT_FLOAT_WITHIN(1e-5, 12.0f / 14.0f, h.r->driveCap());
 }
 
 static void test_tilt_interlock_freezes_raise() {
@@ -629,7 +660,7 @@ static void test_garbage_on_link_counts_errors_only() {
 }
 
 // ---- revision after the fw guide review ----
-static void test_estop_while_lift_moving_unhomes_lift() {
+static void test_disarm_while_lift_moving_keeps_homed() {
   H h;
   h.armReady();
   h.homeAll();
@@ -637,105 +668,57 @@ static void test_estop_while_lift_moving_unhomes_lift() {
   h.cmd.lift_pos = 0.60f;
   h.run(1000);
   TEST_ASSERT_TRUE(h.hal.st[ST_LIFT].active);
-  h.hal.vsw_bus_mV = 0;
-  h.run(5);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_EQUAL(0, h.r->homedMask() & (J_LIFT | J_ARM));  // stopped dead from 48 mm/s: a step may have slipped
+  h.action(OP_DISARM);
+  h.run(1000);
+  TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());
+  TEST_ASSERT_FALSE(h.hal.st[ST_LIFT].active);                       // decelerated to standstill
+  TEST_ASSERT_EQUAL(J_LIFT | J_ARM, h.r->homedMask() & (J_LIFT | J_ARM));  // ramped stop, driver powered: no slip
 }
 
-static void test_estop_lift_stopped_recently_unhomes_long_ago_keeps() {
-  H h;
-  h.armReady();
-  h.homeAll();
-  h.cmd.joint_mask = J_LIFT;
-  h.cmd.lift_pos = 0.31f;
-  h.run(3000);  // arrives, then stationary for > 300 ms
-  TEST_ASSERT_FALSE(h.hal.st[ST_LIFT].active);
-  h.hal.vsw_bus_mV = 0;
-  h.run(5);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_EQUAL(J_LIFT, h.r->homedMask() & (J_LIFT | J_ARM));  // rev C8: the lift driver keeps VM (BUS_AO)
-}
-
-// Elec rev C8: the lift driver is on the always-on bus. A stationary lift stays powered (holding) and homed through an
-// e-stop of any length, the lift driver keeps answering (no welded-relay report), the stage driver goes silent. A REAL
-// power loss (J1 out / F3 blown: the lift driver stops answering) un-homes it, also across a warm reset.
+// Elec rev C9: battery unplugged (J1 out, the ESP32 stays on laptop USB) = both drivers stop answering: F_DRIVER code 1,
+// FAULT if ARMED, both axes un-homed (also across a warm reset). Plugged back: both re-configure on the next retry,
+// CLEAR_FAULT, ARM, HOME.
 static void liftTo(H& h, float z);
-static void test_estop_keeps_lift_homed_power_loss_unhomes() {
+static void liftTo(H& h, float z);
+static void test_battery_unplug_unhomes_and_recovers() {
   H h;
   h.armReady();
   h.homeAll();
   liftTo(h, 0.60f);
-  h.run(5000);  // stationary for seconds
-  TEST_ASSERT_FALSE(h.hal.st[ST_LIFT].active);
-  h.hal.vsw_bus_mV = 0;  // e-stop held for 5 s
-  h.run(5000);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_EQUAL(J_LIFT, h.r->homedMask() & (J_LIFT | J_ARM));
-  TEST_ASSERT_EQUAL(tmc::S_OK, h.r->tmc().state(0));   // lift driver: still configured, polled, holding
-  TEST_ASSERT_EQUAL(tmc::S_OFF, h.r->tmc().state(1));  // stage driver: no VM
-  TEST_ASSERT_TRUE(h.hal.tmc[0].powered);
-  TEST_ASSERT_FALSE(h.r->tmc().weld());                // only the stage driver is probed for a welded relay
-  TEST_ASSERT_BITS_LOW(1u << F_DRIVER, h.r->faultBits());
-  TEST_ASSERT_EQUAL(1, h.r->tmc().configCount(0));     // never re-configured: it never lost VM
-  h.hal.vsw_bus_mV = 13000;
-  h.run(80);
-  TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());
-  h.action(OP_ARM);
-  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
-  TEST_ASSERT_FLOAT_WITHIN(0.0006, 0.60f, h.r->liftPos());  // no re-home needed
-  h.cmd.joint_mask = J_LIFT;
-  h.cmd.lift_pos = 0.62f;
-  h.run(2000);
-  TEST_ASSERT_FLOAT_WITHIN(0.0006, 0.62f, h.r->liftPos());
-  // power loss: battery unplugged (the relay drops too, the ESP32 stays on USB)
   h.run(500);
+  TEST_ASSERT_FALSE(h.hal.st[ST_LIFT].active);
   h.hal.bat_connected = false;
-  h.hal.vsw_bus_mV = 0;
   h.run(1000);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_EQUAL(0, h.r->homedMask() & J_LIFT);
-  TEST_ASSERT_EQUAL(tmc::S_OFF, h.r->tmc().state(0));
+  TEST_ASSERT_EQUAL(MODE_FAULT, h.r->mode());
+  TEST_ASSERT_TRUE(h.faultEdge(F_DRIVER, 1));
+  TEST_ASSERT_EQUAL(0, h.r->homedMask() & (J_LIFT | J_ARM));
+  TEST_ASSERT_EQUAL(tmc::S_ERROR, h.r->tmc().state(0));
+  TEST_ASSERT_BITS_LOW(1u << F_ESTOP, h.r->faultBits());
+  // still out: CLEAR_FAULT refused, ARM refused
+  h.run(3000);
+  h.action(OP_CLEAR_FAULT);
+  TEST_ASSERT_EQUAL(ACK_REFUSED_STATE, h.ack().result);
   // warm reset during the outage: the RTC record says un-homed
   h.hal.reset_reason = RR_SW;
   Robot r2(h.hal);
   r2.begin();
   TEST_ASSERT_EQUAL(0, r2.homedMask() & J_LIFT);
-  // power back: both drivers re-configure, ARM, HOME restores the lift
+  // power back: both drivers re-configure by themselves (retry every 2 s)
   h.hal.bat_connected = true;
-  h.hal.vsw_bus_mV = 13000;
-  h.run(100);
+  h.run(2500);
   TEST_ASSERT_TRUE(h.r->tmc().ready());
   TEST_ASSERT_EQUAL(2, h.r->tmc().configCount(0));
+  TEST_ASSERT_EQUAL(2, h.r->tmc().configCount(1));
+  h.action(OP_CLEAR_FAULT);
+  TEST_ASSERT_EQUAL(ACK_OK, h.ack().result);
+  h.cmd.joint_mask = 0;
   h.action(OP_ARM);
   TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
-  h.cmd.joint_mask = 0;
   h.run(50);
   h.action(OP_HOME, 0);
   for (int i = 0; i < 120 && h.r->mode() == MODE_HOMING; ++i) h.run(500);
   TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
   TEST_ASSERT_EQUAL(J_LIFT | J_ARM, h.r->homedMask() & (J_LIFT | J_ARM));
-}
-
-static void test_estop_sense_fast_path() {
-  H h;
-  h.hal.estop_sense = 0;  // fitted, running
-  h.armReady();
-  // VSW dip of 5 ms: with the digital sense fitted, VSW needs 10 samples
-  h.hal.vsw_bus_mV = 9000;
-  h.run(5);
-  h.hal.vsw_bus_mV = 13000;
-  h.run(5);
-  TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
-  // the EN net goes high: e-stop within 2 ms with VSW still up
-  h.hal.estop_sense = 1;
-  h.run(2);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  h.run(50);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());  // VSW is fine but the sense still says e-stopped
-  h.hal.estop_sense = 0;
-  h.run(30);
-  TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());
 }
 
 static void test_gripper_holds_through_fault_and_disarm() {
@@ -762,7 +745,6 @@ static void test_gripper_holds_through_fault_and_disarm() {
   h.run(150);
   TEST_ASSERT_EQUAL(MODE_FAULT, h.r->mode());
   TEST_ASSERT_EQUAL_FLOAT(hold_us, h.hal.servo_us[SV_GRIP]);
-  TEST_ASSERT_EQUAL_FLOAT(0, h.hal.servo_us[SV_PAN]);
   TEST_ASSERT_EQUAL_HEX8(0x03, h.state().grip_flags);
   h.hal.ladder_override = false;
   h.run(10);
@@ -786,17 +768,12 @@ static void test_gripper_holds_through_fault_and_disarm() {
   h.run(1000);
   TEST_ASSERT_EQUAL_HEX8(0x00, h.r->gripFlags());
   TEST_ASSERT_FLOAT_WITHIN(0.002, 0.10f, h.state().grip_gap);
-  // close again, then plain DISARM keeps the hold, ESTOP releases (servo power is cut anyway)
+  // close again, then plain DISARM keeps the hold
   h.cmd.grip_gap = 0.0f;
   h.run(1500);
   TEST_ASSERT_EQUAL_HEX8(0x03, h.r->gripFlags());
   h.action(OP_DISARM);
   TEST_ASSERT_TRUE(h.hal.servo_us[SV_GRIP] > 0);
-  h.hal.vsw_bus_mV = 0;
-  h.run(5);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_EQUAL_FLOAT(0, h.hal.servo_us[SV_GRIP]);
-  TEST_ASSERT_EQUAL_HEX8(0x00, h.r->gripFlags());
 }
 
 static void test_arm_gate_ignores_stale_targets() {
@@ -804,12 +781,10 @@ static void test_arm_gate_ignores_stale_targets() {
   h.armReady();
   h.homeAll();
   h.action(OP_DISARM);
-  float pan0 = h.state().pan_pos;
   // the bridge keeps streaming targets while disarmed
-  h.cmd.joint_mask = J_LIFT | J_ARM | J_PAN;
+  h.cmd.joint_mask = J_LIFT | J_ARM;
   h.cmd.lift_pos = 0.60f;
   h.cmd.arm_pos = 0.20f;
-  h.cmd.pan_pos = -1.0f;
   h.cmd.flags = CMDF_DRIVE_ENABLE;
   h.cmd.wheel_l = h.cmd.wheel_r = 2.0f;
   h.run(200);
@@ -819,14 +794,13 @@ static void test_arm_gate_ignores_stale_targets() {
   TEST_ASSERT_FALSE(h.hal.st[ST_LIFT].active || h.hal.st[ST_ARM].active);
   TEST_ASSERT_FLOAT_WITHIN(0.0002, 0.300f, h.r->liftPos());
   TEST_ASSERT_FLOAT_WITHIN(0.0002, 0.000f, h.r->armPos());
-  TEST_ASSERT_FLOAT_WITHIN(0.02, pan0, h.r->panCmd());
   TEST_ASSERT_EQUAL_FLOAT(0, h.r->wheelRef(0));
-  TEST_ASSERT_EQUAL(J_LIFT | J_ARM | J_PAN, h.r->armGate());  // grip bit was clear in the stale CMD: not gated
+  TEST_ASSERT_EQUAL(J_LIFT | J_ARM, h.r->armGate());  // grip bit was clear in the stale CMD: not gated
   TEST_ASSERT_TRUE(h.r->driveGate());
   // a target within 5 mm of where the lift is counts as fresh for that joint only
   h.cmd.lift_pos = 0.303f;
   h.run(100);
-  TEST_ASSERT_EQUAL(J_ARM | J_PAN, h.r->armGate());
+  TEST_ASSERT_EQUAL(J_ARM, h.r->armGate());
   // one CMD with mask and DRIVE_ENABLE clear opens the gate; then targets are tracked
   h.cmd.joint_mask = 0;
   h.cmd.flags = 0;
@@ -901,7 +875,7 @@ static void test_elbow_flip_ramp_and_interlocks() {
   h.run(200);
   TEST_ASSERT_TRUE(h.r->elbowMoving());
   TEST_ASSERT_BITS_HIGH(J_ELBOW, h.state().moving_mask);
-  // while it flips: lift, pan and the base wait
+  // while it flips: lift and the base wait
   h.cmd.lift_pos = 0.55f;
   h.cmd.flags = CMDF_DRIVE_ENABLE;
   h.cmd.wheel_l = h.cmd.wheel_r = 2.0f;
@@ -1003,7 +977,7 @@ static void test_elbow_fuse_open_faults_until_stowed() {
   TEST_ASSERT_EQUAL(MODE_DISARMED, h.r->mode());
 }
 
-// Unknown elbow (boot / after an e-stop) with the stow switch open: ARM refused; swing it home by hand, then ARM.
+// Unknown elbow (boot) with the stow switch open: ARM refused; swing it home by hand, then ARM.
 static void test_arm_refused_while_elbow_unknown_and_not_stowed() {
   H h;
   h.hal.elbow = h.hal.elbow_servo = 1.0;
@@ -1021,14 +995,10 @@ static void test_arm_refused_while_elbow_unknown_and_not_stowed() {
   h.action(OP_ARM);
   TEST_ASSERT_EQUAL(MODE_ARMED, h.r->mode());
   TEST_ASSERT_FLOAT_WITHIN(1, CFG_SPEC[K_ELBOW_US_180].def, h.hal.servo_us[SV_ELBOW]);
-  // the elbow pulse survives DISARM (angle stays known), an e-stop drops it
+  // the elbow pulse survives DISARM (angle stays known)
   h.action(OP_DISARM);
   TEST_ASSERT_TRUE(h.hal.servo_us[SV_ELBOW] > 0);
-  h.hal.vsw_bus_mV = 0;
-  h.run(20);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_EQUAL_FLOAT(0, h.hal.servo_us[SV_ELBOW]);
-  TEST_ASSERT_FALSE(h.r->elbowKnown());
+  TEST_ASSERT_TRUE(h.r->elbowKnown());
 }
 
 // Elec rev C8: no lift nut-separation switch. Lowering is never refused for it, F_NUT_SEPARATED never appears,
@@ -1177,8 +1147,8 @@ static void test_so100_default_outputs_and_state() {
   h.run(2000);
   TEST_ASSERT_EQUAL_FLOAT(0.0f, h.hal.servo_us[SV_GRIP]);   // GPIO13 never pulses
   TEST_ASSERT_EQUAL_FLOAT(0.0f, h.hal.servo_us[SV_ELBOW]);  // GPIO19 never pulses
-  TEST_ASSERT_TRUE(h.hal.servo_us[SV_PAN] > 0);             // the head pan servo is unchanged
   pkt_state_t s = h.state();
+  TEST_ASSERT_EQUAL_FLOAT(0.0f, s.pan_pos);  // rev C10: the head pan is on the laptop
   TEST_ASSERT_TRUE(s.grip_gap != s.grip_gap);    // NaN
   TEST_ASSERT_TRUE(s.elbow_pos != s.elbow_pos);  // NaN
   TEST_ASSERT_EQUAL(0, s.grip_flags);
@@ -1339,7 +1309,7 @@ static void test_end_effector_switch_rules() {
   TEST_ASSERT_TRUE(h.count(PKT_HELLO) > hello0);  // a change re-sends HELLO with the module's features
   pkt_hello_t he;
   memcpy(&he, h.last(PKT_HELLO)->p.data(), sizeof(he));
-  TEST_ASSERT_EQUAL_HEX8(FEAT_ELBOW | FEAT_GRIP_FB | FEAT_PAN_SERVO, he.features);
+  TEST_ASSERT_EQUAL_HEX8(FEAT_ELBOW | FEAT_GRIP_FB | FEAT_PAN_SERVO | FEAT_PAN_EXTERNAL, he.features);
   // elbow module: config_ok needs the gripper keys 15-18 again
   for (uint16_t k = 1; k <= 14; ++k) h.config(k, CFG_SPEC[k].def);
   h.config(19, CFG_SPEC[19].def);
@@ -1489,24 +1459,12 @@ static void test_bench_base_arm_drives_wheels_alone() {
   TEST_ASSERT_EQUAL(ARMR_DRIVER, h.ack().detail);
 }
 
-static void test_welded_relay_reported() {
-  H h;
-  h.armReady();
-  h.hal.vsw_bus_mV = 0;  // e-stop pressed ...
-  h.hal.tmc_vm_welded = true;  // ... but the main contact is welded: the STAGE driver keeps VM (and answers)
-  h.run(4500);
-  TEST_ASSERT_EQUAL(MODE_ESTOP, h.r->mode());
-  TEST_ASSERT_TRUE(h.faultEdge(F_DRIVER, 1));
-  TEST_ASSERT_BITS_HIGH(1u << F_DRIVER, h.r->faultBits());
-}
-
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_boot_hello_and_disarmed);
   RUN_TEST(test_arm_needs_config);
   RUN_TEST(test_config_ack_codes);
-  RUN_TEST(test_estop_and_recovery);
-  RUN_TEST(test_single_noisy_vsw_sample_is_not_an_estop);
+  RUN_TEST(test_software_stop_keeps_both_homed_no_estop);
   RUN_TEST(test_homing_arm_then_lift_and_positions);
   RUN_TEST(test_homing_starting_on_switch);
   RUN_TEST(test_joint_tracking_and_soft_limits);
@@ -1519,16 +1477,15 @@ int main(int, char**) {
   RUN_TEST(test_homing_timeout_broken_switch);
   RUN_TEST(test_ladder_fault_after_100ms);
   RUN_TEST(test_gripper_contact_and_release);
-  RUN_TEST(test_pan_servo_slew_limit_and_stall);
+  RUN_TEST(test_pan_cmd_ignored);
+  RUN_TEST(test_battery_sense_flags_and_duty_cap);
   RUN_TEST(test_tilt_interlock_freezes_raise);
   RUN_TEST(test_rtc_retention_lift_only_warm_reset);
   RUN_TEST(test_reboot_refused_when_armed);
   RUN_TEST(test_sensor_health_and_tof_frames);
   RUN_TEST(test_garbage_on_link_counts_errors_only);
-  RUN_TEST(test_estop_while_lift_moving_unhomes_lift);
-  RUN_TEST(test_estop_lift_stopped_recently_unhomes_long_ago_keeps);
-  RUN_TEST(test_estop_keeps_lift_homed_power_loss_unhomes);
-  RUN_TEST(test_estop_sense_fast_path);
+  RUN_TEST(test_disarm_while_lift_moving_keeps_homed);
+  RUN_TEST(test_battery_unplug_unhomes_and_recovers);
   RUN_TEST(test_gripper_holds_through_fault_and_disarm);
   RUN_TEST(test_arm_gate_ignores_stale_targets);
   RUN_TEST(test_heartbeat_loss_uses_stop_decel);
@@ -1553,7 +1510,6 @@ int main(int, char**) {
   RUN_TEST(test_module_check_refuses_wrong_setting);
   RUN_TEST(test_driver_verify_gates_arm_and_faults_when_armed);
   RUN_TEST(test_driver_reset_while_armed_faults);
-  RUN_TEST(test_welded_relay_reported);
   RUN_TEST(test_bench_base_arm_drives_wheels_alone);
   return UNITY_END();
 }

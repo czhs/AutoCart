@@ -601,3 +601,26 @@ STAGE_LOOP_REROUTE_PROPOSED = dict(lead_fix=(-17.0, 12.0, 74.0), lead_mov0=(-88.
 # 2026-11-24 (user): NEW REQUIREMENT - pick from / place onto a bottom shelf board only 25-50 mm (1-2 in) above
 # the floor. Today's platform reaches only down to ~z 225. Study: cad/out/floor_reach/ (concepts + Fable judge).
 # The video is NOT to be redone; we iterate on the robot.
+# 2026-12-02 (user): drop hanger (cad/out/floor_reach C1a) REJECTED ("i dont want it"). Arm platform remains open.
+# 2026-12-02 (user): KEEP the current lift carriage ("i like the current design"): 4 V-wheels on the mast sides, 200 mm pairs. Front/back-wheel redesign not pursued; T8 stays the gate.
+# 2026-12-05 (user): NO hardware e-stop. E-stop button + relay removed from the BOM; emergency stop = software stop or unplug the battery connector (J1). Electronics/firmware update to follow (rev C9).
+# 2026-12-05 (elec rev C9 applied): elec/ (wiring_table 126 -> 117 rows: relay RLY + 1N4007, F5 + loop, J7 + mast e-stop
+#   harness, GPIO35 100k/15k/100 nF sense deleted; BUS_SW merged into BUS_AO, every branch keeps its fuse; GPIO35 spare,
+#   18/21 GPIOs used; ERC 0 FAIL), fw (no ESTOP entry, F_DRIVER 9 welded-relay gone, vsw_mV = 0, drive cap 12/14 V fixed),
+#   sw (software STOP only). J1 XT60 = the stop: open tray top behind the laptop (CONNECTORS "J1", plugged from +X), robot
+#   half zip-tied in the J1 slots, red PULL tag on the battery half; keep it uncovered. mast.py: estop_mast /
+#   estop_harness / estop_bracket marked NOT FITTED in text only (geometry, masses and renders not regenerated).
+#   base.py assembly-step text still says "e-stop pressed" for the battery swap (read: DISARM, then unplug J1).
+# 2026-12-05 (user): head pan = team-owned STS3215 (CORRECTION: the 7.4 V version, NOT 12 V - own ~6-7 V supply, never on the 12 V arm bus) bus servo (same as the SO-100) instead of SER0044 + DFR1015 5 V buck (both removed from the BOM). Navigation keeps the panning head.
+# 2026-12-05 (head rev3.6 applied): head.py pan servo = STS3215 7.4 V, ID 7 on its own 7.0 V bus (body = vendor STEP
+#   cad/so100/vendor/step/STS3215_03a.step, rear passive horn not fitted, 55 g). Horn top 1166.5 / rim / cam_bracket / camera pose
+#   UNCHANGED (optical centre -127.7, -55.0, 1202.0). Cradle: pocket 46.2 x 25.6, 4 seat posts (4x M2x6 self-tapping up into the case
+#   bottom-face holes at 8.3 | 32.8, +-10.25), +X end cap round the servo tail, -X lead slot; tab shelf + nyloc slots gone. Horn 4x M3x8
+#   on Ø14 at 45 deg; fallback pin y -17 -> -18. Yaw stop simply +-120 (SERVO_HALF_TRAVEL_DEG / spline-clocking logic removed), soft +-117.
+#   J6 = 3-wire 7 V bus (XH-4: 1 V+, 2 GND, 3 DATA, 4 empty). Regenerated on gpu-4090: out/head.step, stl/head__*.stl, head_report.json,
+#   head_joints.json, head_*.png. Checks: interferences 0 at all 9 poses; servo fit PASS (0.4 mm pocket walls); rim-to-pad 0.5; stop PASS
+#   (soft-limit gap 2.34, steel-steel >= 1.99, striker-cradle 1.5); USB loop PASS (min slack 16.4 mm at -120); SF 4.85 static / 2.1 dynamic;
+#   head 0.334 kg; print 19.2 h. assembly.py: part rename only (head/pan_servo_STS3215); integration stages not re-run.
+#   Stale: PAN_RANGE_DEG comment (line 18) still says "servo internal +-135"; MASS_EST head 0.32 (CAD 0.334).
+# 2026-12-06: lower lead-screw collar now on the Build18 order (8 mm bore set-screw collar, 2-pack); no team purchase needed for it.
+# 2026-12-06 (user): the folded/stowed arm does NOT need to fit inside the robot footprint when driving (it may stick out).

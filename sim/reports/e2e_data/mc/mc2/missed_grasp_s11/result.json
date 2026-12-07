@@ -1,0 +1,367 @@
+{
+ "job": "missed_grasp",
+ "mode": "emulator",
+ "started": "2026-11-22 01:29:13",
+ "seed": 11,
+ "robot": "rev3",
+ "person_mode": "ideal",
+ "aim_dx": 0.028499999999999998,
+ "ready_wall_s": 14.9,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "A",
+   "tag_id": 10,
+   "name": "soup_can",
+   "width": 0.05
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 1
+  }
+ ],
+ "knock": {
+  "t": 67.428,
+  "from_": [
+   1.5024,
+   -1.0473,
+   0.4
+  ]
+ },
+ "grasps": [
+  {
+   "t": 68.59,
+   "item": "item10",
+   "lat_tcp": 0.1813,
+   "depth_tcp": 0.0205,
+   "lat_err": 0.1528,
+   "dz": 0.0323,
+   "gap": 0.107,
+   "arm": 0.1364,
+   "lift": 0.4279
+  }
+ ],
+ "restored": {
+  "t": 69.94
+ },
+ "order_sim_s": 79.6,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "completed",
+  "note": "",
+  "picked": 0,
+  "skipped": 1,
+  "not_attempted": 0,
+  "items": [
+   {
+    "index": 0,
+    "name": "soup_can",
+    "shelf_id": "A",
+    "tag_id": 10,
+    "status": "skipped",
+    "reason": "misaligned",
+    "detail": "ToF lateral error -0.038 m after 1 nudge(s)",
+    "grip_attempts": 1,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1629686.13154043,
+    "finished": 1629737.704333434
+   }
+  ],
+  "finished": 1629754.53746336,
+  "wall_time": 1795339848.4339473
+ },
+ "outcome": "completed",
+ "picked": 0,
+ "items": [
+  {
+   "name": "soup_can",
+   "tag_id": 10,
+   "status": "skipped",
+   "reason": "misaligned",
+   "detail": "ToF lateral error -0.038 m after 1 nudge(s)",
+   "grip_attempts": 1,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1629686.13154043,
+   "finished": 1629737.704333434,
+   "duration_s": 51.6
+  }
+ ],
+ "in_basket": {
+  "item10": false,
+  "item11": false,
+  "item12": false,
+  "item13": false,
+  "item14": false
+ },
+ "home_err_m": 0.114,
+ "loc_err_max_m": 0.041,
+ "loc_err_mean_m": 0.019,
+ "home_err_yaw": 0.077,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1629686.13,
+   "dur": 26.8
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1629712.88,
+   "dur": 6.8
+  },
+  {
+   "item": 0,
+   "phase": "LIFT",
+   "t": 1629719.7,
+   "dur": 6.9
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1629726.59,
+   "dur": 0.8
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1629727.37,
+   "dur": 0.0
+  },
+  {
+   "item": 0,
+   "phase": "GRIP",
+   "t": 1629727.39,
+   "dur": 2.2
+  },
+  {
+   "item": 0,
+   "phase": "VERIFY",
+   "t": 1629729.6,
+   "dur": 2.2
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1629731.76,
+   "dur": 4.4
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1629736.11,
+   "dur": 0.8
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1629736.89,
+   "dur": 0.8
+  }
+ ],
+ "events": [
+  {
+   "t": 1629676.97,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1629677.01,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1629683.62,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1629684.54,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.975 arm_max 0.339 vmax lift 0.0200 arm 0.100 (hardware: none reported)"
+  },
+  {
+   "t": 1629686.13,
+   "level": "info",
+   "msg": "gripper calibration: empty gap 0.0000 -> hold threshold 0.0030 m; ToF finger zones 0"
+  },
+  {
+   "t": 1629686.13,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1629686.13,
+   "level": "info",
+   "msg": "item 0 (soup_can) start: shelf A tag 10"
+  },
+  {
+   "t": 1629686.13,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1629690.08,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629704.18,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629704.68,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629712.88,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1629712.88,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629715.17,
+   "level": "info",
+   "msg": "nudge base 0.144 m"
+  },
+  {
+   "t": 1629719.69,
+   "level": "info",
+   "msg": "plan lift 0.428 reach 0.136 (pre 0.036) open 0.107"
+  },
+  {
+   "t": 1629719.7,
+   "level": "info",
+   "msg": "item 0: LIFT"
+  },
+  {
+   "t": 1629726.59,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1629727.37,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1629727.39,
+   "level": "warn",
+   "msg": "ToF reach 0.099 disagrees with tag 0.136: using the tag"
+  },
+  {
+   "t": 1629727.39,
+   "level": "info",
+   "msg": "item 0: GRIP"
+  },
+  {
+   "t": 1629729.6,
+   "level": "info",
+   "msg": "item 0: VERIFY"
+  },
+  {
+   "t": 1629729.6,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap -0.0001), attempt 1/2"
+  },
+  {
+   "t": 1629731.76,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1629731.79,
+   "level": "info",
+   "msg": "ToF lateral error -0.022 m: retract, nudge, re-reach"
+  },
+  {
+   "t": 1629732.55,
+   "level": "info",
+   "msg": "nudge base -0.082 m"
+  },
+  {
+   "t": 1629734.54,
+   "level": "info",
+   "msg": "nudge base 0.060 m"
+  },
+  {
+   "t": 1629736.11,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1629736.89,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1629736.91,
+   "level": "warn",
+   "msg": "item 0 skipped: misaligned ToF lateral error -0.038 m after 1 nudge(s)"
+  },
+  {
+   "t": 1629737.7,
+   "level": "info",
+   "msg": "item 0 skipped misaligned"
+  },
+  {
+   "t": 1629737.7,
+   "level": "info",
+   "msg": "state RETURNING"
+  },
+  {
+   "t": 1629737.71,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629740.38,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629754.54,
+   "level": "info",
+   "msg": "home reached"
+  },
+  {
+   "t": 1629754.54,
+   "level": "info",
+   "msg": "order order-1 completed: 0 picked, 1 skipped"
+  }
+ ],
+ "checks": {
+  "knocked": true,
+  "failure_detected": true,
+  "retried": false,
+  "picked": false,
+  "in_basket": false,
+  "outcome_completed": true,
+  "home": true
+ },
+ "pass": false,
+ "wall_s": 79.6,
+ "video": "",
+ "rtf": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ]
+}

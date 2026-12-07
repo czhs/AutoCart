@@ -1,0 +1,742 @@
+"""AutoCart full-robot integration (rev2).
+
+Stages (run from cad/, each stage merges its results into out/integration_data.json):
+  python3 src/assembly.py checks    # global cross-subsystem interferences + shelf + mass/CG/stability + lidar, 3 poses
+  python3 src/assembly.py sweeps    # lift sweep (z 300..1000 x reach 0/330) + head pan/tilt sweep at STOW and HIGH_REACH
+  python3 src/assembly.py export    # out/AutoCart_<pose>.step
+  python3 src/assembly.py render    # out/AutoCart_<pose>_{iso,front,right,top,rear_iso}.png
+  python3 src/assembly.py web       # out/web/<group>.glb + out/web/rig.json (run in its own process: coarse tessellation)
+  python3 src/assembly.py report    # out/integration_report.md (from integration_data.json)
+  python3 src/assembly.py all
+"""
+import os, sys, json, math, glob, struct, time, warnings, fnmatch
+sys.path.insert(0, os.path.dirname(__file__))
+warnings.simplefilter("ignore")
+import cadquery as cq
+import spec
+from common import OUT, STL_DIR, VIEWS, C_BOUGHT, C_OWNED, C_PRINTED, C_DARK, C_ALU
+import base, mast, arm, head
+
+SUBS = {"base": base, "mast": mast, "arm": arm, "head": head}
+POSES = {"stow": spec.POSE_STOW, "default": spec.DEFAULT_POSE, "high_reach": spec.POSE_HIGH_REACH}
+PAYLOAD_KG = {"stow": 0.0, "default": 0.0, "high_reach": 0.5}
+G = 9.81
+STAGE = "misc"
+REPORTS = {s: json.load(open(os.path.join(OUT, f"{s}_report.json"))) for s in SUBS}
+JOINTS = {s: json.load(open(os.path.join(OUT, f"{s}_joints.json"))) for s in SUBS}
+T0 = time.time()
+
+# Integration edits made directly in subsystem files (file + reason). Keep in sync with the files.
+EDITS = [
+    "`src/mast.py` `foot_cheek_px()`: the rev1 +X foot cheek's lower block (x -155..-135, y -120..-100, z 70..110, 2x M5 into "
+    "the left rail's inner-face slot) overlapped the base's mast stub (2020 x 53, x -155..-102, z 90..110) by 4255 mm^3 at "
+    "every pose, and the rail slot at z 100 is now covered by the stub end (base ICR asked for this). Replaced by an L bracket: "
+    "the unchanged upright on the mast +X face (2x M5 at z 122/140) + a 7 mm foot on the stub top (x -135..-124, stays 2 mm clear "
+    "of the electronics tray at x -122) with 1x M5x12 into a T-nut in the stub's top slot, plus two 4 mm side gussets. Mast +X "
+    "side now bolts to the stub -> member B (the moment path the base designed). Cheek mass 0.012 kg (100 % PETG).",
+    "`src/mast.py` `fixed_hw()`: removed the two M5 heads at x -143 (z 80/100) that belonged to the deleted lower block (205 mm^3 "
+    "inside the stub); added the cheek-foot M5 head on the stub top (z 117..122). The -X foot tie and its outer-face bolts are "
+    "unchanged. Re-ran `python3 src/mast.py`: 0 interferences in all 6 mast poses, all printed parts fit; out/mast_report.json, "
+    "out/stl/mast__foot_cheek_px.stl, mast renders refreshed. Pre-edit copy: out/mast_rev2b_pre_integration_backup.py.txt.",
+]
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
+
+
+# ------------------------------------------------------------------ mock shelf
+def _box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def shelf_parts():
+    """spec.SHELF: two 18 mm boards (tops 350 / 850), two 18 mm uprights, 6 mm back, three item boxes (clear of y -110)."""
+    S = spec.SHELF
+    x0, x1 = S["front_face_x"], S["front_face_x"] + S["depth"]
+    y0, y1 = S["y"]
+    t = S["board_thk"]
+    top = max(S["board_top_z"]) + 250
+    P = [(f"board_z{int(zt)}", _box(x0, x1, y0 + t, y1 - t, zt - t, zt)) for zt in S["board_top_z"]]
+    P += [("upright_ny", _box(x0, x1, y0, y0 + t, 0, top)), ("upright_py", _box(x0, x1, y1 - t, y1, 0, top)),
+          ("back_panel", _box(x1 - 6, x1, y0 + t, y1 - t, 0, top))]
+    # items: a target can on the TCP line (front row, 80 mm behind the face) + three boxes clear of the arm line
+    P += [("item_box_upper_a", _box(470, 550, 20, 100, 850, 1040)),
+          ("item_box_upper_b", _box(450, 530, -330, -230, 850, 970)),
+          ("item_box_lower_a", _box(460, 560, -260, -170, 350, 470)),
+          ("item_can_upper_target", cq.Workplane("XY").circle(18).extrude(110).translate((500, -110, 850)))]   # Ø36, just past the fingertips (x 471) at full reach
+    return P
+
+
+SHELF_COL = cq.Color(0.80, 0.68, 0.50)
+ITEM_COL = cq.Color(0.85, 0.30, 0.30)
+
+
+# ------------------------------------------------------------------ parts
+def _shape(wp):
+    if isinstance(wp, cq.Workplane):
+        v = wp.vals()
+        v = [x for x in v if isinstance(x, cq.Shape)]
+        return v[0] if len(v) == 1 else cq.Compound.makeCompound(v)
+    return wp
+
+
+_SUBCACHE = {}
+
+
+def sub_parts(s, pose):
+    """[(name, prov, shape)] of subsystem s at pose, cached on the joint values that subsystem depends on."""
+    keys = {"base": (), "mast": ("z_arm",), "arm": ("z_arm", "reach", "grip_open"), "head": ("pan_deg", "tilt_deg")}[s]
+    k = (s,) + tuple(float(pose[x]) for x in keys)
+    if k not in _SUBCACHE:
+        _SUBCACHE[k] = [(n, prov, _shape(w)) for n, prov, w in SUBS[s].parts(pose)]
+    return _SUBCACHE[k]
+
+
+def all_parts(pose):
+    return [(s, n, prov, sh) for s in SUBS for n, prov, sh in sub_parts(s, pose)]
+
+
+def reach_used(pose):
+    return arm.clamp_pose(pose)[1]
+
+
+def tcp(pose):
+    return (spec.TCP_RETRACTED_X + reach_used(pose), spec.ARM_Y, pose["z_arm"])
+
+
+# ------------------------------------------------------------------ interference engine
+# Cross-subsystem contacts that are part of an interface (bolt in a tapped/threaded hole, face-to-face mounts).
+# (glob A, glob B, reason) - matched in either order on "sub/part" names.
+INTENDED = [
+    ("head/m5x20_shcs_mast_*", "mast/mast_2040x1000", "head M5x20 threaded into the mast's tapped centre bores (spec MAST_TOP_BORES_XY)"),
+]
+
+
+def _intended(a, b):
+    for pa, pb, why in INTENDED:
+        if (fnmatch.fnmatch(a, pa) and fnmatch.fnmatch(b, pb)) or (fnmatch.fnmatch(b, pa) and fnmatch.fnmatch(a, pb)):
+            return why
+    return None
+
+
+_BB = {}
+
+
+def _bb(sh):
+    k = id(sh)
+    if k not in _BB:
+        b = sh.BoundingBox()
+        _BB[k] = (sh, (b.xmin, b.ymin, b.zmin, b.xmax, b.ymax, b.zmax))
+    return _BB[k][1]
+
+
+_IX = {}
+
+
+def _ivol(sa, sb):
+    k = (id(sa), id(sb))
+    if k not in _IX:
+        try:
+            _IX[k] = sa.intersect(sb).Volume()
+        except Exception:
+            _IX[k] = -1.0
+    return _IX[k]
+
+
+def cross_hits(A, B, min_vol=0.5):
+    """A, B: lists of (label, shape). All pairs A x B with intersection volume > min_vol -> [(a, b, vol, intended_reason)]."""
+    out = []
+    for a, sa in A:
+        ba = _bb(sa)
+        for b, sb in B:
+            bb = _bb(sb)
+            if ba[3] < bb[0] or bb[3] < ba[0] or ba[4] < bb[1] or bb[4] < ba[1] or ba[5] < bb[2] or bb[5] < ba[2]:
+                continue
+            v = _ivol(sa, sb)
+            if v > min_vol or v < 0:
+                out.append([a, b, round(v, 1), _intended(a, b)])
+    return out
+
+
+def global_interferences(pose):
+    P = all_parts(pose)
+    by = {s: [(f"{s}/{n}", sh) for ss, n, _, sh in P if ss == s] for s in SUBS}
+    hits = []
+    names = list(SUBS)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            hits += cross_hits(by[names[i]], by[names[j]])
+    shelf = [(f"shelf/{n}", _shape(w)) for n, w in shelf_parts()]
+    robot = [x for s in names for x in by[s]]
+    return hits, cross_hits(robot, shelf)
+
+
+# ------------------------------------------------------------------ sweeps
+MAST_MOVING = set(JOINTS["mast"]["joints"]["z_arm"]["rigid_parts"]) | {
+    p["part"] for p in JOINTS["mast"]["joints"]["z_arm"]["stretch_parts"]} | set(JOINTS["mast"]["joints"]["z_arm"]["half_speed_parts"])
+
+
+def lift_sweep():
+    """z_arm 300..1000 step 100 at reach 0 and 330 (arm clamps 330 to its software max). Moving parts (arm + mast carriage/
+    belts/ribbon) vs everything of another subsystem, and vs the mock shelf (shelf hits = planning info, not design errors)."""
+    res = []
+    shelf = [(f"shelf/{n}", _shape(w)) for n, w in shelf_parts()]
+    for reach in (0.0, spec.REACH_MAX):
+        for z in range(300, 1001, 100):
+            pose = dict(spec.DEFAULT_POSE, z_arm=float(z), reach=reach)
+            P = all_parts(pose)
+            arm_p = [(f"arm/{n}", sh) for s, n, _, sh in P if s == "arm"]
+            mast_mv = [(f"mast/{n}", sh) for s, n, _, sh in P if s == "mast" and f"mast/{n}" in MAST_MOVING]
+            mast_all = [(f"mast/{n}", sh) for s, n, _, sh in P if s == "mast"]
+            others_nonarm = [(f"{s}/{n}", sh) for s, n, _, sh in P if s in ("base", "head")]
+            hits = cross_hits(arm_p, mast_all + others_nonarm) + cross_hits(mast_mv, others_nonarm)
+            sh_hits = cross_hits(arm_p + mast_mv, shelf)
+            lo = min(_bb(sh)[2] for _, sh in arm_p)
+            hi = max(_bb(sh)[5] for _, sh in arm_p)
+            res.append(dict(z_arm=z, reach_cmd=reach, reach_used=reach_used(pose), hits=hits, shelf_hits=sh_hits,
+                            arm_z_span=[round(lo, 1), round(hi, 1)]))
+            log(f"  lift z {z} reach {reach}: {len(hits)} hits {[h[:3] for h in hits if not h[3]]} shelf {[(h[0], h[1]) for h in sh_hits]}")
+    return res
+
+
+def pan_sweep(pk):
+    base_pose = POSES[pk]
+    others = [(f"{s}/{n}", sh) for s, n, _, sh in all_parts(base_pose) if s != "head"]
+    shelf = [(f"shelf/{n}", _shape(w)) for n, w in shelf_parts()]
+    res = []
+    for tilt in (-60.0, 20.0):
+        for pan in range(-180, 181, 45):
+            pose = dict(base_pose, pan_deg=float(pan), tilt_deg=tilt)
+            hp = [(f"head/{n}", sh) for n, _, sh in sub_parts("head", pose)]
+            hits = cross_hits(hp, others + shelf)
+            res.append(dict(pan=pan, tilt=tilt, hits=hits))
+            log(f"  pan sweep {pk} pan {pan} tilt {tilt}: {[h for h in hits if not h[3]]}")
+    return res
+
+
+# ------------------------------------------------------------------ mass / CG
+def _com(sh):
+    try:
+        c = cq.Shape.centerOfMass(sh)
+    except Exception:
+        c = sh.Center()
+    return (c.x, c.y, c.z)
+
+
+ARM_MOVING_PARTS = set(JOINTS["arm"]["joints"]["reach"]["parts"])
+
+
+def mass_items(pk):
+    """[(label, kg, (x, y, z))]: report masses, CG from each part's geometry at this pose (base: the report's cg_mm)."""
+    pose = POSES[pk]
+    geo = {(s, n): sh for s, n, _, sh in all_parts(pose)}
+    items, unplaced = [], []
+    arm_geo_items = []
+    for s in SUBS:
+        for e in REPORTS[s]["parts"]:
+            m = e.get("mass_kg") or 0.0
+            n = e["name"].split("/", 1)[1] if e["name"].startswith(s + "/") else e["name"]
+            if "NOT on the" in n or "bench" in n:
+                continue                        # off-robot fixtures
+            if (s, n) in geo:
+                c = tuple(e["cg_mm"]) if (s == "base" and e.get("cg_mm")) else _com(geo[(s, n)])
+                items.append((f"{s}/{n}", m, c))
+                if s == "arm":
+                    arm_geo_items.append((n, m, c))
+            elif e.get("cg_mm"):
+                items.append((f"{s}/{n[:40]} (lumped)", m, tuple(e["cg_mm"])))
+            else:
+                unplaced.append((s, n, m))
+    Ma = sum(m for _, m, _ in arm_geo_items)
+    arm_cg = tuple(sum(m * c[i] for _, m, c in arm_geo_items) / Ma for i in range(3))
+    car = [(n, m, c) for n, m, c in arm_geo_items if n not in ARM_MOVING_PARTS]
+    mov = [(n, m, c) for n, m, c in arm_geo_items if n in ARM_MOVING_PARTS]
+    cg_car = tuple(sum(m * c[i] for _, m, c in car) / sum(m for _, m, _ in car) for i in range(3))
+    cg_mov = tuple(sum(m * c[i] for _, m, c in mov) / sum(m for _, m, _ in mov) for i in range(3))
+    for s, n, m in unplaced:
+        if s == "arm":
+            items.append((f"arm/{n[:30]} (lumped, at arm CG)", m, arm_cg))
+        elif s == "head":
+            items.append((f"head/{n[:30]} (lumped, pan axis z1160)", m, (spec.HEAD_PAN_AXIS_XY[0], spec.HEAD_PAN_AXIS_XY[1], 1160.0)))
+        else:
+            items.append((f"{s}/{n[:30]} (UNPLACED at origin)", m, (0.0, 0.0, 0.0)))
+    # conservative planning adders the subsystems asked the integrator to use
+    ab = REPORTS["arm"]["mass_breakdown"]
+    s75 = ab["with_structural_print_density_075"]
+    items.append(("arm/adder: structural print 0.75 (carriage)", round(s75["carriage"] - ab["carried_by_lift_carriage"]["mass_kg"], 3), cg_car))
+    items.append(("arm/adder: structural print 0.75 (moving)", round(s75["moving"] - ab["moving_stage_plus_gripper"]["mass_kg"], 3), cg_mov))
+    hp = REPORTS["head"]["planning_mass"]
+    hgeo = [(m, c) for lab, m, c in items if lab.startswith("head/")]
+    hcg = tuple(sum(m * c[i] for m, c in hgeo) / sum(m for m, _ in hgeo) for i in range(3))
+    items.append(("head/adder: planning mass (0.72 infill + 30 g cable)", round(hp["mass_kg"] - REPORTS["head"]["total_mass_kg"], 3), hcg))
+    if PAYLOAD_KG[pk]:
+        items.append((f"payload {PAYLOAD_KG[pk]} kg at TCP", PAYLOAD_KG[pk], tcp(pose)))
+    return items
+
+
+def cg_of(items):
+    M = sum(m for _, m, _ in items)
+    return M, tuple(sum(m * c[i] for _, m, c in items) / M for i in range(3))
+
+
+def group_totals(items):
+    d = {}
+    for lab, m, c in items:
+        k = "payload" if lab.startswith("payload") else lab.split("/")[0]
+        d.setdefault(k, []).append((lab, m, c))
+    return {k: cg_of(v) for k, v in d.items()}
+
+
+# ------------------------------------------------------------------ stability
+_SI = REPORTS["base"]["stability_for_integrator"]
+WHEELS = [tuple(p[:2]) for p in _SI["contacts_mm"]["wheels"]]                  # (+-190, 0)
+CASTERS = [tuple(p[:2]) for p in _SI["contacts_mm"]["caster_contacts_used"]]   # (0, +-140) inward-trail worst case
+ROLLERS = [tuple(p[:2]) for p in _SI["roller_contact_points_mm"]]              # (+-165, +-160), 20 mm up
+DIAMOND = [(190.0, 0.0), (0.0, 140.0), (-190.0, 0.0), (0.0, -140.0)]
+DIAMOND_NAMES = ["R wheel - front caster", "front caster - L wheel", "L wheel - rear caster", "rear caster - R wheel"]
+RX, RY = ROLLERS[0][0], ROLLERS[0][1]
+ROLLER_HULL = [(190.0, 0.0), (RX, RY), (-RX, RY), (-190.0, 0.0), (-RX, -RY), (RX, -RY)]
+ROLLER_NAMES = ["R wheel - FR roller", "FR - FL roller (front)", "FL roller - L wheel", "L wheel - BL roller",
+                "BL - BR roller (rear)", "BR roller - R wheel"]
+ARM_FORCE = REPORTS["arm"]["belt_force"]
+ARM_TCP_CAP_N = ARM_FORCE["tmc2209"]["tcp_push_at_cap_N"]                                   # 25 N belt hardware cap (untaped)
+ARM_TCP_CAP_TAPED_N = ARM_FORCE["tmc2209"]["taped_setting_RECOMMENDED"]["tcp_push_at_cap_N"]
+ARM_TCP_FULL_N = ARM_FORCE["tcp_push_at_full_current_N"]
+
+
+def _sd(p, a, b):
+    ex, ey = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(ex, ey)
+    return (ex * (p[1] - a[1]) - ey * (p[0] - a[0])) / L, (ey / L, -ex / L)    # +inside (CCW polygon), outward normal
+
+
+def stability(M, cg, t, poly, names, z_contact=0.0):
+    edges = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        d, nrm = _sd(cg[:2], a, b)
+        dt, _ = _sd(t[:2], a, b)
+        load = (M * d / -dt) if (dt < 0 < d) else None
+        h = t[2] - z_contact
+        edges.append(dict(edge=names[i], margin_mm=round(d, 1), tcp_to_edge_mm=round(dt, 1), normal=[round(nrm[0], 4), round(nrm[1], 4)],
+                          tip_load_at_tcp_kg=None if load is None else round(load, 2),
+                          push_N_at_tcp_h=round(M * G * d / h, 1) if d > 0 else 0.0,
+                          tilt_deg=round(math.degrees(math.atan2(d, cg[2] - z_contact)), 1)))
+    crit = min(edges, key=lambda e: e["margin_mm"])
+    loads = [e for e in edges if e["tip_load_at_tcp_kg"] is not None]
+    dirs = {"-X": (-1, 0), "+X": (1, 0), "+Y": (0, 1), "-Y": (0, -1)}
+    dpush = {}
+    for k, u in dirs.items():
+        best = None
+        for e in edges:
+            c = u[0] * e["normal"][0] + u[1] * e["normal"][1]
+            if c > 1e-6 and e["margin_mm"] > 0:
+                f = M * G * e["margin_mm"] / ((t[2] - z_contact) * c)
+                if best is None or f < best[0]:
+                    best = (round(f, 1), e["edge"])
+        dpush[k] = best
+    return dict(edges=edges, critical=crit, min_tip_load=min(loads, key=lambda e: e["tip_load_at_tcp_kg"]) if loads else None,
+                min_push=min(edges, key=lambda e: e["push_N_at_tcp_h"]), dir_push=dpush)
+
+
+def _rot_about_edge(p, a, b, ang):
+    """Rotate 3D point p about the floor line a->b (z = 0) by ang (rad, right-hand about a->b)."""
+    import numpy as np
+    k = np.array([b[0] - a[0], b[1] - a[1], 0.0]); k /= np.linalg.norm(k)
+    v = np.array(p, dtype=float) - np.array([a[0], a[1], 0.0])
+    v = v * math.cos(ang) + np.cross(k, v) * math.sin(ang) + k * np.dot(k, v) * (1 - math.cos(ang))
+    return tuple(v + np.array([a[0], a[1], 0.0]))
+
+
+def rocked_stability(M, cg, t):
+    """After the robot rocks outward about a diamond edge until that side's corner roller (lowest point 20 mm) touches,
+    the support is the triangle (edge wheel, edge caster, roller). CG and TCP are rotated with the robot (this matters:
+    ~10 deg x CG height moves the CG 50-70 mm outward). Returns, per diamond edge, the margin of the rotated CG to the two
+    new outer edges and the horizontal push at TCP height that tips the robot over them."""
+    rollers = {"R wheel - front caster": (RX, RY), "front caster - L wheel": (-RX, RY),
+               "L wheel - rear caster": (-RX, -RY), "rear caster - R wheel": (RX, -RY)}
+    z_r = spec.TERRAIN_REQ["anti_tip_roller_clearance_mm"]
+    out = []
+    for i, name in enumerate(DIAMOND_NAMES):
+        a, b = DIAMOND[i], DIAMOND[(i + 1) % 4]
+        r = rollers[name]
+        d_r, _ = _sd(r, a, b)                       # roller is outside: d_r < 0
+        ang = math.atan2(z_r, -d_r)                 # + about a->b tips the top outward (to the right of a->b)
+        cg2, t2, r2 = (_rot_about_edge(p, a, b, ang) for p in (cg, t, (r[0], r[1], z_r)))
+        tri = [a, (r2[0], r2[1]), b]                # a -> roller -> b keeps the CCW order (roller outside edge a-b)
+        best = None
+        for j, nm in ((0, f"{name.split(' - ')[0]} - roller"), (1, f"roller - {name.split(' - ')[1]}")):
+            p0, p1 = tri[j], tri[j + 1]
+            d, nrm = _sd(cg2[:2], p0, p1)
+            d = float(d)
+            push = M * G * d / float(t2[2]) if d > 0 else 0.0
+            e = dict(edge=nm, margin_mm=round(d, 1), normal=[round(nrm[0], 3), round(nrm[1], 3)], push_N_at_tcp_h=round(push, 1),
+                     tilt_further_deg=round(math.degrees(math.atan2(d, cg2[2])), 1))
+            if best is None or e["margin_mm"] < best["margin_mm"]:
+                best = e
+        # push along -X / +X / -Y / +Y that tips over the weakest new edge
+        dp = {}
+        for k, u in {"-X": (-1, 0), "+X": (1, 0), "+Y": (0, 1), "-Y": (0, -1)}.items():
+            fs = []
+            for j in (0, 1):
+                d, nrm = _sd(cg2[:2], tri[j], tri[j + 1])
+                c = u[0] * nrm[0] + u[1] * nrm[1]
+                if c > 0.2 and d > 0:
+                    fs.append(float(M * G * d / (t2[2] * c)))
+            dp[k] = round(min(fs), 1) if fs else None
+        out.append(dict(rocked_about=name, rock_deg=round(math.degrees(ang), 2), cg_rocked=[round(float(v), 1) for v in cg2], roller_z_after=round(float(r2[2]), 2),
+                        weakest=best, dir_push=dp))
+    return out
+
+
+# ------------------------------------------------------------------ lidar
+def lidar_arc(pose):
+    lx, ly = base.LIDAR_XY
+    zs = base.LIDAR_SCAN_Z
+    slab = cq.Solid.makeBox(1400, 1400, 2.0, pnt=cq.Vector(-700, -700, zs - 1.0))
+    shadows = []
+    for s, n, _, sh in all_parts(pose):
+        if n in ("rplidar_c1",):
+            continue
+        b = _bb(sh)
+        if b[2] > zs + 1 or b[5] < zs - 1:
+            continue
+        try:
+            cut = sh.intersect(slab)
+            if cut.Volume() < 1e-3:
+                continue
+            vs, _ = cut.tessellate(0.5)
+        except Exception:
+            continue
+        ang = [math.degrees(math.atan2(v.y - ly, v.x - lx)) for v in vs if math.hypot(v.x - lx, v.y - ly) > 32]
+        if not ang:
+            continue
+        a0 = ang[0]
+        rel = [((a - a0 + 180) % 360) - 180 for a in ang]
+        shadows.append((f"{s}/{n}", round(a0 + min(rel), 1), round(a0 + max(rel), 1)))
+    iv = []
+    for _, lo, hi in shadows:
+        lo2 = ((lo + 180) % 360) - 180
+        hi2 = lo2 + (hi - lo)
+        iv += [(lo2, 180.0), (-180.0, hi2 - 360)] if hi2 > 180 else [(lo2, hi2)]
+    iv.sort()
+    merged = []
+    for lo, hi in iv:
+        if merged and lo <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], hi)
+        else:
+            merged.append([lo, hi])
+    blocked = sum(h - l for l, h in merged)
+    return dict(shadows=shadows, merged=[[round(a, 1), round(b, 1)] for a, b in merged], blocked=round(blocked, 1),
+                clear=round(360 - blocked, 1))
+
+
+# ------------------------------------------------------------------ printed parts
+def stl_bbox(path):
+    with open(path, "rb") as f:
+        data = f.read()
+    mn, mx = [1e9] * 3, [-1e9] * 3
+    if data[:5] == b"solid" and b"facet" in data[:400]:
+        for line in data.decode(errors="ignore").splitlines():
+            line = line.strip()
+            if line.startswith("vertex"):
+                v = [float(t) for t in line.split()[1:4]]
+                mn = [min(a, b) for a, b in zip(mn, v)]; mx = [max(a, b) for a, b in zip(mx, v)]
+    else:
+        n = struct.unpack("<I", data[80:84])[0]
+        for i in range(n):
+            off = 84 + i * 50 + 12
+            for k in range(3):
+                v = struct.unpack("<3f", data[off + 12 * k: off + 12 * k + 12])
+                mn = [min(a, b) for a, b in zip(mn, v)]; mx = [max(a, b) for a, b in zip(mx, v)]
+    return [round(mx[i] - mn[i], 1) for i in range(3)]
+
+
+def printed_list():
+    bed = spec.PRINT_BED
+    rows = []
+    for p in sorted(glob.glob(os.path.join(STL_DIR, "*.stl"))):
+        bn = os.path.basename(p)[:-4]
+        if "__" not in bn:
+            continue
+        sub, name = bn.split("__", 1)
+        dims = stl_bbox(p)
+        fits = dims[0] <= bed[0] and dims[1] <= bed[1] and dims[2] <= bed[2]
+        rows.append([sub, name, dims, fits, "fixture (off-robot)" if "bench" in name else ""])
+    return rows
+
+
+# ------------------------------------------------------------------ STEP / render
+SHELF_COL_RENDER = cq.Color(0.80, 0.68, 0.50, 0.22)     # translucent in renders so the robot stays visible behind it
+
+
+def full_assembly(pk, for_render=False):
+    pose = POSES[pk]
+    a = cq.Assembly(name=f"AutoCart_{pk}")
+    for s, mod in SUBS.items():
+        a.add(mod.build(pose), name=s)
+    sh = cq.Assembly(name="shelf")
+    for n, w in shelf_parts():
+        sh.add(w, name=f"shelf/{n}", color=ITEM_COL if n.startswith("item") else (SHELF_COL_RENDER if for_render else SHELF_COL))
+    a.add(sh, name="shelf")
+    if PAYLOAD_KG[pk]:
+        t = tcp(pose)
+        a.add(cq.Workplane("XY").circle(22).extrude(90).translate((t[0] + 20, t[1], t[2] - 30)), name="payload_0p5kg",
+              color=cq.Color(0.95, 0.85, 0.1))
+    return a
+
+
+def render_views(assy, prefix, views=("iso", "front", "right", "top", "rear_iso"), size=(1400, 1050)):
+    import vtk
+    from cadquery.occ_impl.assembly import toVTK
+    ren = toVTK(assy, tolerance=0.4, angularTolerance=0.35)
+    ren.SetBackground(1, 1, 1)
+    win = vtk.vtkRenderWindow(); win.SetOffScreenRendering(1); win.AddRenderer(ren); win.SetSize(*size)
+    paths = []
+    for v in views:
+        cam = ren.GetActiveCamera()
+        d, up = VIEWS[v]
+        cam.SetFocalPoint(0, 0, 0); cam.SetPosition(*d); cam.SetViewUp(*up)
+        cam.SetParallelProjection(v not in ("iso", "rear_iso"))
+        ren.ResetCamera(); cam.Zoom(1.1)
+        win.Render()
+        f = vtk.vtkWindowToImageFilter(); f.SetInput(win); f.ReadFrontBufferOff(); f.Update()
+        w = vtk.vtkPNGWriter(); p = f"{prefix}_{v}.png"; w.SetFileName(p); w.SetInputConnection(f.GetOutputPort()); w.Write()
+        paths.append(p)
+    return paths
+
+
+# ------------------------------------------------------------------ web explorer export
+WEB_POSE = spec.DEFAULT_POSE
+PHI = lambda g: 1.703 - g * 26.892       # arm gripper finger-A angle (deg), arm_joints.json
+
+
+def web_groups():
+    aj, mj, hj = JOINTS["arm"]["joints"], JOINTS["mast"]["joints"], JOINTS["head"]["joints"]
+    grip_a = set(aj["grip_open"]["members"][0]["parts"])
+    grip_b = set(aj["grip_open"]["members"][1]["parts"])
+    arm_reach = set(aj["reach"]["parts"]) - grip_a - grip_b
+    mast_rigid = {p.split("/", 1)[1] for p in mj["z_arm"]["rigid_parts"]}
+    mast_flex = {p.split("/", 1)[1] for p in MAST_MOVING} - mast_rigid
+    tilt = {p.split("/", 1)[1] for p in hj["tilt_deg"]["parts"]}
+    pan = {p.split("/", 1)[1] for p in hj["pan_deg"]["parts"]} - tilt
+
+    def grp(s, n):
+        if s == "arm":
+            if n in grip_a: return "gripper_right"       # finger A at y -132: right side looking along +X (fingers' direction)
+            if n in grip_b: return "gripper_left"
+            if n in arm_reach: return "arm_moving"
+            return "lift_carriage"                       # fixed stage, motor, ribbon (ribbon loop approximated as carriage-rigid)
+        if s == "mast":
+            if n in mast_rigid: return "lift_carriage"
+            if n in mast_flex: return "lift_flex"
+            return "static"
+        if s == "head":
+            if n in tilt: return "head_tilt"
+            if n in pan: return "head_pan"
+            return "static"
+        return "static"
+    return grp
+
+
+def rig_json(meta, files, sizes):
+    p = WEB_POSE
+    r = reach_used(p)
+    mj = JOINTS["mast"]["joints"]["z_arm"]
+    return {
+        "robot": "AutoCart",
+        "frame": "CAD global frame (spec.py): X right (shelf/arm side), Y forward, Z up, millimetres. Meshes are stored in this frame "
+                 "(NOT glTF Y-up metres): in three.js put everything under one root with rotation.x = -PI/2 and scale 0.001.",
+        "exported_at_pose": p, "reach_used_at_export": r,
+        "how_to_pose": "Every mesh is already placed at exported_at_pose. For a joint value v, apply the joint's motion by "
+                       "(v - value_at_export) about/along `axis` through `origin` (origin given at the exported pose), composing "
+                       "parent first (child origins move with the parent). Angles in degrees, + = right-hand rule about axis.",
+        "groups": {
+            "static": dict(type="fixed", file=files.get("static"),
+                           note="base, mast fixed parts, head base/motor/rollers. head/stop_shuttle is a passive x-slider "
+                                "driven by the pan dog (head_joints.json passive rule) - left static here."),
+            "lift_carriage": dict(type="prismatic", joint="z_arm", axis=[0, 0, 1], origin=[spec.CARRIAGE_FACE_X, spec.ARM_Y, p["z_arm"]],
+                                  range=[spec.Z_ARM_MIN, spec.Z_ARM_MAX], hard_range=mj["range"], value_at_export=p["z_arm"],
+                                  parent=None, file=files.get("lift_carriage"),
+                                  note="V-wheel carriage + self-locking worm drive + arm fixed stage/motor/ribbon trough"),
+            "arm_moving": dict(type="prismatic", joint="reach", axis=[1, 0, 0], origin=[spec.TCP_RETRACTED_X + r, spec.ARM_Y, p["z_arm"]],
+                               range=[0.0, arm.REACH_SW_MAX], spec_range=[0.0, spec.REACH_MAX], hard_stops=[arm.R_STOP_LO, arm.R_STOP_HI],
+                               value_at_export=r, parent="lift_carriage", file=files.get("arm_moving"),
+                               note="spec REACH_MAX 330 is clamped by the arm to its 163 mm software range"),
+            "gripper_right": dict(type="revolute", joint="grip_open", axis=[0, 0, 1],
+                                  origin=[arm.GX + r, spec.ARM_Y - arm.PIV_DY, p["z_arm"]],
+                                  angle_deg="phi(g) = 1.703 - 26.892*g   (finger A, y -132)", range_deg=[round(PHI(1.0), 3), round(PHI(0.0), 3)],
+                                  grip_open_range=[0.0, 1.0], value_at_export=p["grip_open"], angle_at_export_deg=round(PHI(p["grip_open"]), 3),
+                                  parent="arm_moving", file=files.get("gripper_right")),
+            "gripper_left": dict(type="revolute", joint="grip_open", axis=[0, 0, 1],
+                                 origin=[arm.GX + r, spec.ARM_Y + arm.PIV_DY, p["z_arm"]],
+                                 angle_deg="-phi(g)   (finger B, y -88, mirrors finger A)", range_deg=[round(-PHI(0.0), 3), round(-PHI(1.0), 3)],
+                                 grip_open_range=[0.0, 1.0], value_at_export=p["grip_open"], angle_at_export_deg=round(-PHI(p["grip_open"]), 3),
+                                 parent="arm_moving", file=files.get("gripper_left")),
+            "head_pan": dict(type="revolute", joint="pan_deg", axis=[0, 0, 1], origin=[spec.HEAD_PAN_AXIS_XY[0], spec.HEAD_PAN_AXIS_XY[1], spec.HEAD_BASE_Z],
+                             range=list(spec.PAN_RANGE_DEG), mech_range=JOINTS["head"]["joints"]["pan_deg"]["range_mech_deg"],
+                             value_at_export=p["pan_deg"], parent=None, file=files.get("head_pan")),
+            "head_tilt": dict(type="revolute", joint="tilt_deg", axis=[0, -1, 0], axis_note="axis at pan 0; it rotates with head_pan",
+                              origin=JOINTS["head"]["joints"]["tilt_deg"]["origin"], range=list(spec.TILT_RANGE_DEG),
+                              mech_range=JOINTS["head"]["joints"]["tilt_deg"]["range_mech_deg"], value_at_export=p["tilt_deg"],
+                              parent="head_pan", file=files.get("head_tilt"), positive="look up"),
+            "lift_flex": dict(type="stretch (optional)", joint="z_arm", file=files.get("lift_flex"),
+                              note="lift belt runs + ribbon loop; each node stretches along Z between a fixed end and the carriage",
+                              stretch_parts=mj["stretch_parts"], half_speed_parts=mj["half_speed_parts"]),
+        },
+        "mesh_bytes": sizes,
+        "parts": meta,
+        "colours": {"bought": "#e3701f", "owned": "#8c949e", "printed": "#2e8f82", "vendor-model": "#26262b", "aluminium": "#c7ccd1"},
+    }
+
+
+def web_export(tol=0.6, ang=0.6):
+    import numpy as np
+    import trimesh
+    wdir = os.path.join(OUT, "web")
+    os.makedirs(wdir, exist_ok=True)
+    for f in glob.glob(os.path.join(wdir, "*")):
+        os.remove(f)
+    grp = web_groups()
+    masses = {}
+    for s in SUBS:
+        for e in REPORTS[s]["parts"]:
+            n = e["name"].split("/", 1)[1] if e["name"].startswith(s + "/") else e["name"]
+            masses[(s, n)] = (e.get("mass_kg"), e.get("source"))
+    col = {"bought": C_BOUGHT, "owned": C_OWNED, "printed": C_PRINTED, "vendor-model": C_DARK}
+    scenes, meta = {}, []
+    for s, n, prov, sh in all_parts(WEB_POSE):
+        g = grp(s, n)
+        try:
+            vs, tris = sh.tessellate(tol, ang)
+        except Exception as ex:
+            log("tessellate failed", s, n, ex); continue
+        if not tris:
+            continue
+        V = np.array([(v.x, v.y, v.z) for v in vs], dtype=np.float32)
+        F = np.array(tris, dtype=np.int32)
+        alu = (s == "base" and base._is_alu(n)) or n.startswith(("mast_2040", "brace_2020", "fixed_2020", "moving_2020"))
+        c = C_ALU if alu else col.get(prov, C_DARK)
+        rgba = [int(255 * x) for x in c.toTuple()[:3]] + [255]
+        m = trimesh.Trimesh(vertices=V, faces=F, process=False)
+        m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
+            baseColorFactor=rgba, metallicFactor=0.1 if not alu else 0.6, roughnessFactor=0.7))
+        node = f"{s}/{n}"
+        scenes.setdefault(g, trimesh.Scene()).add_geometry(m, node_name=node, geom_name=node)
+        mk, src = masses.get((s, n), (None, None))
+        meta.append(dict(name=node, subsystem=s, provenance=prov, group=g, mass_kg=mk, source=src, triangles=len(F),
+                         aluminium=alu))
+    files, sizes = {}, {}
+    for g, sc in scenes.items():
+        p = os.path.join(wdir, f"{g}.glb")
+        try:
+            sc.export(p)
+            files[g] = f"{g}.glb"
+        except Exception as ex:
+            log("glb export failed", g, ex, "-> stl")
+            p = os.path.join(wdir, f"{g}.stl")
+            trimesh.util.concatenate(list(sc.dump())).export(p)
+            files[g] = f"{g}.stl"
+        sizes[files[g]] = os.path.getsize(p)
+    rig = rig_json(meta, files, sizes)
+    json.dump(rig, open(os.path.join(wdir, "rig.json"), "w"), indent=1)
+    tot = sum(sizes.values())
+    log("web export", sizes, "total MB", round(tot / 1e6, 2))
+    return dict(files=files, sizes=sizes, total_mb=round(tot / 1e6, 2), parts=len(meta), tol=tol, ang=ang,
+                triangles=sum(m["triangles"] for m in meta))
+
+
+# ------------------------------------------------------------------ stages
+DATA_DIR = os.path.join(OUT, "integration_data")
+
+
+def load_data():
+    """Merge out/integration_data/<stage>.json (each stage owns its own file, so stages may run in parallel)."""
+    D = {}
+    for f in sorted(glob.glob(os.path.join(DATA_DIR, "*.json"))):
+        for k, v in json.load(open(f)).items():
+            if isinstance(v, dict) and isinstance(D.get(k), dict):
+                D[k].update(v)
+            else:
+                D[k] = v
+    return D
+
+
+def save_data(D, stage):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    json.dump(D, open(os.path.join(DATA_DIR, f"{stage}.json"), "w"), indent=1, default=str)
+
+
+def stage_checks(D):
+    arm.POSE_LOG.clear()
+    for pk, pose in POSES.items():
+        log(f"pose {pk}: parts")
+        all_parts(pose)
+        Dp = D.setdefault(pk, {})
+        hits, sh = global_interferences(pose)
+        Dp["interferences"], Dp["shelf_interferences"] = hits, sh
+        log(f"  interferences {hits}\n  shelf {sh}")
+        items = mass_items(pk)
+        M, cg = cg_of(items)
+        t = tcp(pose)
+        Dp["mass"] = dict(M=round(M, 3), cg=[round(v, 1) for v in cg], tcp=[round(v, 1) for v in t], reach_used=reach_used(pose),
+                          groups={k: [round(v[0], 3), [round(c, 1) for c in v[1]]] for k, v in group_totals(items).items()},
+                          items=[[lab, round(m, 4), [round(c, 1) for c in cc]] for lab, m, cc in items])
+        Dp["stab_diamond"] = stability(M, cg, t, DIAMOND, DIAMOND_NAMES)
+        Dp["stab_rollers"] = stability(M, cg, t, ROLLER_HULL, ROLLER_NAMES)
+        Dp["stab_rocked"] = rocked_stability(M, cg, t)
+        log(f"  M {M:.3f} cg {[round(c, 1) for c in cg]} crit {Dp['stab_diamond']['critical']['edge']} {Dp['stab_diamond']['critical']['margin_mm']}")
+        Dp["lidar"] = lidar_arc(pose)
+        log(f"  lidar clear {Dp['lidar']['clear']} {Dp['lidar']['merged']}")
+        save_data(D, STAGE)
+    # arm's requested HIGH_REACH height (890) vs the shelf only
+    p890 = dict(spec.POSE_HIGH_REACH, z_arm=890.0)
+    robot = [(f"{s}/{n}", sh) for s, n, _, sh in all_parts(p890) if s == "arm"]
+    D["high_reach_z890_shelf"] = cross_hits(robot, [(f"shelf/{n}", _shape(w)) for n, w in shelf_parts()])
+    log("z890 shelf", D["high_reach_z890_shelf"])
+    D["pose_log"] = list(dict.fromkeys(arm.POSE_LOG))
+    D["printed"] = printed_list()
+    save_data(D, STAGE)
+
+
+def stage_sweeps(D):
+    D["lift_sweep"] = lift_sweep(); save_data(D, STAGE)
+    D["pan_sweep"] = {pk: pan_sweep(pk) for pk in ("stow", "high_reach")}
+    save_data(D, STAGE)
+
+
+def stage_export(D):
+    for pk in POSES:
+        a = full_assembly(pk)
+        p = os.path.join(OUT, f"AutoCart_{pk}.step")
+        a.save(p)
+        log("STEP", p, round(os.path.getsize(p) / 1e6, 1), "MB")
+        D.setdefault("step", {})[pk] = round(os.path.getsize(p) / 1e6, 1)
+    save_data(D, STAGE)
+
+
+def stage_render(D):
+    for pk in POSES:
+        render_views(full_assembly(pk, for_render=True), os.path.join(OUT, f"AutoCart_{pk}"))
+        log("rendered", pk)
+
+
+def stage_web(D):
+    D["web"] = web_export(); save_data(D, STAGE)
+
+
+def stage_report(D):
+    import report_md
+    report_md.write(D, REPORTS, EDITS)
+    log("report written")
+
+
+if __name__ == "__main__":
+    st = sys.argv[1:] or ["all"]
+    if st == ["all"]:
+        st = ["checks", "sweeps", "export", "render", "report"]      # web: run separately (own process)
+    for s in st:
+        log("stage", s)
+        STAGE = s
+        globals()[f"stage_{s}"](load_data() if s == "report" else {})

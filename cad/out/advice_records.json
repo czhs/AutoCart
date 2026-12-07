@@ -1,0 +1,798 @@
+[
+ {
+  "label": null,
+  "summary": "Base rev C does what the brief asked on modularity (4-screw tray, J1..J11 register, harness drop zone, no counterweight/",
+  "advice": {
+   "summary": "Base rev C does what the brief asked on modularity (4-screw tray, J1..J11 register, harness drop zone, no counterweight/MGN12 leftovers) and its arithmetic checks out, but I would not print it yet. Three things come first: it was built against a spec that has since gained TERRAIN_REQ, the mast-foot bulkhead cannot realistically be plugged by hand, and the e-stop pedestal cannot be assembled as drawn.\n\nFiles reviewed (directory \"cad\"): src/spec.py, src/base.py, out/base_report.json, all out/base_*.png, plus the mast/arm/head reports for requests addressed to the base. Nothing was edited or re-run; findings come from reading the code, report bounding boxes and renders.\n\n- **Stale spec:** spec.py now calls for 2-inch swivel casters, FIT0185 131:1 motors, at least 30 mm ground clearance and anti-tip rollers 20 mm up. base.py still has 1-inch ball casters, the 50/70:1 motor model, flat-faced skids 5 mm off the floor, the battery cradle at 12 mm, motor brackets at 14 mm and motor bodies at 19.6 mm. The brief says \"keep skids per spec\", but spec.py is self-contradictory (ANTI_TIP_SKID_CLEARANCE = 5 and the Pololu caster comment are still there alongside TERRAIN_REQ), so the team must settle this before any print.\n- **Stale neighbours:** out/mast_report.json and out/arm_report.json are still rev1 (counterweight, MGN12, lift motor at the foot). The base could only reconcile against rev1 mast requests, so the mast-foot geometry the bulkhead relies on is not confirmed.\n- **Connector mismatch:** the rev2 head report specifies a 16-way IDC ribbon into a 2x8 box header; the base offers J6 as a 2x7 Dupont window.\n\nBest option overall: keep the frame, tray concept, connector register, lidar stand and laptop clips; redo the underside for terrain (casters, rollers, rotated motors, battery raised between the members); turn the harness connectors to top entry; open and lower the e-stop pedestal. That is roughly one day of CAD and removes every item that would otherwise stop the robot at a door threshold or on the bench.",
+   "strengths": [
+    "Tray concept is sound: one printed unit (160 x 164 x 100, fits the A1) carrying e-stop, relay, perfboard, drivers, IMU and buck, held by exactly 4 vertical M5 reachable from above. The laptop rear edge (y -16) clears the tray front edge (y -24), so the tray lifts out without removing the laptop.",
+    "Connector register J1..J11 with engraved labels and each on-tray half as a named CAD part is the right discipline for bench testing; bench power through an XT60 at J1 is a good touch.",
+    "Report numbers are internally consistent. I re-derived total mass (11.25 kg) and the DEFAULT_POSE CG y (-45.5 mm) from the listed items, and the 6.5 kg base mass is plausible from its parts list. The support polygon is correctly modelled as the wheel/caster diamond, not the frame rectangle.",
+    "Lidar placement is good: level, scan plane z 185, front-centre, 285 degrees clear with the mast masked by its full keep-out rectangle (conservative), and the laptop top (z 134) and tray parts below the plane.",
+    "IMU flat, 40 mm from centre, on the removable tray; the Game Rotation Vector choice makes battery-lead fields irrelevant.",
+    "Battery hangs low (z 15..80) and the main fuse sits close to the positive tab; the charge path through the frame-side XT60 is thought through.",
+    "No counterweight or MGN12 assumptions remain in the base, and stability deliberately ignores the stale rev1 mast masses.",
+    "Honest assumptions list: motor stand-in, relay socket, e-stop depth and Dupont current are all flagged as unverified rather than hidden.",
+    "Printed parts use captive hex nuts rather than heat-set inserts, and every part fits the A1 bed in a sensible orientation."
+   ],
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Reconcile with spec TERRAIN_REQ before printing anything under the deck",
+     "advice": "The base ignores TERRAIN_REQ (added to spec.py at about the time base.py was last run). As built it cannot cross the stated terrain: (a) a 25.4 mm ball caster drops into a 32 mm elevator gap; (b) the skids are flat-faced blocks 5 mm off the floor at y = +-190, ahead of the casters, so any 6 mm lip or 13 mm threshold stops the robot on the skid; (c) the battery cradle is at z 12, motor brackets at z 14, motor bodies at z 19.6, main fuse at z 15, against a 30 mm requirement. Best option: implement the spec. Fit 2-inch swivel casters at (0, +-160) on 26.5 mm spacers (42 x 42 plate; tie the front spacer into member C and give the rear one an ear to the rail as now). Replace the skids with 608-bearing rollers, axis along X, lowest point 20 mm. Switch to the gearmotor_37d_131 model. Also ask the spec owner to delete the stale ANTI_TIP_SKID_CLEARANCE = 5 and Pololu caster lines so the brief and spec agree."
+    },
+    {
+     "priority": "high",
+     "topic": "Motor orientation for ground clearance",
+     "advice": "The 37D body is drawn 7 mm below the shaft, giving 19.6 mm clearance. Do not flip it straight up: body top would be 52 + 18.5 = 70.5, clashing 0.5 mm with the rail underside at z 70. Rotate the gearbox about the shaft so the body axis is 5 mm above and 4.9 mm fore/aft of the shaft: body spans z 31.5..68.5, giving 31.5 mm to the floor and 1.5 mm under the rail. Trim the bracket plate bottom from z 14 to z 30. The 131:1 gearbox is about 4.5 mm longer, so the encoder end moves to roughly x = +-90 while the cradle end wall is at +-84; 6 mm is not enough for the encoder plug and wires. Measure the real FIT0185 (length, shaft length, connector exit) before finalising; the model assumes a 22 mm shaft and many 37D motors have 16 mm, which would move the wheel plane inboard by about 6 mm."
+    },
+    {
+     "priority": "high",
+     "topic": "Battery position",
+     "advice": "A 65 mm tall battery under z 82 can never reach 30 mm clearance. Best option: sink it into the frame layer. Move members A and B to x = +-88 (156 mm clear gap for the 151 mm battery) and hang the cradle so the battery sits at z 33..98, cradle floor at z 30. It still clears the tray underside (z 110) and still drops out downward. Member C then has to start at y >= 30 or the battery shifts 10 mm rearward. If the team decides 30 mm is not needed for the actual demo floor, at minimum raise the cradle as far as the bars allow and chamfer its front and rear lower edges at 45 degrees x 10 mm so it rides over a threshold instead of catching."
+    },
+    {
+     "priority": "high",
+     "topic": "Mast-foot bulkhead cannot be plugged by hand",
+     "advice": "J4..J7 mate horizontally from -X into a wall at x = -122. The mast keep-out runs to x = -125 for y < -60, and the rev1 foot cheek reaches x = -135 at y -120..-100, so J4 and J5 have 13..23 mm in front of them. A Dupont housing is 14 mm long plus wire bend plus about 6 mm insertion stroke; it will not go in, and fingers will not fit beside the mast and brace. Best option: top entry. Put vertical shrouded 2.54 mm box headers in a row along the perfboard's -X edge (move the perfboard to x about -118..-68), pins up, so ribbons from the chain drop in from above where there is free space up to z 240. Keep the printed wall as a labelled strain-relief comb (zip-tie slots, same J-labels on its top edge) instead of windows. The tray still lifts straight up after unplugging."
+    },
+    {
+     "priority": "high",
+     "topic": "Connector family and the head mismatch",
+     "advice": "The head report (rev2) uses a 16-way IDC ribbon into a 2x8 box header; the base J6 is a 2x7 Dupont window, so these do not mate. Standardise J5 and J6 on 2x8 shrouded keyed box headers with IDC ribbon; J4 can be a 2x5. Loose Dupont housings sitting in 0.3 mm clearance windows have no retention and are the classic failure in a week of driving over thresholds. Keep high current out of the ribbon: 28 AWG ribbon and Dupont contacts are good for about 1 A per way in practice, so double the stepper phase conductors and run SER0044 servo power and the drive-motor power on separate 18 AWG pairs with XT30 or JST-VH. Mark the tray 'POWER OFF BEFORE UNPLUGGING J4/J5/J6': hot-unplugging a stepper kills a TMC2209."
+    },
+    {
+     "priority": "high",
+     "topic": "E-stop pedestal cannot be assembled, and is a pinch point",
+     "advice": "The pedestal is a closed 46 x 32 box (closed top panel, tray floor below, one 16 x 25 wire notch). A 22 mm e-stop needs its nut and contact block fitted from underneath the panel, then two screw terminals wired; there is no access. Open the whole +Y face (toward the tray interior) so it becomes a three-sided channel, with two 4 mm gussets under the panel. Also lower it: the mushroom top is at z 240, 11 mm in plan from the arm bracket flange (y -140) whose underside is at z 232..242 at the bottom of lift travel, so a hand on the e-stop can be caught by the descending arm. Drop the panel to z 170 (mushroom top 200, level with the basket rim). That also cuts the tray print height from 100 to 60 mm and stiffens the pedestal against side slaps. Check the real contact-block depth first; 45 mm is an estimate."
+    },
+    {
+     "priority": "medium",
+     "topic": "Tray fastening details",
+     "advice": "(1) M5x10 through a 3 mm floor leaves 7 mm in a 2020 slot that is only about 6 mm deep, so the screw bottoms out before clamping the tray. Use M5x8 with a washer, or thicken the floor to 5 mm locally at S1..S4. (2) Drop-in T-nuts under a covering tray slide and cannot be seen through a 5.5 mm hole when refitting. Better option: lock four M5x16 set screws into the T-nuts as studs (threadlocker), drop the tray over them and hold it with four M5 wing or thumb nuts. Still 4 fasteners, tool-less, and the studs locate the tray so the two pegs become optional. (3) All four screws are on the rear rail and member B; the +X half is only pegged. If the pegs stay, make one a hooked tab so the right edge cannot bounce. (4) Head clearances of 1.75 mm to the relay socket, fuse holder and pedestal are workable with a long ball driver but leave no room for a washer; open them to 3 mm."
+    },
+    {
+     "priority": "medium",
+     "topic": "Mast load path into the frame",
+     "advice": "The arm moment (7.5 N*m about Y) lands on the left side rail as torsion and is reacted only through cast corner brackets at the rail ends; the mast brace handles fore-aft only. Make the mast team's 'optional' stub mandatory: a cross-member at the mast foot from the left rail inner face (x -155) to member B (x -80), y -120..-100, z 90..110, with corner brackets both ends. A 75 mm piece cut from the unused 2040x240 offcut works. It gives the moment a direct bending path, supports the tray's cantilevered -X edge, and should noticeably reduce head and TCP sway."
+    },
+    {
+     "priority": "medium",
+     "topic": "Central spine splice",
+     "advice": "No offcut spans the 340 mm between end rails, so members A/B (from the rear) and C (from the front) are joined only by an 8 mm printed bar, with the battery hanging from it. In PLA that joint will creep over a week and the battery sags toward the floor. Add a second splice plate on top of the members (z 110..115, y about -20..+20, 5 mm so it clears the laptop at z 116) bolted through the same T-nut positions; top and bottom plates form a 25 mm couple instead of bending an 8 mm strip. A 3 x 20 mm aluminium flat bar from a hardware store is better still. Print bars, root plates and the cradle in PETG with 5 walls."
+    },
+    {
+     "priority": "medium",
+     "topic": "Motor brackets",
+     "advice": "A 5 mm PLA plate carries the wheel load and sits against a gearbox that can exceed PLA's softening point under sustained threshold climbing. Print in PETG (already on hand for the lift worm), 6 mm plate, 100% infill, and keep the gussets. If the rotated-motor layout allows, the stock aluminium 37D L-bracket is the more reliable option."
+    },
+    {
+     "priority": "medium",
+     "topic": "Power and protection",
+     "advice": "The 30 A main fuse is too large for Dupont-level wiring and probably above what the battery's BMS allows; check the EP1210 label (I believe about 10 A continuous). Use a 15 A main fuse and set the DRV8871 current-limit resistors to about 2.5 A per motor so a stall cannot brown out the ESP32 mid-demo. Put the female XT60 on the battery side. Move the main fuse holder so it comes up through PASS_MAIN with the lead (within about 150 mm of the tab); at z 15 under the deck it can only be reached by tipping a 1.2 m tall robot."
+    },
+    {
+     "priority": "medium",
+     "topic": "Four-point contact and stability claims",
+     "advice": "Two wheels plus two rigid casters is statically indeterminate: on a 10 mm sill mismatch the drive wheels can unload and lose traction. Make the front caster spacer 2 mm short so the robot sits on wheels and rear caster (CG is 45 mm behind the axle) and rocks forward only under braking. Re-run stability after the caster change: swivel trail (about 30 mm) moves the contact point and trims the reported 70..88 mm worst margins. The 0.21 g lateral figure uses MASS_EST placeholders (mast 1.2 kg is light for a 1 m 2040 plus hardware; head now 0.89 kg), so treat it as optimistic until rev2 mast and arm reports exist."
+    },
+    {
+     "priority": "low",
+     "topic": "Print time and what to buy instead",
+     "advice": "Printed mass is about 1.15 kg, roughly two days of one A1. The basket alone is 235 g at the full 250 mm bed width; replace it with a bought plastic bin or corrugated-plastic box bolted to the same four M5 points and spend the printer on brackets and the tray. The four laptop clips could be two rail-mounted angle strips plus one Velcro strap."
+    },
+    {
+     "priority": "low",
+     "topic": "Sensors",
+     "advice": "After the caster change the ToF at (0, 216, 72) sits at the edge of the swivel caster's swept radius (about 55 mm from y 160) and may see the caster wheel; move it to the lidar stand's front face (y about 240) or offset to x = 60. One central ToF misses a diagonal approach to a stair edge and there is no rear coverage; keep the 0.2 m/s cap near edges and geofence reversing. Verify the RPLIDAR C1 hole pattern and the relay-socket ear against the real parts before printing."
+    }
+   ],
+   "questions_for_team": [
+    "Is TERRAIN_REQ (thresholds, elevator gaps, 30 mm clearance, swivel casters, rollers) binding for the Build18 demo, or was the brief's 'keep anti-tip skids per spec' intentional? The spec currently says both.",
+    "When will rev2 mast and arm reports exist? The bulkhead position, drop zone and stability numbers all depend on the real mast-foot geometry and masses.",
+    "Does team stock include 2x8 shrouded box headers and 16-way IDC ribbon for both the arm and head harnesses, plus XT30 or JST-VH for motor and servo power?",
+    "What are the measured FIT0185 dimensions: overall length, shaft length, encoder connector exit direction, and stall current?",
+    "What does the EP1210 label give for continuous and peak discharge current?",
+    "What is the real depth of the 22 mm e-stop with its contact block, and is it twist-release?",
+    "Is a hardware-store aluminium flat bar (3 x 20 mm, about 250 mm) acceptable for the spine splice, or is the budget strictly spent?",
+    "Can the laptop run lid-closed for the whole demo? The lidar clear arc assumes an 18 mm closed slab."
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Verdict: keep this architecture and fix a short list of items before printing. Of the options (re-architect around a lar",
+  "advice": {
+   "summary": "Verdict: keep this architecture and fix a short list of items before printing. Of the options (re-architect around a large thin-section bearing, simplify to a \u00b1170\u00b0 single stop, or keep the 3x 608 roller ring with the lost-motion shuttle), keeping the current REV2 design is the best choice for a one-week build. It meets every brief item, and the remaining problems are detail-level.\n\nWhat I checked: I read src/spec.py, src/head.py, out/head_report.json and out/head_joints.json, and looked at seven of the head renders (iso, rear iso, right, front, stow iso, and the base-detail iso, rear iso, top and front). I did not open head_top.png, head_high_reach_iso.png or head.step, and I did not re-run the CAD.\n\nBrief compliance:\n- Stereo placeholder and AMG8833 are on the tilt bracket.\n- Pan is \u00b1183.6\u00b0 mechanical with hard stops and a homing switch.\n- Cable bore is \u00d818.\n- Three 608 bearings carry the pan stage.\n- NEMA 17 drives through 20T:60T GT2, exactly 3:1.\n- The module comes off with 2x M5 at the spec bores; the L-key sweep in the report is believable.\n- One 16-pin connector at the base, plus the camera USB as a separate lead (unavoidable).\n\nNumbers I re-derived and agree with:\n- Belt centre distance 58.6 mm for a 200 mm belt (I get 199.97 mm), with about 8.6 teeth in mesh on the 20T.\n- Pan limit 183.63\u00b0.\n- Tilt gravity torque 0.048 N\u00b7m.\n- 2 g bump moment 0.92 N\u00b7m.\n- Planning mass 0.89 kg at z 1170 is the right figure for the tip-over check.\n\nNumbers that are optimistic or unverified:\n- **Pan motor torque:** the stop load uses 0.4 N\u00b7m; I recall the Adafruit #324 at about 0.2 N\u00b7m holding (from memory, check the datasheet). Harmless here, but correct it.\n- **Tilt servo margin:** \"27% of stall\" leaves out USB cable drag, bump loads and the unknown camera mass.\n- **Mast bolt torque:** 4-5 N\u00b7m on M5 through a PLA pad will crush or creep the pad.\n- **Interference result:** the bearing-to-hub pairs are in the skipped list, so the 1.4 mm lip engagement is not actually checked.\n- **Assembly order:** as written it cannot be followed (see the first recommendation).\n\nSafety is benign: a stalled stepper gives about 12-25 N at the rim, the tilt stage is 0.16 kg and falls onto a printed stop, and the head CG sits inboard of the wheel plane. Everything fits the A1 bed (largest part 97 x 142 x 76 mm).",
+   "strengths": [
+    "The 3-roller 608 slewing ring gives a genuine \u00d818 hollow pan axis using only skate bearings, and the tie ring plus M5x80 through-bolts put the tall printed posts in compression, which is the right way to load layer lines.",
+    "The lost-motion stop shuttle is a compact way to get more than 360\u00b0 with real hard stops; the \u00b1183.6\u00b0 limit is correctly computed and the shuttle is captured under the turntable.",
+    "The homing position is unique: the dog crosses the switch only once in the \u00b1184\u00b0 range, at about +140\u00b0.",
+    "Belt geometry is right: a stock 200 mm closed GT2 loop at 58.6 mm centres, \u00b14 mm motor slots, and a slide-in open-U motor tower that fixes the rev1 problem of a motor that could not be installed.",
+    "The module concept works: the spec M5 pattern is unchanged, the guard has key windows, the L-key sweep is modelled with 60-90\u00b0 free arcs, and a single 2x8 header carries a documented pinout that is identical on bench and robot.",
+    "The report is honest: assumptions are listed, placeholder parts are flagged, a planning mass sits beside the rule mass, self-occlusion at stow is admitted, and expected contacts are tested as deliberate interferences (\u00b1187\u00b0, tilt -76\u00b0/+26\u00b0).",
+    "Printability is thought through per part (orientation, where support goes, bridge lengths), and every part fits the A1 with margin."
+   ],
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Assembly order and bearing-preload access",
+     "advice": "The stated order (turntable on, then tie ring and M5x80) is impossible. The tie ring (inner radius 26) cannot pass the r 51 turntable disc, and the M5 heads at r 33 end up 1 mm under the disc. Use this order instead: (1) loop the belt on the hub and slide the hub in sideways from +Y with its lower lip under the two fixed rollers; (2) fit the adjustable post with its 608; (3) tie ring and 3x M5x80, set preload; (4) turntable, shims and 3x M3x30; (5) yoke. Then add one \u00d89 tool hole through the turntable disc at r 33, pan-frame 180\u00b0 (just outside the yoke flange edge at x = -28). Rotating the pan brings it over each M5 head, so preload can be re-set after PLA creep without stripping the yoke and turntable. Dry-run this sequence on the first print."
+    },
+    {
+     "priority": "high",
+     "topic": "Pan motor screws",
+     "advice": "M3x8 through the 6 mm tower top leaves only about 2 mm of thread in the motor face. That will strip or vibrate loose under belt tension. Use M3x10 with a thin washer (about 3.5-4 mm engagement; NEMA 17 holes are typically 4.5 mm deep, so do not go to M3x12 without checking)."
+    },
+    {
+     "priority": "high",
+     "topic": "Roller spigots",
+     "advice": "The printed \u00d87.95 spigot has a 1.2 mm wall and sits on top of a 70 mm column; it will print poorly and carries all the belt and preload force in shear across layers. Replace it with the bought 8 OD x 5 ID aluminium spacer already listed as the alternative (7 mm long, three off, same family as the tilt-pivot sleeve). End the printed post at the \u00d811 shoulder. The steel M5 and sleeve then locate the bearing."
+    },
+    {
+     "priority": "high",
+     "topic": "Hub lip engagement",
+     "advice": "LIP_R 23.4 gives only 1.4 mm overlap on the 608 outer race, and under 1 mm after the race corner chamfer. This lip is all that carries head weight, tilting moment and a knock on the 150 mm camera. Raise LIP_R to 24.5-25.0 on both the hub and turntable lips; that still clears the \u00d811 post shoulders at r 27.5 and the tie ring inner radius of 26. Print these faces at 0.12-0.16 mm layers. The interference check skips the bearing-to-hub pairs, so check this by hand."
+    },
+    {
+     "priority": "high",
+     "topic": "Tilt servo margin",
+     "advice": "The MG90S at 27% of stall on gravity alone is marginal once USB cable drag (easily 0.02-0.05 N\u00b7m), bump loads and an unknown real camera mass are added. Best option: make the yoke +Y arm take a standard-size metal-gear servo (MG996R or DS3218 class, 40.5 x 20 x 38 mm body) now, while the camera is still a placeholder. If you do, give the servo its own 22 AWG power pair, because its stall current exceeds what two ribbon conductors carry. If you stay with the MG90S, drop the camera CG to within 15 mm of the tilt axis and fit a 470-1000 \u00b5F capacitor on the head perfboard 5 V."
+    },
+    {
+     "priority": "high",
+     "topic": "Mast-top joint torque",
+     "advice": "4-5 N\u00b7m on M5 through an 8 mm PLA pad gives roughly 90 MPa under a \u00d810 washer, which is above PLA compressive strength. Use 2-2.5 N\u00b7m with \u00d812 washers and medium threadlocker. Change to M5x20 for about 10 mm of thread in the tapped aluminium. Better still, press 5 ID x 7-8 OD x 8 mm metal sleeves into the pad so the clamp load goes metal to metal."
+    },
+    {
+     "priority": "medium",
+     "topic": "Head base material and stiffness",
+     "advice": "Print head_base in PETG (or PLA-CF), not plain PLA. The stepper is clamped to the tower under belt tension, and a NEMA 17 held at full current can reach 50 \u00b0C or more, which is where PLA starts to creep. Either way, use a driver with idle-current reduction (TMC2209) or drop the hold current to about 50%. Add three radial ribs, 4 mm wide by 10 mm tall, from the 8 mm pad to each post foot; they stay below the L-key plane at z 33.5. Use 4 walls on the posts."
+    },
+    {
+     "priority": "medium",
+     "topic": "Homing switch",
+     "advice": "The dog sweeps sideways across a plain lever on a radially mounted switch, which side-loads the lever. That works for a while, then bends the lever. Preferred: use a roller-lever microswitch mounted tangentially, with 30\u00b0 ramps on the dog. Alternative: a hall sensor (A3144 class) on the pedestal with a 3 mm magnet in the turntable, which has no wear and no alignment sensitivity. Simplify the homing routine too: rotate negative for up to 340\u00b0. You either cross the switch, or stall harmlessly on the negative stop; then rotate positive to the edge. Always take the final edge from the same direction."
+    },
+    {
+     "priority": "medium",
+     "topic": "Cable twist and USB",
+     "advice": "Fit a short USB extension pigtail (0.3 m, male to panel-mount female) with the socket fixed in the base ear next to the IDC header. The head then really is unplug-two-connectors, with no threading a USB-A plug through the \u00d818 exit, and the twisted section becomes a cheap replaceable part. Set the software pan limit to \u00b1170\u00b0 by default. Add a loose spiral wrap inside the guard so the bundle cannot snag the mast bolt heads or the L-key windows. Before trusting it, twist-test the real camera cable for 500 cycles on the bench."
+    },
+    {
+     "priority": "medium",
+     "topic": "Electrical details on the 16-way ribbon",
+     "advice": "Stepper phases share 1.4 m of ribbon with I2C. Run I2C at 100 kHz with 2.2 k\u03a9 pull-ups at the MCU end. Put 100 nF and 10 \u00b5F on the 3V3 line at the head. Never hot-plug the connector with the stepper driver powered, because that kills A4988 and TMC drivers; mark this on the bench lead. Prefer a latching box header with ejectors if stock allows, otherwise zip-tie the ribbon to the mast 30 mm below the plug for strain relief."
+    },
+    {
+     "priority": "low",
+     "topic": "Thin walls and loose nuts",
+     "advice": "The hub M3 nut pockets at r 14 leave about 0.8 mm to the GT2 tooth roots; move the clamp circle to r 13.5 or use M3 heat-set inserts (also in the turntable yoke pockets, in place of press-fit nuts with CA). The rear M3 slot to the U edge is 2.3 mm, so widen the tower prongs by 1 mm. Generate the 60T profile with a proper GT2 generator and test-print the pulley alone against the real belt; expect to need about +0.1 to +0.2 mm on the tip diameter."
+    },
+    {
+     "priority": "low",
+     "topic": "Guarding and bench stand",
+     "advice": "Pinch forces are low, but for a public demo add a clip-on belt cover over the 20T pulley side. Print a bench stand: a 60 mm 2040 offcut or a printed block with the same two M5 holes at 20 mm pitch, plus clearance for the plug underneath. The module can then be tested exactly as mounted."
+    },
+    {
+     "priority": "low",
+     "topic": "Report corrections",
+     "advice": "Fix the motor holding torque (check the #324 datasheet; I recall about 0.2 N\u00b7m, not 0.4), the assembly order, and the M5 torque. State that tilt margin excludes cable drag. Note that bearing and lip engagement is hand-checked, not covered by the interference run. Keep the 0.89 kg at z 1170 planning figure for the integrator."
+    }
+   ],
+   "questions_for_team": [
+    "What are the real stereo module's dimensions, mass, mounting holes and USB type (2 or 3, cable diameter)? This decides the tilt servo size and whether \u00b1180\u00b0 of cable twist is realistic.",
+    "Which exact pan motor and driver will be used? If it is the Adafruit #324 (12 V, 350 mA), will a TMC2209 with idle-current reduction be available?",
+    "Does team stock include 8x5 mm aluminium spacers, a roller-lever microswitch or hall sensor, and a standard-size metal-gear servo?",
+    "Is anything mounted on the mast -X face or the +Y slot in the top 50 mm (belt clamp, carriage over-travel) that would foul the IDC plug or the USB drop?",
+    "Would the mast owner accept an optional skirt with two T-nut screws on the mast side faces (down to z about 1085) if the 2x M5 top joint proves too wobbly for the camera?"
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Best option for the build week: accept the single-stage arm at 163 mm reach and park closer to the shelf. Do NOT build t",
+  "advice": {
+   "summary": "Best option for the build week: accept the single-stage arm at 163 mm reach and park closer to the shelf. Do NOT build the 2-stage cascade this week.\n\nReviewed (read-only): cad/src/arm.py, src/spec.py, out/arm_report.json and the out/arm_*.png renders. Nothing was built or measured; findings come from the code geometry and hand calculations.\n\nWhy 163 mm is the right call:\n- The geometry argument in the report is correct. Stroke = fixed length (330) minus station span (120 + 20) minus stop margins, about 166 mm. I checked the alternatives (shoes on the fixed stage, one station on each stage) and they give the same limit.\n- 330 mm needs a cascade or an interface change (ARM_Y / fixed-stage position). A cascade doubles shoe play and friction and needs a third extrusion.\n- 163 mm is enough for front-row picking. TCP max is x = 423 and the fingertips reach about x = 471. An item centred 60 mm behind the shelf edge is reachable with the shelf face anywhere up to x of about 360, so a 30-150 mm stand-off works, not only the 30 mm the report asks for.\n- It cuts the carriage moment to 4.9 N\u00b7m (spec assumed 7.5), which helps V-wheel loads and tip-over.\n\nThe design is credible and buildable, and its statics check out: I reproduced the station loads (22 N / -12.7 N), friction, the 4.94 N\u00b7m moment and the TMC2209 current table. Before printing, fix these:\n1. A motor screw head collides with the belt clamp at home (screws are not modelled, so the interference check missed it).\n2. The fin-ray fingers cannot be screwed on as drawn.\n3. The shoe tongue (5.8 mm at the face) will not touch real V-slot flanks.\n4. The recommended current (CS=10, 14 N belt) is below the report's own required belt force (23.7 N), so the arm will stall retracting a payload.\n5. StallGuard is specified in SpreadCycle, where the TMC2209 does not provide it.\n6. The gripper underside (z_arm - 33) hits the 850 mm shelf board at POSE_HIGH_REACH z = 880 once the gripper is inside the shelf.\n7. The arm cannot come off the carriage as a self-contained bench module.\n8. Maximum object size is 39-49 mm, too small for cans and bottles.\n\nThe report also omits the TCP droop figure that LOAD_REQ requires; my estimate for the arm's share is 2-4 mm.",
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Reach decision",
+     "advice": "Adopt 163 mm software reach (hard stops -3/166): set spec.REACH_MAX = 163 and POSE_HIGH_REACH reach = 163. Skip the 2-stage cascade this week. Plan the demo around front-row items (centre <= 80 mm behind the shelf edge) with a nominal 50-100 mm stand-off between the base +X edge and the shelf; that is far easier for a differential-drive base than the <= 30 mm the report requests. If nav can afford it, add two printed side guide rollers on 608 bearings at about x = 215-225 on the +X side so the robot can ride the shelf. If 330 mm is ever needed, the cheaper route than a cascade is an interface change: a longer fixed 2020 beside or above the gripper plane, or an arm offset in Y so the fixed stage passes the mast."
+    },
+    {
+     "priority": "high",
+     "topic": "Collision: motor screw vs belt clamp at home",
+     "advice": "The NEMA17 M3 screw at (x -46.5, z_arm -22.5) has its head on the motor plate +Y face (y -100 to about -97). The belt-clamp plate occupies y -99..-95, x -48..-18, z -30..+14 at reach 0, so the head hits the clamp for reach below about 4 mm, i.e. at stow and home. Fix one of three ways: omit that screw (3 hold a NEMA17 fine); make the plate 5 mm with M3 countersunk screws flush; or thin the clamp plate locally to y -97..-95 below z -10. Then add all fastener heads as keep-out solids to the interference check. Clamp-to-pulley clearance is also only 2.6 mm at the low stop; keep the pulley set-screw hub on the motor side."
+    },
+    {
+     "priority": "high",
+     "topic": "Fin-ray fingers: assembly and stiffness",
+     "advice": "As drawn, the 2x M3x16 enter from inside the fin-ray's first cell, which is only about 7.4 mm long (x 28.4..35.8, first rib at 37), so a 19 mm screw cannot be inserted and no driver can reach past the ribs. Change to two vertical (Z) M3x25 through-bolts with nylocs through a root fork and a 10 mm TPU base tongue, or a Z-slide dovetail with one retaining screw; either makes finger swaps a 1-minute job. Also 2.4 mm TPU 95A flanks and ribs will be nearly rigid. Exempt TPU from MIN_WALL: 1.2 mm flanks (3 perimeters), 0.8 mm ribs (2 perimeters), 5-6 ribs inclined about 60-70 degrees, and print 2-3 variants. Feed TPU from the external spool, not the AMS lite."
+    },
+    {
+     "priority": "high",
+     "topic": "Slide shoes: real V-slot geometry and load path",
+     "advice": "A tongue 5.8 mm wide at the face drops straight into the 6.2 mm slot neck and never touches the 45 degree V chamfers. From memory, V-slot is about 9.2 mm wide at the face narrowing to about 6.2 mm at about 1.8 mm depth; measure your extrusion. Make the tongue a trapezoid about 9.0 mm at the face to 6.2 mm at 1.4 mm depth, truncated so it never bottoms, and tune with 10 mm coupons in 0.1 mm steps. Better still, take the vertical load off the V flanks: turn the carrier web (now z +11..+14, 1 mm clear of both extrusions) into a pad filling the 5 mm gap, z +10.15..+15, seated on the moving 2020 underside and sliding on the fixed 2020 top face. The front station's 22 N down-load then goes in pure compression with no 1.41 wedge factor and no wall spreading; the tongues only guide laterally and take the rear station's 12.7 N hold-down. Face the pad and tongues with 0.13-0.25 mm UHMW or PTFE tape (mu about 0.1 vs 0.2-0.3); this halves friction and its uncertainty."
+    },
+    {
+     "priority": "high",
+     "topic": "Shoe pockets, preload and in-situ service",
+     "advice": "The pocket floor under each shoe is only 0.8 mm (pocket to z -5.2, wall bottom -6). Extend the walls to z -8.5 (1.5 mm clear of the trough arms and bracket plate at -10) for a 3.3 mm floor, or open the pocket downward with a clip. Set screws bearing on a 3 mm PETG back will indent and back off under vibration: put a 0.5 mm steel shim (feeler gauge or shim stock) behind each +Y shoe and add an M3 jam nut on the outside. Make the +Y pocket 5.5 mm deep so that with screws backed off 2.5 mm the shoe retracts out of the slot and drops out without removing the belt clamp; today a shoe change means de-tensioning the belt and sliding the stage off. Print 2 spare shoe sets. Open the carrier bore to 20.2 mm for the moving 2020."
+    },
+    {
+     "priority": "high",
+     "topic": "Current limit and force numbers",
+     "advice": "The arithmetic is right for the assumed motor, but the recommendation contradicts itself: CS=10 gives 14.1 N belt force while the report's own requirement is 23.7 N (worst friction 23.2 N with payload), so the arm will stall and lose steps retracting a loaded gripper once the lube wears. Use two currents over UART: IRUN about CS 18-20 (roughly 0.58-0.64 A, 24-27 N belt on the assumed motor) for transport and retract, and CS about 10 only for the last 30-40 mm of an empty approach. Re-home on the switch at every stow to catch lost steps. Treat 5 N as 'about 5 +/- 4 N' and rely on ToF stop-before-contact plus fin-ray compliance instead. Never allow full current: 54 N at the TCP at z = 0.88 m is about 47 N\u00b7m of overturning; my rough base estimate puts the tip threshold near 20 N at the high shelf, so cap belt force at 25-28 N with the Vref pot as well as firmware. Cutting friction with tape is what makes these two limits compatible."
+    },
+    {
+     "priority": "high",
+     "topic": "StallGuard and stepper assumptions",
+     "advice": "TMC2209 StallGuard4 only works in StealthChop, and only above roughly 30-60 rpm. With a 20T pulley (40 mm/rev) the 10 mm/s approach is 15 rpm. So 'SpreadCycle + StallGuard as a second stop' is not available. Either run StealthChop and stall-detect only at 30 mm/s or more, or drop StallGuard and rely on the switch, re-homing and the TPU stops. Also the geometry uses the Adafruit #324 (33 mm body; from memory about 350 mA and 0.2 N\u00b7m, high resistance) while the force table assumes 0.4 N\u00b7m at 1.5 A. Identify the real spare: a 40 mm body reaches y -144, a 48 mm body reaches y -152 and breaks the y -150 keep-out. Measure belt force per CS step with a spring scale before trusting the table. Wire the home switch NC, not NO, so a broken wire reads as triggered."
+    },
+    {
+     "priority": "high",
+     "topic": "Shelf clearance under the gripper",
+     "advice": "The finger-B axle nut hangs to z_arm - 33 and the palm strap to -28. At POSE_HIGH_REACH z_arm = 880 the nut sits at 847, 3 mm inside the 850 board, as soon as the pivot (x = 395 at full reach) is past the shelf face, which is always the case with the park-closer plan. Set a rule z_arm >= board top + 40 (POSE_HIGH_REACH z of about 895-900, about 390 on the low shelf) and grasp items at 40 mm or more above the board. Flipping the M5 (low head below, nyloc on top) gains about 2 mm. Longer term, move the gear layer above the finger plane."
+    },
+    {
+     "priority": "high",
+     "topic": "Stage bracket: load path and bench modularity",
+     "advice": "The fixed 2020 is held to the bracket by 2x M5 only 14 mm apart (x -105, -91) plus an M5 from behind the carriage into the centre bore. That bolt cannot be reached once the carriage is on the mast, so the arm cannot be removed as a unit with the 4 M3s. Make the arm self-contained: close the flange behind the 2020 with a 4 mm floor and a countersunk M5 from the -X face into the tapped centre bore (costs 4 mm of stroke, or trim the 2020 to 326), and widen the bottom-slot bolts to 45 mm or more (e.g. x -107 and -60, button heads recessed, which needs the motor about 3 mm lower or an 8 mm plate). Thicken the two 4 mm webs and the motor plate to 6 mm with R4 fillets at the flange. Print the bracket with layers parallel to XZ (on its side, with supports), not flange-down: flange-down puts the bending tension across layers at the web root, where a shelf bump at 550 mm lever will crack it. Check that a short-arm 2.5 mm hex key can turn the two lower M3s in the 32 mm gap between flange and motor; if so, drop the 'fit motor after bolting' rule. Print a bench plate with the 40x60 pattern."
+    },
+    {
+     "priority": "medium",
+     "topic": "Gripper opening and object size",
+     "advice": "Maximum object is 39 mm at the TCP and 49 mm at best, which excludes soda and soup cans (66-75 mm) and most bottles. Nothing else occupies the space at x >= 210 above z 240, so request ARM_SWEEP_KEEPOUT of y (-175, -45) for x >= 210. That gives about a 125 mm tip gap and roughly 75 mm objects with about 45 degrees of finger stroke (re-check the +/-35 degree gear sectors). Otherwise fix the demo object set at 45 mm or less. Note the TCP (28 mm ahead of the pivots) sits at the very root of the fin-ray; the practical grasp centre is about 20 mm further out, which helps reach."
+    },
+    {
+     "priority": "medium",
+     "topic": "Gripper frame and root A support",
+     "advice": "Printing the gripper frame on its sleeve end (117 mm tall) puts the cradle neck bending across layers; it will snap at x of about 194-200 on the first crash. Print it on its +Y or -Y edge so layers run along X (the 20 mm sleeve bore and 40 mm servo window bridge fine), and print a spare. Finger root A hangs only on the servo spline: add a lower pin in the palm strap as for finger B, or at least keep the hub-to-cradle gap small. Six M5s on the sleeve are overkill; four are enough. Add a thin shroud over the m2 gear mesh (about 68 N tooth force at stall) as a pinch guard. Measure the SER0044 shaft offset and horn pattern before printing root A, as the report already says."
+    },
+    {
+     "priority": "medium",
+     "topic": "ToF between the fingers",
+     "advice": "The placement works, but the closed finger roots leave only about a 14 mm gap 14-28 mm ahead of the sensor, while the 45 degree FoV is about 23 mm wide there, so the outer zones always see the fingers. Use only the centre 4x4 zones and record a background map against grip angle at boot. Check which face of the SEN-18642 the Qwiic connector is on and leave about 10 mm for the plug and cable bend; the 10x14 palm window may not be enough."
+    },
+    {
+     "priority": "medium",
+     "topic": "Ribbon guide and wiring",
+     "advice": "The moving tray is a 2.4 mm floor about 90 mm long held by one M5 in a slot, a pivot with only 1 mm clearance to the trough. Use two M5s 15 mm or more apart (lengthen the block to 30 mm) or add a 6 x 1.5 mm key rib into the slot. Terminate the ribbon in a 2x5 IDC connector at the gripper frame and at the trough fixed end so the gripper and arm unplug for bench tests. Keep the servo power pairs on the opposite edge from the analog feedback and I2C lines, and run I2C at 100 kHz first."
+    },
+    {
+     "priority": "medium",
+     "topic": "Hard stops and homing switch",
+     "advice": "The +X hard stop sits on the belt-tensioner bracket (slotted +/-4 mm), and the front shoe has only 5 mm of margin at that stop, so re-tensioning can eat almost all of it. Add a dedicated stop fixed to the 2020 (a printed end cap or T-nut block at x of about 200 that the front carrier hits) or pin the crossbar position. The switch holes are drawn at 13 mm pitch; from memory, subminiature snap-action switches like the Pololu roller-lever type use about 9.5 mm pitch and 2.35 mm holes, so measure with calipers. Use M2 through-bolts with nuts in a real slot, not three overlapping pilots. Add a printed guard over the pulley and belt entry at the -X end."
+    },
+    {
+     "priority": "medium",
+     "topic": "Report credibility gaps",
+     "advice": "Add the missing TCP droop number required by LOAD_REQ. My estimate for the arm's share at full reach with 0.5 kg is 2-4 mm: shoe play 0.2 mm gives about 1 mm, bracket rotation about 2 mm, the 2020 itself under 0.1 mm, the cradle about 0.3 mm. Mass of 1.04-1.09 kg is plausible if the motor really weighs 0.28 kg; re-weigh once the motor is known. Friction mu 0.2 +/- 0.1 is an honest guess: measure breakaway with a spring scale on day 1 and feed it back into the current settings. The printability table says no supports are needed, but idler_bracket and gripper_frame show about 1000 mm2 of down-facing area each; expect supports or re-orient."
+    },
+    {
+     "priority": "low",
+     "topic": "Small robustness items",
+     "advice": "Seat the carrier web on the moving 2020 underside so carrier pitch does not rely on friction of two coaxial M5s. Chamfer shoe ends 1 mm at 45 degrees to ride over the cut extrusion end and deburr the slot ends. Use thread-locker or nylocs on the idler axle and clamp cap. Mark the belt-clamp position on the belt so re-tensioning does not shift the reach calibration. Re-apply dry lube at each battery swap and log friction once a day."
+    }
+   ],
+   "strengths": [
+    "Honest handling of the reach conflict: the report states the achieved 163 mm, explains the geometric limit correctly, clamps the pose, and proposes fixes instead of quietly violating the >= 120 mm spacing or >= 100 mm overlap rules (overlap is 145-148 mm at full reach).",
+    "The statics are reproducible: station loads (22 N / -12.7 N), friction (15.5 N nominal with payload), the 4.94 N\u00b7m carriage moment and the TMC2209 CS-to-current table (vsense = 1, 0.11 ohm) all check out by hand.",
+    "Positive hard stops with TPU bumpers at both ends, a ramped home striker that cannot bottom the switch, and shoes that stay 5 mm inside the fixed stage at the stop.",
+    "Belt drive details are sound: idler in double shear with a jack-screw tensioner, belt clamp on two M5s, belt offset only about 31 mm from the shoe plane against 120 mm station spacing, so no racking or binding risk.",
+    "Two identical carriers and four identical replaceable shoes, with a fixed reference side and an adjustable side: the right architecture for a printed slider.",
+    "Finger opening is derived from the keep-out, the gear layer sits below the finger plane to free the palm for the ToF, and finger B is supported top and bottom.",
+    "The rolling-loop ribbon guide (no sliding of ribbon on tray) is simpler and lighter than a drag chain, and all parts fit the A1 bed.",
+    "Assumptions, estimated vendor dimensions, interface change requests and open questions are listed explicitly, which makes the design easy to verify with calipers before printing."
+   ],
+   "questions_for_team": [
+    "Which exact NEMA17 is the arm spare (body length, rated current, resistance, holding torque)? A 48 mm body breaks the y -150 keep-out, and a 350 mA high-resistance motor invalidates the current table.",
+    "What are the demo objects (diameter, height, mass)? Cans or bottles of 60-75 mm need the keep-out widened to about y (-175, -45) for x >= 210; who owns that spec change?",
+    "Can nav hold a 50-100 mm stand-off from the shelf with front-row items only, and is contact wall-following with side rollers acceptable?",
+    "Is your extrusion true V-slot (about 9.2 mm chamfered opening) or plain T-slot (6 mm slot, no V)? The shoe tongue profile depends on it.",
+    "Can the mast owner accept an arm bracket with a closed back (no M5 through the carriage into the 2020) so the arm comes off with only the 4 M3s?",
+    "Is UHMW or PTFE tape, or at least dry PTFE spray, on hand, and is a 10-way 1.27 mm ribbon with 2x5 IDC connectors in stock?",
+    "Will POSE_HIGH_REACH z_arm be raised to about 895-900, and does the lift travel and head camera view still work with a 40 mm minimum grasp height above the board?"
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Best option: keep the REV2 architecture (stationary GT2 belt, omega pulley on the carriage, single-start self-locking wo",
+  "advice": {
+   "summary": "Best option: keep the REV2 architecture (stationary GT2 belt, omega pulley on the carriage, single-start self-locking worm, V-wheel plate plus printed adapter) and fix it; do not switch concept or go to a 2-start worm. I read spec.py, mast.py, mast_report.json and the carriage, foot, top and full-mast renders; I did not re-run the model, so the fit findings below come from the coordinates in the code.\n\nThe concept is sound: the belt never moves, power-off holding is mechanical, and the report is unusually honest about its own weak points. Three things stop it being buildable and serviceable as drawn:\n\n1. **Pulley cannot be installed.** The 16 mm-long 20T pulley has to sit in a 10.5 mm gap between the two housing walls, with its hub in a blind recess.\n2. **Fasteners that cannot be tightened.** The four adapter-to-plate M5 heads and the arm's central M5 end up trapped (under the arm flange, and between adapter and plate). The four wheel-bolt heads are trapped under the adapter, so eccentric preload cannot be reset.\n3. **Wheel spacing misses the spec.** Pairs are 84 mm apart against the 125 mm minimum, giving 31.7 N per wheel at the report's own 5.3 N\u00b7m and about 45 N at the spec's 7.5 N\u00b7m (limit 30 N).\n\nBeyond those, the realistic free-fall paths are not the worm. They are the M3 grub self-tapped into the printed wheel hub, the very small top belt slider, and the 15-tooth m1.25 non-throated PETG teeth.\n\nThe report's numbers are mostly credible: self-locking condition, efficiency table, speed, belt engagement, mast section and tip deflection all check. Two caveats: the motor has roughly 1x torque margin at 5 rev/s dry, so plan on 2-4 rev/s (5-11 mm/s) with this motor; and the moment case uses the arm's achieved 163 mm reach and 1.09 kg, not the spec's 7.5 N\u00b7m. Foot-joint and weak-axis (fore-aft) compliance are excluded and will dominate real wobble.",
+   "strengths": [
+    "Fixed-belt omega is the right call: no moving belt loop, no counterweight, belt length constant at every height, 180 degree wrap gives 10 teeth engaged (2.7 N per tooth) against a requirement of 6.",
+    "Self-locking analysis is correct and conservative: lead angle 4.47 degrees against a 12.4-18.3 degree friction angle for dry PETG, still locking down to mu 0.071. The stepper's detent torque is a useful second barrier.",
+    "The report corrects the brief instead of echoing it: it states that 35-45 % efficiency implies lubricated friction and that dry PETG gives 19-26 %, and it tabulates motor torque for both.",
+    "Mesh-critical geometry (motor face, worm axis, wheel shaft bore, idler axles) is all in one printed part, so centre distance does not depend on assembly stack-up. The shaft has the belt load between a 625ZZ and a 16.5 mm bushing, and the idler axles are supported at both ends.",
+    "Robot-specific features sit on the printed adapter and the gantry plate is clearly flagged as a placeholder with the exact constants to update (PL_*, WH_*, PLMT).",
+    "Mast is oriented strong-axis to the arm moment; the 2040 section values (4.5e4 / 1.4e4 mm4) are plausible and the tip deflection (0.7-0.9 mm) checks by hand.",
+    "Sideways-actuated homing switch with unlimited over-travel, foam stops on bolted blocks, everything below z 1103 at the mast top, and zero reported interferences in five poses including both hard stops and against the arm.",
+    "Carriage mass 0.79 kg is under the 0.9 kg budget, all printed parts are small (largest 123 x 98 x 12 mm), and the open questions list already asks for the right bench tests."
+   ],
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Pulley cannot be assembled into the drive housing",
+     "advice": "The kit 20T pulley is 16 mm long (7 mm hub of dia 16 plus 9 mm toothed section, per common.gt2_pulley). The gap between walls W1 (y -158..-147) and W2 (y -136.5..-121.5) is 10.5 mm, and the hub sits 6.5 mm deep in a blind dia 18 recess in W2. Neither wall has a through-bore larger than 8 mm, so the pulley cannot get in. Fix: make W2 a separate bolt-on bearing cap, about 31 x 15 x 43 mm, carrying the 625ZZ seat and hub recess. Locate it with the two existing M5 idler axles plus two M3 into the bridge B1, and thicken B1 from 3.1 to 6 mm to take them. This also lets you build the pulley, idlers and belt bight on the bench and close the cap, instead of threading a belt end through a closed slot."
+    },
+    {
+     "priority": "high",
+     "topic": "Trapped fasteners at the adapter, plate and arm joint",
+     "advice": "The stated assembly order is circular. The arm's M5 goes in from the adapter back, so it must be tightened before the adapter is on the plate. The four adapter-to-plate M5 heads then sit in counterbores under the arm flange (y -142..-80, z +/-40) and cannot be driven. Best fix: delete the central M5. Four M3 on the 40 x 60 pattern see only about 60 N each at 7.5 N\u00b7m; add two printed dia 6 x 3 mm locating bosses if the arm owner wants shear location. Order then becomes adapter to plate (heads open), then arm to adapter with four M3x16 from the arm side. The arm comes off with four screws and one connector, which is what the simplicity requirement asks for. If the M5 must stay, turn the plate bolts round instead: captive M5 nuts in 8.1 mm hex pockets on the adapter's arm face, with M5x16 driven from behind the plate at y -134.6 and -84."
+    },
+    {
+     "priority": "high",
+     "topic": "Wheel preload cannot be serviced",
+     "advice": "The four wheel bolts are socket-head screws whose heads sit in round dia 10 pockets between plate and adapter, partly under the arm flange. Tightening the nyloc from the wheel side just spins the bolt, so eccentric preload cannot be set or re-set with the carriage assembled, yet the report itself asks for a weekly check. Fix: use hex-head M5x30 bolts with the heads captive in 8.2 mm across-flats hex pockets 4.2 mm deep in the adapter back. Then an 8 mm spanner on the nyloc and a 10 mm spanner on the eccentric do the whole job from the mast side."
+    },
+    {
+     "priority": "high",
+     "topic": "Wheel-pair spacing misses the spec load requirement",
+     "advice": "Pairs are at +/-42 mm (84 mm) against the 125 mm minimum. The report gives 31.7 N per wheel at 5.3 N\u00b7m; at the spec's 7.5 N\u00b7m it is about 45 N against a 30 N limit. The load is also axial on the V flanks (44.8 N flank normal), not radial as the spec formula assumes, so preload matters more. Go to 125 mm (+/-62.5): 21 N per wheel at 5.3 N\u00b7m, 30 N at 7.5 N\u00b7m. Put the extra pair on a thickened adapter extension if the team's plate is short. This needs room on the wheel track: the lowest wheel then reaches z 220 at the bottom stop and the highest z 1080 at the top stop. So drop the lower anchor's block on the x=-155 slot below z 215, and move the top anchor's body to the x=-175 slot so the x=-155 slot is clear below z 1082. Alternatively ask the spec owner to trim Z_ARM_MAX to about 975. Also add a 7.5 N\u00b7m row to the deflection table."
+    },
+    {
+     "priority": "high",
+     "topic": "Free-fall paths other than the worm",
+     "advice": "The worm will hold; these single points will not necessarily. (a) The worm wheel drives the shaft through an M3 grub self-tapped into a 5 mm long PETG hub, which carries about 68 N on the flat and will creep. Print a D-bore (5.0 / 4.5) in the wheel, file a flat along the shaft, lengthen the hub to 8 mm and put a captive M3 nut behind the grub. (b) The top belt slider is 6.9 x 19 x 16 mm with three holes and two nut slots, leaving walls of 1.5-2 mm (below the 2.4 mm minimum), and it carries the whole hanging load. Make it at least 12 mm thick in X and 24 mm wide with 10 or more teeth, or drop the jack screw and use a fixed toothed clamp tensioned by hand. (c) At both clamps fold the belt tail back tooth-in-tooth and zip-tie it as a secondary. (d) Use both pulley grubs, one on a filed flat, with threadlocker. (e) A free fall is up to 16 J onto 5 mm of EVA; fit a 20 mm bumper at the bottom stop and keep hands out of the basket while the lift is powered."
+    },
+    {
+     "priority": "high",
+     "topic": "Motor torque margin, speed and heat",
+     "advice": "Required torque is 44-60 mN\u00b7m dry (67 mN\u00b7m at the spec's 2.7 kg), before breakaway friction and bushing drag. The Adafruit #324 is a 12 V, 350 mA, high-resistance motor with no voltage headroom on a 12 V supply, so 60-100 mN\u00b7m at 5 rev/s is optimistic and a lost step is a lost position (no encoder). Plan on 2-3 rev/s (5-8 mm/s, about 90-130 s for full travel) with this motor. Better: check what the team's spare actually is. A common 1.5-1.7 A, 40-48 mm printer NEMA17 on the same mount gives 10-15 rev/s (27-40 mm/s) with real margin. Either way, set the driver to idle-current or disable when stopped, since the worm holds. Otherwise about 8 W continuous puts a 60-70 C motor face on a 5 mm PETG plate that sets the mesh. Thicken that plate to 7-8 mm and gusset it to W1."
+    },
+    {
+     "priority": "medium",
+     "topic": "Worm set robustness",
+     "advice": "Module 1.25 with 15 teeth leaves a tooth tip about 0.8 mm wide, which is the bottom edge of a 0.4 mm nozzle. The wheel is non-throated with straight flanks, so contact is a point and the 5.2 MPa Lewis figure (which assumes the full 8 mm face) is optimistic by 2-3x. If the housing can take it, go to module 1.5: worm pitch diameter 20, lead 4.71 mm, lead angle 4.29 degrees, wheel pitch diameter 22.5, centre distance 21.25 mm, face width 10 mm. Lock threshold is essentially unchanged. Generate the wheel by cutting it with the worm in CAD, or at least use involute flanks. Stay single-start: a 2-start worm doubles speed at about the same motor torque but raises the lock threshold to mu 0.14, too close to dry-lubricated PETG under vibration. Do not glue the worm on; it is a wear part. Use the D-bore plus a captive-nut grub. Print three spares and run the 10-minute, 2.5 kg cycling test before build week."
+    },
+    {
+     "priority": "medium",
+     "topic": "Manual release and pinch points",
+     "advice": "A self-locking lift cannot be pushed up by hand, so a trapped finger at a stop (stall force is roughly 100 N) or a dead driver leaves the carriage stuck. Extend the worm tip with a dia 12 x 15 mm knurled knob or a 5 mm hex socket; it is reachable from the +X side at y -168.5, clear of the link block. The worm and wheel are exposed on the rear face over the whole travel; add a snap-on cover, which also keeps grit off a dry gear pair. Add a 0.5 mm washer between the pulley flange and the W1 wall so it does not rub."
+    },
+    {
+     "priority": "medium",
+     "topic": "Fore-aft stiffness and tip-over contribution",
+     "advice": "The knee brace is now 85 mm long, about 24 degrees from vertical, ending at z 200, so it adds almost nothing in the mast's weak axis, which is the drive direction. My estimate for the bare mast with carriage and head near the top is about 3 N/mm at the tip, a 4-5 Hz wobble, and about 3 mm sway at 0.3 g, before foot compliance. The cheapest fix is software: do not drive above crawl speed with z_arm over about 450 mm. That also keeps the tip-over threshold near 0.45 g instead of roughly 0.3 g (rough figures, base CG assumed central). If the base owner can give deck space, add a forward 2020 brace on the +Y face to the left side rail, staying below z 230. Also bench-test a firm push on the mast e-stop at z 1070: I estimate 30 N there is about 25 N\u00b7m against about 14 N\u00b7m restoring, so the robot may rock onto an anti-tip roller. If it does, move the e-stop down to about z 500."
+    },
+    {
+     "priority": "medium",
+     "topic": "Drive housing attachment",
+     "advice": "The whole drive (motor 0.35 kg, 55 mm behind the joint) hangs from a 15 x 43 mm link block through four M3 only 7 mm apart in Y, onto a 20 mm cantilevered adapter wing. It is strong enough statically but will be lively with stepper resonance. Widen the link block and wing to give at least 20 mm bolt spacing in Y, or add a second tie from the housing to the plate. Keep the housing as a bench-testable module: motor, worm, wheel, shaft, pulley, idlers and a short belt offcut can be run with a hanging weight before the mast exists."
+    },
+    {
+     "priority": "medium",
+     "topic": "Cable loop",
+     "advice": "The free-hanging ribbon U-loop (up to about 380 mm per side, 9 mm from the +Y wheels) will sway when driving. Back it with a strip of 0.3-0.5 mm PETG sheet or a length of tape-measure blade so it rolls in plane, and add a shallow printed guide at the fixed end. Split the two ribbons by function: one for the two stepper motors, one for signals with a ground conductor either side of SDA and SCL. Run servo power on a separate 22 AWG pair: doubled 28 AWG over about 2 m drops roughly 1 V at 2.5 A and will brown out the servo and disturb the ToF sensor. The arm owner asked for the cable at the flange's -Y edge and the mast puts it at +Y; settle that before printing the adapter tab."
+    },
+    {
+     "priority": "low",
+     "topic": "Smaller items",
+     "advice": "The lower anchor combines the brace pocket, belt clamp and switch ledge in one 49 x 74 x 44 mm part that needs supports; split the switch ledge off as a slotted bracket (+/-3 mm) so the trip point is adjusted without shims or a reprint. The adapter's counterbores on the bed face need a sacrificial bridge layer. Confirm the 5.7 mm wheel-centre offset on the real plate before printing anything; it sets the 31.4 mm hole pitch. Fit M2x10 screws for the switch. Put a shaft collar or printed spacer on the wheel shaft so it is retained axially in both directions rather than by the pulley flange."
+    }
+   ],
+   "questions_for_team": [
+    "What exactly is the spare lift NEMA 17 (part number, rated current, body length)? If it is not the 350 mA Adafruit #324, the speed and torque picture improves a lot.",
+    "What are the measured dimensions of your gantry plate: size, thickness, wheel-hole pitch across and along, which holes are eccentric, and is there any hole pattern usable for a third wheel pair?",
+    "Can the arm owner accept deleting the central M5 (four M3 plus two locating bosses instead), or provide access holes in the flange?",
+    "Is z_arm 1000 really needed, or would about 975 do? That decides whether the anchors must be reshaped for 125 mm wheel spacing.",
+    "Is a 60-130 s full-height lift acceptable for the demo, or does the motor need upgrading now?",
+    "Can the base owner spare deck space forward of the mast (y above -60, below z 230) for a real fore-aft brace?",
+    "Do you have a 5 mm shaft or drill blank of at least 53 mm, a 625ZZ, and hex-head M5x30 bolts in stock?"
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Best option for a 1-week sprint: make the fixed head the day-1 baseline and treat pan/tilt as an upgrade that must earn ",
+  "advice": {
+   "summary": "Best option for a 1-week sprint: make the fixed head the day-1 baseline and treat pan/tilt as an upgrade that must earn its place by the end of day 2, not a day-3 go/no-go.\n\nI read the header and parameters of `cad/src/head.py`, `spec.STEPPER`, `sheet/parts.json` and the `out/head_iso.png` render. I did not run the CAD or re-derive the clash volumes.\n\nThe FMEA is thorough on geometry (H06, H23, H07 are real and the proposed fixes are the right ones). It is weak in three places:\n\n- **Schedule:** every pan/tilt test waits on a 6-9 h `head_base` print, which itself waits on measurements and four CAD edits. The camera, the arm and the perception software should not wait on that.\n- **Camera:** \"enumerates and streams\" does not show you can get depth from the Go1 module. This is the largest risk to the demo and has nothing to do with the mechanism.\n- **Pointing accuracy:** H24 covers pan only. Tilt error from an MG90S with no feedback, and yaw error each time the head is re-bolted, are each likely larger than the pan backlash. One AprilTag fixed on the robot chassis, looked at on every boot, covers all of these.\n\nTwo assumptions to check tonight: the FMEA relies on TMC2209 current control, but `parts.json` only says \"RoboJoust spare stepper drivers\"; and `make_fixed_head()` does not exist yet.",
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Sequence: fixed head first, pan/tilt as upgrade",
+     "advice": "Write make_fixed_head() tonight and print it first (~2.5 h), using the same CAM_* pocket, AMG tab and 2x M5 pad. Put it on the mast on day 1 so perception, extrinsics and arm work start at once. The base can yaw, so pan is the least essential axis; tilt (look ahead vs look at basket) is the useful one. Add a middle rung to the fallback ladder: a simple riser carrying the yoke's 4x M3 pattern (+-19, +-26), so the tilt stage can run without the pan stage. Move the go/no-go from end of day 3 to end of day 2, and gate only on T2 + T3 + T5 with cables installed."
+    },
+    {
+     "priority": "high",
+     "topic": "Camera gate (H12 / T0 / T8) is too weak",
+     "advice": "Do this tonight, before any print. The pass must be a usable depth result, not a stream: a rectified disparity or depth image of a flat target at 0.5 m and 1.0 m with error under ~2 cm, produced by the pipeline you will demo. As far as I know the Go1 head module is a fisheye stereo pair that needs your own calibration and rectification, which is a multi-day software task; confirm this on the real unit. If there is no depth by end of day 1, commit to mono + AprilTag/YOLO + the gripper VL53L5CX and stop spending time on stereo. Also record whether it needs USB3, whether the cable detaches at the camera, and what the camera sees of its own plate, the AMG tab, the mast and the arm."
+    },
+    {
+     "priority": "high",
+     "topic": "Missed: tilt accuracy, remount yaw, silent step loss",
+     "advice": "Three pointing errors are not in the FMEA. (1) An MG90S has no feedback and typically 1-3 deg of deadband plus gear lash; 1 deg at 0.85 m is 15 mm, worse than the pan backlash in H24. (2) Two M5 screws 20 mm apart in clearance holes let the head yaw about 1 deg each time it is re-bolted, so every module swap invalidates extrinsics. (3) A skipped step or slipped 20T grub is undetected until a grasp misses. One mitigation covers all three: fix an AprilTag on the chassis or arm base, visible at a 'calibration pose', and solve pan zero and tilt from it at every boot and after any bump. That relaxes the H15 homing tolerance to 'finds the switch reliably'. Also add a printed lip on the pad that hugs two faces of the 2040 so remount yaw is repeatable."
+    },
+    {
+     "priority": "high",
+     "topic": "Missed: stepper driver type",
+     "advice": "H16 and H18 assume a TMC2209 with separate run, hold and homing currents. Check what the RoboJoust spare drivers are. If they are A4988 or DRV8825 there is no IRUN and no stealthChop: set one fixed current of about 0.4-0.5 A by Vref and use it for everything. Through 3:1 that is still roughly 0.3 N.m at the pan axis, several times the 0.05 N.m breakaway budget, and it keeps the stall into the stop gentle and the 28 AWG ribbon under 1 A. A single low current is the simpler choice even with a TMC2209."
+    },
+    {
+     "priority": "high",
+     "topic": "What to print first (coupons, ~1 h total)",
+     "advice": "Before the head_base overnight job, print one plate of small slices: (a) three 8 mm tall 60T rings at tip compensation 0, -0.1 and -0.2 mm; (b) the 7.85/7.90/7.95 sleeve coupon; (c) a slice of the stop channel plus one shuttle; (d) the top 8 mm of the motor tower, to check the boss hole, the 31 mm M3 pattern, slot travel and slide-in on the real motor; (e) the yoke servo window and horn pocket slice; (f) the camera pocket outline 2 mm deep. This checks H02, H04, H05, H06, H11 and H12 fits for under an hour of printing, and all of them feed constants that must be right before head_base is sliced. Slice head_base tonight too: if it is over the 6 h rule, the cheapest fix is fewer walls outside the pad and tower, not a faster profile."
+    },
+    {
+     "priority": "high",
+     "topic": "One order tonight",
+     "advice": "H07 and H22 are the same action: place a single next-day order now for 200 mm closed GT2 6 mm loops (multipack), 608-2RS x10, M5x80, a 2x8 shrouded keyed header, 16-way IDC sockets and ribbon, and a short high-flex USB extension. Buy the shrouded header rather than relying on the Dupont fallback: an unkeyed plug offset by one row puts +5 V onto 3V3/SDA and kills the only AMG8833, which is low-stock. If you do end up on Dupont housings, glue them into one block and mark the key."
+    },
+    {
+     "priority": "medium",
+     "topic": "H06 motor window and H23 connector move",
+     "advice": "Both proposed fixes are the right choice: the through-window keeps the camera under 1300 mm, and moving the connector +11 mm in Y avoids a mast reprint. After the edits, check three things the FMEA does not mention: where the motor leads exit relative to the slide-in direction and the window; that the enlarged -X ear and moved perfboard still clear the L-key arc and the belt cover; and that the tower footing left by the window still carries belt tension without rocking (do the 20 N belt pull on the tower slice or first print). Model the harness plug as proposed so the clash check is permanent."
+    },
+    {
+     "priority": "medium",
+     "topic": "Tilt: lash flop at the look-ahead pose",
+     "advice": "With the CG 31 mm above the axis, gravity torque changes sign near tilt 0, so the bracket will flop across the servo gear lash right at the look-ahead pose. Add a rubber band or light spring from the bracket to the yoke so the lash is always loaded in one direction, and approach tilt targets from the same side. Use only two or three tilt poses and calibrate each one against the chassis tag. Add a 100-220 ohm series resistor at the MCU and a 10k pulldown at the servo on the PWM line, since it runs 1.4 m beside chopped stepper phases."
+    },
+    {
+     "priority": "medium",
+     "topic": "Tests that are too slow or redundant",
+     "advice": "T7, T8, T9 and T10 are four separate runs totalling about 2.5 h (T9 alone is about 95 min at 11 s per cycle). Merge them into one scripted, unattended soak: pan cycling +-170, tilt sweeping, camera streaming, AMG read at 10 Hz, with dmesg, I2C error count and frame count logged, and motor and servo temperature read at the end. It is faster and more realistic, because the interference sources run together. Start it on day 2 as soon as cables are in, not after the go/no-go. Drop the SCL rise-time measurement unless reads fail: 2.2k into roughly 150 pF is well inside 100 kHz margins."
+    },
+    {
+     "priority": "medium",
+     "topic": "Tests whose pass criteria cannot be measured",
+     "advice": "A paper protractor with a pointer resolves about 0.5 deg, so it cannot show 'within 0.5 deg' (T3), 'sigma < 0.5 deg' (T5) or 'returns within 0.5 deg' (T12). Tape a laser pointer to the turntable and mark the spot on a wall 2 m away (0.5 deg is 17 mm), or use the camera on a wall tag at 1 m. T9's '16 conductors < 1 ohm afterwards' checks the ribbon, which does not twist, and misses intermittent opens; the live I2C and USB logs are the real criterion. T12 at 10 N is far below a hand grabbing the head; push 30-50 N on the pan housing and yoke (not the tilt stage) and re-check against the chassis tag."
+    },
+    {
+     "priority": "medium",
+     "topic": "Cable path through the pan axis",
+     "advice": "A USB-A overmould of 17.9 mm through an 18 mm bore will not pass once the hole is printed slightly undersize, and a closed bore means the camera cannot be swapped without stripping the stack. Either route the small (camera-side) end through if the cable detaches, or open the exit and guard path into a slot so the cable lays in. Run T2 breakaway again with cables fitted: a stiff USB cable twisted 170 deg over 110 mm can exceed the 0.05 N.m budget by itself. For the demo, limit pan to +-120 or +-150 in software from the start and let the base yaw; widen only if the soak passes."
+    },
+    {
+     "priority": "medium",
+     "topic": "Homing and the home-switch line",
+     "advice": "With the chassis tag providing the fine zero, homing only has to be reliable. Seek the switch first and stall only if it is not found within about 200 deg. The HOME_SW conductor sits in the same ribbon as the stepper phases: add a pull-up and 100 nF at the MCU and debounce in firmware, or it will false-trigger during motion. Resolve the +136/+140/+147 deg inconsistency by measuring and storing the offset, as H15 already proposes."
+    },
+    {
+     "priority": "low",
+     "topic": "H02 printed 60T profile",
+     "advice": "Do not hand-write a GT2 polygon under time pressure. head.py already imports gt2_pulley from common; check whether that profile can generate the 60T, or use a known generator, then rely on the compensation ladder print. About 30 teeth are in mesh on the 60T, so any skipping will happen at the aluminium 20T first; belt tension and motor squareness matter more than profile fidelity."
+    },
+    {
+     "priority": "low",
+     "topic": "Pan bearing preload (H08 / H27)",
+     "advice": "Aim for near-zero clearance rather than preload. A printed hub is slightly out of round, so real preload gives uneven drag and creeps anyway, while 0.1 mm of play is under 0.1 deg of rock. The daily re-check is good; keep it to the rock test only."
+    }
+   ],
+   "strengths": [
+    "H06 and H23 are real catches (40 mm motor vs 36 mm cavity; IDC plug zone vs e-stop bracket) with parametric fixes that avoid touching the mast or the height envelope.",
+    "The H07 belt-length range and formula check out (L = 2C + 80.0 + 162.2/C for 60T/20T), so any 194-207 mm loop works without CAD changes.",
+    "A bench stand with robot-length ribbon and the same firmware and pinout means bench results transfer to the robot.",
+    "A fallback ladder exists (lock pan, lock tilt, fixed head, alternate camera) and reuses the same mount and harness.",
+    "The spares list is proportionate and covers the parts most likely to break (hub, shuttles, servo, switch, driver)."
+   ],
+   "questions_for_team": [
+    "Which stepper drivers are the RoboJoust spares: TMC2209 with UART, or A4988/DRV8825 with a Vref pot?",
+    "Has anyone had the Go1 stereo module streaming on a laptop yet, and do you have a calibration and rectification pipeline for it, or only raw frames?",
+    "Does the camera cable detach at the camera end, and is it USB2 or USB3?",
+    "Is +-180 deg pan a real demo requirement, or would +-120 with base yaw do? If the latter, the lost-motion shuttle could be replaced by a plain fixed stop.",
+    "What is the tilt servo model you actually own, and does the demo need more than two or three tilt poses?",
+    "What is the sliced print time for head_base on your printer with the window and connector changes applied?",
+    "Is the AMG8833 demo-critical, or can lidar or camera person detection cover for it if the single unit dies?"
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Reviewed the arm_gripper FMEA against the design in \"~/Library/Application Support/Claude/scratch-workspaces/7",
+  "advice": {
+   "summary": "Reviewed the arm_gripper FMEA against the design in \"cad\" (src/arm.py, out/arm_report.json, arm renders). The plan is thorough, but too broad for one week and has one real numerical inconsistency.\n\nBest option for the sprint: treat four items as gates and let the rest be best-effort.\n\n1. **Demo geometry (AG-18):** freeze the shelf, stand-off and object list on day 0. It is the highest-scored risk and costs nothing to close.\n2. **Slide fit and friction (AG-01/02):** assume the Antrader \"European standard\" 2020 is plain T-slot until measured. Switch to the square tongue, buy UHMW tape today, and prove it with one real carrier and shoe pair on an offcut before anything else is printed.\n3. **Tip-over (AG-03/12):** measure the real rock threshold with a spring scale on the mast at z 890 before the arm exists. Fix the current-scale (CS) numbers in the plan, which mix the two Vref regimes.\n4. **Gripper (AG-14/15/17):** build it as an independent parallel track from day 1 on a servo tester. Add mechanical finger stops and the \u00b142 deg sector before the roots are printed.\n\nDescope: make the VL53L4CD single-zone the baseline ToF and the VL53L5CX a stretch. Skip the locating-boss and perfboard-tab CAD changes. Do not print the spare stage bracket or gripper frame speculatively.\n\nThe current-scale inconsistency: arm_report's taped setting (Vref 0.91 V) gives CS 31 = 15 N, CS 26 = 12.7 N and CS 19 = 9.4 N. AG-03, AG-13 and T6 quote \"CS 11 = 9.4 N\" and \"CS \u2264 14 for 10 N\", which are the untaped (Vref 1.52 V) numbers. At 0.91 V, CS 11 is about 5.6 N, below the 2.8-6.0 N empty taped friction, so T6 would stall as written. The \"\u226410 N above z 700\" rule also sits below the 10.7 N taped worst-case requirement with payload.\n\nI did not run arm.py or check any proposed CAD change for interference; the advice is from reading the report, constants and renders.",
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Sprint triage: what gates the demo",
+     "advice": "Cut the 29 items to four gates and timebox the rest. Gate A is AG-18 demo geometry. Gate B is AG-01/02 slide fit and friction. Gate C is AG-03/12 tip-over and current cap. Gate D is AG-14/15/17 gripper mesh and grasp. AG-22 harness is the fifth, because it blocks integration day. Drop the ceremony on low-value items: AG-10 daily play logs, AG-21 background-map subtraction (hold the gripper open and ignore readings under 40 mm), AG-25 ADC calibration API, and the phone-tuner belt pitch check. Minimum gating tests: T0, a revised T1/T2 (below), T4, T9, a lite T10, and the on-robot rock test. Run T8 unattended over lunch with automatic logging. Do T7, T11 and T12 only if time allows or a symptom appears."
+    },
+    {
+     "priority": "high",
+     "topic": "AG-18 reach and demo geometry (highest score, zero cost)",
+     "advice": "This is likelihood 4 x impact 4 and is closed by a decision, not a build. On day 0, tape the shelf face, the robot stand-off and the item positions on a table using a cardboard mock at the real TCP range (x 260-423, fingertips to 471). Then freeze the object list at 45 mm or less and get the nav owner to sign the \u00b120 mm stand-off. Note the FMEA cause text still quotes the spec shelf at x 420 and a can at x 482-518, which the 163 mm reach cannot serve. Make sure the shared spec is actually changed, not just this module's notes. Use the real demo objects in T9, not generic cylinders."
+    },
+    {
+     "priority": "high",
+     "topic": "AG-01 slide profile: assume T-slot, test the real part not a coupon",
+     "advice": "Amazon \"European standard\" 2020 is almost always plain T-slot (about 6.2 mm opening, about 1.8 mm lip, no 9 mm V chamfer). Raise likelihood to 5 and make the square tongue (TONGUE_FACE_W = TONGUE_TIP_W about 6.0) the default until measured. Check the T-nut kit matches the slot too: roll-in spring nuts for V-slot often do not fit EU T-slot; hammer-head or EU slide-in nuts do. The T1 criterion (\"no rock a 0.05 mm feeler can find\" on a 10 mm coupon) is not measurable in practice, and a coupon says nothing about the pad, pocket or set-screw stack. Instead print ONE real carrier plus one shoe pair in 2-3 tongue widths (about 45 min) and run it on an offcut. With a square tongue the rear-station hold-down (12.7 N with payload) bears on the slot lips only. Add a proof test to T7: 1.0 kg at the TCP at full reach, watching that the rear tongues do not lift or spread the carrier walls."
+    },
+    {
+     "priority": "high",
+     "topic": "AG-02 friction: buy tape now, measure by tilt",
+     "advice": "Order UHMW tape today rather than \"check stock on day 0\". Untaped gives only 1.15x force margin and forces the 25 N cap that defeats the tip-over limit, so it is not a viable fallback. A 0-50 N spring scale cannot resolve a 6 N threshold or 30 % variation. Replace T2 with a tilt test: with the belt off, tilt the rail until the stage slides; mu = tan(angle). Pass at 8 deg or less taped (mu about 0.14) at both ends of the stroke. Otherwise hang known weights (water bottle) over a table edge on a string. Use the scale only for the with-payload number."
+    },
+    {
+     "priority": "high",
+     "topic": "AG-03/AG-12 tip-over: measure the threshold first, fix the CS numbers",
+     "advice": "1) Retire the 14.3 N rock number on day 1-2 without the arm. With base and mast assembled, pull horizontally at z 890 at the arm's Y offset with a spring scale until a caster unloads. Add low rear ballast if it is under 20 N; that is cheaper than any firmware rule. 2) Remove raw CS values from the FMEA and tests, because they mix the two Vref regimes (see summary). Firmware should take force in newtons and convert with a measured N-per-CS constant from T4. 3) Make the current direction-dependent: low force when extending (the only direction that pushes the shelf), full transport force when retracting with payload. This resolves the conflict between \"\u226410 N above z 700\" and the 10.7 N payload requirement. 4) After T2, set Vref so CS 31 is 1.4x measured worst friction; it may be well under 0.91 V. 5) In T4, measure both the static holding force (pull until it slips a step) and the push force while moving at 10 mm/s into the scale; they differ by about twice the friction. 6) Run the drive-into-block test at z 890 with a spotter holding the mast, after the scale test, not as the first evidence."
+    },
+    {
+     "priority": "high",
+     "topic": "What to print and do first (order)",
+     "advice": "Day 0 evening: caliper the slot, motor pilot, shaft and screw pattern, switch hole pitch, servo shaft offset and horn circle (30 min total). Then print the carrier and shoe test set and the gripper cradle coupon (about 1 h combined). Overnight: stage bracket with the free CAD fixes below already in. Day 1: finger roots (\u00b142 deg sector) and one fin-ray pair, then the gripper frame once the coupon meshes. In parallel on day 1, one person builds the breakout and a 2 m harness on the bench. Do not print the spare stage bracket (6 h) or spare gripper frame (4-5 h) speculatively: keep them sliced and print only if the printer is otherwise idle. Spend spare print time on wear parts: shoes, roots, fin-rays."
+    },
+    {
+     "priority": "high",
+     "topic": "AG-15 gripper overrun: add mechanical stops and a safe boot",
+     "advice": "Do the \u00b142 deg sector change (free, since the roots are not printed). Also add printed hard stops on the gripper frame or palm that the roots hit 2-3 deg beyond open and closed, so no pulse error can take the mesh out. Missed failure mode: at power-up the servo jumps to whatever pulse appears first, or sits limp with a floating pin. Firmware should read the feedback, command that position, then ramp. Keep the PWM off ESP32 strapping pins. This matters more than the pulse-limit margin."
+    },
+    {
+     "priority": "medium",
+     "topic": "AG-25/AG-16 servo feedback resolution (underrated)",
+     "advice": "The gripper uses only 27 deg of a 270 deg servo, so the feedback span over the stroke is roughly a tenth of the full range. If full span is about 3 V, that is about 10 mV per degree, and the 6 deg HOLDING threshold is about 60 mV through 2 m of ribbon beside stepper phases on an ESP32 ADC. Measure mV per degree in T0. If it is under about 8 mV/deg or noisy, do not make grasp detection depend on it: use a timed close with back-off and confirm the grasp by ToF or camera. Run the T9 30/30 classification over the real harness with the stepper energised, not gripper-alone on the bench."
+    },
+    {
+     "priority": "medium",
+     "topic": "AG-20 ToF: pick the simple sensor as baseline",
+     "advice": "For a one-week build make the VL53L4CD single-zone the baseline: no 86 kB firmware upload, trivial driver, already on the parts list. Treat the VL53L5CX as a stretch goal only after the grasp works end to end. Print the palm plate with both hole patterns now so swapping is not a reprint. If the L5CX stays: the upload takes several seconds at 100 kHz and must be redone after any brownout, so firmware needs detect-and-reinit. T10 with only the arm stepper running is too weak; repeat it on the robot with lift and drive motors active."
+    },
+    {
+     "priority": "medium",
+     "topic": "AG-08 switch clearance: 0.5 mm is less than bumper compression",
+     "advice": "The carrier rests on a TPU bumper at the low stop (lo_carrier_to_bumper 0.0) and the rib-to-switch gap is 0.5 mm. A crash at transport current compresses the TPU more than that, so the one-sided slot alone still crushes the switch. Since the bracket is not printed yet, shorten the striker rib or move the switch seat about 1.5 mm further -Y and let lever pretravel absorb it. Change T3 to push the stage hard into the stop by hand (about 30 N) and require 0.5 mm or more remaining."
+    },
+    {
+     "priority": "medium",
+     "topic": "AG-07 end stop: add a positive backstop",
+     "advice": "The end stop is one M5 on one T-nut with 5 mm of shoe margin behind it. A lost-home run into it at 100 mm/s can shift it and derail the front shoes. Butt a second T-nut with a set screw against its +X side in the same bottom slot as a backstop, and paint-mark its position. An end-face washer will not fit, because the palm sits only 3 mm from the fixed 2020 end at retract. Also add a firmware soft limit that refuses outward moves until homed."
+    },
+    {
+     "priority": "medium",
+     "topic": "Cheaper mitigations than the proposed CAD changes",
+     "advice": "AG-05: skip the locating bosses, which need a matching mast-side change. Always bolt the bracket to the carriage first and fit the motor after (three screws); verify once with the dummy-motor check. AG-22: keep the arm-owned breakout and keyed headers, but skip the trough mounting tab. Fix the perfboard with VHB tape or cable ties to the trough wall or stage bracket and spend the time on a printed pin-map label and a continuity check. AG-27: do not pre-design a brace; droop is estimated at about 4 mm of a 10 mm budget, so measure on day 2 and correct with a software offset. AG-04: check the motor's real pilot diameter and hole pattern before the 6 h print, since the confirmed MT-1704HS168A has no datasheet."
+    },
+    {
+     "priority": "medium",
+     "topic": "Weak or slow test criteria",
+     "advice": "T12: a DMM min/max mode samples too slowly to see a servo-stall dip. Use a scope, or log the ESP32 reset reason and brownout flag, and run the stalls while the stepper is moving. T9: add grasps with the object offset \u00b110 mm in Y and X, which is what nav and vision will deliver; centred-only grasps overstate success. AG-26: the dowel walkaround has no pass criterion; define one (a 6 mm dowel cannot reach the mesh from the front or sides) or clip on a side guard. T5 and T6: a steel rule against a fixed block is enough for \u00b11 mm; keep the dial gauge for homing repeatability only. T8: fine at about 30 min, but automate the pass/fail log so nobody has to watch it."
+    },
+    {
+     "priority": "low",
+     "topic": "Smaller missed failure modes",
+     "advice": "1) Pinch point at retract between carriers, bumper and stage bracket at up to 15-25 N; add it to the AG-26 label and handler briefing. 2) Keep stepper hold current on while the base drives so the stage cannot creep under braking, and re-home at stow as already planned. 3) Add a low-force homing rule for the first move after boot, since position is unknown and the default CS is 31. 4) Buy the second SER0044 and the extra 2020 bar now; both are single points of failure with multi-day lead time."
+    }
+   ],
+   "strengths": [
+    "Every tight clearance and assumed dimension is tied to a named constant in src/arm.py and a number in arm_report.json, so fixes are quick to apply.",
+    "The Vref hardware cap, so that lost UART (CS 31) cannot exceed the force limit, is the right architecture for tip-over safety.",
+    "The module is genuinely standalone: bench plate with the same 4x M3 pattern, a defined J5/J14 boundary, and a gripper that unplugs and tests alone.",
+    "The fallback ladder is realistic, especially locking the stage at fixed reach and using the base for the final approach.",
+    "Measure-before-print discipline for the extrusion, servo shaft offset and switch pitch, with coupons before long prints.",
+    "The harness is tested at real length and conductor order rather than with a short jumper."
+   ],
+   "questions_for_team": [
+    "Has anyone calipered the Antrader 2020 slot yet? Is it T-slot or V-slot, and which T-nut type is in the kit?",
+    "Is UHMW or PTFE tape in hand, or does it need ordering today?",
+    "What rock threshold does a spring-scale pull at z 890 on the real base and mast give, and is there room for low rear ballast?",
+    "Which Vref regime is the firmware table built on? The CS values in AG-03, AG-13 and T6 match Vref 1.52 V, not the taped 0.91 V setting.",
+    "What is the SER0044 feedback voltage change over the 27 deg finger stroke (mV per degree)?",
+    "How many printers does the arm module get, and how many hours, given the other modules' queues?",
+    "Is the 8x8 depth grid actually used by the grasp alignment code, or would a single-zone distance do for the demo?",
+    "Who signs the J5 pin map on the mast side, and by which day?",
+    "Are the demo objects and shelf height fixed, and has the nav owner accepted the \u00b120 mm stand-off tolerance?"
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Advisor review of the base_drive FMEA and test plan. I read src/base.py and src/spec.py in \"~/Library/Applicat",
+  "advice": {
+   "summary": "Advisor review of the base_drive FMEA and test plan. I read src/base.py and src/spec.py in \"cad\"; nothing was run or changed, and every real-part dimension below still needs measuring.\n\nThe FMEA is good on geometry (BD-01/02/04/05 are real and confirmed in the code: LAPTOP_Y=(-16,205), BATT_DIM=(151,94,65) in a 152x95 pocket, nut pockets at zt-5, hub hard-coded at x=185). It is weaker on three things that matter more in a one-week sprint:\n\n1. **Schedule.** The plan delivers a driving base only after 15 bench tests. Software needs a rolling base by day 2, so build a \"mule\" first.\n2. **Conflicting requirements.** The cliff stop needs a hard stop; the tip limit (0.16 g at HIGH_REACH) needs a gentle one. The T12 pass criterion fails on paper with the planned numbers.\n3. **Tests that cannot show what they claim.** T11 checks tipping with no mast. T3 takes 12 h. T10 is about 120 crossings. T9's 5 deg criterion is not achievable on raw wheel odometry.\n\nBest option at each decision point:\n- **BD-01:** take the \"lidar forward 22 mm\" fix, but replace the four tight-fit clips with two rear stops, an anti-slip pad and a strap.\n- **BD-07:** order the aluminium Pololu brackets on day 0 and treat the printed ones as plan A only until the first shows any camber.\n- **BD-13:** power the laptop from a USB-C PD power bank instead of relying on charging between slots.\n- **BD-11:** fit the 1 kg ballast by default and ramp every stop, including the cliff stop.\n- **Terrain:** find out what the demo floor is. If it is flat, drop BD-10 and most of T10.\n\nDay-0 order: measure the four real parts, place the parts order, cut the cardboard laptop template, check the encoder level on a breadboard, then print the motor brackets and caster spacers and get two wheels driving.",
+   "strengths": [
+    "The geometry-driven failure modes are specific and correct against the code: BD-01 (laptop vs stand column), BD-02 (zero-clearance cradle pocket), BD-04 (screw engagement) and BD-05 (hub position hard-coded at 185) would each have cost a reprint.",
+    "CAD changes are written as exact edits to src/base.py, so they can be applied and re-run in minutes.",
+    "Coupon prints before long prints (cradle ring, one roller, one bracket) are the right habit for a single printer.",
+    "The fallback ladder (teleop, then stationary pick-and-place) is realistic, and the 'do not push on the 131:1 gearboxes' note is a detail teams usually learn the hard way.",
+    "Day-0 kit count and a signed cut list address the most common day-1 blockers.",
+    "Witness marks are used consistently as a cheap detection method."
+   ],
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Build a driving mule by day 2",
+     "advice": "The largest sprint risk is that Nav2 and odometry first see a real base on day 4-5. On day 1, assemble only the two side rails, end rails, motors on brackets, wheels and casters (plywood or stacked-washer spacers if the prints are not done), with the ESP32 and DRV8871 harness zip-tied on and the laptop strapped to a board. Hand that to software. Cradle, clips, basket, rollers and lidar stand can follow. Reorder the assembly steps so 'drives under teleop with encoders' comes before any of T1-T15 beyond a quick squareness check."
+    },
+    {
+     "priority": "high",
+     "topic": "Day-0 measurements and orders (today)",
+     "advice": "Measure the four real parts before any print: FIT0185 (shaft length, D-flat, face pattern, encoder connector), caster (plate pattern, total height, trail), EP1210, and the laptop including port and vent positions. Place one order today: second bracket pack, M5 T-nuts, spare FIT0185, Pololu #1084 brackets, a USB-C hub, a 100 W PD power bank, hook-and-loop straps, M8x40, and a LiFePO4 (14.6 V) charger with an XT60 lead if you do not have one. Anything ordered on day 3 arrives too late."
+    },
+    {
+     "priority": "high",
+     "topic": "T12 fails on paper; cliff stop conflicts with the tip limit",
+     "advice": "Do the arithmetic before testing. After the BD-01 move the ToF sees the edge about 120 mm ahead of the front caster (about 100 mm today). At 0.3 m/s, a 3-sample debounce at 30 Hz costs about 30 mm, bus and loop latency about 10 mm, and a 1 m/s^2 ramp 45 mm. That is about 85 mm, leaving 15-35 mm against a 30 mm pass line. Stopping harder breaks BD-11 (0.16 g tips the robot at HIGH_REACH). Pick one: 50 Hz ToF with 2-sample debounce, 0.2 m/s within a mapped edge zone, or TOF_TILT 45 now instead of 'if T12 fails'. Better still, treat the ToF as a last resort and put Nav2 keep-out zones around any edge. State in the criterion that the 30 mm is measured at the front caster contact patch."
+    },
+    {
+     "priority": "high",
+     "topic": "Tip-over (BD-11): test it honestly and take the cheap margin",
+     "advice": "T11 runs on the base with 5 kg at deck height, so 'no roller contact' says nothing about tipping. Either bolt the ballast to a dummy 2020 mast at the real CG height, or mark T11 as an integration test. Add the worst case that is missing: e-stop or power cut from full speed with the lift high. A 131:1 gearbox that barely back-drives may stop well above 0.16 g when PWM is cut, so measure the stopping distance. Fit the 1 kg front-right ballast by default (+33 % margin for no effort). If the demo floor is flat, lower the rear-left roller from 20 mm to about 10 mm so it engages at roughly half the tilt."
+    },
+    {
+     "priority": "high",
+     "topic": "Laptop mount (BD-01, BD-12): make it tolerance-insensitive",
+     "advice": "Take the lidar-forward fix, but do not print four clips that need 0.5-1.5 mm side play on a 354 mm part. Use two rear corner stops, an anti-slip pad on the rails and one strap; it works for any laptop and prints in a third of the time. Mark ports and vents on the cardboard template: the rear clip side lips are 14 mm tall along roughly the first 56 mm of each side, which is where a ThinkPad P1's power, Thunderbolt and rear exhaust are likely to sit. Regenerate the lidar TF, ToF position and Nav2 footprint from the same constants in the same commit; a 22 mm stale lidar offset is a silent localisation error. Set HandleLidSwitch=ignore and confirm SSH access with the lid closed."
+    },
+    {
+     "priority": "high",
+     "topic": "Missed: the lidar becomes the front bumper",
+     "advice": "After BD-01 the stand front is at y 264.8, which is 75 mm ahead of the front rail (y 190) and the forwardmost part of the robot. It sits on a 6 mm PETG tongue that is also the caster spacer. The first wall or shelf contact, or a knock in transport, lands on the lidar; caster shocks also go through the part that sets lidar level. Add a sacrificial bumper that reaches at least 10 mm ahead of the stand (a 2020 offcut or printed hoop on the front rail). The stand's two M5s into the front rail should carry the load; the tongue should only locate."
+    },
+    {
+     "priority": "high",
+     "topic": "Laptop power (BD-13): the mitigation is too weak",
+     "advice": "Stereo plus YOLO plus Nav2 on a P1 will likely draw 60-100 W, so the 45-minute test with 40 % left will probably fail, and 'charge between slots' depends on the demo schedule. Strap a 100 W USB-C PD power bank in the basket or under the deck (about 0.5 kg, also useful as front-right ballast). Verify on day 0 that the laptop accepts charge from it under load. Run the 45-minute test on day 2 on a desk with a recorded bag; it does not need the robot."
+    },
+    {
+     "priority": "high",
+     "topic": "Missed: BMS trip and unfused lead",
+     "advice": "The fuse is 15 A but the BMS limit is 10 A, so the BMS trips first. Two DRV8871s at up to 3.6 A each plus three steppers plus the buck can reach 10 A. Many LiFePO4 BMSs stay off until the load is removed or a charger is connected, which looks like a dead robot mid-demo. Test it deliberately: stall both wheels with the steppers energised and see whether the pack recovers. Then cap ILIM so the worst-case total stays under about 8 A. Also check where the fuse sits: FUSE_MAIN is modelled on the tray, so if the lead from the battery terminal through the tray notch is unfused, move the holder to within 100 mm of the positive terminal and sleeve the lead where it passes aluminium."
+    },
+    {
+     "priority": "high",
+     "topic": "Encoder level (BD-09): settle it on day 0",
+     "advice": "This is a board-killing risk left until bench test T5. On day 0, power one encoder from 3V3 on a breadboard and check A/B with a scope or the ESP32. Most Hall encoders of this type run at 3.3 V, which removes the dividers entirely. If it needs 5 V, solder the dividers onto the perfboard before the ESP32 goes in. Use the same session to record the real counts per revolution; T5's 'within 1 % of expected' assumes a number nobody has verified."
+    },
+    {
+     "priority": "medium",
+     "topic": "Motor brackets (BD-07): drop the 12 h creep test",
+     "advice": "T3 takes half a day of a seven-day sprint and room-temperature creep over 12 h predicts little. Replace it with a 30-minute test at twice the load (about 24 kg), then re-measure camber as a gap at the rim (0.5 deg is about 0.8 mm over 90 mm, measurable with feelers). Store the robot on blocks overnight so the brackets never see sustained load. Recheck the gap each morning. Print the bracket so layers do not run across the ear roots, or make the rail-face tab the primary load path. When the aluminium brackets arrive, check their hole pattern against the 2040 slot and the resulting axle height before relying on them."
+    },
+    {
+     "priority": "medium",
+     "topic": "Caster spacers (BD-04)",
+     "advice": "The fallback of 5.5x9 slots does not work with captive hex pockets, because the nut cannot move with the screw. If the pattern is unknown, use open-top pockets with washers and nylocs, or wait for the measurement. Reduce four M5 lengths to two or three by adjusting counterbore depths, and colour-code the bags; wrong-length screws are the usual cause of 'jacked against the rail'. A 50 N hand pull is weak for a caster that hits a 13 mm threshold: lever the wheel sideways with about 100 N at the tread and look for the spacer lifting off the rail."
+    },
+    {
+     "priority": "medium",
+     "topic": "Hub and wheel (BD-05, BD-08)",
+     "advice": "Keep threadlocker to the set screws in the aluminium hub only. Anaerobic threadlocker can stress-crack ABS-type plastics, so keep it off the wheel-to-hub screws; apply it sparingly, on the thread tip, at the motor-face screws through PETG. If the shaft is short, check wheel-to-rail and hub-to-screw-head clearance again after moving the hub inboard, with the BD-06 spot-face applied. Record whether T7 ends in slip or stall: at 12 kg, 40 N needs about 60 % of the weight on the drive wheels at a friction coefficient near 0.6, so a failure may be traction and not ILIM."
+    },
+    {
+     "priority": "medium",
+     "topic": "T-nuts and brackets (BD-03, BD-22)",
+     "advice": "'Drop-in T-nuts everywhere' is risky for structural joints: hammer-head and roll-in nuts sometimes fail to rotate fully and hold on one corner. For the mast foot, stub, motor brackets and caster spacers use slide-in nuts loaded while the frame is open (step 7 already allows this). Keep drop-ins for clips, basket and late additions. If extrusions are hand-cut, end squareness will limit T1 more than assembly technique; use a chop saw with a stop or have the shop cut them."
+    },
+    {
+     "priority": "medium",
+     "topic": "Trim the test plan to what fits the week",
+     "advice": "T10 as written is about 120 crossings; do 3 per case as a sweep and 10 only for the cases on the demo route. Merge T14's 30-minute drive with T15. T9's 5 deg after 5 turns is 0.3 % and will not be met by wheel odometry with caster scrub; split it into track-width calibration (raw odometry within 2 % of IMU yaw) and fused EKF heading within 5 deg of a floor mark. Run T8 only after calibrating wheel diameter. T14's 'above 12.8 V' should say resting or under load. Run T12 off a tethered 40-100 mm platform, not a table edge; the 10 mm drop board is below the 25 mm threshold and will not trigger."
+    },
+    {
+     "priority": "medium",
+     "topic": "ToF coverage gaps (BD-15)",
+     "advice": "One centre ToF protects straight-ahead motion only. Rotating in place near an edge swings the rear caster (160 mm radius) and a drive wheel out with no sensor, and an approach more than about 50 deg off square puts a wheel over before the ToF sees it. Write these into the operating rules: no rotation within 0.4 m of a mapped edge, plus keep-out zones. Run the false-stop test on the actual demo floor, including tape lines and cable covers, as soon as you know what it is."
+    },
+    {
+     "priority": "medium",
+     "topic": "Print queue is a shared bottleneck",
+     "advice": "With one printer, the spares list roughly doubles the base's print hours while the mast, arm and head need the same machine. Print spares only for parts that are both likely to fail and slow to replace: the motor brackets and the front spacer. Buy a bin instead of printing the basket (10 h). If you have laser-cutter or plywood access, a 6 mm deck plate across the rails can replace the laptop clips, the tray bracket and the basket mounts in one cut."
+    },
+    {
+     "priority": "low",
+     "topic": "Smaller items",
+     "advice": "BD-20: the strap alone is enough; skip the drop test. BD-25: the rollers are a second line of defence, so print them after everything on the driving path. BD-17: with the base e-stop pedestal deleted, confirm where the e-stop now is and that it is reachable from both sides. BD-27: add a PCNT glitch filter and keep encoder leads away from motor leads. Add a pre-demo checklist card (witness marks, straps, charge levels, USB symlinks) so the checks are done under pressure."
+    }
+   ],
+   "questions_for_team": [
+    "What is the demo floor: flat, or with thresholds, cable covers, carpet edges or a stage edge? If it is flat, will you drop the 13 mm / 6 mm terrain requirement and lower the anti-tip rollers?",
+    "How many printers can the whole team use, and what are the total print hours across base, mast, arm and head?",
+    "Does the laptop charge from a 100 W USB-C PD source under full load, and where exactly are its ports and exhaust vents relative to the clip lips?",
+    "Where is the main fuse physically: in the battery lead near the terminal, or only on the tray?",
+    "Does the EP1210's BMS recover by itself after an over-current trip, or does it need the load removed or a charger connected?",
+    "What does the e-stop do to the drive motors (coast, brake, or power cut), and what stopping distance results at full speed?",
+    "With the base e-stop pedestal deleted, where is the e-stop now?",
+    "How will the extrusions be cut (chop saw with stop, or by hand), and do you have laser-cutter or plywood access for a deck plate?",
+    "Which day does the software team need a driving base with encoders and lidar, and does the current assembly order meet it?",
+    "Have you checked the Pololu #1084 bracket hole pattern and resulting axle height against the 2040 underside slot?"
+   ]
+  }
+ },
+ {
+  "label": null,
+  "summary": "Advisor review of the lift_mast FMEA and test plan. I read the FMEA plus PRINT_NOTES, worm_analysis() and the STEPPER sp",
+  "advice": {
+   "summary": "Advisor review of the lift_mast FMEA and test plan. I read the FMEA plus PRINT_NOTES, worm_analysis() and the STEPPER spec in \"cad\" (src/mast.py, src/spec.py); I did not open renders or re-run the interference checks, so geometry remarks rest on the numbers quoted in the FMEA.\n\nVerdict: the plan is solid, but four things decide the week.\n\n1. The printed PETG worm pair and the wheel-to-shaft joint are a single point of failure for both function and safety. The gear geometry has never been cut in plastic (twist-extruded worm, non-throated wheel, no hobbing cut).\n2. Too many items wait for a \"Day 0\" measurement although spec.py already records the motors as team-owned and confirmed (MT-1704HS168A, 40 mm body). These are known CAD bugs to fix now.\n3. Stage B clamps the mast to a door frame, so the foot, brace and fore-aft stiffness are not tested until integration day, when nothing can be redesigned.\n4. Several tests are too slow to gate a 1-week sprint (T11 is about 6 h; three 24 h criteria) or too weak to prove margin (T2 slip check at 1x load, T3 with 20 taps for 5 min).\n\nBest-option decisions I recommend the team simply take:\n\n- Print one worm, wheel, housing and cap set plus the wheel coupon first, and run Stage A before printing any spares.\n- Move the e-stop off the mast top now; this removes LM-A2, LM-I3 and LM-D2 in one change.\n- Use the motor current cap as the overload protection; treat StallGuard as optional.\n- Bake +0.15 mm mesh clearance into the centre distance and stop chasing backlash, because gravity always loads the same flank.\n- Mount the bare mast, feet and brace on the base on day 1-2 and push-test it.\n- Merge T8, T11 and the wear run into one unattended overnight soak.\n- Fix one demo shelf height in the 450-650 band, because the lift only does 13 mm/s.",
+   "recommendations": [
+    {
+     "priority": "high",
+     "topic": "Print first: one drive set, not four",
+     "advice": "Print exactly one worm, one worm_wheel, the lift_drive_housing, the drive_cap and the wheel_pitch_coupon first, and get Stage A turning. The mesh has never existed in plastic, so four identical worms and wheels of an unvalidated geometry is wasted printer time. Print the small parts as a tolerance ladder in the same job: D-bore 5.0/5.1/5.2, and two worms at fan 40 % and fan 90-100 %. Axial thread load is only about 16 N, so layer adhesion is not the limit on the worm; overhang quality on the 70 deg flank is, and a high fan will probably beat the 30-50 % in LM-P1. Print spares only after the Stage A run picks the winning settings. If pre-printing before build week is allowed, do all of this before the week starts."
+    },
+    {
+     "priority": "high",
+     "topic": "LM-A6 free fall: the slip test proves no margin",
+     "advice": "Ten minutes at 2.7 kg plus 20 hard starts only shows the joint survives 1x load (about 0.17 N*m). Replace it with a 1-minute static proof test: lock the worm, hang 3x load (about 8 kg) on the belt and check the paint lines have not moved. Repeat at whatever the motor produces at stall on the final current setting. At full current the FMEA's own 85-135 N at the wheel is roughly 1-1.5 N*m on the shaft, which is 5-8x what the D-bore and grub are sized for, so the hub slips before the teeth strip. Stop planning to file hardened stock: obtain a real 5 mm D-shaft or soft 304 stainless or silver-steel rod now. Use two grubs at 90 deg on two flats if the 8 x 16 hub allows. Because the hub grub cannot be reached once the cartridge is mounted, make the proof test a gate before the cartridge goes on the mast and after every wheel swap."
+    },
+    {
+     "priority": "high",
+     "topic": "LM-B2 stall: current cap is the protection, test it at Stage A",
+     "advice": "Stall force scales with current, so 'run current = 1.5x measured minimum' already limits a stall to about 1.5-2x working load. Make that the primary mitigation and write the chosen current into firmware as a constant with a comment. Do not depend on TMC2209 StallGuard: it needs tuning per speed, current and supply voltage, is poor at 2 rev/s, and can burn half a day. Keep the NC switch, the timeout and the soft limits; treat StallGuard as a bonus. Run the destructive stall test (T5) on the Stage A winch with a blocked weight on day 1 using the test pair, not on the assembled mast with soft limits off on day 4. Add a speed-margin check to T2: at the chosen current the motor must lift at 8-10 rev/s without skipping, and at 11 V supply, or 5 rev/s has no margin."
+    },
+    {
+     "priority": "high",
+     "topic": "Self-lock test T3 is too weak for a driving robot",
+     "advice": "Static friction with 20 taps for 5 min does not represent a robot rolling over 13 mm thresholds; worms that lock statically creep under vibration. Upgrade T3: hang 1.5x load (4 kg), press a running orbital sander or similar vibration source on the housing for 60 s, and repeat after the dry-PTFE run-in. Then leave it overnight against a pencil mark (free, runs in the background). Decide now to keep IHOLD at about 20-30 % instead of disabling the driver; it is a nearly free second barrier, and T7 already checks the heat. PETG on PETG tends to gall, so if filament is available A/B one dissimilar pair at Stage A (for example a PLA+ wheel, which sits away from motor heat, on the PETG worm) and re-run the lock test on it."
+    },
+    {
+     "priority": "high",
+     "topic": "Foot and brace stiffness is tested too late",
+     "advice": "Stage B clamps the mast to a door frame with bar clamps, which hides the foot, tie, cheek and the 85 mm knee brace. Those are the usual cause of tall-mast wobble; the code's own note puts fore-aft stiffness at about 3 N/mm and 4-5 Hz before foot compliance. Feet and brace are small prints, so on day 1-2 mount the bare mast on the base and do a 10 N push at z 1100: measure deflection and count the ring-down. If deflection exceeds about 5 mm or it rings below about 3 Hz, add a long diagonal (300 mm or more of 2020 offcut, or a second brace) while there is still time. Promote 'second knee brace' from fallback to planned if the base owner grants deck space, and ask for that space now."
+    },
+    {
+     "priority": "high",
+     "topic": "Move the e-stop off the mast top now",
+     "advice": "A mushroom at z 1070 creates three failure modes: LM-A2 (top clamp screws blocked), LM-I3 (cartridge hits the bracket on over-travel) and LM-D2 (a 30 N push tips the robot). It also makes the top belt clamp unserviceable. Do not wait for T12 to fail. Mount it low, ideally below the carriage sweep (z below about 280) or on the base, or at about z 500 on the -X face only after cross_check confirms the motor (reaching x -221.5, y about -189..-147) clears it over full travel. This deletes the estop_bracket panel edit, the assembly-order constraint and one integrated test."
+    },
+    {
+     "priority": "high",
+     "topic": "Fix known CAD mismatches before the week, not on Day 0",
+     "advice": "spec.py already states the motors are confirmed as MT-1704HS168A with a 40 mm body, so LM-B1 is a known bug, not a likelihood-4 risk. Measure the shaft length and flat today, put the real motor in mast.py, and re-run the interferences and the carriage mass (the motor is heavier than the Adafruit #324 modelled). Raise the 6.5 mm keep-out overrun with the base and integration owners now. Do the same for the gantry plate, V-wheels, eccentrics and belt-kit idlers: if the parts are in hand, measure them this week. Choose plate or plateless before the week; maintaining both variants during the sprint is a cost. If the measured plate matches the placeholder, keep it; if anything is off, go plateless and delete the plate path."
+    },
+    {
+     "priority": "high",
+     "topic": "Slow tests: merge into one overnight soak",
+     "advice": "T11 as written is 200 full strokes at about 108 s per cycle, roughly 6 h. T8 is about 36 min, and T2 at 10 min is only about 11 strokes of wear. Replace all three with one unattended overnight Stage B soak script: full-travel cycles at 5 rev/s with a home check every cycle, logging the home error in steps, ribbon continuity and a thermistor or periodic temperature reading. It should abort on a home error above 1 mm or an open conductor. In the morning you have wear life (which sets how many spare pairs to print), ribbon flex life and step-loss statistics. During the day, gate on a 15-minute version. Treat every 24 h criterion (plumb, eccentric marks, belt tension) as a background observation with a 1 h gate; none of them should block the next step."
+    },
+    {
+     "priority": "medium",
+     "topic": "LM-P2 mesh: bias loose and stop chasing backlash",
+     "advice": "Gravity loads the same flank whether lifting or holding, so backlash at the pulley does not affect z repeatability. The 'backlash <= 0.5 mm' criterion can be dropped or relaxed to 1.5 mm. A tight mesh (stall, heat, wear) is far worse than a loose one, so bake about +0.15 mm into the centre distance in CAD. If you keep the Z-slots, note that the gear separation force and motor heat push the motor along the slot and PETG creeps: add washers under the M3 heads, paint-mark the motor position and include it in the morning check. Once the first housing shows the right distance, a final housing with fixed holes at that value is more robust than slots. Replace the unmeasurable 'fingertip <= 0.05 N*m' in T4 with a free quantitative check: the motor at about 30 % current spins the unloaded cartridge at 5 rev/s both ways without skipping."
+    },
+    {
+     "priority": "medium",
+     "topic": "Missed: ribbon electrical risks",
+     "advice": "- An intermittent phase contact in a moving IDC ribbon kills a TMC2209 just as hot-unplugging a motor does. Use latching or strain-relieved headers, never plug with motor power on, and add 3 spare TMC2209s to the spares list (none are listed).\n- 28 AWG ribbon and IDC contacts are rated about 1 A per conductor. Doubled conductors are fine at 1.0 A RMS, but check both conductors of each pair for continuity; a single open one leaves the other overloaded and unnoticed.\n- HOME sits beside chopped B- in the J4 map. Reorder to ...B-,B-,GND,HOME, use a 1-2.2 k pull-up with 100 nF, and debounce for about 5 ms, or you will get false homes that look like mechanical faults.\n- Ribbon B carries I2C about 1.5-2 m beside the arm stepper phases. Expect bus lockups: use strong pull-ups, add bus-recovery code, and run the arm stepper during the continuity test. T11 with the motors idle proves little."
+    },
+    {
+     "priority": "medium",
+     "topic": "Missed: re-homing with the arm inside a shelf",
+     "advice": "LM-D1 re-homes after any e-stop or power cycle by driving down to z 295. If the e-stop is hit while the arm is reaching into a shelf, that descent drives the arm into the shelf board. Enforce the order: retract the arm, back the base off, then home the lift. Since the worm holds position, also consider keeping the step count through an e-stop that happened at standstill (logic power stays up) and only forcing a re-home if motion was in progress."
+    },
+    {
+     "priority": "medium",
+     "topic": "Missed: service drill and lift cycle time",
+     "advice": "The most likely mid-week repair is a worm and wheel swap, and the cap cannot be opened on the mast. Rehearse the full cartridge swap once on day 4, including belt re-threading and re-tension, and time it against a target of under 20 minutes. The spare cartridge is only useful if this is practised. Also, 5 rev/s is 13 mm/s, so 880 to 450 takes about 32 s and the tip rule forces that descent before every drive. Budget the demo script around it: pick one shelf height in the 450-650 band so the lift rarely moves more than 200 mm. Make 'no base motion above creep speed unless z_arm <= 450 and arm retracted' a hard interlock, not just a Nav2 acceleration parameter."
+    },
+    {
+     "priority": "medium",
+     "topic": "Missed: omega belt tracking and cantilevered worm",
+     "advice": "- Check the idler stack width against the 6 mm belt. A single F625ZZ is 5 mm wide, so the belt overhangs unless two are stacked, and the cap wall is 2.5 mm from the mast. Add 'belt tracks centred, no edge fray or dust after the soak' as a pass criterion.\n- The worm is carried only by the motor shaft and grub (no outboard bearing). Under jam loads it bends away from the wheel, and when thrust reverses (carriage resting on the bottom stop or driving down into a jam) only the grub stops it walking off the shaft. Add a paint mark for the worm's axial position and check for tooth tip-riding under 2x load at Stage A."
+    },
+    {
+     "priority": "medium",
+     "topic": "Acceptance criteria to tighten or relax",
+     "advice": "- T6 '<= 0.2 mm at the arm face under +-20 N' needs a dial indicator and will probably fail on four mini V-wheels on PETG lugs. Make it qualitative (no click or rattle, marks unmoved) and let T10 TCP droop be the quantitative acceptance.\n- T9 says 10/10 trips but the procedure only has 6-7 homing runs; make it 10 runs. State how +-1 mm is measured, for example calipers from a lug to the stop block.\n- T2 and T7 use an IR thermometer, which reads badly on shiny motor cases and cannot see the enclosed worm. Put tape on the motor and read the worm flank within 10 s of stopping through the open +X side, or tape a thermistor inside.\n- T12 threshold test: 10 passes is fine, but also do it with IHOLD at the final value and once with the driver disabled, since that is the e-stop state."
+    },
+    {
+     "priority": "low",
+     "topic": "Procedure-only mitigations and spares budget",
+     "advice": "Nine mitigations depend on assembly order (LM-A1 to A4, A7 and others). Turn the assembly_steps into a one-page printed checklist with tick boxes and T-nut counts per slot, taped to the bench; under time pressure order errors are near-certain otherwise. Total up printer hours for the print list plus spares against the printers actually available. A second carriage_adapter and second housing are about 9-10 h; schedule them for overnight slots only after the first units pass, and prioritise worm and wheel pairs, the pre-built spare cartridge and the plateless adapter. If lead time allows, an off-the-shelf 5 mm-bore metal or acetal worm set of similar centre distance is inexpensive insurance against the printed pair wearing out, but re-check self-locking with it."
+    }
+   ],
+   "strengths": [
+    "The free-fall load path (wheel to shaft to pulley) is correctly identified as the safety-critical chain, and the point that worm slip on the motor shaft is safe is right.",
+    "Stage A winch rig tests the drive cartridge before the mast exists; this is the right way to retire the biggest risk early.",
+    "The wheel_pitch_coupon before the 6 h adapter print is a good 20-minute risk retirement.",
+    "Real access problems were found from the geometry (cap unreachable on the mast, top clamp behind the e-stop bracket, brace-foot axial screw) and turned into an assembly order.",
+    "NC homing switch with timeout and an unplug test, a no-grease label, and a home check at every stow are cheap and effective.",
+    "The fixed-height fallback using the worm knob and the existing stop blocks is realistic and keeps the rest of the demo alive."
+   ],
+   "questions_for_team": [
+    "Is printing and bench testing allowed before the official build week? If so, the worm, wheel, housing, coupon and Stage A should happen now.",
+    "How many printers are available, and what are the total print hours for the mast list plus spares?",
+    "Are the gantry plate, V-wheels, eccentrics, belt kit and MT-1704 motors physically in hand today so they can be measured this week instead of on Day 0?",
+    "What 5 mm shaft stock do you actually have, and can you get a real D-shaft or soft stainless rod before the week?",
+    "Does the e-stop cut motor power only, or logic power as well? This decides whether the lift position survives an e-stop at standstill.",
+    "What idlers come in the belt kit (width, flanges) compared with the 6 mm belt and the F625ZZ assumed in mast.py?",
+    "What shelf heights will the demo use, and can it be limited to one height in the 450-650 mm band given the 13 mm/s lift speed?",
+    "Will the base owner grant deck space for a longer diagonal brace on the mast, and accept the motor protruding 6.5 mm past the x -215 keep-out?",
+    "How many spare TMC2209 drivers does the team have?"
+   ]
+  }
+ }
+]

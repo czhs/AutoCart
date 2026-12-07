@@ -1,0 +1,139 @@
+{
+ "1a_relay_release_1N4007_worst_s": {
+  "ok": true,
+  "value": 0.0122371,
+  "limit": "<= 16 ms (+4 ms mech <= 20 ms)",
+  "note": ""
+ },
+ "1a_contact_peak_1N4007_V": {
+  "ok": true,
+  "value": 15.3981,
+  "limit": "< 30 V",
+  "note": ""
+ },
+ "1b_EN_estopped_12V_V": {
+  "ok": true,
+  "value": 2.7907,
+  "limit": ">= 2.48 V (0.75*VDD)",
+  "note": ""
+ },
+ "1c_GPIO14_detect_after_87a_s_worst": {
+  "ok": true,
+  "value": 0.0023529299999999996,
+  "limit": "<= 5 ms after 87a makes",
+  "note": "with C14 4.7-10 nF"
+ },
+ "1c_GPIO14_at_10V5_pack_not_detected": {
+  "ok": true,
+  "value": null,
+  "limit": "documents the low-pack blind spot -> ARM lockout < 11.5 V",
+  "note": "ok = GPIO14 never reaches VIH at 10.5 V"
+ },
+ "1c_VSW_backup_decay_s": {
+  "ok": true,
+  "value": 0.315312,
+  "limit": "<= 400 ms (backup detector only)",
+  "note": ""
+ },
+ "2a_battery_peak_motor_A": {
+  "ok": true,
+  "value": 8.66116,
+  "limit": "< 10 A BMS rating",
+  "note": ""
+ },
+ "2a_VSW_seen_min_V": {
+  "ok": true,
+  "value": 10.5265,
+  "limit": "> 10.0 V (no false ESTOP even without the 30-50 ms persistence)",
+  "note": ""
+ },
+ "2a_brake_current_A_info": {
+  "ok": true,
+  "value": 4.68493,
+  "limit": "> 3.7 A confirms the duty-ramp rule is required",
+  "note": "ok = finding reproduced"
+ },
+ "2b_servo_stall_V": {
+  "ok": true,
+  "value": 4.75435,
+  "limit": ">= 4.7 V (bring-up step 11, relaxed)",
+  "note": ""
+ },
+ "2c_3V3_ESP32_worst_V": {
+  "ok": true,
+  "value": 2.8822,
+  "limit": "> 2.7 V (no reset; BOD 2.43 V)",
+  "note": ""
+ },
+ "2d_ARM_peak_base_A": {
+  "ok": true,
+  "value": 85.5612,
+  "limit": "info (BMS SC threshold unknown)",
+  "note": ""
+ },
+ "2d_fallback_order_monotone": {
+  "ok": true,
+  "value": [
+   85.5612,
+   69.4649,
+   50.7502,
+   35.0632
+  ],
+  "limit": "each fallback step must not raise the peak",
+  "note": ""
+ },
+ "2d_I2t_vs_F1_A2s": {
+  "ok": true,
+  "value": 0.718606,
+  "limit": "< 10 A2s (F1 15 A melting I2t)",
+  "note": ""
+ },
+ "2e_hotplug_TMC_V": {
+  "ok": true,
+  "value": 17.8889,
+  "limit": "< 25 V cap rating",
+  "note": ""
+ },
+ "3a_ladder_recentred_cal_min_margin_V": {
+  "ok": true,
+  "value": 0.03829489999999995,
+  "limit": "> 30 mV (thin: go/no-go at bring-up)",
+  "note": ""
+ },
+ "3b_VSW_pin_max_V": {
+  "ok": true,
+  "value": 1.9373762,
+  "limit": "< 2.45 V (11 dB)",
+  "note": ""
+ },
+ "3c_FB_pin_max_1pct_V_at_11dB": {
+  "ok": true,
+  "value": 1.70159051,
+  "limit": "< 2.45 V at 11 dB",
+  "note": ""
+ },
+ "3e_encoder_10k15k_absmax_margin_V": {
+  "ok": true,
+  "value": 0.27832624999999966,
+  "limit": "> 0",
+  "note": ""
+ },
+ "4_encoder_edge_spacing_s": {
+  "ok": true,
+  "value": 4.16644e-05,
+  "limit": "> 10 us (PCNT filter 1 us)",
+  "note": ""
+ },
+ "5_busB_rise_1m6_110pF_ns": {
+  "ok": true,
+  "value": 245.39325734055618,
+  "limit": "< 300 ns @ 400 kHz",
+  "note": ""
+ },
+ "5_busB_rise_2m0_110pF_ns_info": {
+  "ok": true,
+  "value": 297.73076829593,
+  "limit": "< 300 ns (zero margin -> cap 1.8 m)",
+  "note": ""
+ }
+}

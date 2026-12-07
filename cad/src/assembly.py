@@ -940,7 +940,7 @@ def rig_json(p, meta, files, sizes):
                                    range_deg=[-45.0, 49.5], value_at_export=p["grip_open"], angle_at_export_deg=round(THETA(p["grip_open"]), 3),
                                    parent="forearm", file=files.get("gripper_driven"), note="single-acting jaw: only the driven finger moves"),
             "head_pan": dict(type="revolute", joint="pan_deg", axis=[0, 0, 1], origin=list(PAN_ORIGIN), range=list(PAN_SOFT), mech_range=list(PAN_MECH),
-                             value_at_export=p["pan_deg"], parent=None, file=files.get("head_pan"), note="SER0044 direct, external yaw stop +-120; tilt FIXED -40 deg"),
+                             value_at_export=p["pan_deg"], parent=None, file=files.get("head_pan"), note="STS3215 7.4 V bus servo (ID 7) direct, external yaw stop +-120; tilt FIXED -40 deg"),
         },
         "mesh_bytes": sizes, "parts": meta,
         "colours": {k: "#%02x%02x%02x" % tuple(int(255 * c) for c in v[:3]) for k, v in CLS_RGBA.items()},
@@ -1090,7 +1090,7 @@ COLL = {
         "lift_foot": ["mast/nema17_lift", "mast/lift_foot", "mast/coupler", "mast/foot_*", "mast/stop_bottom"],
         "brace": ["mast/brace_2020", "mast/brace_foot", "mast/brace_top"],
         "estop": ["mast/estop_mast", "mast/estop_bracket"],
-        "head_base": ["head/head_cradle", "head/pan_servo_SER0044"],
+        "head_base": ["head/head_cradle", "head/pan_servo_STS3215"],
     },
     "lift_link": {
         "carriage": ["mast/carriage_adapter", "mast/v_wheels", "mast/wheel_hardware", "mast/lead_nut", "arm/stage_bracket"],

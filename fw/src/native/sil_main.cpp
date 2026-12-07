@@ -13,9 +13,9 @@
 // --module: which end-effector module the PLANT has on its carrier (default so100, the team default). The firmware's
 // CONFIG 26 must agree or ARM is refused with detail 7 (module check), exactly as on the robot.
 // --ctl-udp PORT: side channel for the fake so100_driver / test scripts, one CtlPkt per change (127.0.0.1):
-//   op 3 = e-stop (value 1 = pressed: relay bus 0 V, 0 = released: 13.2 V),
-//   op 4 = power loss (value 1 = J1 out / F3 blown: the lift driver on the always-on bus loses VM too, 0 = restored).
-//   Ops 1 / 2 (SO100_STOWED lever, LIFT_NUT_SEATED) belonged to switches deleted in elec rev C8: accepted, no effect.
+//   op 4 = power loss (value 1 = battery J1 unplugged: every actuator and both TMC2209 lose power, 0 = restored).
+//   Ops 1 / 2 (SO100_STOWED lever, LIFT_NUT_SEATED) belonged to switches deleted in elec rev C8, op 3 (hardware e-stop)
+//   to the e-stop deleted in elec rev C9: accepted, no effect.
 #include <errno.h>
 #include <fcntl.h>
 #include <netinet/in.h>
@@ -43,7 +43,7 @@ struct ActPkt {           // 'ACA1'
   uint8_t pad;
   float wheel_duty[2];    // + = robot forward, [-1, 1]
   float lift_m, arm_m;    // physical joint positions
-  float grip_gap, pan;    // physical servo positions
+  float grip_gap, pan;    // physical servo positions (pan: always 0, rev C10 the head pan is on the laptop)
 };
 struct SensPkt {          // 'ACS1'
   uint32_t magic;         // 0x31534341
@@ -56,7 +56,7 @@ struct SensPkt {          // 'ACS1'
 };
 struct CtlPkt {           // 'ACC1'
   uint32_t magic;         // 0x31434341
-  uint8_t op;             // 1 = so100 lever, 2 = nut seated, 3 = e-stop
+  uint8_t op;             // 4 = power loss (1, 2, 3: deleted switches / e-stop, ignored)
   uint8_t value;
 };
 #pragma pack(pop)
@@ -192,15 +192,14 @@ int main(int argc, char** argv) {
         if (sp.has_tof) memcpy(hal.tof_range, sp.tof, sizeof(sp.tof));
       }
     }
-    // ---- side channel (e-stop, battery; ops 1/2 = the deleted SO100_STOWED / nut switches: accepted, ignored)
+    // ---- side channel (battery; ops 1/2/3 = the deleted SO100_STOWED / nut switches / e-stop: accepted, ignored)
     if (cfd >= 0) {
       CtlPkt cp;
       for (;;) {
         ssize_t n = recv(cfd, &cp, sizeof(cp), 0);
         if (n != (ssize_t)sizeof(cp) || cp.magic != 0x31434341u) break;
         if (cp.op == 1 && hal.so100Fitted()) hal.so100_seated = cp.value ? 1 : 0;  // informative only (rev C8)
-        else if (cp.op == 3) hal.vsw_bus_mV = cp.value ? 0 : 13200;
-        else if (cp.op == 4) hal.bat_connected = cp.value == 0;  // 1 = power loss (J1 out): the lift driver loses VM
+        else if (cp.op == 4) hal.bat_connected = cp.value == 0;  // 1 = power loss (J1 out): every actuator unpowered
         fprintf(stderr, "[sil] ctl op %u value %u\n", cp.op, cp.value);
       }
     }
@@ -241,7 +240,7 @@ int main(int argc, char** argv) {
       ap.lift_m = (float)hal.st[ST_LIFT].true_m;
       ap.arm_m = (float)hal.st[ST_ARM].true_m;
       ap.grip_gap = (float)hal.grip_gap;
-      ap.pan = (float)hal.pan;
+      ap.pan = 0.0f;
       sendto(ufd, &ap, sizeof(ap), 0, (sockaddr*)&peer, sizeof(peer));
     }
     // ---- ACTION REBOOT: warm reset of the logic, plant and RTC memory keep their state

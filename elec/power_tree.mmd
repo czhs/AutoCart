@@ -1,3 +1,5 @@
+%% rev C10 2026-12-05 (user decision: head pan = STS3215 7.4 V version, ID 7, on its OWN bus): SER0044, DFR1015, F6, +5V_SERVO, PWM_PAN (GPIO16), PAN_FB (GPIO34) deleted; F4 -> LM2596 7.0 V -> HEAD_ADP (backup Waveshare adapter, tray) -> J6 Micro-Fit -> J19 XH-4 -> STS3215 #7, USB hub port 3; D3 Schottky in series F3 -> VM_LIFT; GPIO35 battery sense (100k/15k) back.
+%% rev C9 2026-12-05 (user decision: no hardware e-stop, "unplug the battery"): main relay, e-stop button + J7 harness, F5, the coil 1N4007 and the GPIO35 sense divider deleted; BUS_SW merged into BUS_AO (every branch keeps its own fuse); J1 XT60 is the stop (open tray top, red PULL tag); GPIO35 spare. Stop = software STOP / DISARM or J1 out.
 %% rev C8 2026-11-23 (demo simplification): brake relays BRK1/BRK2 deleted; lift TMC2209 VM (F3) and the SO-100 bus (F7) on BUS_AO (always-on, they hold through an e-stop); stage TMC2209 VM from F4 (BUS_SW); TVS 1.5KE22A across the lift VM; ladder B / SO100_STOWED / nut switch / J15 deleted.
 %% rev C7 2026-11-23: SO-100 only (elbow module, J16/J16S deleted); TMC2209 on a single-wire UART (GPIO19 TX via 1k, GPIO13 RX), currents from sw/constants.yaml, no Vref; POWER/ARMED LEDs deleted (welded-contact check in firmware); EN tied to GND.
 %% rev C4.1 2026-11-22 (C4 review): J12 path 1x16 AWG/leg, ADuM3160 on the SO-100 USB, first-mate gate. rev C4 2026-11-22: swappable arm module (END_EFFECTOR so100 default | elbow fallback): F7 10 A -> J12 ARM-12V -> J12S -> SO-100; elbow 5 V on gender-reversed J16 -> J16S; TB4 #2 = ARM via J17; F2 10 A + ILIM 2.99 A (rev C3).
@@ -6,7 +8,7 @@
 flowchart TD
     BAT["EP1210 LiFePO4<br/>12.8 V nom / 14.6 V full, 10 Ah<br/>BMS: 10 A cont, 15 A 5 s, trips only >30 A @1 s"]
     F1["F1 ATC 15 A<br/>within 10 cm of + tab<br/>(14 AWG)"]
-    J1["J1 XT60<br/>= master disconnect<br/>(rev C8: lift + SO-100 live as soon as it is in)"]
+    J1["J1 XT60 = THE STOP (rev C9)<br/>open tray top, behind the laptop, plugged from +X<br/>red PULL tag on the battery half; male zip-tied to the tray"]
     AO(["BUS_AO always-on +<br/>14 AWG red"])
     STAR(["STAR_GND bus bar<br/>14 AWG black"])
     FRAME["Extrusion frame<br/>single bond W007"]
@@ -14,60 +16,43 @@ flowchart TD
     BAT -->|"- W003/W005"| STAR
     STAR -->|"W007 14 AWG"| FRAME
 
-    subgraph ESTOP["E-stop chain, mast button only (press, broken wire, unplugged J7, dead battery = relay OFF)"]
-        F5["F5 ATC 2 A (1 A if available)"]
-        J7["J7 ESTOP<br/>the only screw terminal on the bulkhead<br/>(bench only: red-tagged jumper)"]
-        ES["22 mm latching e-stop<br/>NC contact, 3 A<br/>mast top, z ~1070 (~1.05 m)"]
-        COIL["relay coil 86-85 (RLY only, rev C8)<br/>~85 ohm, 0.17 A<br/>1N4007, cathode->86"]
-        F5 -->|W027| J7 -->|W040| ES -->|W041| J7b["J7 return"] -->|W029| COIL -->|W030| STAR
-    end
-    AO -->|"W026 14 AWG (holder lead)"| F5
-
-    RLY{"40 A ISO relay #1 (RLY)<br/>30 = BUS_AO (87a unused, capped)"}
-    AO -->|"W010 14 AWG"| RLY
-    COIL -.->|"energised: 30 to 87"| RLY
-    SW(["BUS_SW switched + (87)<br/>14 AWG orange"])
-    RLY -->|"87 W011"| SW
-
-    subgraph CUT["CUT by e-stop"]
+    subgraph BR["ALWAYS-ON branches (rev C9: no relay; STOP = firmware outputs off, J1 out = all off)"]
         F2["F2 10 A (rev C3)"]
         DRVL["DRV8871 L<br/>ILIM 21.4k = 2.99 A (rev C3)<br/>220 uF"]
         DRVR["DRV8871 R<br/>same"]
         ML["FIT0185 131:1 L<br/>stall 7 A / 4.4 N*m unlimited<br/>1.18 N*m at ILIM"]
         MR["FIT0185 131:1 R"]
         F4["F4 3 A"]
-        BUCK["DFR1015 buck<br/>set to 5 V ONLY<br/>220 uF in, 470 uF out"]
-        F6["F6 5 A<br/>(6th kit holder)"]
-        SP["SER0044 #2 head pan<br/>J6 polarized 4-pin:<br/>20 AWG +5V/GND + PWM + FB<br/>1000 uF at head board"]
+        BUCK["LM2596 adjustable buck (rev C10)<br/>SET 7.0 V, pot locked<br/>module caps only"]
+        HADP["HEAD_ADP: Waveshare Bus Servo Adapter (A) #2<br/>(backup arm's board) on the tray<br/>USB -> hub port 3 'HEAD'"]
+        SP["STS3215 7.4 V version, ID 7: head pan<br/>J6 Micro-Fit 2x2 -> 1.8 m harness -> J19 XH-4<br/>+7V / GND / DATA; NEVER 12 V (ERC C15)"]
         F2 -->|"W014 18 AWG"| DRVL -->|W3L1/W3L2| ML
         F2 -->|"W015 18 AWG"| DRVR -->|W3R1/W3R2| MR
-        F4 -->|"W022 18 AWG"| BUCK -->|"W024 14 AWG"| F6 -->|"W038, W6010, W6011"| SP
+        F4 -->|"W022 18 AWG"| BUCK -->|"W024 18 AWG"| HADP -->|"W6010, W6011, W690"| SP
         VMS["VM_STAGE: 220 uF + 100 nF<br/>EN tied to GND, UART addr 1"]
         T2["TMC #2 stage (arm)<br/>MT-1704HS168A, GT2<br/>0.35 A run / 0.18 A hold (UART), J14"]
         F4 -->|"W019S 18 AWG (rev C8)"| VMS --> T2
-    end
-    subgraph KEEP["ALWAYS-ON (rev C8): hold through an e-stop"]
         F3["F3 5 A"]
+        D3["D3 Schottky (rev C10)<br/>>= 2 A, >= 30 V, band to VM_LIFT<br/>lift back-EMF stays off BUS_AO"]
         VML["VM_LIFT: 470 uF + 100 nF<br/>+ TVS1 1.5KE22A across VM/GND at the socket<br/>(power loss with the lift up: clamps the back-EMF ~22 V)<br/>EN tied to GND, UART addr 0"]
         T1["TMC #1 lift<br/>MT-1704HS168A, Tr8x8 (rev C5)<br/>0.80 A run = hold (UART): holds the carriage, stays homed"]
-        F3 -->|"W019 18 AWG"| VML --> T1
+        F3 -->|"W019 18 AWG"| D3 -->|W019D| VML --> T1
         F7["F7 10 A (rev C4, 7th holder)"]
-        SO["SO-100 (the only end effector): 6x STS3215 12 V<br/>J12 ARM-12V XT30 -> 1x16 AWG per leg -> J12S<br/>470 uF/35 V + Waveshare adapter on the deck<br/>USB via ADuM3160 isolator<br/>e-stop: torque stays on, driver stops commanding"]
+        SO["SO-100 (the only end effector): 6x STS3215 12 V<br/>J12 ARM-12V XT30 -> 1x16 AWG per leg -> J12S<br/>470 uF/35 V + Waveshare adapter on the deck<br/>USB via ADuM3160 isolator<br/>STOP: torque stays on, driver stops commanding"]
         F7 -->|"W046, W5200, W5300"| SO
     end
-    SW -->|W013| F2
-    SW -->|W021| F4
+    AO -->|"W013 (rev C9)"| F2
+    AO -->|"W021 (rev C9)"| F4
     AO -->|"W018 (rev C8)"| F3
     AO -->|"W045 14 AWG (rev C8)"| F7
-    COIL -.->|"W031: 100k at the 86 lead / 15k"| ADC35["ESP32 GPIO35<br/>e-stop state < 1 ms + battery V"]
 
     subgraph USB["Laptop battery domain: ThinkPad P1 Gen 7, 4 ports, NO hub"]
         LAP["P1 Gen 7 (own battery, lid closed)"]
-        ESP["ESP32-DevKitC (38-pin)<br/>USB powered ONLY (5V/VIN pin empty), socketed<br/>TB4 #1, micro-USB to C"]
+        ESP["ESP32-DevKitC (38-pin)<br/>USB powered ONLY (5V/VIN pin empty), socketed<br/>TB4 #1, micro-USB to C<br/>GPIO35 = battery sense via 100k / 15k (rev C10)"]
         R33["ESP32 3V3 (AMS1117) ~145 mA:<br/>BNO085, TMC VIO x2 + UART, encoders (3V3 only)"]
         LID["RPLIDAR C1<br/>USB-C 10 Gbps (own port)"]
         CAM["C270 webcam (head)<br/>USB-A port"]
-        OPT["TB4 #2 'ARM' (rev C4): W8010 USB-A ext. -> J17 (stage bracket)<br/>SO-100: Waveshare adapter (CH343, /dev/autocart_so100)"]
+        OPT["TB4 #2 'ARM' (rev C4): W8010 USB-A ext. -> J17 (stage bracket)<br/>SO-100: Waveshare adapter (CH343, /dev/autocart_so100)<br/>rev C10: hub port 3 HEAD = W8030 head adapter (/dev/autocart_head)"]
         LAP -->|"W800"| ESP --> R33
         LAP -->|"W801"| LID
         LAP -->|"W802"| CAM

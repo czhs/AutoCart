@@ -1,6 +1,6 @@
 """Launch test: autocart_sim (MuJoCo, ESP32 emulator, GPU camera) + the unmodified hardware bridge, headless.
 
-Team baseline joint set (spec 2026-11-21 head override): SER0044 pan servo, no tilt axis. Checks the same ROS
+Team baseline joint set (spec 2026-11-21 head override): servo pan on the ESP32 (pre-C10 path, c10:=false), no tilt axis. Checks the same ROS
 interface as the hardware bridge plus sensor fidelity against the sim ground truth.
 """
 import math
@@ -32,7 +32,8 @@ def generate_test_description():
     hw = get_package_share_directory('autocart_hw_bridge')
     return launch.LaunchDescription([
         IncludeLaunchDescription(PythonLaunchDescriptionSource(os.path.join(sim, 'launch', 'sim_world.launch.py')),
-                                 launch_arguments={'port': PORT, 'depth': 'true', 'camera': 'true'}.items()),
+                                 launch_arguments={'port': PORT, 'depth': 'true', 'camera': 'true',
+                                                   'c10': 'false'}.items()),
         TimerAction(period=1.5, actions=[IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(hw, 'launch', 'bridge.launch.py')),
             launch_arguments={'port': PORT, 'use_sim_time': 'true'}.items())]),
@@ -142,14 +143,16 @@ class TestSimBridge(unittest.TestCase):
         d_gt = wrap(yaw_of(g2) - yaw_of(g1))
         assert abs(d_gt) > 1.0 and abs(wrap(d_odom - d_gt)) < math.radians(3.0), (d_odom, d_gt)
 
-        # ---- e-stop through /sim/estop: VSW 0 -> ESTOP; release -> DISARMED; arm un-homed; lift only kept if self-locking
-        assert c.set_bool('/sim/estop', True).success
-        assert c.wait_for(lambda: c.last['/estop'].data and c.status().mode == RobotStatus.MODE_ESTOP, 2.0)
+        # battery J1 unplugged: drivers silent -> F_DRIVER, lift + arm un-homed (elec rev C9)
+        assert c.set_bool('/sim/estop', True).success   # elec rev C9: = battery unplugged (no hardware e-stop)
+        assert c.wait_for(lambda: 'DRIVER' in c.status().active_faults, 2.0)
+        assert c.status().mode != RobotStatus.MODE_ESTOP
         assert c.set_bool('/sim/estop', False).success
+        time.sleep(0.2)
+        c.trigger('/autocart/clear_fault')
         assert c.wait_for(lambda: c.status().mode == RobotStatus.MODE_DISARMED, 2.0)
         st = c.status()
-        assert ('lift_joint' in st.homed_joints) == bool(_C['lift']['self_locking']) \
-            and 'arm_joint' not in st.homed_joints, st.homed_joints
+        assert 'lift_joint' not in st.homed_joints and 'arm_joint' not in st.homed_joints, st.homed_joints
 
         # ---- /sim/reset: world + ESP32 power cycle; bridge keeps the link
         assert c.trigger('/sim/reset').success

@@ -175,9 +175,9 @@ def test_gate_close_freezes_and_comm_loss_stops_writes():
     drv.set_robot_state(False)                                  # DISARMED / FAULT
     run(drv, clk, 0.1)
     assert drv.motion is None and drv.last_result['code'] == D.NOT_ENABLED
-    # power loss (J1 out / F7 blown; rev C8: an e-stop alone no longer cuts the bus) -> no answers -> comm lost after
-    # 3 ticks, then no writes at all
-    drv.set_robot_state(False, estop=True)
+    # power loss (battery J1 unplugged / F7 blown; elec rev C9: the only way the bus goes dead) -> no answers -> comm
+    # lost after 3 ticks, then no writes at all
+    drv.set_robot_state(False)
     bus.dead = True
     run(drv, clk, 0.2)
     assert not drv.powered and not drv.enabled
@@ -195,23 +195,24 @@ def test_gate_close_freezes_and_comm_loss_stops_writes():
         assert abs(s.get('Goal_Position') - s.get('Present_Position')) <= 2
 
 
-def test_estop_keeps_torque_and_holds_pose():
-    """Elec rev C8: the SO-100 bus is on the always-on bus. An e-stop aborts the path with one freeze, the torque stays
-    on (the arm holds the item instead of folding), nothing else is written until re-ARM; then paths run again."""
+def test_software_stop_keeps_torque_and_holds_pose():
+    """Elec rev C9: no hardware e-stop; the SO-100 bus is on the always-on bus. A software stop (DISARM) aborts the path
+    with one freeze, the torque stays on (the arm holds the item instead of folding), nothing else is written until
+    re-ARM; then paths run again."""
     drv, bus, clk = make()
     run(drv, clk, 0.1)
     drv.enable(True)
     drv.start_path(['shoulder_lift'], [[1.2]], 0.3, 'move')
     run(drv, clk, 0.5)
-    drv.set_robot_state(False, estop=True)
+    drv.set_robot_state(False)
     run(drv, clk, 0.1)
-    assert drv.motion is None and drv.last_result['code'] == D.ESTOP
+    assert drv.motion is None and drv.last_result['code'] == D.NOT_ENABLED
     assert drv.powered and drv.enabled                          # torque stays on
     assert all(s.reg[40] == 1 for s in bus.servos.values())
     held = {j: v for j, v in drv.q.items()}
     n = len(bus.writes)
     run(drv, clk, 2.0)
-    assert len(bus.writes) == n                                 # no commands while e-stopped
+    assert len(bus.writes) == n                                 # no commands while disarmed
     assert all(abs(drv.q[j] - held[j]) < 0.02 for j in held)    # pose held
     assert not drv.start_path(['shoulder_lift'], [[0.5]], 1.0, 'refused')[0]
     drv.set_robot_state(True)                                   # released + re-ARMed

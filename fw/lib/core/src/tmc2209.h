@@ -6,9 +6,10 @@
 // The ESP32 receives its own TX bytes (single-wire bus: TX -> 1k -> bus <- RX), so every transaction first skips its
 // echo. Platform independent (the bytes go through Hal::tmcUartWrite / tmcUartRead), unit-tested against SimHal.
 //
-// VM (elec rev C8): the LIFT driver is on the always-on bus (BUS_AO, F3): it keeps VM through an e-stop and holds the
-// carriage; it loses VM only on a real power loss (J1 out, F3 / F1 blown, flat pack). The STAGE (arm) driver is on the
-// relay-switched bus (BUS_SW): the e-stop cuts it. tick() therefore takes one VM flag per driver.
+// VM (elec rev C9): no relay, no hardware e-stop: both drivers are on the always-on battery bus (lift F3, stage F4) and
+// lose VM only when the battery is unplugged (J1), a fuse blows or the pack is flat. The firmware has no VM sense: it
+// passes vm = true and infers power from the UART (no reply = unpowered -> ERROR E_NO_REPLY, retried every 2 s; a
+// GSTAT.reset after it comes back = re-configure). tick() keeps one VM flag per driver for the tests / standalone build.
 // Per driver:
 //   OFF      VM absent: nothing to talk to. The driver loses every register with VM.
 //   CONFIG   VM present: IOIN (chip + straps) -> IFCNT -> 7 writes -> IFCNT (+7) -> read back GCONF / CHOPCONF /
@@ -68,8 +69,7 @@ enum Err : uint8_t {
   E_OVERTEMP = 6,      // DRV_STATUS.ot (or GSTAT.drv_err with ot)
   E_SHORT = 7,         // DRV_STATUS s2ga / s2gb / s2vsa / s2vsb (or GSTAT.drv_err)
   E_UV_CP = 8,         // GSTAT.uv_cp: charge-pump undervoltage
-  E_VM_WHILE_ESTOP = 9 // the STAGE driver answers > 3 s into an e-stop: BUS_SW is still on -> main relay WELDED
-                       // (rev C8: only the stage driver is probed; the lift driver is on BUS_AO and always answers)
+  // 9 reserved: was E_VM_WHILE_ESTOP (welded main relay), deleted with the relay in elec rev C9
 };
 // E_NO_REPLY detail (Event.data, log text only; FAULT data stays the Err code): which half of the bus failed.
 enum NoReply : uint8_t {
@@ -78,7 +78,7 @@ enum NoReply : uint8_t {
                      // motor power / F3, dead chip)
   NR_BAD_REPLY = 3   // echo OK, a reply came back corrupted (CRC / address): bad contact or noise on the bus
 };
-enum Ev : uint8_t { EV_CONFIGURED = 1, EV_ERROR = 2, EV_RESET = 3, EV_OTPW = 4, EV_WELD = 5 };
+enum Ev : uint8_t { EV_CONFIGURED = 1, EV_ERROR = 2, EV_RESET = 3, EV_OTPW = 4 };  // 5 (EV_WELD) deleted, rev C9
 struct Event {
   uint8_t kind;   // Ev
   uint8_t axis;   // Stepper index (ST_LIFT / ST_ARM); 0xFF = bus-wide
@@ -88,26 +88,22 @@ struct Event {
 
 class Bus {
  public:
-  static constexpr uint32_t SETTLE_MS = 10;      // after VM is seen (VSW ok): POR + charge pump
+  static constexpr uint32_t SETTLE_MS = 10;      // after VM is assumed on (boot): POR + charge pump
   static constexpr uint32_t READ_TIMEOUT_MS = 6; // 12 bytes at 115200 = 1.0 ms + SENDDELAY; generous
   static constexpr uint32_t WRITE_TIMEOUT_MS = 4;
   static constexpr uint32_t POLL_MS = 50;        // one driver per poll: each driver every 100 ms
   static constexpr uint32_t RETRY_MS = 2000;     // ERROR -> try the configure program again
   static constexpr uint8_t ATTEMPTS = 3;
   static constexpr uint8_t POLL_MISS_MAX = 3;
-  static constexpr uint32_t WELD_AFTER_MS = 3000;  // BUS_SW bulk caps are below the TMC UVLO well within 1 s
-  static constexpr uint32_t WELD_PROBE_MS = 1000;
-  static constexpr uint8_t WELD_AXIS = 1;          // rev C8: only the stage (arm) driver is on BUS_SW
 
   void begin();
   void begin(const AxisCfg& lift, const AxisCfg& arm);  // tests
-  // vm_lift: the lift driver has VM (BUS_AO, rev C8). vm_arm: the stage driver has VM (relay closed, VSW armed level).
-  // vm_surely_off: coil-side reading ~0 V (the e-stop is open): the stage driver must go silent (weld probe).
-  void tick(Hal& hal, uint32_t now, bool vm_lift, bool vm_arm, bool vm_surely_off);
+  // vm_lift / vm_arm: the driver may have VM. Rev C9: the robot always passes true (no VM sense; an unpowered driver
+  // simply does not answer). false = known off: no traffic, state OFF (tests, standalone build).
+  void tick(Hal& hal, uint32_t now, bool vm_lift = true, bool vm_arm = true);
 
   bool ready() const { return st_[0] == S_OK && st_[1] == S_OK; }
   bool anyError() const { return st_[0] == S_ERROR || st_[1] == S_ERROR; }
-  bool weld() const { return weld_; }
   uint8_t state(int i) const { return st_[i]; }
   uint8_t err(int i) const { return err_[i]; }
   uint32_t drvStatus(int i) const { return drv_status_[i]; }
@@ -115,7 +111,7 @@ class Bus {
   bool pollEvent(Event& e);
 
  private:
-  enum Purpose : uint8_t { P_NONE, P_PROG, P_POLL_GSTAT, P_POLL_DRV, P_PROBE };
+  enum Purpose : uint8_t { P_NONE, P_PROG, P_POLL_GSTAT, P_POLL_DRV };
   void start(Hal& hal, uint8_t axis, bool read, uint8_t reg, uint32_t val, Purpose p, uint32_t now);
   int service(Hal& hal, uint32_t now, uint32_t* val);  // 0 pending, 1 ok, -1 failed
   void progStep(Hal& hal, int i, uint32_t now);
@@ -138,9 +134,6 @@ class Bus {
   uint8_t poll_axis_ = 0;
   uint32_t next_poll_ = 0;
   uint32_t vm_on_since_[2] = {0, 0};
-  uint32_t vm_off_since_ = 0;
-  uint32_t next_probe_ = 0;
-  bool weld_ = false;
 
   // transaction in flight
   bool busy_ = false;

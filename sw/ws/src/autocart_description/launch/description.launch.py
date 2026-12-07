@@ -31,7 +31,7 @@ def generate_launch_description():
     xacro_file = os.path.join(get_package_share_directory('autocart_description'), 'urdf', 'autocart.urdf.xacro')
     args = ['tilt', 'head_tilt_fixed', 'head_cam_x_up', 'arm_two_stage', 'pan_limit', 'arm_max']
     defaults = {'tilt': 'false', 'head_tilt_fixed': '-0.698', 'head_cam_x_up': 'false', 'arm_two_stage': 'false',
-                'pan_limit': '2.269', 'arm_max': '0.339'}   # close-out 2026-11-22: +-130 deg pan, REV4 reach 339 mm
+                'pan_limit': '2.042', 'arm_max': '0.339'}   # constants pan.limit (+-117 deg, rev C10 STS3215), REV4 reach 339 mm
     cmd = ['xacro ', xacro_file]
     for a in args:
         cmd += [' %s:=' % a, LaunchConfiguration(a)]

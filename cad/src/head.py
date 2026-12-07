@@ -1,4 +1,8 @@
-"""AutoCart HEAD subsystem - REV3.5 (2026-11-22): rev3.4 + review fixes (module-aware: END_EFFECTOR so100 | elbow; one striker/stop
+"""AutoCart HEAD subsystem - REV3.6 (2026-12-05): pan actuator SER0044 (PWM, analog feedback, tabs) -> team-owned Feetech STS3215
+7.4 V bus servo (ID 7, own 7.0 V bus; real geometry from the vendor STEP). Servo pocket + 4 seat posts (4x M2 self-tappers up into the
+case bottom-face holes); horn top / rim / bracket / camera pose / drum / pads / yaw stop / module boundary / USB loop UNCHANGED.
+Yaw stop is simply +-120 (the STS3215 has no internal end stop), soft +-117; J6 = 3-wire 7 V bus leg.
+REV3.5 (2026-11-22): rev3.4 + review fixes (module-aware: END_EFFECTOR so100 | elbow; one striker/stop
 bolt length M5x35; lobe-to-rim RIB; go/no-go checks; pan-repeatability gate; servo-travel-driven stop angle).
 REV3.4: rev3.3 + CR-MECH1 metal yaw stop (the PETG lug contact is gone).
 REV3.3: rev3.2 + review fixes (assemblable cable path, drum window, XH-4 outside the
@@ -6,9 +10,10 @@ drum, yaw stop +-120 / soft +-117, 0.5 mm tilt gap, captive mast bolts, rim inde
 REV3.2: rev3.1 + CR-H1 pads + R-H2 external yaw stop + keyed C270 + iPhone provision.
 
 What it is (the simplest robust head that meets the requirements):
-  * ONE actuator: a DFRobot SER0044 (270 deg, metal gear, analog feedback, same part as gripper and elbow) DIRECT-DRIVES the pan stage
-    (soft +-117, EXTERNAL stop +-120, servo internal +-135: 15 deg margin > the 7.2 deg horn-spline clocking error). No belt, no bearings, no homing switch, no tilt axis.
-  * Pan stage = cam_bracket: a Ø78 RIM (on the horn, 4x M3 into the tapped aluminium horn) + the portrait C270 saddle at fixed tilt -40.
+  * ONE actuator: a Feetech STS3215 7.4 V bus servo (team-owned, SO-100 housing; 360 deg 12-bit magnetic encoder, position mode, NO
+    internal end stop) DIRECT-DRIVES the pan stage: soft +-117 (software + the servo's angle-limit registers), EXTERNAL metal stop +-120
+    (protects the camera USB loop if the servo is mis-commanded or mis-calibrated). No belt, no bearings, no homing switch, no tilt axis.
+  * Pan stage = cam_bracket: a Ø78 RIM (on the stock Ø20 horn, 4x M3 on Ø14) + the portrait C270 saddle at fixed tilt -40.
   * CR-H1: the cradle is a DRUM - floor + skirt r 35..38 with 4 raised pads 1.0 mm under the rim. A tilt shove lands the rim on the pads
     after 0.8-1.1 deg (0.5 mm gap); the servo output never carries it.
   * CR-MECH1 (rev3.4) yaw stop = the R-E1 elbow stop: STRIKER = M5x35 SHCS hanging HEAD-DOWN from a 10 mm rim lobe at r 45 with a
@@ -20,7 +25,8 @@ What it is (the simplest robust head that meets the requirements):
   * USB lead: bracket P-clip -> rim slot 18 x 10 (USB-A plug passes) -> free loop INSIDE the drum (no pinch points) -> floor P-clip
     -> floor NOTCH (open to the -X skirt window: the cable is laid in, no plug to thread) -> mast.
   * Skirt WINDOW at -X (160..207 deg, z 0..30): floor P-clip tightened and USB loop inspected with the bracket on.
-  * Servo pigtail -> floor notch -> JST-XH 4 mated BELOW the cradle (reachable without touching the bracket).
+  * Servo stock 3-pin bus lead -> -X end-wall slot -> floor notch -> JST-XH 4 mated BELOW the cradle (1 V+ 7.0 V, 2 GND, 3 DATA, 4 empty;
+    "7.4 V HEAD ONLY - never on the 12 V arm bus"), reachable without touching the bracket.
   * No-servo fallback: one M3x20 through the hub into a captive nyloc pins the head at pan 0.
 
   * MODULE-NEUTRAL (rev3.5): nothing in the head changes between the SO-100 (default) and the elbow module (same 2x M5, J6 XH-4, USB);
@@ -29,8 +35,8 @@ What it is (the simplest robust head that meets the requirements):
 
 Printed: head_cradle (PETG), cam_bracket (PETG, +1 spare), stop_sleeve_tpu x3 + 3 spares (TPU; same part as the elbow stop sleeves, but
 printed with the head in EVERY module configuration - SO-100 bumper-nose batch). Module boundary: 2x M5x20 into the mast top bores
-(captive in the pad sleeves, tightened through the rim access holes at pan 0) + ONE 4-way latching JST-XH (below the cradle) + the
-webcam's own USB lead.
+(captive in the pad sleeves, tightened through the rim access holes at pan 0) + ONE 4-way latching JST-XH (below the cradle; 3 wires
+used: 7 V bus) + the webcam's own USB lead.
 
 Head-local frame: origin on the pan axis (-165, -85) at the mast top face z = 1110; axes parallel to global. Pan 0 = optical axis +X,
 +pan = CCW about +Z. Unreachable wedge (+-120 .. 180) is at +X for the striker (pan-frame -X) - that is where the stop bolts sit.
@@ -45,7 +51,7 @@ from common import (bbox, render, interferences, check_printable, export_subsyst
                     C_BOUGHT, C_OWNED, C_PRINTED, C_ALU, C_DARK, OUT)
 
 NAME = "head"
-REV = "rev3.5 (rev3.4 CR-MECH1 metal yaw stop + review: module-aware, 3x M5x35, lobe-to-rim rib, go/no-go checks, pan-repeatability gate), 2026-11-22"
+REV = "rev3.6 (pan servo SER0044 -> STS3215 7.4 V bus servo ID 7; stop simply +-120; camera pose unchanged), 2026-12-05"
 MODULE = getattr(spec, "END_EFFECTOR", "elbow")             # "so100" (default) | "elbow" - head hardware is identical; targets/checks differ
 
 # ---------------- interface / frame ----------------
@@ -55,22 +61,36 @@ Z0 = spec.HEAD_BASE_Z                                # 1110 mast top face
 BORES = [(x - AX, y - AY) for x, y in spec.MAST_TOP_BORES_XY]      # local (-10,-25), (10,-25)
 MAST_LOC = dict(x=(spec.MAST["x"][0] - AX, spec.MAST["x"][1] - AX), y=(spec.MAST["y"][0] - AY, spec.MAST["y"][1] - AY))  # x -20..20, y -35..-15
 
-# ---------------- pan servo: DFRobot SER0044 (DSS-M15S) - same model as arm.py servo_local() ----------------
-SV = dict(L=40.0, W=20.0, H=40.5, tab_L=54.5, tab_W=18.0, tab_t=2.5, tab_z=27.8, tab_hole_dx=24.75, tab_hole_dy=5.0,
-          shaft_x=10.0, boss_r=3.0, boss_h=4.0, horn_r=10.0, horn_t=3.0, mass=0.060,
-          stall_Nm=0.90, stall_hot_Nm=0.77)            # plan/actuators.md: 11.5 kg.cm @ 6 V -> 0.90 N.m @ 4.8 V, 0.77 hot (design)
-SV_BASE_Z = 9.0                                      # servo body bottom (local); horn top = 9 + 47.5 = 56.5 (abs 1166.5)
-HORN_TOP = SV_BASE_Z + SV["H"] + SV["boss_h"] + SV["horn_t"]      # 56.5
-TAB_Z0 = SV_BASE_Z + SV["tab_z"]                     # 36.8 tab underside = cradle tab shelf
-SV_X0 = -SV["shaft_x"]                               # body spans x -10 .. +30 (shaft on the pan axis, body toward +X)
-CLR = 0.4                                            # servo pocket clearance per side (hobby-servo cases vary +-0.3)
+# ---------------- pan servo: Feetech STS3215, 7.4 V version (team-owned; same housing as the 12 V SO-100 servos) ----------------
+# rev3.6: geometry = vendor STEP cad/so100/vendor/step/STS3215_03a.step (TheRobotStudio SO-ARM100, Apache-2.0), measured 2026-12-05.
+#   STEP frame: output axis +Z at (12.5, 0); case 45.4 x 24.8, z -15.9..15.9 over the covers (main body -14.4..14.4); Ø9 output boss
+#   14.7..16.2; stock Ø20 x 2.5 disc horn 16.2..18.7, horn screw head to 20.2; 4 horn holes Ø2.5 (tapped M3) on Ø14 at 45/135/225/315;
+#   rear passive horn Ø20 at -17.7..-15.6 (NOT fitted on the head: removed from the model); 2 bus connectors on the bottom face at
+#   x -1.55 (pins vertical, to z -19.4); case holes Ø1.5 (M2 self-tapping) on the bottom face at (4.2, +-10.25) and (-20.3, +-10.25);
+#   a 1.8 mm raised pad on the bottom face at x -17.4..-7.4, y +-9.2 (the far seat posts start 0.3 mm past it).
+# Head-local: Rz 180 (body toward +X, as the SER0044 was) with the horn top on HORN_TOP 56.5 (UNCHANGED -> rim, pads, stop columns and
+# the camera pose do not move). The shorter case sits higher: bottom face 21.9 on 4 printed seat posts, 4x M2 up into its bottom holes.
+SV_STEP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "so100", "vendor", "step", "STS3215_03a.step")
+SV = dict(L=45.4, W=24.8, shaft_x=10.2, step_shaft_x=12.5, step_horn_top=18.7, step_case_bot=-15.9, step_body_top=14.4,
+          step_holes_x=(4.2, -20.3), hole_dy=10.25, step_bot_pad_x=(-17.4, -7.4), horn_r=10.0, horn_t=2.5, mass=0.055,
+          stall_Nm=1.80, stall_hot_Nm=1.50)            # 7.4 V STS3215: 19.5 kg.cm at 7.4 V -> ~1.8 N.m at the 7.0 V bus (ESTIMATE), ~1.5 hot
+HORN_TOP = 56.5                                      # horn top = rim underside (abs 1166.5), unchanged since rev3.2: keeps the camera pose
+SV_DZ = HORN_TOP - SV["step_horn_top"]               # 37.8: STEP z -> head-local z
+SV_BASE_Z = SV_DZ + SV["step_case_bot"]              # 21.9 case bottom face = seat-post tops
+SV_TOP_Z = SV_DZ + SV["step_body_top"]               # 52.2 case top beside the output boss
+SV_X0 = -SV["shaft_x"]                               # body spans x -10.2 .. +35.2 (shaft on the pan axis, body toward +X)
+SV_HOLES = [(SV["step_shaft_x"] - hx, s * SV["hole_dy"]) for hx in SV["step_holes_x"] for s in (-1, 1)]   # local (8.3 | 32.8, +-10.25)
+CLR = 0.4                                            # servo pocket clearance per side
 
 # ---------------- cradle ----------------
 WALL = 3.0
-POCKET = dict(x=(SV_X0 - CLR, SV_X0 + SV["L"] + CLR), y=(-SV["W"] / 2 - CLR, SV["W"] / 2 + CLR))      # -10.4..30.4, +-10.4
-TAB_OPEN_X = (SV_X0 + SV["L"] / 2 - SV["tab_L"] / 2 - CLR, SV_X0 + SV["L"] / 2 + SV["tab_L"] / 2 + CLR)   # -17.65 .. 37.65
-CR_X = (TAB_OPEN_X[0] - 2.0, TAB_OPEN_X[1] + 2.0)  # -19.65 .. 39.65 (tab ears + nut slots only)
-CR_Y = (POCKET["y"][0] - WALL, POCKET["y"][1] + WALL)  # -13.4 .. 13.4 servo block
+POCKET = dict(x=(SV_X0 - CLR, SV_X0 + SV["L"] + CLR), y=(-SV["W"] / 2 - CLR, SV["W"] / 2 + CLR))      # -10.6..35.6, +-12.8
+CR_X = (POCKET["x"][0] - WALL, POCKET["x"][1] + WALL)  # -13.6 .. 38.6 servo block
+CR_Y = (POCKET["y"][0] - WALL, POCKET["y"][1] + WALL)  # -15.8 .. 15.8
+BLOCK_TOP = 40.0                                     # pocket walls guide the case z 21.9..40 (side walls stay low: USB loop room)
+END_CAP_X0 = SV_X0 + SV["L"] - 4.0                   # 31.2: +X end cap to the skirt top - the servo tail (corner r 37.3) passes the skirt r 35
+SEAT = dict(dx=3.0, y_in=6.0, plate=3.0, cb_d=4.2, hole_d=2.4, screw="M2x6 self-tapping (STS3215 / SO-100 kit case screws)")
+LEAD_SLOT_W = 6.0                                    # -X end-wall slot (open top) for the stock 3-pin bus lead, laid in
 PAD = dict(x=(-24.0, 24.0), y=(-38.0, -12.0), t=8.2, lip=2.0)    # pad over the mast only: 8.2 clamped PETG over 8.0 sleeves; 2 mm lip
 MAST_SOCKET = dict(x=(MAST_LOC["x"][0] - 0.3, 60.0), y=(MAST_LOC["y"][0] - 0.3, MAST_LOC["y"][1] + 0.3))   # open to +X
 STOP_GAP = 0.5                                       # rev3.3: nominal rim-to-pad gap, accept 0.3..0.8 (feeler), NO shimming
@@ -86,7 +106,7 @@ FLOOR_T = 2.0                                        # drum floor z -2..0 (first
 CABLE_NOTCH = dict(x=(-41.0, -25.0), y=(-14.0, -7.0))
 WINDOW = dict(a=(160.0, 207.0), z=(0.0, 30.0))         # skirt cut-out, cradle frame (chord ~28 mm at r 35)
 IDX_GROOVES = (0.0, 90.0)                             # 1 x 1 mm vertical grooves on the skirt outer face (pan 0 / +90 index marks)
-# CR-MECH1 (rev3.4) external YAW STOP at +-120 deg (servo internal +-135, soft +-117) = the R-E1 elbow stop (plan/actuators.md):
+# CR-MECH1 (rev3.4) external YAW STOP at +-120 deg (soft +-117; rev3.6: the STS3215 has no internal end stop) = the R-E1 elbow stop (plan/actuators.md):
 #   STRIKER (pan stage, pan-frame 180 deg, r 45): M5x35 SHCS HEAD DOWN, TPU 95A sleeve 5.2 x 9 x 10 captured between the head and the
 #     rim-lobe underside, up through the 10 mm lobe, DIN 125 + M5 nyloc on top.  Column z 41.5..56.5 (head 41.5..46.5, sleeve 46.5..56.5).
 #   STOP BOLTS (cradle, +-STOP_ANG, r 45): M5x35 SHCS HEAD UP, the same TPU sleeve captured under the head, down through a PETG lug into
@@ -96,10 +116,9 @@ IDX_GROOVES = (0.0, 90.0)                             # 1 x 1 mm vertical groove
 #   (r 35..38, z <= 55) on every pan; r 45 is outside it and lowers the stop force by 22 %.
 #   BOLTS: class 12.9 (black alloy, the normal kit SHCS) - NOT A2 stainless (A2-70 yield 450 MPa fails the dynamic case).
 #   rev3.5: ONE length for all three (M5x35): an M5x30 in a lug engages only ~2.5 mm of the nyloc (below the nylon ring) -> loose stop.
-# rev3.5 (review M4a): the stop must come >= 8 deg before the servo's own end (7.2 deg spline clocking + 0.8). Day 0 measures the real
-# half-travel with the horn on (many '270 deg' servos give ~250 = +-125); edit SERVO_HALF_TRAVEL_DEG, re-run, THEN print the cradle.
-SERVO_HALF_TRAVEL_DEG = 135.0                                         # DAY-0 MEASURE (end to end / 2, horn on)
-YAW_STOP_DEG = float(min(120.0, math.floor(SERVO_HALF_TRAVEL_DEG - 8.0)))
+# rev3.6: the STS3215 turns 360 deg (magnetic encoder, position mode, no internal end stop) and its centre is set in software
+# (head_calibrate), so there is no servo-travel / spline-clocking margin any more: the stop is simply +-120.
+YAW_STOP_DEG = 120.0
 SLV = dict(od=9.0, id=5.2, l=10.0)                                   # TPU 95A stop sleeve (same part as the elbow R-E1 sleeves)
 STRIKER = dict(r=45.0, ang=180.0, bolt="M5x35", bolt_l=35.0, head_d=8.5, head_h=5.0, washer_t=1.0, nut_h=5.0, hole=5.5)
 STOP = dict(r=45.0, bolt="M5x35", bolt_l=35.0, head_d=8.5, head_h=5.0, nut_af=8.0, nut_h=5.0, hole=5.5)
@@ -108,11 +127,11 @@ STOP_ANG = 180.0 - YAW_STOP_DEG - 2 * math.degrees(math.asin(STOP_CC / 2 / STOP[
 STOP_HEAD_TOP = HORN_TOP - 1.5                                         # 55.0 = 1.5 mm under the rim/lobe underside (HORN_TOP 56.5)
 LUG_TOP = STOP_HEAD_TOP - STOP["head_h"] - SLV["l"]                   # 40.0 lug top = stop-sleeve seat
 LUG = dict(boss_r=7.0, r0=38.0 - 0.5, bore_z0=12.0, nut_z=(17.2, 22.7), slot_w=8.2)   # Ø14 boss + web to the skirt; nyloc slot opens radially out
-HORN_RECESS_R = 11.5                                # clearance around the rotating Ø20 horn above the body top
-NUT_SLOT = dict(w=5.9, h=4.2, z0=30.0)               # side-entry M3 nyloc slots under the tab shelf
+HORN_RECESS_R = 11.5                                # clearance around the rotating Ø20 horn above the case top
+NUT_SLOT = dict(w=5.9, h=4.2)                        # side-entry M3 nyloc slot (fallback pin)
 SLEEVE = dict(od=8.0, id=5.0, l=8.0, bore=7.9)       # alu spacer pressed into the pad: M5 clamp is metal to metal
-PCLIP_EAR = dict(x=(-31.0, CR_X[0] + 0.01), y=(-6.0, 6.0), z=(-PAD["lip"], 5.0))   # -X: USB P-clip (fixed end of the loop), nyloc pocket from below
-PIN = dict(xy=(0.0, -17.0), boss_r=4.5, nut_z0=40.0, screw="M3x20 SHCS")   # no-servo fallback pin at pan 0
+PCLIP_EAR = dict(x=(-31.0, -19.64), y=(-6.0, 6.0), z=(-PAD["lip"], 5.0))   # -X: USB P-clip (fixed end of the loop), nyloc pocket from below
+PIN = dict(xy=(0.0, -18.0), boss_r=4.5, nut_z0=40.0, screw="M3x20 SHCS")   # no-servo fallback pin at pan 0 (rev3.6: y -17 -> -18, 1.9 mm to the wider pocket)
 XH4 = dict(x=(-33.0, -27.0), y=(-16.7, -4.3), z=(-28.0, -8.0), mass=0.004)  # rev3.3: mated JST-XH 4 pair hanging BELOW the floor notch
 
 # ---------------- camera: Logitech C270, shell ON, monitor clip removed (PLACEHOLDER body - caliper at T0) ----------------
@@ -126,7 +145,7 @@ SAD = dict(c=0.5, t=2.5, t_end=3.0, lip=3.0, top_u=32.0, zip_u=(-22.0, 12.0), zi
 TILT_FIXED_DEG = -40.0                               # view study below; T0 measures the real FOV before printing
 CAM_Y = 30.0                                         # saddle +Y of the pan axis: 4 horn screws + pin reachable from above
 XC = 25.0                                            # camera body centre forward of the pan axis (pan 0)
-HUB = dict(r=39.0, t=5.0, centre_d=7.0, screw_r=7.0, screw_ang=(0.0, 90.0, 180.0, 270.0))     # hub = RIM r 39 (covers the pads r 35..38)
+HUB = dict(r=39.0, t=5.0, centre_d=7.0, screw_r=7.0, screw_ang=(45.0, 135.0, 225.0, 315.0))  # hub = RIM r 39; screws = STS3215 horn holes (Ø14, 45 deg)
 LOBE = dict(r_tip=STRIKER["r"] + 8.0, w=16.0, t=10.0)   # rim lobe that carries the striker (pan-frame 180 deg): 16 wide, 10 thick
                                                      # (rim 5 + 5 boss grown UP from the rim, so the bracket still prints rim-down)
 # rev3.5 (review M1): the 10 mm boss continues inboard as a RIB to r 14 on the pan-frame y -8..+1 band (clear of the USB slot corner at
@@ -146,7 +165,7 @@ PHONE = dict(nut_xy=((-22.0, -10.0), (22.0, -10.0)), nut_af=5.6, nut_depth=2.6, 
 
 PETG = 1.27e-3                                       # g/mm3
 FILL = 0.70                                          # wall-dominated small parts, 4 walls / 30 % gyroid (planning)
-PAN_MECH = YAW_STOP_DEG                               # external yaw stop (servo internal stop SERVO_HALF_TRAVEL_DEG)
+PAN_MECH = YAW_STOP_DEG                               # external yaw stop (the servo itself has none)
 PAN_SOFT = YAW_STOP_DEG - 3.0                       # 117 (rev3.3 review H3: 3 deg under the stop): fw PAN limit 2.042 rad
 SLEW_DEG_S = 90.0                                    # contract default pan_vmax 1.57 rad/s, pan_accel 3 rad/s^2 (never raise)
 ACC_RAD_S2 = 3.0
@@ -164,12 +183,16 @@ ZC = BASE_TOP - 1.0 - (SAD_N * N_VEC[2] + SAD_U0 * U_VEC[2])
 CAM_C = (XC, CAM_Y, ZC)
 
 ASSUMPTIONS = [
-    "SER0044 / DSS-M15S dimensions as arm.py servo_local(): body 40 x 20 x 40.5, tabs 54.5 x 18 x 2.5 at 27.8 with holes 49.5 x 10, "
-    "output shaft 10 mm from the body end, Ø20 x 3 metal disc horn, horn top 47.5 above the body base. MEASURE on day 0 (tab-to-horn-top "
-    "sets the 0.5 mm rim-to-pad gap, accept 0.3-0.8 by feeler; shaft offset sets the pan axis).",
-    "Horn: 4 holes M3 on Ø14 at 0/90/180/270 ASSUMED tapped in an aluminium disc horn -> 4x M3x8 + medium threadlocker. DAY-0 CHECK. If the "
-    "kit horn is plastic or the holes are plain: buy a 25T aluminium CLAMP-type disc horn with tapped M3 (~$3-6); never self-tap into plastic.",
-    "SER0044 (plan/actuators.md): 11.5 kg.cm at 6 V -> 0.90 N.m nominal at 4.8-5 V, 0.77 N.m hot = design stall; a 2.5 N.m yaw shove backdrives it by design.",
+    "STS3215 (7.4 V version) = the vendor STEP cad/so100/vendor/step/STS3215_03a.step (SO-ARM100 repo, Apache-2.0), imported as the bought "
+    "body: case 45.4 x 24.8 x 31.8 (covers), output shaft 10.2 mm from the +X end, stock Ø20 x 2.5 horn on a Ø9 boss, horn top 34.6 above "
+    "the case bottom face (sets the 0.5 mm rim-to-pad gap, accept 0.3-0.8 by feeler), 2 bus connectors on the bottom face 14 mm from the "
+    "shaft. Fixing: 4x M2 self-tapping (the STS3215 / SO-100 kit case screws) up through the 3 mm seat-post tops into the bottom-face holes "
+    "(8.3 | 32.8, +-10.25 head-local; Ø1.5 pilots). Rear passive horn NOT fitted. Mass 55 g.",
+    "Horn: the STS3215's stock Ø20 aluminium disc horn, 4 holes Ø2.5 (tapped M3) on Ø14 -> 4x M3x8 + medium threadlocker (0.5 mm under the "
+    "horn, 1.3 mm clear of the case). DAY-0 CHECK that the holes are threaded; if not, M3x8 self-tapping into the aluminium is NOT allowed - "
+    "tap M3. The horn's clocking on the spline is free: pan 0 is set in software (head_calibrate), not by the spline.",
+    "STS3215 7.4 V: 19.5 kg.cm stall at 7.4 V -> ~1.8 N.m at the 7.0 V head bus (ESTIMATE, linear), ~1.5 N.m hot = design; a 2.5 N.m yaw "
+    "shove overloads it (overload protection / torque limit) - the stop bolts and the pads carry the abuse loads, not the servo.",
     "Camera: Logitech C270 with the shell ON and the monitor clip removed, PLACEHOLDER body 72 (long) x 32 x 30 deep, lens Ø14 centred on the "
     "front face, cable boot on the back face 24 mm from the centre toward one end, 70 g incl. 100 mm of lead. Caliper the real shell at T0 "
     "and edit CAM; the saddle has 0.5 mm clearance per side. No teardown.",
@@ -179,8 +202,9 @@ ASSUMPTIONS = [
     "conservative for chunky parts.",
     "Mast top: the 2 centre bores are TAPPED M5 by the team (spec interface), >= 12 mm deep. Nothing of the lift above z 1100 in the "
     "cradle footprint (lift_top_cap top 1100, e-stop body z <= 1084).",
-    "Head harness: one 4-core 22 AWG cable (+5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB), ~1.3 m tray -> head, JST-XH 4 (3 A) at the head; the "
-    "1000 uF bulk cap sits at the tray end of the servo rail, the PAN_FB RC at the ESP32 (elec change request).",
+    "Head harness (rev3.6): 3 conductors (V+ 7.0 V, GND, DATA) ~1.3 m tray -> head = the STS3215's own half-duplex bus from the tray "
+    "bus-servo adapter (7.0 V buck), servo ID 7 alone on that bus; JST-XH 4 at the head (pin 4 empty). '7.4 V HEAD ONLY - never on the "
+    "12 V arm bus' (label at the XH and at the tray).",
 ]
 
 
@@ -223,21 +247,16 @@ def _cam_pt(xc, yc, zc):
 
 # ---------------- parts ----------------
 def servo_local():
-    """SER0044 incl. Ø20 horn, shaft on local origin, body toward +X, base at z = SV_BASE_Z (head-local)."""
-    body = _box(SV_X0, SV_X0 + SV["L"], -SV["W"] / 2, SV["W"] / 2, 0, SV["H"])
-    tabs = _box(SV_X0 + SV["L"] / 2 - SV["tab_L"] / 2, SV_X0 + SV["L"] / 2 + SV["tab_L"] / 2, -SV["tab_W"] / 2, SV["tab_W"] / 2,
-                SV["tab_z"], SV["tab_z"] + SV["tab_t"])
-    for dx in (-SV["tab_hole_dx"], SV["tab_hole_dx"]):
-        for dy in (-SV["tab_hole_dy"], SV["tab_hole_dy"]):
-            tabs = tabs.cut(_cyl(1.6, SV["tab_z"] - 1, SV["tab_z"] + 4, (SV_X0 + SV["L"] / 2 + dx, dy)))
-    s = body.union(tabs).union(_cyl(SV["boss_r"], SV["H"], SV["H"] + SV["boss_h"]))
-    s = s.union(_cyl(SV["horn_r"], SV["H"] + SV["boss_h"], SV["H"] + SV["boss_h"] + SV["horn_t"]))
-    return s.translate((0, 0, SV_BASE_Z))
-
-
-def tab_holes():
-    cx = SV_X0 + SV["L"] / 2
-    return [(cx + dx, dy) for dx in (-SV["tab_hole_dx"], SV["tab_hole_dx"]) for dy in (-SV["tab_hole_dy"], SV["tab_hole_dy"])]
+    """STS3215 (vendor STEP, rear passive horn removed) incl. the stock Ø20 horn: shaft on the local origin, body toward +X, horn top on
+    HORN_TOP (head-local). Falls back to a plain case + horn block if the STEP is missing."""
+    if os.path.exists(SV_STEP):
+        s = cq.importers.importStep(SV_STEP)
+        passive = _cyl(SV["horn_r"] + 0.05, SV["step_case_bot"] - 4.0, SV["step_case_bot"] + 0.3, (SV["step_shaft_x"], 0.0))
+        s = s.cut(passive)
+    else:
+        s = _box(-22.7, 22.7, -SV["W"] / 2, SV["W"] / 2, SV["step_case_bot"], SV["step_body_top"] + 1.5)
+        s = s.union(_cyl(SV["horn_r"], SV["step_horn_top"] - SV["horn_t"], SV["step_horn_top"], (SV["step_shaft_x"], 0.0)))
+    return s.rotate((0, 0, 0), (0, 0, 1), 180).translate((SV["step_shaft_x"], 0, SV_DZ))
 
 
 def hub_screws():
@@ -257,12 +276,13 @@ def _stop_lug():
 
 
 def make_cradle():
-    """Fixed printed cradle (drum): pad (8.2 over 8.0 alu sleeves) with a 2 mm lip on the mast -X/-Y/+Y faces, servo pocket (0.4/side),
-    tab shelf with side-entry nyloc slots, floor + skirt r 35..38 with 4 raised pads (CR-H1), 2 stop-bolt lugs (+X, CR-MECH1), fallback-pin boss,
+    """Fixed printed cradle (drum): pad (8.2 over 8.0 alu sleeves) with a 2 mm lip on the mast -X/-Y/+Y faces, STS3215 pocket (0.4/side,
+    open bottom) with 4 seat posts (M2 counterbored from below) and a +X end cap round the servo tail, floor + skirt r 35..38 with 4 raised pads (CR-H1), 2 stop-bolt lugs (+X, CR-MECH1), fallback-pin boss,
     -X floor P-clip ear (nyloc pocket below), -X skirt window + floor notch open to it (rev3.3), index grooves at 0 / +90."""
     lip = PAD["lip"]
     c = _box(PAD["x"][0], PAD["x"][1], PAD["y"][0], PAD["y"][1], -lip, PAD["t"])                     # pad (bottom at -2)
-    c = c.union(_box(CR_X[0], CR_X[1], CR_Y[0], CR_Y[1], -lip, TAB_Z0 + 0.01).edges("|Z").fillet(3.0))  # servo block up to the tab shelf
+    c = c.union(_box(CR_X[0], CR_X[1], CR_Y[0], CR_Y[1], -lip, BLOCK_TOP).edges("|Z").fillet(3.0))      # servo block (pocket walls)
+    c = c.union(_box(END_CAP_X0, CR_X[1], CR_Y[0], CR_Y[1], -lip, SKIRT["top"]).edges("|Z").fillet(3.0))   # +X end cap = skirt round the servo tail
     # CR-H1 drum: floor + skirt + 4 raised pads (tilt catch) ; yaw-stop lugs on the skirt (+X wedge)
     c = c.union(_cyl(SKIRT["r_out"], -lip, -lip + FLOOR_T))                                           # floor (first layers)
     c = c.union(_cyl(SKIRT["r_out"], -lip, SKIRT["top"]).cut(_cyl(SKIRT["r_in"], -lip - 1, SKIRT["top"] + 1)))
@@ -276,20 +296,19 @@ def make_cradle():
     # mast socket cut AFTER the unions (close-out 2026-11-22, integration CR): the servo block / stop ring / pin boss start at
     # z = -lip and used to refill the socket, standing the cradle 2 mm proud on the mast top (124.6 mm^3 clash)
     c = c.cut(_box(MAST_SOCKET["x"][0], MAST_SOCKET["x"][1], MAST_SOCKET["y"][0], MAST_SOCKET["y"][1], -lip - 1, 0.0))   # mast socket
-    # servo pocket (open bottom - the tabs carry the servo, the walls only guide it) + tab opening + horn recess
+    # servo pocket (open bottom - the seat posts carry the servo, the walls guide it and take the yaw reaction) + horn recess
     c = c.cut(_box(POCKET["x"][0], POCKET["x"][1], POCKET["y"][0], POCKET["y"][1], -lip - 1, STOP_TOP + 1))
-    c = c.cut(_box(TAB_OPEN_X[0], TAB_OPEN_X[1], POCKET["y"][0], POCKET["y"][1], TAB_Z0, STOP_TOP + 1))
-    c = c.cut(_cyl(HORN_RECESS_R, SV_BASE_Z + SV["H"] - 0.5, STOP_TOP + 1))
-    # servo tab screws (M3x16 down) + side-entry nyloc slots from the nearest end face
-    for (hx, hy) in tab_holes():
-        c = c.cut(_cyl(spec.M3_CLEAR / 2, NUT_SLOT["z0"] - 8, TAB_Z0 + 0.1, (hx, hy)))
-        if hx < 0:
-            c = c.cut(_box(CR_X[0] - 1, hx + 3.3, hy - NUT_SLOT["w"] / 2, hy + NUT_SLOT["w"] / 2, NUT_SLOT["z0"], NUT_SLOT["z0"] + NUT_SLOT["h"]))
-        else:
-            c = c.cut(_box(hx - 3.3, CR_X[1] + 1, hy - NUT_SLOT["w"] / 2, hy + NUT_SLOT["w"] / 2, NUT_SLOT["z0"], NUT_SLOT["z0"] + NUT_SLOT["h"]))
-    # servo lead exit slots in both end walls (lead side unknown until the servo is in hand)
-    for x0, x1 in ((CR_X[0] - 1, POCKET["x"][0] + 0.5), (POCKET["x"][1] - 0.5, CR_X[1] + 1)):
-        c = c.cut(_box(x0, x1, -4.0, 4.0, SV_BASE_Z - 0.5, NUT_SLOT["z0"] - 2.0))
+    c = c.cut(_cyl(HORN_RECESS_R, SV_TOP_Z - 0.5, STOP_TOP + 1))
+    # rev3.6 seat: 4 posts from the bed to the case bottom face (z 21.9) under the 4 case holes; each counterbored from below (driver +
+    # M2 head) with a 3 mm plate under the case; the bus connectors / plug sit between the +-6 mm post faces (x 11.3 .. 29.8)
+    for (hx, hy) in SV_HOLES:
+        ys = (SEAT["y_in"], POCKET["y"][1] + 0.01) if hy > 0 else (POCKET["y"][0] - 0.01, -SEAT["y_in"])
+        x0 = hx - SEAT["dx"] if hx < 20.0 else max(hx - SEAT["dx"], SV["step_shaft_x"] - SV["step_bot_pad_x"][0] + 0.3)   # clear the bottom pad
+        c = c.union(_box(x0, hx + SEAT["dx"], ys[0], ys[1], -lip, SV_BASE_Z))
+        c = c.cut(_cyl(SEAT["cb_d"] / 2, -lip - 1, SV_BASE_Z - SEAT["plate"], (hx, hy)))
+        c = c.cut(_cyl(SEAT["hole_d"] / 2, -lip - 1, SV_BASE_Z + 0.1, (hx, hy)))
+    # servo bus lead exit: slot in the -X end wall, open at the top (lead laid in as the servo drops in), floor kept
+    c = c.cut(_box(CR_X[0] - 1, POCKET["x"][0] + 0.5, -LEAD_SLOT_W / 2, LEAD_SLOT_W / 2, 0.0, BLOCK_TOP + 1))
     # mast M5: Ø7.9 press bores for the 8x5x8 alu sleeves (sleeve bottom on the mast, top 0.2 under the pad top)
     for (bx, by) in BORES:
         c = c.cut(_cyl(SLEEVE["bore"] / 2, -lip - 1, PAD["t"] + 1, (bx, by)))
@@ -301,7 +320,7 @@ def make_cradle():
     ex = (PCLIP_EAR["x"][0] + PCLIP_EAR["x"][1]) / 2 - 1.0
     c = c.cut(_cyl(spec.M3_CLEAR / 2, -5, 10, (ex, 0)))
     c = c.cut(cq.Workplane("XY").polygon(6, 5.6 / math.cos(math.radians(30))).extrude(4.2).translate((ex, 0, -lip - 0.01)))
-    # rev3.3: skirt window (-X) + floor notch open to it (USB down, servo pigtail down; both laid in from outside)
+    # rev3.3: skirt window (-X) + floor notch open to it (USB down, servo bus lead down; both laid in from outside)
     c = c.cut(_sector(SKIRT["r_in"] - 1.0, SKIRT["r_out"] + 1.0, WINDOW["a"][0], WINDOW["a"][1], WINDOW["z"][0], WINDOW["z"][1]))
     c = c.cut(_box(CABLE_NOTCH["x"][0], CABLE_NOTCH["x"][1], CABLE_NOTCH["y"][0], CABLE_NOTCH["y"][1], -lip - 1, WINDOW["z"][0] + 0.5))
     # index grooves on the skirt outer face (pan 0 and +90): line up with the rim-edge notch for the horn check and the 2-point calibration
@@ -366,7 +385,7 @@ def make_bracket():
     sx, sy = STRIKER["r"] * math.cos(math.radians(STRIKER["ang"])), STRIKER["r"] * math.sin(math.radians(STRIKER["ang"]))
     b = b.cut(_cyl(STRIKER["hole"] / 2, z0 - 1, z0 + LOBE["t"] + 1, (sx, sy)))
     b = b.cut(_box(-CABLE_SLOT["r"][1], -CABLE_SLOT["r"][0], -CABLE_SLOT["w"] / 2, CABLE_SLOT["w"] / 2, z0 - 1, z1 + 1).rotate((0, 0, 0), (0, 0, 1), rot))
-    # rim-edge index notch at pan-frame 0 (1 mm V-ish slot): at 1500 us it sits within one spline tooth (7 deg) of the skirt groove at 0
+    # rim-edge index notch at pan-frame 0 (1 mm V-ish slot): notch on the skirt 0 groove = pan 0 when head_calibrate sets the centre
     b = b.cut(_box(HUB["r"] - 1.0, HUB["r"] + 1.0, -0.5, 0.5, z0 - 1, z1 + 1))
     for (nx, ny) in PHONE["nut_xy"]:
         b = b.cut(_cyl(spec.M3_CLEAR / 2, z0 - 1, z1 + 1, (nx, ny)))
@@ -458,11 +477,12 @@ def _local_parts():
     if "parts" in _CACHE:
         return _CACHE["parts"]
     P = [("head_cradle", "printed", make_cradle(), "fixed", None, "designed (PETG, 4 walls, 30 % gyroid)"),
-         ("pan_servo_SER0044", "bought", servo_local(), "fixed", SV["mass"],
-          "DFRobot SER0044 DSS-M15S 270 deg + analog feedback (BOM line qty 2: #2 = head pan) incl. Ø20 metal disc horn"),
+         ("pan_servo_STS3215", "owned", servo_local(), "fixed", SV["mass"],
+          "Feetech STS3215 7.4 V bus servo (team-owned, SO-100 housing), ID 7 on its own 7.0 V bus, stock Ø20 horn; vendor STEP "
+          "STS3215_03a (rear passive horn not fitted); 4x M2x6 self-tapping up through the seat posts"),
          ("head_xh4_connector", "owned", _xh4(), "fixed", XH4["mass"],
-          "JST-XH 4-way plug (servo lead, crimped) + housing (mast cable), mated BELOW the floor notch, zip-tied to the USB lead; "
-          "1 +5V_SERVO 2 GND_SERVO 3 PWM_PAN 4 PAN_FB")]
+          "JST-XH 4-way plug (servo bus lead, crimped) + housing (mast cable), mated BELOW the floor notch, zip-tied to the USB lead; "
+          "1 V+ 7.0 V, 2 GND, 3 DATA, 4 empty - '7.4 V HEAD ONLY - never on the 12 V arm bus'")]
     for i, xy in enumerate(BORES):
         P.append((f"m5x20_shcs_mast_{i}", "bought", _m5_bolt(xy), "fixed", 0.006,
                   "ISO 4762 M5x20 + DIN 125 washer into the team-tapped 2040 top bore, 3 N.m + medium threadlocker"))
@@ -507,7 +527,7 @@ def _color(n, prov):
         return cq.Color(0.12, 0.12, 0.14)
     if n.startswith("m5") or n.startswith("mast_sleeve") or n.startswith("yaw_st"):
         return C_ALU
-    if n == "pan_servo_SER0044":
+    if n == "pan_servo_STS3215":
         return cq.Color(0.20, 0.25, 0.70)
     if n == "head_xh4_connector":
         return cq.Color(0.95, 0.95, 0.90)
@@ -691,10 +711,11 @@ def view_study():
     rep_ = dict(module=MODULE, farthest_grasp_tag_mm=far, lateral_mm_per_0p5deg=round(far * math.tan(math.radians(0.5)), 1),
                 grasp_tolerance=("SO-100 jaws along X: +-9.5 mm in X (66 mm can, 85 mm jaw), about +-15 mm in Y (geometry.md s10)"
                                  if MODULE == "so100" else "elbow: wrist cam closes the loop (head error is coarse only)"),
-                gate=("G-PAN (day 0/1, before G-P): fixed 60 mm tag at 1 m on the bench, pan 0 -> +90 -> 0 twenty times, ALWAYS approaching 0 "
-                      "from the same side (+), 0.5 s settle before each image; PASS = tag-pose spread <= 3 mm lateral. FAIL -> do not debug: fit "
-                      "the M3x20 pin at pan 0 and unplug J6 for grasp demos (pan is not needed to grasp; the +90 view only sees floor)."),
-                software="LOOK image only after the pan has settled 0.5 s at its target, always approached from the + side (fixed backlash side)")
+                encoder="STS3215 12-bit magnetic encoder on the output: 0.088 deg/count = %.1f mm lateral per count at the farthest tag" % (far * math.tan(math.radians(360.0 / 4096))),
+                gate=("G-PAN (day 0/1, before G-P): fixed 60 mm tag at 1 m on the bench, pan 0 -> +90 -> 0 twenty times, 0.5 s settle before each "
+                      "image; PASS = tag-pose spread <= 3 mm lateral. FAIL -> do not debug: fit the M3x20 pin at pan 0 and unplug J6 for grasp "
+                      "demos (pan is not needed to grasp; the +90 view only sees floor)."),
+                software="LOOK image only after the pan has settled 0.5 s at its target")
     return dict(module=MODULE, pan_repeatability=rep_,
                 camera_optical_centre_global_pan0=[round(float(v), 1) for v in o], view_dir=[round(float(v), 3) for v in n],
                 tilt_fixed_deg=TILT_FIXED_DEG, mounting="PORTRAIT: sensor long axis along image-up u (vertical plane)",
@@ -786,7 +807,7 @@ def stop_check():
           and all(v["steel_to_steel_mm"] > 0.4 and v["striker_to_cradle_mm"] > 0.4 and v["bracket_to_stop_bolts_mm"] > 0.4 for v in s.values()))
     sep_soft = math.radians(YAW_STOP_DEG - PAN_SOFT) + 2 * math.asin(STOP_CC / 2 / STOP["r"])
     gap_soft = 2 * STOP["r"] * math.sin(sep_soft / 2) - STOP_CC
-    return dict(stop_deg=YAW_STOP_DEG, servo_internal_stop_deg=SERVO_HALF_TRAVEL_DEG, soft_limit_deg=PAN_SOFT, stop_bolt_axis_deg=round(STOP_ANG, 2),
+    return dict(stop_deg=YAW_STOP_DEG, servo_internal_stop="none (STS3215: 360 deg encoder, position mode)", soft_limit_deg=PAN_SOFT, stop_bolt_axis_deg=round(STOP_ANG, 2),
                 stop_radius_mm=STOP["r"], design="CR-MECH1 / R-E1: M5x35 striker (head down, TPU sleeve) vs 2x M5x35 stop bolts (head up, TPU sleeve); one bolt length",
                 distances=out, gap_at_soft_limit_mm=round(gap_soft, 2), rim_to_pad_gap_mm=STOP_GAP,
                 verdict="PASS" if ok else "CHECK",
@@ -797,12 +818,31 @@ def stop_check():
                          PAN_SOFT, gap_soft, HORN_TOP - STOP_HEAD_TOP, HORN_TOP - SLV["l"] - STRIKER["head_h"] - LUG_TOP)))
 
 
+def servo_fit():
+    """rev3.6: STS3215 (vendor STEP body) in the cradle pocket and under the bracket."""
+    L = {n: wp for (n, prov, wp, st, m, s) in _local_parts()}
+    sv, cr = L["pan_servo_STS3215"].val(), L["head_cradle"].val()
+    above = cq.Workplane("XY").box(200, 200, 60, centered=(True, True, False)).translate((0, 0, SV_BASE_Z + 0.5)).val()
+    rows = {}
+    for pan in (-PAN_MECH, -90.0, 0.0, 90.0, PAN_MECH):
+        b = L["cam_bracket"].rotate((0, 0, 0), (0, 0, 1), pan).val()
+        rows[f"{pan:+.0f}"] = dict(bracket_to_servo_mm=round(b.distance(sv), 2), bracket_servo_overlap_mm3=round(b.intersect(sv).Volume(), 2))
+    ov = sv.intersect(cr).Volume()
+    gap = sv.distance(cr.intersect(above))
+    bb = sv.BoundingBox()
+    return dict(servo="STS3215 7.4 V, vendor STEP STS3215_03a (rear passive horn removed)", local_bbox_mm=[round(v, 1) for v in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)],
+                case_bottom_z=round(SV_BASE_Z, 2), case_top_z=round(SV_TOP_Z, 2), horn_top_z=HORN_TOP, servo_cradle_overlap_mm3=round(ov, 2),
+                pocket_wall_gap_mm=round(gap, 2), seat="4 posts to z %.1f under the bottom-face holes %s, %s" % (SV_BASE_Z, [tuple(round(v, 2) for v in h) for h in SV_HOLES], SEAT["screw"]),
+                bracket_vs_servo=rows, note="bracket-to-servo 0 = the rim seated on the horn top (face contact by design); the horn screw head passes the Ø7 hub hole",
+                verdict="PASS" if ov < 0.5 and gap >= 0.3 and all(r["bracket_servo_overlap_mm3"] < 0.5 for r in rows.values()) else "FAIL")
+
+
 USB_FREE_L = 100.0                                    # mm of USB lead between the rim-slot clip and the floor P-clip (mark it)
 
 
 def cable_check():
-    """USB lead across the pan joint: required length at every pan in the mechanical range (+-PAN_MECH) and, conservatively, at the
-    servo's own +-135, vs the cut free length. Rim slot at pan-frame SLOT_ANG, floor P-clip fixed at cradle-frame 180 deg."""
+    """USB lead across the pan joint: required length at every pan up to the external stop (+-PAN_MECH; the STS3215 has no internal
+    stop, so the metal stop is the end of travel) vs the cut free length. Rim slot at pan-frame SLOT_ANG, floor P-clip fixed at cradle-frame 180 deg."""
     slot_r = (CABLE_SLOT["r"][0] + CABLE_SLOT["r"][1]) / 2               # 28 (P-clip loop centre over the slot)
     ex = (PCLIP_EAR["x"][0] + PCLIP_EAR["x"][1]) / 2 - 1.0
     clip_r, z_clip = -ex, PCLIP_EAR["z"][1] + 4.0                       # cable centre on top of the P-clip
@@ -810,7 +850,7 @@ def cable_check():
     dz = z_slot - z_clip
     r_obs = max(math.hypot(CR_X[0], CR_Y[1]), math.hypot(*PIN["xy"]) + PIN["boss_r"])    # block end corners / pin boss
     rows = []
-    for pan in (-SERVO_HALF_TRAVEL_DEG, -PAN_MECH, -PAN_SOFT, 0.0, 180.0 - SLOT_ANG, PAN_SOFT, PAN_MECH, SERVO_HALF_TRAVEL_DEG):
+    for pan in (-PAN_MECH, -PAN_SOFT, 0.0, 180.0 - SLOT_ANG, PAN_SOFT, PAN_MECH):
         sep = abs(((SLOT_ANG + pan) - 180.0 + 180.0) % 360.0 - 180.0)    # angle between the slot and the floor clip
         th = math.radians(sep)
         chord = math.sqrt(slot_r ** 2 + clip_r ** 2 - 2 * slot_r * clip_r * math.cos(th))
@@ -838,20 +878,22 @@ def cable_check():
         cables=[
             dict(cable="C270 USB (moving, crosses the pan joint)", route="saddle boot -> bracket P-clip (tab at pan-frame %.0f deg) -> down through "
                  "the 18 x 10 rim slot (r %.1f; the USB-A plug passes) -> FREE LOOP inside the drum -> floor P-clip on the -X ear (r %.1f, tightened "
-                 "through the skirt window) -> floor notch (laid in from the window) -> zip tie with the 4-core below the floor -> mast -X face -> "
+                 "through the skirt window) -> floor notch (laid in from the window) -> zip tie with the 3-wire bus lead below the floor -> mast -X face -> "
                  "harness" % (SLOT_ANG, slot_r, clip_r), free_length_mm=USB_FREE_L, drop_mm=round(dz, 1), obstacle_radius_mm=round(r_obs, 1),
                  drum_radius_mm=SKIRT["r_in"], rows=rows,
                  pan0_loop=dict(bend_radius_mm=round(r_bend, 1), bulge_mm=round(bulge, 1),
                                 note="the loop bulges tangentially round the drum (free); 5 x D = 20 mm minimum bend for a 4 mm lead"),
                  pinch_points=("none: the rim underside is 0.5 mm over the pads and pin boss and 1.5 mm over the skirt top (a 4 mm lead cannot enter); "
                                "the striker and the stop bolts are OUTSIDE the skirt; the servo horn is r <= 10 and the lead is held at r >= 23 by the slot; "
+                               "the servo pocket side walls stop 16.5 mm under the rim (only the +X end cap reaches the skirt top, never under the slot); "
                                "the skirt window (z <= 30, 11.5 mm under the striker head) is below the rim and the loop is inspected through it in step 7."),
                  verdict="PASS" if all(not r["tension"] and r["slack_vs_helix_mm"] >= 10 for r in rows) else "FAIL"),
-            dict(cable="4-core servo cable (+5V_SERVO, GND_SERVO, PWM_PAN, PAN_FB)", route="SER0044 pigtail from its end slot -> along the drum "
-                 "floor -> floor notch -> XH-4 mated BELOW the cradle (z 1082..1102 local -28..-8), zip-tied to the USB lead -> 4-core down the mast",
+            dict(cable="Servo bus lead (3-wire: V+ 7.0 V, GND, DATA)", route="STS3215 stock 3-pin lead from a bottom-face bus connector -> "
+                 "between the seat posts -> -X end-wall slot (open top, laid in) -> along the drum floor -> floor notch -> XH-4 mated BELOW the cradle "
+                 "(z 1082..1102, local -28..-8), zip-tied to the USB lead -> 3-conductor mast harness (J6)",
                  free_length_mm=None, rows=[],
                  verdict="STATIC - does not cross the pan joint (the servo body is fixed); reachable without removing the bracket"),
-            dict(cable="Head harness below the cradle (USB + 4-core)", route="down the mast to the tray", verdict="STATIC (mast is fixed; lift "
+            dict(cable="Head harness below the cradle (USB + 3-wire bus)", route="down the mast to the tray", verdict="STATIC (mast is fixed; lift "
                  "umbilical is the mast owner's)", free_length_mm=None, rows=[]),
         ])
 
@@ -1140,7 +1182,7 @@ def robustness(tot, cg):
                    "stack is softer, so the bound is conservative).")),
         dict(load_path="Servo output shaft, RADIAL, at the stop: the stop takes the torque, but hand force + one-sided stop reaction do not cancel",
              load="hand at the camera making %.1f N.m + stop %.0f N at r 45 -> net radial %d-%d N on the shaft" % (T_stop, F_stop, F_rad[0], F_rad[1]),
-             part="SER0044 output shaft / bearing (metal gear)", failure_mode="spline play / bearing damage", capacity="UNRATED (hobby servo)",
+             part="STS3215 output shaft / bearing (metal gear)", failure_mode="spline play / bearing damage", capacity="UNRATED (no radial rating published)",
              safety_factor=None, note=("not in the SF minimum (no rating exists). Check: after the T5 yaw shoves, no radial play at the horn by "
                                       "hand and G-PAN repeatability re-passes; else pin the head at pan 0 "
                                       "and unplug J6 (grasping does not need pan). Spotter rule: nobody grabs the camera. Cases: %s" % rad)),
@@ -1158,32 +1200,32 @@ def robustness(tot, cg):
              part="2x 4.8 mm nylon zip ties", failure_mode="camera slides out of the open top", capacity=f"{zip_cap:.0f} N loop tensile",
              safety_factor=round(zip_cap / (CAM["mass"] * 5 * g), 0)),
         dict(load_path="Pan slew at the contract limits (90 deg/s, 3 rad/s2) with sim damping 0.2 N.m.s/rad + 0.05 N.m cable drag",
-             load=f"I {I:.2e} kg.m2 -> {T_slew:.3f} N.m", part="SER0044 (hot 0.77 N.m)", failure_mode="lag / stall",
+             load=f"I {I:.2e} kg.m2 -> {T_slew:.3f} N.m", part=f"STS3215 7.4 V at 7.0 V (hot {hot} N.m)", failure_mode="lag / stall",
              capacity=f"{hot} N.m hot", safety_factor=round(min(hot / T_slew, sim["verdict"]["pan_dynamic_SF_min"] if sim else 9), 2),
              note="hand %.3f N.m; MuJoCo sweep peak %s N.m (cad/out/head_pan_sim.json); 120 deg/s, 10 rad/s2 would be SF %s - never raise the limits"
                   % (T_slew, sim["cases"][0]["peak_servo_Nm"] if sim else "n/a", sim["cases"][1]["servo_SF_hot"] if sim else "n/a")),
         dict(load_path="Servo output bearing, 2 g vertical bump with the pan stage", load=f"{bump:.3f} N.m ({m_pan * 1000:.0f} g, CG {r_pan:.0f} mm off-axis)",
-             part="SER0044 output bearing", failure_mode="bearing/shaft damage", capacity="hobby-servo output ~1 N.m (ASSUMED)",
+             part="STS3215 output bearing", failure_mode="bearing/shaft damage", capacity="servo output ~1 N.m moment (ASSUMED, as rev3.5)",
              safety_factor=round(1.0 / bump, 1)),
         dict(load_path="Fallback pin (servo dead): M3x20 through the hub into the captive nyloc, pan 0",
              load=f"if the servo is wrongly powered: stall {stall} N.m -> {stall / 0.017:.0f} N at r 17", part="M3 shank in 5 mm PETG hub",
              failure_mode="hub bore crush", capacity=f"{bearing_cap:.0f} N bearing", safety_factor=round(bearing_cap / (stall / 0.017), 1),
-             note="unplug the XH-4 (below the cradle, reachable) when pinned"),
+             note="unplug the XH-4 (below the cradle, reachable) when pinned; the STS3215 also torque-limits / overload-trips"),
     ]
     crash = dict(
-        pan=(f"External yaw stop at +-{YAW_STOP_DEG:.0f} (CR-MECH1: M5 striker vs M5 stop bolts, TPU 95A sleeves, steel never on steel), "
-             f"{SERVO_HALF_TRAVEL_DEG - YAW_STOP_DEG:.0f} deg inside the servo's own stop (+-{SERVO_HALF_TRAVEL_DEG:.0f}, day-0 measured) - more than the 7.2 deg horn-spline clocking error plus travel "
-             "tolerance, so it works on BOTH sides with no fine clocking: a shove or a firmware/calibration error lands on the stop bolts, never on "
-             f"the servo's internal stop. Soft limit +-{PAN_SOFT:.0f}. The servo at stall pushes only %.0f N into the stop (%.0f N design). "
-             "Follow-the-feedback rule (|cmd - FB| > 15 deg for 300 ms -> cmd = FB, hold 1 s, ramp back, SERVO_DEFLECTED) stops it fighting a shove."
-             % (F_servo_stop, F_stop)),
+        pan=(f"External yaw stop at +-{YAW_STOP_DEG:.0f} (CR-MECH1: M5 striker vs M5 stop bolts, TPU 95A sleeves, steel never on steel). The "
+             "STS3215 has NO internal end stop (360 deg encoder): the metal stop is the only end of travel and protects the camera USB loop if "
+             f"the servo is mis-commanded or mis-calibrated. Soft limit +-{PAN_SOFT:.0f} (software + the servo's angle-limit registers, written "
+             "by head_calibrate). The servo at stall pushes only %.0f N into the stop (%.0f N design). Follow-the-feedback rule (|cmd - present "
+             "position| > 15 deg for 300 ms -> cmd = position, hold 1 s, ramp back, SERVO_DEFLECTED) stops it fighting a shove." % (F_servo_stop, F_stop)),
         tilt=f"No tilt axis. A knock lands the rim on the pads after {tilt_on_pad:.1f}-{tilt_between:.1f} deg (CR-H1, {STOP_GAP} mm gap).",
         lift_into_head=("Cradle lowest point z 1108 (lip/skirt floor and stop lugs); XH-4 z 1082..1102. Both arm modules: nothing inside the r 130 "
                         "head envelope above z 1080 (robot_b.py checks the SO-100; integration v4 the elbow). Mast parts near the head reach at most z 1103 at the "
                         "971.6 hard top (mast rev3e: carriage 8.4 mm under the cradle, 27.6 mm from the XH-4 - review). Lift stall (~170 N) cannot lift the head off the 2 M5 (~6 kN preload)."),
         verdict=("Every static load path SF >= 3 (servo output protected by the pads and the external stop); dynamic pan SF >= 2 at the contract "
-                 "limits (sim); no printed gears, no threads in plastic (nylocs in traps, alu sleeves, tapped metal horn), one-way assembly "
-                 "(horn index checked against the rim notch / skirt groove), no adjustment (gaps are go/no-go checks)."))
+                 "limits (sim); no printed gears, no machine threads in plastic (nylocs in traps, alu sleeves, tapped metal horn; the 4 M2 servo "
+                 "case screws self-tap into the servo's own case holes), pan 0 set in software (rim notch on the skirt groove), no adjustment "
+                 "(gaps are go/no-go checks)."))
     return dict(load_paths=L, crash_into_hard_stop=crash, pan_stage=pi, shaft_radial_N_at_stop=list(F_rad), lobe_junction=J, dyn_bound_ratio=round(kb, 3), pan_stage_cg_height_above_horn_mm=round(float(h_pan), 1),
                 pan_stage_cg_radius_mm=round(r_pan, 1), camera_centre_above_horn_mm=round(float(lever_cam), 1), camera_centre_forward_mm=XC,
                 min_static_sf=min(l["safety_factor"] for l in L if l["safety_factor"] is not None and "slew" not in l["load_path"] and "DYNAMIC" not in l["load_path"]),
@@ -1193,25 +1235,25 @@ def robustness(tot, cg):
 def assembly_sequence():
     W = lambda **k: k
     return [
-        W(step=1, title="DAY-0 GATE - measure before printing anything (about 20 min, protects ~19 h of prints)",
-          parts=["SER0044 #2 with the horn that will be used", "C270", "calipers"], fasteners=[], tool="calipers, 5 V supply, servo tester",
+        W(step=1, title="DAY-0 GATE - measure before printing anything (about 20 min, protects the head prints)",
+          parts=["STS3215 7.4 V (head) with its stock horn", "C270", "calipers"], fasteners=[],
+          tool="calipers, 7.0 V bench supply (>= 2 A), bus-servo adapter + laptop (autocart_so100 head_calibrate)",
           direction="n/a",
-          warnings=["horn: kit horn or the team's 25T aluminium CLAMP horn? measure horn height above the servo top, hole circle (model 4x M3 on Ø14) "
-                    "and whether the holes are tapped M3 - plastic or plain holes -> use the clamp horn; edit SV (boss_h, horn_t, horn_r) / HUB['screw_r']",
-                    "servo: tab-underside to horn-top (model 19.7 mm), shaft offset 10 mm, 1500 us = mid travel; edit SV if different",
+          warnings=["servo: on the bench with the 7.0 V supply set ID 7 and centre it with head_calibrate (it lives alone on the head bus); "
+                    "confirm it is the 7.4 V version (label) - NEVER on the 12 V arm bus",
+                    "servo: caliper case bottom face to horn top (STEP 34.6 mm: sets the 0.5 mm rim-to-pad gap), shaft 10.2 mm from the end, "
+                    "horn holes Ø14 tapped M3; the 4 bottom-face corner holes must be free for M2 screws (if the case screws sit there: use 2 mm "
+                    "longer M2 in their place through the seat posts); edit SV if different",
                     "C270: confirm the monitor clip comes off WITHOUT opening the shell; caliper the shell (CAM: L x W x D, boot position/diameter, "
                     "lens protrusion) - the key bar and boot slot follow CAM",
                     "C270 USB-A plug overmould: caliper it (estimate 16 x 8); the rim slot is 18 x 10 - if the plug is bigger, edit CABLE_SLOT to plug + 2 mm",
                     "if the camera is late: print the bracket with the key bar removed and SAD c = 1.0 (zip ties alone hold it, SF > 100)",
-                    "servo TRAVEL (rev3.5): horn on, drive end to end slowly (500..2500 us, back off at the first stall) and measure the total angle; "
-                    "half of it -> SERVO_HALF_TRAVEL_DEG. Needs >= 128 for the +-120 stop; if less (many '270 deg' servos give ~250 = +-125) the "
-                    "stop moves in automatically (YAW_STOP_DEG = half - 8, PAN_SOFT = stop - 3) - re-run BEFORE printing the cradle and tell fw",
                     "M5 NYLOCS: must be DIN 985 (thin, 5.0 high) - the lug slot is 5.5; ISO 7040 (6.8 high) does not fit. Bolts: 3x M5x35 "
                     "black class 12.9 (one length for striker and stop bolts); A2 stainless only as a temporary fallback",
                     "then re-run head.py and print"]),
         W(step=2, title="Cradle prep: sleeves, nylocs, floor P-clip, CAPTIVE mast bolts, 2 YAW STOP BOLTS",
           parts=["head_cradle", "2x alu spacer 8x5x8", "P-clip 6-8 mm", "2x stop_sleeve_tpu"],
-          fasteners=[dict(size="M3", qty=4, type="nyloc slid into the tab-shelf side slots"), dict(size="M3", qty=1, type="nyloc pressed into the -X ear pocket (from below)"),
+          fasteners=[dict(size="M3", qty=1, type="nyloc slid into the fallback-pin side slot"), dict(size="M3", qty=1, type="nyloc pressed into the -X ear pocket (from below)"),
                      dict(size="M3", length_mm=10, qty=1, type="SHCS: floor P-clip on the -X ear (leave loose, the cable goes in at step 6 through the window)"),
                      dict(size="M5", length_mm=20, qty=2, type="ISO 4762 SHCS + DIN 125 dropped into the pad sleeves NOW (one turn of masking tape on "
                           "each shank under the pad keeps them captive); tightened at step 8"),
@@ -1222,12 +1264,14 @@ def assembly_sequence():
                     "stop bolts: nyloc into the slot (flats to the slot walls), sleeve on the bolt, bolt down until the sleeve is clamped. "
                     "GO/NO-GO (no feel): sleeve OD 9.0-9.3 by caliper after tightening (over 9.3 = too tight, back off); both stop columns "
                     "identical - no left/right part; paint-mark both nylocs"]),
-        W(step=3, title="Pan servo into the cradle", parts=["SER0044 #2"], fasteners=[dict(size="M3", length_mm=16, qty=4, type="ISO 4762 SHCS")],
-          tool="2.5 mm hex", direction="servo lowered -Z into the pocket, shaft UP at the -X end; pigtail out of the -X end slot, along the floor, out through the floor notch",
-          warnings=["pocket 0.4 mm/side, open bottom: drops in, no filing; push the body sideways - it must not rock (tab screws only 10 mm apart in Y); "
-                    "if it rocks, one layer of tape on the pocket wall", "set 1500 us (mid travel) before the horn goes on"]),
-        W(step=4, title="Horn at mid travel", parts=["25T aluminium clamp horn (or measured kit horn)"], fasteners=[dict(size="M3 (kit)", qty=1, type="horn screw, medium threadlocker")],
-          tool="2 mm hex", direction="horn -Z onto the spline, one tapped hole at +X (nearest tooth)", warnings=["paint-mark horn to shaft"]),
+        W(step=3, title="Pan servo into the cradle", parts=["STS3215 7.4 V, ID 7 (step 1)", "its stock 3-pin bus lead (one end cut, XH-4 crimped: 1 V+, 2 GND, 3 DATA, 4 empty)"],
+          fasteners=[dict(size="M2", length_mm=6, qty=4, type="self-tapping (STS3215 / SO-100 kit case screws), up through the seat-post counterbores into the case bottom-face holes")],
+          tool="PH0/PH1 screwdriver from below (cradle on the bench)", direction="lead plugged into either bottom bus connector first; servo lowered -Z into the "
+          "pocket, shaft UP at the -X end, lead laid into the -X end-wall slot, along the floor, out through the floor notch",
+          warnings=["rear passive horn NOT fitted", "pocket 0.4 mm/side, open bottom: drops in, no filing; it sits on the 4 post tops - snug the 4 M2 "
+                    "(self-tapping into plastic: stop at contact, no threadlocker)", "the servo must not rock; if it does, one layer of tape on the pocket wall"]),
+        W(step=4, title="Horn (stock, already on the spline)", parts=["STS3215 stock Ø20 horn"], fasteners=[dict(size="M3 (kit)", qty=1, type="horn centre screw, medium threadlocker")],
+          tool="PH1 screwdriver", direction="horn -Z onto the spline in any clocking (pan 0 is set in software at step 7)", warnings=["paint-mark horn to shaft"]),
         W(step=5, title="Bracket sub-assembly on the bench", parts=["cam_bracket", "C270", "stop_sleeve_tpu", "P-clip"],
           fasteners=[dict(size="M5", length_mm=35, qty=1, type="ISO 4762 SHCS class 12.9 (same bolt as the stop bolts): striker, HEAD DOWN - TPU sleeve on the bolt under the lobe, up "
                           "through the 10 mm lobe, DIN 125 + M5 nyloc on the lobe top (CR-MECH1)"),
@@ -1248,16 +1292,17 @@ def assembly_sequence():
           warnings=["go/no-go: 0.3-0.8 mm feeler between the rim and each pad; out of range = servo/horn not seated -> fix the cause, never shim",
                     "USB loop (C270 lead stiffness): with the floor clip tightened, look at the pan-0 loop through the -X window; if it bulges out of "
                     "the window, put one zip tie or a tape band across the window (outside). Do NOT shorten the loop (only 10-16 mm slack at the ends)",
-                    "INDEX: at 1500 us the rim-edge notch is within one tooth (7 deg) of the skirt groove at 0 and the camera faces +X; a 90/180/270 "
-                    "mistake is obvious (notch nowhere near the groove)", "paint-mark the 4 screws"]),
-        W(step=7, title="Sweep and stop check (power on, bench)", parts=["bench lead XH-4 + USB"], fasteners=[], tool="5 V / 3 A supply, ESP32, 2 mm drill shank, spring scale, 0.05 mm feeler",
+                    "the rim goes on in any spline clocking - pan 0 is set at step 7 (rim notch on the skirt 0 groove)", "paint-mark the 4 screws"]),
+        W(step=7, title="Calibrate, sweep and stop check (power on, bench)", parts=["bench lead XH-4 + USB"], fasteners=[],
+          tool="7.0 V bench supply, bus-servo adapter + laptop (head_calibrate), 2 mm drill shank, spring scale, 0.05 mm feeler",
           direction="n/a",
-          warnings=["firmware reads PAN_FB before the first PWM", "two-point calibration (pan 0 and +90: rim notch on the skirt grooves); soft +-%.0f: the 2 mm shank must pass between the striker sleeve and the stop sleeve at both ends" % PAN_SOFT,
-                    "by hand (power off): the striker sleeve lands on the stop-bolt sleeve at +-%.0f on BOTH sides before the servo's own stop (no metal click); watch the USB loop through the window - never taut, never out of the window" % YAW_STOP_DEG,
+          warnings=["head_calibrate (torque off): turn the rim by hand until its notch sits on the skirt 0 groove -> it writes the centre (pan 0 "
+                    "= mid count) and the +-%.0f angle limits into ID 7; check +90 lands on the +90 groove; soft +-%.0f: the 2 mm shank must pass between the striker sleeve and the stop sleeve at both ends" % (PAN_SOFT, PAN_SOFT),
+                    "by hand (torque off): the striker sleeve lands on the stop-bolt sleeve at +-%.0f on BOTH sides (no metal click); watch the USB loop through the window - never taut, never out of the window" % YAW_STOP_DEG,
                     "GO/NO-GO card: at +-%.0f a 1 mm card must pass between the striker head and each lug top (nominal 1.5; an under-run striker nut lets the head hang low onto the PETG lug)" % PAN_SOFT,
-                    "G-PAN repeatability (rev3.5, before G-P; the SO-100 grasps from the head camera alone): 60 mm tag fixed at 1 m, pan 0 -> +90 -> 0 "
-                    "x20, always approaching 0 from the + side, 0.5 s settle, image each time. PASS: tag-pose spread <= 3 mm lateral. FAIL: do not "
-                    "debug - fit the M3x20 pin at pan 0 (step 11) and unplug J6 for grasp demos. Re-run G-PAN after the T5 yaw shoves",
+                    "G-PAN repeatability (before G-P; the SO-100 grasps from the head camera alone): 60 mm tag fixed at 1 m, pan 0 -> +90 -> 0 "
+                    "x20, 0.5 s settle, image each time (the 12-bit output encoder, 0.09 deg/count, closes the loop). PASS: tag-pose spread <= 3 mm "
+                    "lateral. FAIL: do not debug - fit the M3x20 pin at pan 0 (step 11) and unplug J6 for grasp demos. Re-run G-PAN after the T5 yaw shoves",
                     "T5 as a RAMP: push at the camera top with the spring scale; a 0.05 mm feeler on the nearest pad must be pinched by 15 N. If not: "
                     "STOP, find the gap cause; never go straight to 50 N. Then 10 yaw shoves at the ends (land on the stop bolts); paint marks unmoved, "
                     "sleeves not split, no radial play at the horn by hand (the stop leaves an unrated radial load on the shaft)"]),
@@ -1265,19 +1310,20 @@ def assembly_sequence():
           fasteners=[dict(size="M5", length_mm=20, qty=2, type="the captive ISO 4762 SHCS + DIN 125 from step 2, 3 N.m, medium threadlocker")],
           tool="4 mm hex key straight down through the two Ø11 rim access holes (pan 0)", direction="head lowered -Z, the lip drops over the mast -X/-Y/+Y faces; peel the tape as the bolt tips enter the bores",
           warnings=["head at pan 0 (the access holes line up over the bores only there)", "both leads hang out of the floor notch at -X"]),
-        W(step=9, title="Connect (below the cradle)", parts=["XH-4 to the mast 4-core cable", "USB to the laptop"],
-          fasteners=[dict(size="zip tie 2.5 mm", length_mm=100, qty=1, type="4-core + XH-4 to the USB lead just under the notch (the floor P-clip takes the tug)"),
+        W(step=9, title="Connect (below the cradle)", parts=["XH-4 to the mast 3-conductor cable (J6: 7 V bus leg)", "USB to the laptop"],
+          fasteners=[dict(size="zip tie 2.5 mm", length_mm=100, qty=1, type="bus lead + XH-4 to the USB lead just under the notch (the floor P-clip takes the tug)"),
                      dict(size="zip tie 2.5 mm", length_mm=150, qty=1, type="XH-4 + USB bundle to the mast e-stop bracket TOP BAR (defined home: cannot dangle into the lift path or be pulled by an e-stop slap)")],
           tool="flush cutters", direction="XH-4 mated BELOW the floor notch, outside the drum, tied to the e-stop bracket top bar",
           warnings=[("T7 (SO-100): LOOK pose = lift 300, SO-100 stowed, pan 0: the whole 60 mm tag on an item at depth 50/100/150 is in the "
                      "frame at both boards (view_study 6/6; geometry.md s10)") if MODULE == "so100" else
                     "T7 (elbow): gripper tag flag in frame at pan 0 at z 400/600/880",
+                    "label at the XH-4: '7.4 V HEAD ONLY - never on the 12 V arm bus'",
                     "the bundle must not cross the e-stop harness at the button (route it on the other side of the bar)"]),
         W(step=10, title="(Option) iPhone clamp", parts=["printed phone clamp (later)", "2x M3 nut"],
           fasteners=[dict(size="M3", length_mm=10, qty=2, type="SHCS down into the nuts in the rim underside traps")], tool="2.5 mm hex",
           direction="clamp foot on the -Y half of the rim, centre line on the rim tick", warnings=["phone CG <= 15 mm from the axis (R-H1)", "re-run T5 (ramp)"]),
         W(step=11, title="(Only if the servo dies) pin the head at pan 0", parts=["M3x20 SHCS"], fasteners=[dict(size="M3", length_mm=20, qty=1, type="through the hub pin hole into the captive nyloc")],
-          tool="2.5 mm hex", direction="turn to pan 0, screw -Z", warnings=["unplug the XH-4 below the cradle first; HELLO head_pan = 0"]),
+          tool="2.5 mm hex", direction="turn to pan 0 (torque off), screw -Z", warnings=["unplug the XH-4 below the cradle first; HELLO head_pan = 0"]),
     ]
 
 
@@ -1295,7 +1341,7 @@ def joints_json():
             pan_deg=dict(type="revolute", urdf_name="head_pan_joint", axis=[0, 0, 1], origin=[AX, AY, Z0 + HORN_TOP],
                          range_spec_deg=list(spec.PAN_RANGE_DEG), range_soft_deg=[-PAN_SOFT, PAN_SOFT], range_mech_deg=[-PAN_MECH, PAN_MECH],
                          positive="CCW from above; pan 0 = optical axis +X; +90 = +Y (drive direction)", parent="fixed",
-                         actuator="SER0044 direct drive, absolute (PAN_FB) - no homing; fallback: pinned at 0", vmax_deg_s=SLEW_DEG_S, parts=pan_parts),
+                         actuator="STS3215 7.4 V bus servo ID 7, direct drive, absolute 12-bit encoder - no homing; fallback: pinned at 0", vmax_deg_s=SLEW_DEG_S, parts=pan_parts),
             tilt_deg=dict(type="fixed", urdf_name="head_tilt_fixed", axis_at_pan0=[0, -1, 0], origin=[round(float(v), 2) for v in o],
                           value_deg=TILT_FIXED_DEG, range_mech_deg=[TILT_FIXED_DEG, TILT_FIXED_DEG], parent="pan_deg", parts=[]),
             z_arm=dict(parts=[]), reach=dict(parts=[]), grip_open=dict(parts=[])),
@@ -1326,9 +1372,9 @@ def run():
     fast = 0.012
     fc = np.array([AX, AY, Z0 + 35])
     cable = 0.025
-    report["parts"].append(dict(name="fasteners_lumped (4x M3x16 tabs, 4x M3x8 horn, M3x12 + M3x10 P-clips, 6x M3 nyloc, 2x P-clip, 3 zip ties; spare M3x20 pin)",
+    report["parts"].append(dict(name="fasteners_lumped (4x M2x6 servo case, 4x M3x8 horn, M3x12 + M3x10 P-clips, 2x M3 nyloc, 2x P-clip, 3 zip ties; spare M3x20 pin)",
                                 provenance="bought", source="team stock M3 kit", mass_kg=fast, bbox=None))
-    report["parts"].append(dict(name="cables_lumped (USB U-loop, servo lead)", provenance="owned", source="", mass_kg=cable, bbox=None))
+    report["parts"].append(dict(name="cables_lumped (USB U-loop, servo bus lead)", provenance="owned", source="", mass_kg=cable, bbox=None))
     tot += fast + cable; mom += fast * fc + cable * np.array([AX, AY, Z0 + 40])
     cg = mom / tot
     report["total_mass_kg"] = round(tot, 3)
@@ -1387,6 +1433,7 @@ def run():
     report["view_study"] = view_study()
     report["self_occlusion"] = self_occlusion()
     report["stop_check"] = stop_check()
+    report["servo_fit"] = servo_fit()
     report["cable_check"] = cable_check()
     report["phone_check"] = phone_check()
     simf = os.path.join(OUT, "head_pan_sim.json")
@@ -1404,29 +1451,32 @@ def run():
                                                                                                          fp["y"][0], fp["y"][1]))),
                       arm=dict(rule="nothing of either arm module (SO-100 or elbow) inside the r 130 head envelope above z 1080 "
                                     "(spec.HEAD_ENVELOPE; robot_b.py checks this box for the SO-100, integration v4 for the elbow)",
-                               module=MODULE, head_change_on_swap="none (same 2x M5, J6 XH-4, USB)")),
+                               module=MODULE, head_change_on_swap="none (same 2x M5, J6 XH-4 3-wire 7 V bus, USB)")),
         provides=dict(pan_axis_xy=[AX, AY], horn_top_z=Z0 + HORN_TOP, pan_positive="CCW from above, 0 = +X", pan_range_soft_deg=[-PAN_SOFT, PAN_SOFT],
-                      pan_range_mech_deg=[-YAW_STOP_DEG, YAW_STOP_DEG], pan_servo_internal_deg=[-SERVO_HALF_TRAVEL_DEG, SERVO_HALF_TRAVEL_DEG], tilt_fixed_deg=TILT_FIXED_DEG,
+                      pan_range_mech_deg=[-YAW_STOP_DEG, YAW_STOP_DEG], pan_servo_internal_deg=None, tilt_fixed_deg=TILT_FIXED_DEG,
+                      pan_servo="STS3215 7.4 V bus servo, ID 7 alone on the head bus (tray adapter, 7.0 V buck); 360 deg encoder, no internal stop",
                       camera_optical_centre_pan0=report["view_study"]["camera_optical_centre_global_pan0"], cradle_footprint_global=fp,
                       phone_provision="2x M3 nut traps in the rim underside at %s (pan frame) + centre tick at x 0" % (PHONE["nut_xy"],)),
         connector=dict(
-            head_plug="ONE JST-XH 4-way (latching, polarised): 1 +5V_SERVO, 2 GND_SERVO, 3 PWM_PAN, 4 PAN_FB, mated BELOW the cradle at the -X floor "
-                      "notch (head-local x -33..-27, y -17..-4, z -28..-8), zip-tied to the USB lead (J6 4-pin, elec rev C2).",
+            head_plug="ONE JST-XH 4-way (latching, polarised): 1 V+ 7.0 V, 2 GND, 3 DATA, 4 empty (STS3215 bus, servo ID 7), mated BELOW the cradle "
+                      "at the -X floor notch (head-local x -33..-27, y -17..-4, z -28..-8), zip-tied to the USB lead (J6 = 3-wire 7 V bus leg). "
+                      "Label: '7.4 V HEAD ONLY - never on the 12 V arm bus'.",
             usb=f"C270 lead: bracket P-clip -> 18 x 10 rim slot -> {USB_FREE_L:.0f} mm free loop inside the drum -> floor P-clip -> floor notch -> beside the mast -X face",
-            rules=["only the camera USB crosses the pan joint", "no VM at the head", "both cables leave through the one floor notch (-X)"]),
+            rules=["only the camera USB crosses the pan joint", "no VM / 12 V at the head", "both cables leave through the one floor notch (-X)"]),
     )
     report["decision_conflicts"] = [
         "decision_head.md / rev3.1 said 'iPhone never on the pan servo'; spec FINAL FEATURE SET + actuators.md R-H1 allow it with CG <= 15 mm. "
         "Rev3.2 provides the clamp interface (nut traps + centre tick + checked keep-in), the clamp itself is not designed.",
         "rev3.1 had a 1.0 mm 'stop ring' at r 15.5-18.5 and NO yaw stop; replaced by CR-H1 (pads at r 35-38) and the R-H2 external yaw stop.",
-        "actuators.md R-H2 asks for the stop at +-133 / soft +-130; rev3.3 uses +-120 / +-117 (head review H3): 2 deg of margin to the servo's own "
-        "+-135 is less than the 7.2 deg horn-spline clocking error, so on one side the servo stop would come first. Driving (+90) and grasping (0) unaffected.",
-        "SER0044 stall was 1.47 N.m in rev3.1; now 0.90 nominal / 0.77 hot per actuators.md.",
+        "actuators.md R-H2 asks for the stop at +-133 / soft +-130; the head uses +-120 / +-117 (review H3; rev3.6: kept as the USB-loop "
+        "protection, the STS3215 itself has no end stop). Driving (+90) and grasping (0) unaffected.",
+        "plan/actuators.md still describes the head pan as a SER0044 (PWM + PAN_FB); rev3.6 uses the STS3215 7.4 V bus servo (user 2026-12-05).",
     ]
     rb = report["robustness"]
     report["open_issues"] = [
-        "Day-0 gate (assembly step 1) is the only open input: horn type/height/hole circle, SER0044 tab-to-horn-top, C270 shell + clip removal, "
-        "USB-A overmould size. All are parameters (SV, HUB, CAM, CABLE_SLOT); re-run head.py after editing, then print.",
+        "Day-0 gate (assembly step 1) is the only open input: STS3215 case-bottom-to-horn-top (STEP 34.6) + free bottom-face holes + tapped "
+        "horn holes, ID 7 / centre (head_calibrate, 7.0 V), C270 shell + clip removal, USB-A overmould size. All are parameters (SV, HUB, CAM, "
+        "CABLE_SLOT); re-run head.py after editing, then print.",
         "Servo output moment before the rim lands on a pad (%.1f-%.1f deg with the 0.5 mm gap) is unrated by analysis; T5 as a ramp (feeler "
         "pinched by 15 N at the camera top) is the proof and is non-destructive." % (math.degrees(STOP_GAP / 36.5), math.degrees(STOP_GAP / (36.5 * math.cos(math.radians(45))))),
         "CLOSED (review, mast rev3e C1): XH-4 vs carriage - 27.6 mm clear at the 971.6 hard top, cradle 8.4 mm clear. XH-4 is modelled 0.3 mm "
@@ -1434,11 +1484,19 @@ def run():
         "Renders (head_*.png) refreshed with rev3.5 geometry (head.py --render, 2026-11-22).",
         "CR-MECH1 bolts must be class 12.9 (or 8.8: static SF >= 3 but the dynamic energy-bound SF drops below 2 on the bolts); A2 stainless is not allowed. Check the kit before day -2.",
         "Pan-stop sim (head_pan_sim.json) is the rev3.3 single-sleeve stop; the rev3.4 stack is softer, so its 326 N bound is kept as a conservative input (optional re-run, not a gate).",
-        "Bench-only (not provable in CAD): SER0044 real travel (day 0) and pan repeatability (G-PAN), C270 lead stiffness at the window, kit bolt class, "
+        "Bench-only (not provable in CAD): pan repeatability (G-PAN), STS3215 case-screw holes free / M2 bite, C270 lead stiffness at the window, kit bolt class, "
         "radial play after T5 (unrated %d-%d N on the shaft at the stop)." % tuple(report["robustness"]["shaft_radial_N_at_stop"]),
         "Head mass: %.3f kg at z %.0f - integrator re-runs the tip check (MASS_EST['head'])." % (report["total_mass_kg"], report["cg_global_mm"][2]),
     ]
     report["change_requests"] = [
+        "rev3.6 elec (owner): J6 = 3-wire 7 V bus leg (V+ 7.0 V, GND, DATA; XH-4 pin 4 empty) from the tray bus-servo adapter / 7.0 V buck; "
+        "+5V_SERVO / PWM_PAN / PAN_FB, the head 5 V rail and its R-P4 stall test are gone. Label both ends '7.4 V HEAD ONLY - never on the 12 V arm bus'.",
+        "rev3.6 fw/sw (owner): head pan = STS3215 ID 7 on its own bus; soft +-117 (2.042 rad) in software and in the servo angle-limit "
+        "registers (head_calibrate); external stop +-120 unchanged; no PAN_FB calibration, no servo-travel day-0 parameter.",
+        "rev3.6 assembly.py / parts_lib.py: part renamed head/pan_servo_SER0044 -> head/pan_servo_STS3215 (assembly.py head_base list "
+        "updated; parts_lib's DSS-M15S render swap no longer matches, so the STEP body renders).",
+    ]
+    report["change_requests_rev3_5"] = [
         "spec.py: MASS_EST['head'] -> %.2f; PAN_RANGE_DEG (-130, 130) -> (-117, 117); HEAD note 'pan soft +-117, external stop +-120 (servo +-135), "
         "CR-H1 pads 0.5 mm gap'." % report["total_mass_kg"],
         "fw: PAN soft limit 2.269 -> 2.042 rad (+-117); two-point PAN_FB calibration at pan 0 / +90 (rim notch on the skirt grooves); "
@@ -1493,7 +1551,7 @@ def run():
              change="External stop +-120, soft +-117 (review said 115: 117 keeps the old 3 deg soft-to-stop gap, so the shove energy into the "
                     "stop and the dynamic SF do not grow; tracking error peak is 2.1 deg). 15 deg to the servo's own stop. Lugs at +-42..54 deg.",
              check=f"stop_check {report['stop_check']['verdict']}; MuJoCo re-run: stop holds {sim.get('verdict', {}).get('stop_holds')}, "
-                   f"max |pan| {max((c['max_abs_pan_deg'] for c in sim.get('cases', [])), default='n/a')} deg (< 127.8 = servo stop minus worst clocking)"),
+                   f"max |pan| {max((c['max_abs_pan_deg'] for c in sim.get('cases', [])), default='n/a')} deg (rev3.6: no servo stop behind it)"),
         dict(priority="high", item="Prints depend on unmeasured horn / servo / C270", status="fixed (process)",
              change="Assembly step 1 is a DAY-0 GATE (horn, tab-to-horn-top, C270 shell + clip, USB overmould); print_list says DO NOT PRINT before "
                     "it; late-camera fallback (no key bar, SAD c 1.0) documented.", check="n/a (procedure)"),
@@ -1552,7 +1610,7 @@ def run():
              change=("Step 1: measure real half-travel -> SERVO_HALF_TRAVEL_DEG; YAW_STOP_DEG = min(120, half - 8) and PAN_SOFT = stop - 3 follow "
                      "automatically (re-run before the cradle prints). DIN 985 nylocs required (5.5 slot). Step 6: USB loop vs window -> zip tie / tape "
                      "band across the window if it bulges out; never shorten the loop."),
-             check="SERVO_HALF_TRAVEL_DEG %.0f -> stop +-%.0f, soft +-%.0f" % (SERVO_HALF_TRAVEL_DEG, YAW_STOP_DEG, PAN_SOFT)),
+             check="rev3.6: superseded (STS3215: stop +-%.0f fixed, soft +-%.0f)" % (YAW_STOP_DEG, PAN_SOFT)),
         dict(priority="medium", item="XH-4 / bundle has no defined home (0.3 mm from the e-stop bracket, crosses the e-stop harness)", status="fixed (procedure) + change request (mast/build_plan)",
              change="Step 9: XH-4 + USB zip-tied to the e-stop bracket top bar, routed on the far side of the button. Open issue 'XH-4 vs carriage' closed (27.6 mm at the 971.6 hard top, cradle 8.4 mm; mast rev3e C1, per review).",
              check="n/a (mast geometry not owned here)"),
@@ -1567,11 +1625,23 @@ def run():
              change="kept as a conservative input (the rev3.4 two-sleeve stack is softer); noted in the DYNAMIC row and open issues. Spotter rule kept.",
              check="dynamic min SF %s" % rb["min_dynamic_sf"]),
     ]
+    report["rev3_6_changes"] = [
+        "Pan servo SER0044 (PWM, analog PAN_FB, tabs, 5 V) -> Feetech STS3215 7.4 V bus servo (team-owned), ID 7 alone on a 7.0 V bus; body = "
+        "vendor STEP STS3215_03a (rear passive horn removed), Rz 180 with the horn top on HORN_TOP 56.5 (unchanged): rim, bracket, pads, yaw "
+        "stop and the camera optical centre do not move.",
+        "Cradle: pocket 41.2 x 25.6 -> 46.2 x 25.6 (0.4/side), block x -13.6..38.6, y +-15.8 to z 40; tab shelf + 4 M3 nyloc slots deleted; "
+        "4 seat posts to z 21.9 under the case bottom-face holes, 4x M2x6 self-tapping up through counterbores; +X end cap to the skirt top round "
+        "the servo tail (corner r 37.3 > skirt r_in 35); -X end-wall lead slot (open top); P-clip ear fixed at x -31..-19.64 (unchanged clip position); "
+        "fallback pin y -17 -> -18 (rim hole follows).",
+        "cam_bracket: 4 horn screws M3x8 on Ø14 now at 45/135/225/315 (the STS3215 horn pattern as modelled); the horn's spline clocking is free (pan 0 in software).",
+        "Yaw stop simply +-120 (SERVO_HALF_TRAVEL_DEG / 7.2 deg clocking logic deleted: no internal end stop), soft +-117; cable check to +-120.",
+        "Steps 1/3/4/7/9 rewritten (ID 7 + head_calibrate on the 7.0 V bench supply; M2 case screws from below; no PWM/PAN_FB/5 V); J6 = 3-wire 7 V bus leg.",
+    ]
     report["rev3_5_changes"] = [
         "Module-aware (spec.END_EFFECTOR = %s): view-study targets, step-9 T7 check and the arm interface rule; head hardware unchanged for either module." % MODULE,
         "Striker M5x30 -> M5x35 (one bolt length for all three yaw-stop bolts).",
         "cam_bracket: lobe-to-rim RIB r 36 -> 14, pan-frame y -8..+1, 15 tall incl. the rim (z HORN_TOP..+15); new numeric junction load-path row.",
-        "SERVO_HALF_TRAVEL_DEG day-0 parameter drives YAW_STOP_DEG (min 120, half - 8) and PAN_SOFT (stop - 3).",
+        "SERVO_HALF_TRAVEL_DEG day-0 parameter drives YAW_STOP_DEG (min 120, half - 8) and PAN_SOFT (stop - 3) (removed in rev3.6).",
         "Go/no-go checks (sleeve OD 9.0-9.3, 1 mm card, 2 mm shank, paint marks), G-PAN repeatability gate, camera seating, USB-loop window band, "
         "XH-4 tied to the e-stop bracket; TPU sleeves x6 independent of the elbow batch; DIN 985 nylocs.",
         "Servo-shaft radial load at the stop reported (unrated); stale text fixed ('1.0 mm gap', '985', elbow-only rules).",
@@ -1621,7 +1691,7 @@ def _render_rest():
     sw.add(_ctx_mast(), name="ctx_mast_top", color=cq.Color(0.85, 0.85, 0.87))
     render(sw, os.path.join(OUT, f"{NAME}_pan_sweep"), views=("top", "iso"))
     ex = cq.Assembly(name="exploded")
-    dz = {"head_cradle": 0, "pan_servo_SER0044": 70, "cam_bracket": 150, "webcam_C270_PLACEHOLDER": 150, "head_xh4_connector": -25,
+    dz = {"head_cradle": 0, "pan_servo_STS3215": 70, "cam_bracket": 150, "webcam_C270_PLACEHOLDER": 150, "head_xh4_connector": -25,
           "yaw_striker_M5x35": 190, "striker_sleeve_tpu": 120, "stop_sleeve_tpu_p": 25, "stop_sleeve_tpu_n": 25,
           "yaw_stop_bolt_M5x35_p": 45, "yaw_stop_bolt_M5x35_n": 45}
     for n, prov, wp in parts(spec.DEFAULT_POSE):
@@ -1651,12 +1721,12 @@ if __name__ == "__main__":
     with open(os.path.join(OUT, f"{NAME}_joints.json"), "w") as f:
         json.dump(joints_json(), f, indent=1)
     keys = ("total_mass_kg", "cg_global_mm", "mast_top_load", "envelope_check", "interference_results", "printability_results",
-            "print_list", "self_occlusion", "stop_check", "cable_check", "phone_check")
+            "print_list", "self_occlusion", "servo_fit", "stop_check", "cable_check", "phone_check")
     print(json.dumps({k: rep[k] for k in keys}, indent=1))
     vs = rep["view_study"]
     print(json.dumps([dict(lp=l["load_path"][:60], sf=l["safety_factor"]) for l in rep["robustness"]["load_paths"]], indent=0))
     print("min static SF", rep["robustness"]["min_static_sf"], "min dynamic SF", rep["robustness"]["min_dynamic_sf"], "| stop", rep["stop_check"]["verdict"], "| cable", rep["cable_check"]["cables"][0]["verdict"],
-          "| occlusion", rep["self_occlusion"]["verdict"], "| phone clashes", rep["phone_check"]["clashes_with_pan_stage"])
+          "| servo fit", rep["servo_fit"]["verdict"], "| occlusion", rep["self_occlusion"]["verdict"], "| phone clashes", rep["phone_check"]["clashes_with_pan_stage"])
     sys.exit(0)
 
 

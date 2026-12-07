@@ -6,20 +6,14 @@ Indoor mobile manipulator for Build18: drives to a shelf, picks items with an SO
 
 | Area | State |
 |---|---|
-| Electronics (rev C8) and firmware | Wiring check 0 failures, 77/77 native tests at the last run. Not yet built on hardware. |
+| Electronics (rev C10) and firmware | Wiring check 0 failures. No hardware e-stop: stop in software or pull the battery XT60. Head pan is a 7.4 V STS3215 on its own 7 V bus. Not yet built on hardware. |
 | Base, drive | Design stable. `base.step` predates the latest cleanup. |
-| Mast, TR8x8 lift | Scripts are current. **`mast.step` and the mast report are stale** (last full export 2026-11-22). Cut the screw to 780 mm. |
-| Arm platform and basket | **Open decision, do not print yet.** Today's arm cannot pick from the basket floor or a 25-50 mm shelf. Options below. |
-| Camera head | Open: fixed head or pan servo (`cad/out/simplify/`). |
-| Software | **The SO-100 cannot complete an order yet**: shelf docking is unwritten (Nav2 parks about 70 mm wide; the arm needs about +/-7 mm). |
+| Mast, TR8x8 lift | Scripts are current; `mast.step` is stale. Four V-wheels on the mast, pairs 200 mm apart. Cut the screw to 780 mm. Lift may drop on power loss (accepted). |
+| Arm mount and basket | **Open decision, do not print yet.** See [ARM_MOUNT_DECISION.md](ARM_MOUNT_DECISION.md). |
+| Parts | `AutoCart Parts List.xlsx`: Build18 order $497.61 of $500, team purchases, and what we already own. |
+| Software | Not the focus right now. Shelf docking is unwritten. |
 
-Open arm-platform options (mostly box-model results):
-- `cad/out/floor_reach/SUMMARY.md` - 180 mm drop hanger
-- `cad/out/bimanual/CONCEPT.md` - twin-rail lift, basket rides with the arm
-- `cad/out/basket_feet/REPORT.md` - raised basket
-- `cad/out/simplify/SUMMARY.md` - low fixed arm
-
-Motor constants are estimates until the bench tests in `plan/build_plan.md`. Some documents still mention the dropped elbow arm, TR8x2 screw or lift brake. Newest wins: the last blocks of `cad/src/spec.py`, then rev C8 at the top of `elec/electrical_design.md`.
+Motor constants are estimates until the bench tests in `plan/build_plan.md`. Some documents still mention the dropped elbow arm, TR8x2 screw or lift brake. Newest wins: the last blocks of `cad/src/spec.py`, then the newest revision at the top of `elec/electrical_design.md`.
 
 ## Where things are
 

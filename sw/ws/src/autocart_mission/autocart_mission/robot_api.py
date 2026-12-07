@@ -15,7 +15,8 @@ OVERLOAD = 'overload'        # SO-100 driver froze on its R3 load watchdog (latc
 
 LIFT, ARM, PAN, GRIP = 'lift_joint', 'arm_joint', 'head_pan_joint', 'gripper_joint'
 ELBOW = 'elbow_joint'                 # PROTO 1.2: 0 = forearm along the reach (picking), pi = stowed over the basket
-MANIP_JOINTS = (LIFT, ARM, PAN)       # joints the bridge homes (pan servo reports homed when armed)
+MANIP_JOINTS = (LIFT, ARM)            # joints the bridge homes (elec rev C10: the pan is the head_driver's absolute-encoder
+                                      # servo, never homed; a dead head bus must not hold PREFLIGHT)
 # SO-100 end-effector module (END_EFFECTOR = "so100", CONTRACT 10): 6 STS3215 joints from autocart_so100/so100_driver
 SO100_JOINTS = ('so100_shoulder_pan', 'so100_shoulder_lift', 'so100_elbow_flex', 'so100_wrist_flex', 'so100_wrist_roll',
                 'so100_gripper')

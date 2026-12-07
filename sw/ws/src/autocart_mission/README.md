@@ -27,8 +27,8 @@ chains of `autocart_so100` (see that README and `sw/CONTRACT.md` section 10).
 - **LOOK**: shelf face from the lip tags; re-dock unless it is within -10..+5 mm of nominal (R8 rev 3, 2 tries). An item
   tag on a bay without lip tags is refused (`no_lip_tag`): the docking check is never skipped.
 - **Recovery**: a chain is undone before the close and finished into the basket after it. People HOLD: wait, then the rest
-  of the same path (the driver keeps the gripper squeezing). E-stop: seat the limp arm by hand, ARM, the item restarts
-  from LOOK. SO-100 driver fault (OVERLOAD / undervoltage / ground fault): the mission PAUSES with "SO-100 <fault>: check
+  of the same path (the driver keeps the gripper squeezing). Battery unplugged (elec rev C9: the only hard stop, no
+  e-stop button): seat the limp arm by hand, plug J1 back, Resume (ARM + re-home), the item restarts from LOOK. SO-100 driver fault (OVERLOAD / undervoltage / ground fault): the mission PAUSES with "SO-100 <fault>: check
   the arm ... then press Resume"; Resume re-enables the arm and the chain is undone or finished.
 - Benches: `test/bench_so100.sh` (fake bus). Run it after every module switch.
 
@@ -84,7 +84,7 @@ ALIGN -> GRIP -> VERIFY -> RETRACT -> LOWER -> DROP -> ... -> RETURNING (home) -
   First hardware run: calibrate `tag_correction` (below), then navigation:=bench + step_mode + pick_log_csv, 10 picks
   per shelf height; only then Nav2.
 
-## Safety behaviour (on top of the firmware: e-stop cuts VSW, heartbeat, soft limits, elbow/base interlocks)
+## Safety behaviour (on top of the firmware: heartbeat, soft limits, elbow/base interlocks; elec rev C9: no hardware e-stop, stop = software STOP / DISARM or unplug the battery J1)
 
 The lidar corridor ahead of the bumper (0.25 m half width) is the PRIMARY person rule: SLOW < 1.5 m, HOLD < 0.6 m; a
 YOLO detector is optional on top.
@@ -93,8 +93,8 @@ YOLO detector is optional on top.
 |---|---|---|
 | SLOW | lidar corridor < 1.5 m (or detector), lidar < 0.6 m all round while the base may drive, DRIVE_OVERLOAD | Nav2 `/speed_limit` 40 % (re-published 1 Hz), nudges at the minimum speed. Joints NOT slowed |
 | HOLD | lidar corridor < 0.6 m (or detector) | cancel the motion, wait IN PLACE until clear for 2 s, re-issue the same absolute joint target / Nav2 goal. No restart, not counted as an interruption |
-| STOP | fault mode (incl. ELBOW), UNEXPECTED_SWITCH, DRIVE_STALL, LADDER/HOMING fault, BATTERY_LOW, link lost, unexpectedly disarmed | cancel, wait for operator Resume; clear fault / ARM / re-home as needed, restart the item from a safe point |
-| ESTOP | mast e-stop | same as STOP + wait for release; ARM + re-home what is un-homed: the stage always (only with the SO-100 seated: the mission asks the operator to seat it first); the lift only after a power loss or an e-stop while it was moving (elec rev C8: the lift driver and the SO-100 stay powered and hold through an e-stop). **Elbow out at the press:** ARM is refused (detail 6) until the forearm is swung to the stow by hand; the order page shows it in red (`operator_hint`), then Resume |
+| STOP | fault mode (incl. ELBOW, DRIVER = battery unplugged), UNEXPECTED_SWITCH, DRIVE_STALL, LADDER/HOMING fault, link lost, unexpectedly disarmed | cancel, wait for operator Resume; clear fault / ARM / re-home as needed, restart the item from a safe point |
+| ESTOP | (none since elec rev C9: the firmware never reports ESTOP; kept for the mocks) | same as STOP + wait for release; ARM + re-home what is un-homed: the stage always (only with the SO-100 seated: the mission asks the operator to seat it first); the lift only after a power loss or an e-stop while it was moving (elec rev C8: the lift driver and the SO-100 stay powered and hold through an e-stop). **Elbow out at the press:** ARM is refused (detail 6) until the forearm is swung to the stow by hand; the order page shows it in red (`operator_hint`), then Resume |
 
 After a STOP/ESTOP the item restarts from a safe point: before a verified grip -> open, retract, re-LOOK; after a
 verified grip -> retract with the item and continue; while driving -> resend the goal. Paused > 15 min -> abort.

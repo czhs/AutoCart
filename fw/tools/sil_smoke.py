@@ -11,7 +11,7 @@ sets TCP_CLEAR / holds the wheels from the so100 driver's encoder flag, so the f
 Real hardware: sil_smoke.py --port /dev/ttyUSB0 [--baud 921600] [--bare]
   The port is opened with pyserial, DTR/RTS deasserted (opening it must not reset the board; the reset_reason in
   HELLO shows if it did). --bare = DevKitC on the bench with nothing connected: runs the link-level checks only
-  (HELLO, STATE rate, config_ok, no CRC errors, no overruns, ARM refused for VSW_LOW, HEARTBEAT semantics)."""
+  (HELLO, STATE rate, config_ok, no CRC errors, no overruns, ARM refused for DRIVER (no TMC2209 / battery on a bare board), HEARTBEAT semantics)."""
 import argparse
 import os
 import select
@@ -131,7 +131,7 @@ def main():
     for key, v in DEFAULTS.items():
         L.send(0x12, struct.pack("<Hf", key, float(v)))
     stream(0.5)
-    check("HELLO features match the module", L.hello is not None and L.hello[4] == (0x04 if so100 else 0x07),
+    check("HELLO features match the module", L.hello is not None and L.hello[4] == (0x24 if so100 else 0x27),
           f"features={L.hello[4]:#x}" if L.hello else "")
     check("STATE streaming", L.state is not None)
     check("config_ok", L.state and L.state["health"] & 0x40)
@@ -145,9 +145,9 @@ def main():
         check("no overruns", s["overruns"] == 0, f"overruns={s['overruns']}")
         check("reset_reason not a crash", s["reset_reason"] in (1, 2, 3), f"reset_reason={s['reset_reason']}")
         L.acks.clear()
-        L.send(0x11, bytes([1, 0]))  # ARM: no 12 V bus on a bare board
+        L.send(0x11, bytes([1, 0]))  # ARM: no TMC2209 answers on a bare board (detail 8)
         stream(0.2)
-        check("ARM refused: VSW_LOW", any(x[1] == 0x11 and x[2] == 2 and x[3] == 1 for x in L.acks), str(L.acks[-2:]))
+        check("ARM refused: DRIVER", any(x[1] == 0x11 and x[2] == 2 and x[3] == 8 for x in L.acks), str(L.acks[-2:]))
         L.poll(0.5)
         check("heartbeat lost -> bit0 HEARTBEAT", L.state["fault_bits"] & 1 and not L.state["health"] & 1)
         check("no link errors at the ESP", L.state["rx_crc_err"] == 0, f"rx_crc_err={L.state['rx_crc_err']}")
@@ -198,7 +198,8 @@ def main():
     s = L.state
     check("lift tracks 0.40", abs(s["lift_pos"] - 0.40) < 0.001, f"{s['lift_pos']:.4f}")
     check("arm tracks 0.10", abs(s["arm_pos"] - 0.10) < 0.001, f"{s['arm_pos']:.4f}")
-    check("pan tracks 0.5", abs(s["pan_pos"] - 0.5) < 0.03, f"{s['pan_pos']:.3f}")
+    check("pan ignored (rev C10: on the laptop), pan_pos 0", s["pan_pos"] == 0.0, f"{s['pan_pos']:.3f}")
+    check("battery reported (sim 13.2 V)", abs(s["vsw_mV"] - 13200) < 100, f"{s['vsw_mV']} mV")
     if so100:
         check("SO-100: grip_gap and elbow_pos NaN", s["grip_gap"] != s["grip_gap"] and s["elbow_pos"] != s["elbow_pos"])
     else:

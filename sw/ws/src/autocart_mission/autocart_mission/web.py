@@ -6,12 +6,13 @@
   POST /api/order        {"items": [{"shelf_id": "A", "tag_id": 3, "name": "soup", "width": 0.05}]} -> 202 {"order_id"}
                          400 invalid, 409 busy
   POST /api/cancel       first cancel: stop picking and go home; second: stop where it is
-  POST /api/resume       {"cliff_override": false} operator acknowledgement after an e-stop / cliff / fault; also
+  POST /api/resume       {"cliff_override": false} operator acknowledgement after a stop / cliff / fault; also
                          the "next phase" button in step_mode. cliff_override=true is only accepted with a token.
 
 Shared token: if `token` is set, every /api/ POST needs header "X-AutoCart-Token: <token>" (or ?token=). A server on a
 non-loopback address never runs without one (resolve_token generates it and the node prints the URL).
-The physical mast e-stop is the safety device; this page is not.
+The stop is software (DISARM / STOP) or unplugging the battery J1 (elec rev C9: no hardware e-stop); this page is not a
+safety device.
 """
 import ipaddress
 import json

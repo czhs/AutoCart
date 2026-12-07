@@ -158,11 +158,11 @@ void SimHal::stepPlant(double dt) {
     for (int s = 0; s < 2; ++s) {
       double w_ss;
       double tau = wheel_tau;
-      if (!wheel_en[s]) {
+      if (!wheel_en[s] || !bat_connected) {
         w_ss = 0;
         tau = 0.4;  // coast
       } else {
-        w_ss = wheel_duty_hw[s] * DIR[s] * P::WHEEL_NOLOAD_12V * (vsw_bus_mV / 12000.0);
+        w_ss = wheel_duty_hw[s] * DIR[s] * P::WHEEL_NOLOAD_12V * (bat_mV / 12000.0);
         if (wheel_duty_hw[s] == 0) tau = 0.03;  // brake
       }
       if (wheel_blocked[s]) w_ss = 0, wheel_w[s] = 0;
@@ -180,15 +180,6 @@ void SimHal::stepPlant(double dt) {
     if (d < -lim) d = -lim;
     grip_gap += d;
     if (grip_object >= 0 && grip_gap < grip_object) grip_gap = grip_object;
-  }
-  if (servo_us[SV_PAN] > 0) {
-    double tgt = (servo_us[SV_PAN] - 1500.0) / (CFG_SPEC[K_PAN_US_POS90].def - 1500.0) * 1.5707963;
-    double d = tgt - pan, lim = 4.0 * dt;
-    if (d > lim) d = lim;
-    if (d < -lim) d = -lim;
-    double np = pan + d;
-    if ((pan < pan_obstacle && np >= pan_obstacle) || (pan >= pan_obstacle && np < pan_obstacle)) np = pan;
-    pan = np;
   }
   if (servo_us[SV_ELBOW] > 0) {  // pulse -> angle with the default calibration (us_0 at 0, us_180 at pi)
     double tgt = (servo_us[SV_ELBOW] - CFG_SPEC[K_ELBOW_US_0].def) /
@@ -289,17 +280,11 @@ double SimHal::gripFbMv() const {
          grip_gap / P::GRIP_GAP_MAX * (CFG_SPEC[K_GRIP_FB_OPEN].def - CFG_SPEC[K_GRIP_FB_CLOSED].def);
 }
 
-double SimHal::panFbMv() const {
-  double mid = 0.5 * (CFG_SPEC[K_PAN_FB_NEG90].def + CFG_SPEC[K_PAN_FB_POS90].def);
-  return mid + pan / 1.5707963 * (CFG_SPEC[K_PAN_FB_POS90].def - mid);
-}
-
 uint16_t SimHal::adcMilliVolts(AdcCh ch) {
   switch (ch) {
-    case ADC_VSW: return (uint16_t)lround(vsw_bus_mV / P::VSW_DIVIDER);
     case ADC_LADDER: return ladderMv();
     case ADC_GRIP_FB: return (uint16_t)lround(gripFbMv());
-    case ADC_PAN_FB: return (uint16_t)lround(panFbMv());
+    case ADC_VBAT: return bat_connected ? (uint16_t)lround(bat_mV / P::VBAT_DIVIDER) : 0;  // rev C10, GPIO35
     case ADC_LADDER_B: return ladderBMv();
   }
   return 0;

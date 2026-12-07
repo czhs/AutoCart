@@ -1,0 +1,143 @@
+* AutoCart rev C4: SO-ARM100 bus on BUS_SW (F7 10 A -> J12 -> J12S -> deck). Derived from erc/spice_vm_on_sw/02_inrush_12v.cir
+* (rev C2: TMC VM on BUS_SW) with rev C3 values (F2 10 A, ILIM 2.99 A) and the new arm branch:
+*   F7 ATC 10 A (~8 mohm + holder lead) -> J12 XT30 -> 2x 18 AWG per leg, 1.5 m (lift pwr loop) -> J12S XT30 ->
+*   rev C4.1: ONE 16 AWG per leg (tray 0.15 m + umbilical 1.5 m + SO-100 lead 0.55 m); SO-100 lead 0.55 m -> 470 uF/35 V (general-purpose, ESR ~0.12 ohm) at the Waveshare adapter -> stock chain
+*   (~30 mohm) -> STS3215 x6 with their own input capacitance CSRV (unknown: swept 0 / 6 x 47 uF low-ESR).
+* Loads: ARMLOAD 0 = idle (6 x 0.06 A), 1 = 3.5 A grasp hold (constant current), 2 = 3-joint jam at TSTART
+* (3 x STS3215 locked rotor 13.2 V / 3.0 A = 4.4 ohm + 0.2 mH, + 0.6 A for the other three), released at TREL2.
+* HOTPLUG 1 = relay already closed and the SO-100 lead is mated at TPLUG (J12S hot-plug; forbidden by the rules, sized here).
+*BEGIN_PARAMS
+.param VOC=14.0 RBAT=0.04 ITRIP=3.22 TREL=5m RELAY_INIT=0 ARMLOAD=0 TSTART=5m TREL2=1.5 TSTOP=30m CSRV=282u ESRSRV=0.05 ESR470=0.12 ARMPRESENT=1 HOTPLUG=0 TPLUG=5m DIODES=0 OPENGND=0 ISO=1 IMOVE=0
+*END_PARAMS
+
+.model SREL SW(VT=0.5 VH=0.1 RON=1m ROFF=1e8)
+.model SSRV SW(VT=0.5 VH=0.1 RON=1m ROFF=1e8)
+.model SPLUG SW(VT=0.5 VH=0.1 RON=5m ROFF=1e9)
+.model DLED D(IS=1e-20 N=2 RS=10)
+
+* ---------------- battery, F1, J1, 14 AWG -> BUS_AO ----------------
+Vbat bp 0 {VOC}
+Rbat bp b1 {RBAT}
+Lbat b1 b2 0.3u
+Rf1 b2 ao 12m
+Lw1 ao ao2 0.3u
+Rdamp ao ao2 10
+* relay coil 85 ohm on BUS_AO via F5 (coil 86 = GPIO35 sense point since rev C2: 100k / 15k + 100 nF)
+Rcoil ao2 0 85.15
+Rs1 ao2 a35 100k
+Rs2 a35 0 15k
+Cs a35 0 100n IC={VOC*15/115}
+Rledp ao2 ledp 2.2k
+Dledp ledp 0 DLED
+
+* ---------------- relay contact 30 -> 87 -> BUS_SW ----------------
+Vrelc relc 0 PWL(0 {RELAY_INIT} {TREL} {RELAY_INIT} {TREL+1u} 1)
+Srel ao2 sw relc 0 SREL
+Rrel sw sw2 10m
+Lrel sw2 bsw 0.2u
+
+* ---------------- rev C2/C3 BUS_SW loads (lumped from 02_inrush_12v.cir) ----------------
+* TMC VM bus: F3 + 18 AWG, 470 uF/35 V (ESR 0.12), 2 x TMC2209 0.8 A only above UVLO
+Rf3 bsw vm 25m
+Cvm vm vme 470u IC={RELAY_INIT*VOC}
+Rvme vme 0 0.12
+Bitmc vm 0 I = 0.8*0.5*(1+tanh((V(vm)-4.5)/0.3))
+* drive branch F2: 2 x 220 uF (ESR 0.15) per DRV VM, drivers idle (the base is still while the arm works: interlock)
+Rf2 bsw f2 14m
+Rfd f2 vmd 2m
+Cd vmd cde 440u IC={RELAY_INIT*VOC}
+Rde cde 0 0.075
+Iqd vmd 0 6m
+* servo buck branch F4: 220 uF in, DFR1015 at ~0.1 A in (head pan holding), 470 uF out is behind the converter
+Rf4 bsw bi 35m
+Cbin bi bie 220u IC={RELAY_INIT*VOC}
+Rbie bie 0 0.15
+Bbin bi 0 I = 0.1*0.5*(1+tanh((V(bi)-6.5)/0.1))
+Rleda bsw leda 2.2k
+Dleda leda 0 DLED
+
+* ---------------- rev C4: SO-100 arm branch ----------------
+* F7 ATC 10 A (~8 mohm) + 14 AWG holder lead + tray 2x18 AWG link: 10 mohm; sense source for the fuse current
+Rf7 bsw f7a 10m
+Vf7 f7a f7 0
+* + leg (rev C4.1): J12 + 16 AWG 2.2 m (29 mohm) + J12S + 2 XT30 contacts (2 mohm) = 31 mohm
+* twisted pair, ~0.5 uH/m loop -> 1.0 uH total, split over the two legs
+Rpa f7 p1 31m
+Lpa p1 p2a 0.5u
+* rev C4.1 supply option 'diode2' (lab-stock bridge if the STS3215 limit is 12.6 V): 2 x 10 A silicon rectifiers in series,
+* shorted out when DIODES=0
+.model DREC D(IS=1e-8 N=1.6 RS=0.01 CJO=200p)
+Dr1 p2a dra DREC
+Dr2 dra p2 DREC
+Rdbyp p2a p2 {DIODES==0 ? 1u : 1e9}
+* J12S hot-plug switch (HOTPLUG=1) or permanently mated
+Vplug plg 0 PWL(0 {1-HOTPLUG} {TPLUG} {1-HOTPLUG} {TPLUG+1u} 1)
+Splug p2 dk plg 0 SPLUG
+Rabsent dk 0 {1e9 + (1-ARMPRESENT)*0}
+* deck: 470 uF/35 V at the adapter (present only when the module is fitted)
+Cdk dk cdke {ARMPRESENT*470u + 1p} IC={RELAY_INIT*VOC*(1-HOTPLUG)}
+Rdke cdke ag {ESR470}
+* - leg back to the star (OPENGND=1: J12/J12S '-' contact open)
+Rna ag n1 {OPENGND==1 ? 1e6 : 31m}
+Lna n1 0 0.5u
+* USB ground path adapter -> laptop -> ESP32 USB -> tray (~1.0 ohm); broken by the ADuM3160 when ISO=1
+Rusbg ag usg {ISO==1 ? 1e9 : 1.0}
+Vusbg usg 0 0
+* stock chain to the servos (~30 mohm both legs lumped on +), servo-internal capacitance
+Rch dk sv 30m
+Csv sv csve {CSRV} IC={RELAY_INIT*VOC*(1-HOTPLUG)}
+Rcsv csve ag {ESRSRV}
+* loads
+* idle / other-joint currents only while the bus is up (servo electronics need > ~4 V)
+Bidle sv ag I = {ARMPRESENT*0.36}*0.5*(1+tanh((V(sv,ag)-4)/0.3))
+Bhold sv ag I = {(ARMLOAD==1)*3.5 + IMOVE}*0.5*(1+tanh((V(sv,ag)-6)/0.3))
+Vjam jm 0 PWL(0 0 {TSTART} 0 {TSTART+1u} {ARMLOAD==2 ? 1 : 0} {TREL2} {ARMLOAD==2 ? 1 : 0} {TREL2+1u} 0)
+Sjam sv jm1 jm 0 SSRV
+Rjm jm1 jm2 1.467
+Ljm jm2 jmx 0.067m
+Vjs jmx ag 0
+Bjmo sv ag I = {ARMLOAD==2 ? 0.6 : 0}*0.5*(1+tanh((V(sv,ag)-4)/0.3))
+
+.options method=gear reltol=2e-3 itl4=200
+.tran 0.5u {TSTOP} 0 2u uic
+.control
+run
+let ibat = -i(Vbat)
+let if7 = i(Vf7)
+let vadp = v(sv)-v(ag)
+let vdeck = v(dk)-v(ag)
+let vsw35 = v(a35)*115/15
+let vguard = vsw35-vadp
+let iusbg = i(Vusbg)
+meas tran ibat_pk max ibat from=0 to=30m
+meas tran if7_pk max if7 from=0 to=30m
+let if7sq = if7*if7
+meas tran i2t_f7 integ if7sq from=0 to=30m
+meas tran vbusao_min min v(ao2) from=1m to=30m
+meas tran vbussw_end find v(bsw) at=29m
+meas tran vadp_min min vadp from=1m to=30m
+meas tran vadp_max max vadp from=0 to=30m
+meas tran vdeck_max max vdeck from=0 to=30m
+meas tran vadp_end find vadp at=29m
+meas tran vgpio35view_min min vsw35 from=1m to=30m
+meas tran ijam_max max i(Vjs) from=0 to=30m
+meas tran vguard_end find vguard at=29m
+meas tran vguard_max max vguard from=1m to=30m
+meas tran iusbgnd_end find iusbg at=29m
+echo RESULT ibat_pk $&ibat_pk
+echo RESULT if7_pk $&if7_pk
+echo RESULT i2t_f7_A2s $&i2t_f7
+echo RESULT vbusao_min $&vbusao_min
+echo RESULT vbussw_end $&vbussw_end
+echo RESULT vadapter_min $&vadp_min
+echo RESULT vadapter_max $&vadp_max
+echo RESULT vdeckcap_max $&vdeck_max
+echo RESULT vadapter_end $&vadp_end
+echo RESULT vsw_seen_by_gpio35_min $&vgpio35view_min
+echo RESULT ijam_max $&ijam_max
+echo RESULT vguard_end $&vguard_end
+echo RESULT vguard_max $&vguard_max
+echo RESULT iusbgnd_end $&iusbgnd_end
+wrdata results_c4r/arm_so100_srvcaps.dat ibat if7 vadp v(bsw) v(ao2) vsw35
+.endc
+.end

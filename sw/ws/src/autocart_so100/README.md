@@ -10,12 +10,21 @@ fallback, same switch). Design: `cad/so100/B_final/so100_on_stage.md`. Interface
 | `kinematics.py` | vendor-URDF FK, mount on the stage, TCP, IK (numpy DLS), gravity torques (port of `so100_kin` / `robot_b`) |
 | `chains.py` | the verified pick -> basket chain generated for the measured item, inside the verified envelope |
 | `driver.py`, `driver_node.py` | `so100_driver`: gate, snap-free enable, paths, R1/R3/R4 hard limits, watchdogs |
+| `head_driver.py`, `head_driver_node.py`, `head_calibrate.py` | elec rev C10 `head_driver`: head_pan_joint = STS3215 7.4 V, ID 7, on its OWN bus `/dev/autocart_head` (second Waveshare adapter, 7.0 V, hub port 3 'HEAD'); `/head/pan_cmd` (Float64 rad) in, `/joint_states` + `/head/status` out (CONTRACT 15) |
 
 ```
 ros2 launch autocart_so100 so100.launch.py              # real arm, /dev/autocart_so100 (robot.launch.py starts it)
 ros2 launch autocart_so100 so100.launch.py fake:=true   # simulated bus (sim.launch.py starts it)
 ros2 service call /so100/enable std_srvs/srv/SetBool "{data: true}"
+ros2 launch autocart_so100 head.launch.py [fake:=true]  # head pan (robot.launch.py / sim.launch.py start it)
+head_calibrate [center --yes]                          # head_driver stopped: read / make the present pose pan 0
 ```
+
+Head (rev C10): parameters are generated from `sw/constants.yaml` `pan:` into `config/head.yaml`. Torque on at the present
+position when the servo answers inside `supply_V` (6.0-7.6 V); outside it the head relaxes and `/head/status` carries the
+fault (`overvolt` stays true once it has seen > 7.6 V: the 7.4 V servo must never be on the 12 V rail). Head bus lost:
+the last position stays on `/joint_states`, pan goals fail fast in the bridge and the mission goes on with the head
+where it is. Callers keep using `/autocart/move_joints` with `head_pan_joint`.
 
 ## Day 0 (driver stopped, bench supply 7.0 V first, then the pack)
 

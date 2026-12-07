@@ -25,13 +25,17 @@ Checks
   C07 rail loads vs source ratings (battery/BMS, branch fuses, DFR1015, ESP32 3V3 LDO, laptop USB, servo drop)
   C08 I2C address uniqueness per bus, pull-up sink current, rise time
   C09 connector pin uniqueness / completeness (incl. MAST-16)
-  C10 e-stop logic: what is cut, what is disabled, what is kept; loop topology; EN levels
-  C11 misc: resistor dissipation, TMC VM hot-plug transient, back-powering of an unpowered ESP32
+  C10 stop / power-off (rev C9: NO hardware e-stop): no relay / button / F5 / sense left, every actuator branch fused
+      off the always-on bus, J1 (XT60) is the stop, outputs safe through reset, no laptop-USB back-power into BUS_AO
+  C11 misc: resistor dissipation, J1 hot-plug transient + inrush, back-powering of an unpowered ESP32
   C12 lift back-EMF clamp (rev C8, Tr8x8, no brake): lift driver VM on the always-on bus, no brake relays left, the
       TVS on the lift VM (stand-off vs the full pack, clamp vs the TMC2209 abs max, power / energy vs the power-loss sim
       ../../sim/lift8/tvs_clamp.py)
   C13 TMC2209 UART (rev C7): single-wire bus topology (TX via series R, RX direct, every PDN_UART on the bus, nothing
       else strapped onto it), distinct MS1/MS2 addresses, VIO = 3V3, bus stays on the tray
+  C15 head servo bus (rev C10): the STS3215 7.4 V head servo can never see 12 V: its only supply is the LM2596 7.0 V
+      buck, no battery-level conductor joins the head bus, its connectors (J6 Micro-Fit, J19 JST-XH) mate with no 12 V
+      connector, buck setpoint inside the servo rating, ID 7 distinct from the arm IDs 1-6
 """
 import csv, json, math, re, sys, os, collections
 
@@ -511,23 +515,16 @@ def esp_src_voltage(gpio, d):
     vdd = DEV["ESP32"]["vdd"]
     vb = DB["battery"]["V_max"]
     vbus5 = DB["usb"]["vbus_max"] - DEV["ESP32"]["vbus_diode_drop_V"][0]
-    vservo = DEV["DFR1015"]["vout_tol_max"]
-    if net == "ADC_VSW":
+    if net in ("ADC_VSW", "ADC_VBAT"):   # rev C10: ADC_VBAT = pack voltage from BUS_AO
         m = re.search(r"(\d+)k at the SOURCE end.*?/\s*(\d+)k", d["pull"])
         rt, rb = ohms(m.group(1) + "k"), ohms(m.group(2) + "k")
-        out.append(("battery full 14.6 V, relay closed", divider_max(vb, rt, rb), f"{rt/1e3:.0f}k/{rb/1e3:.0f}k divider from BUS_SW"))
+        out.append(("battery full 14.6 V", divider_max(vb, rt, rb), f"{rt/1e3:.0f}k/{rb/1e3:.0f}k divider from BUS_AO (5 % parts)"))
         return out
     if net in ("ADC_HOME", "ADC_LADDER_B"):  # rev C3: ladder B = same network
         # 3V3 -10k- NODE -[2.2k||sw]-[4.7k||sw]-1.0k- GND ; NODE -10k- pin
         lad = PM["home_switch_ladder"]["topology"]
         rs = [ohms(x) for x in re.findall(r"(\d+(?:\.\d+)?k)", lad)]
         out.append(("any switch state / bottom resistor open", vdd, "ladder fed only from the ESP32 3V3 rail (rail-referenced)"))
-        return out
-    if net in ("ADC_GRIP_FB", "ADC_PAN_FB"):
-        m = re.search(r"(\d+)k\s*/\s*(\d+)k", d["pull"])
-        rt, rb = ohms(m.group(1) + "k"), ohms(m.group(2) + "k")
-        vfb = vservo * (1 + DEV["SER0044"]["fb_max_over_supply"])
-        out.append(("servo FB at its supply rail (pot powered from V+)", divider_max(vfb, rt, rb), f"{rt/1e3:.0f}k/{rb/1e3:.0f}k divider, FB <= servo V+ {vfb:.2f} V (ASSUMPTION, design says 0-3.3 V)"))
         return out
     if net == "TMC_UART_RX":  # rev C7
         out.append(("bus driven by a TMC2209 PDN_UART (VIO = ESP32 3V3) or by GPIO19 through 1k", vdd, "rail-referenced: every driver on the bus has VIO = ESP32 3V3 (W220)"))
@@ -559,14 +556,6 @@ def esp_src_voltage(gpio, d):
         return out
     if net.startswith("I2C"):
         out.append(("open-drain, pull-ups to 3V3 only", vdd, "ESP32 3.3k/4.7k + sensor-board pull-ups to the same 3V3 (VL53L4CD VIN and VL53L5CX 3V3 = ESP32 3V3)"))
-        return out
-    if net.startswith(("PWM_",)):
-        rpu = DEV["SER0044"]["signal_input_pullup_ohm_min"]
-        m = re.search(r"(\d+)k series", d["pull"])
-        rs = ohms(m.group(1) + "k") if m else 0
-        out.append(("ESP32 drives HIGH", vdd, "output"))
-        # pin in reset (hi-Z) with 10k pull-down, servo pulls up to V+
-        out.append(("ESP32 in reset, servo input pull-up to V+ (ASSUMPTION >= 10k)", divider_max(vservo, rpu + rs, 10e3), f"servo {rpu/1e3:.0f}k+{rs/1e3:.0f}k vs 10k pull-down"))
         return out
     if dirn.startswith("out"):
         out.append(("push-pull output into a high-Z input on a 3.3 V-logic device", vdd, "TMC VIO = 3V3; DRV8871 IN has a 100k pull-down"))
@@ -620,8 +609,8 @@ def c04():
                 return 0.0
             if re.match(r"(ARM|PAN)_[12][AB]", s):
                 return vb
-            if "+5V" in s:
-                return DEV["DFR1015"]["vout_tol_max"]
+            if "+5V" in s or "+7V" in s:
+                return DEV["BUCK_HEAD"]["vout_tol_max"]
             return 0.0
         def gpio_path(sig, r):
             """series resistance between this conductor and an ESP32 pin, None if no GPIO"""
@@ -684,7 +673,7 @@ def module_loop_crush(ck, lim, clamp):
     mod = [r for r in ROWS if r.get("variant") in ("so100", "elbow")]
     if not mod:
         return
-    vmax = DB["battery"].get("V_max_robot", DB["battery"]["V_max"]) if VARIANT == "so100" else DEV["DFR1015"]["vout_tol_max"]
+    vmax = DB["battery"].get("V_max_robot", DB["battery"]["V_max"]) if VARIANT == "so100" else DEV["BUCK_HEAD"]["vout_tol_max"]
     psig = "VBAT_AO_ARM" if VARIANT == "so100" else "+5V_SERVO_GRIP"
     if not any(r["signal"] == psig for r in mod):
         return
@@ -726,6 +715,7 @@ def housing(txt):
                           ("stemma", "JST-SH", True), ("box header", "2x8 box header", True),
                           ("dupont 2x2", "Dupont 2x2", False), ("dupont 1x5", "Dupont 1x5 keyed", True),
                           ("dupont 1x4", "Dupont 1x4", False), ("dupont 1x2", "Dupont 1x2", False),
+                          ("jst-xh", "JST-XH 4", True), ("xh-4", "JST-XH 4", True),   # rev C10: J19 head end
                           ("screw terminal", "screw terminal", False), ("usb", "USB", True)):
         if key in t:
             return fam, pol
@@ -758,7 +748,7 @@ def bulkhead_mismates(ck):
         rec(ck, "PASS", f"{k} swap", "main-board screw terminal, landed once and checked at the ring-out (B1), never unplugged: no mating to get wrong")
     con = {k: v for k, v in con.items() if len(v["mods"]) > 1 and v["fam"] and k not in fixed}
     def supply(sigs):
-        return sorted(s for s in sigs if re.match(r"^(\+5V|VBAT|ESTOP_LOOP|COIL)", s))
+        return sorted(s for s in sigs if re.match(r"^(\+5V|\+7V|VBAT|ESTOP_LOOP|COIL)", s))
     for k, v in sorted(con.items()):
         sup = supply(v["sigs"])
         if not sup:
@@ -899,14 +889,14 @@ def protection(node, depth=0):
         if n == "BAT:+":
             return (DB["battery"]["bms_trip_A"], "battery BMS trip (30 A @ 1 s) only", False)
         for pt in DB["pass_through"]:
-            if pt["to"] == n and pt["kind"] in ("relay_no", "relay_nc", "switch", "coil"):
+            if pt["to"] == n and pt["kind"] in ("relay_no", "relay_nc", "switch", "coil", "diode"):
                 a, lab, f = protection(pt["from"], depth + 1)
                 return (a, lab + f" (via {pt['from'].split(':')[0]})", f)
         if n == "BUCK:VOUT+":
             a, lab, f = protection("BUCK:VIN+", depth + 1)
-            D = DEV["DFR1015"]
-            refl = a * DB["battery"]["V_max"] * D["efficiency"] / D["vout"]
-            return (refl, f"buck output: {lab} reflected to 5 V = {refl:.1f} A (DFR1015 OCP not documented)", f)
+            D = DEV["BUCK_HEAD"]
+            refl = min(a * DB["battery"]["V_max"] * D["efficiency"] / D["vout"], D["i_limit_max_A"])
+            return (refl, f"buck output: {lab} reflected to {D['vout']} V, capped by the LM2596 current limit = {refl:.1f} A", f)
         if dev.startswith("DRV_") and pin.startswith("OUT"):
             return (drv_limit(), f"DRV8871 ILIM {drv_limit():.2f} A (fallback 21.4k, +tol)", True)
         if dev.startswith("TMC") and re.match(r"^[12][AB]$", pin):
@@ -937,7 +927,7 @@ def c06():
     tap = RULES["tap_rule"]
     if FUSES:
         rec(ck, "INFO", "fuses parsed", ", ".join(f"{k} {v} A" for k, v in sorted(FUSES.items())))
-    power_sig = re.compile(r"^(VBAT|VM_|VBUCK|\+5V|ESTOP_LOOP|COIL|MOT_|LIFT_[12]|ARM_[12])")
+    power_sig = re.compile(r"^(VBAT|VM_|VBUCK|\+5V|\+7V|ESTOP_LOOP|COIL|MOT_|LIFT_[12]|ARM_[12])")
     for r in ROWS:
         sig = r["signal"]
         a, b = EPS[r["id"]]
@@ -982,6 +972,7 @@ def c06():
         (r"BAT:-|J1:-", "J1:+"),
         (r"^J12S?:-$|^SO100_ADP:GND$", "J12:+"),     # rev C4: SO-100 bus return (F7)
         (r"^J16S?:-$", "J16:+"),                     # rev C4: elbow-module 5 V return (F6 / buck)
+        (r"^(HEAD_ADP:GND|STS3215_HEAD:GND|J6:2|J19:2)$", "BUCK:VOUT+"),   # rev C10: head servo bus return
     ]
     for r in ROWS:
         if not is_gnd_signal(r["signal"]) or r["module_boundary"] == "off-robot":
@@ -1070,49 +1061,26 @@ def net_solve(rows, src, dst, amps, extra=()):
 
 
 def servo_paths():
-    """rev C4: supply / return of each 5 V servo group as a resistor network (umbilical + stage-bracket panel + module
-    lead in series, ribbon grounds in parallel). Checks (a) the voltage at the servo at stall, (b) single-conductor
-    fault currents when the 18 AWG return opens."""
-    ck6, ck7 = "C06 fusing & gauge", "C07 rail loads"
-    S = DEV["SER0044"]
-    vsrc = DEV["DFR1015"]["vout"]
-    groups = {"gripper": "GRIP_BOARD", "pan": "HEAD_BOARD"}
-    for name, board in groups.items():
-        if not any(n.startswith(board + ":") for r in ROWS for ep in EPS[r["id"]] for n in ep["nodes"]):
-            rec(ck7, "INFO", f"{name} servo supply", f"not fitted in the {VARIANT} variant")
-            continue
-        sup = [r for r in ROWS if r["signal"].startswith("+5V")]
-        ret = [r for r in ROWS if "GND_SERVO" in r["signal"]]
-        n_on = 2 if (name == "gripper" and any("SER0044_ELBOW" in n for r in ROWS for ep in EPS[r["id"]] for n in ep["nodes"])) else 1
-        i_st = S["stall_A_5V"] + (n_on - 1) * S.get("hold_A_max", S["stall_A_5V"])
-        Rs, _ = net_solve(sup, "PERF:+5V_SERVO", board + ":+5V", i_st)
-        Rr, cur = net_solve(ret, board + ":GND", "PERF:GND_SERVO", i_st)
-        if Rs is None or Rr is None:
-            rec(ck7, "WARN", f"{name} servo supply", "supply or return path not found in the wiring table")
-            continue
-        Rloop = Rs + Rr + 0.02
-        if n_on > 1:
-            i2 = S["stall_A_5V"] * n_on
-            rec(ck7, "INFO", f"{name} pair, all {n_on} servos stalled at once (excluded by R-P2 interlocks)",
-                f"{vsrc - i2 * Rloop:.2f} V at {i2:.1f} A (SER0044 min {S['v_min']} V: torque derates, no brown-out of the 3V3 logic)")
-        v = vsrc - i_st * Rloop
-        rec(ck7, "PASS" if v >= S["v_min"] else "FAIL", f"{name} servo voltage at stall" + (f" ({n_on} servos on the pair)" if n_on > 1 else ""),
-            f"network supply {Rs*1e3:.0f} + return {Rr*1e3:.0f} + contacts 20 mOhm = {Rloop*1e3:.0f} mOhm: {v:.2f} V at {i_st:.1f} A (min {S['v_min']} V)")
-        # heaviest return conductor open: what the ribbon GND_SERVO conductors then carry
-        heavy = [r for r in ret if gauge_of(r) and gauge_of(r) < 28 and "+" not in r["signal"] and r["module_boundary"] != "base-tray"]
-        if heavy:
-            rest = [r for r in ret if r not in heavy]
-            Ro, cur = net_solve(rest, board + ":GND", "PERF:GND_SERVO", S["stall_A_max"])
-            if Ro is None:
-                rec(ck6, "INFO", f"{name} servo return", "no parallel return conductor (the 18-20 AWG pair is the only return)")
-                continue
-            for wid, i in sorted(cur.items()):
-                r = ROW.get(wid)
-                if not r or abs(i) < 1e-3 or gauge_of(r) != 28:
-                    continue
-                cap = RULES["idc_contact_max_A"]
-                rec(ck6, "PASS" if abs(i) <= cap else "FAIL", f"{wid} (servo return, {'/'.join(x['id'] for x in heavy)} open)",
-                    f"28 AWG ribbon/IDC carries {abs(i):.2f} A of a {S['stall_A_max']} A stall (limit {cap} A)")
+    """rev C10: the only low-voltage servo is the head pan STS3215 (7.4 V version) on the LM2596 7.0 V buck: supply / return
+    as a resistor network (tray pigtail + 1.8 m harness + servo lead); voltage at the servo at a full stall."""
+    ck7 = "C07 rail loads"
+    S, D = DEV["STS3215_HEAD"], DEV["BUCK_HEAD"]
+    sup = [r for r in ROWS if r["signal"] == "+7V_HEAD"]
+    ret = [r for r in ROWS if r["signal"] == "GND_HEAD"]
+    if not sup:
+        rec(ck7, "FAIL", "head servo supply", "no +7V_HEAD rows")
+        return
+    i_st = S["stall_A"]
+    Rs, _ = net_solve(sup, "BUCK:VOUT+", "STS3215_HEAD:V+", i_st)
+    Rr, _ = net_solve(ret, "STS3215_HEAD:GND", "BUCK:VOUT-", i_st)
+    if Rs is None or Rr is None:
+        rec(ck7, "FAIL", "head servo supply", "supply or return path not found in the wiring table")
+        return
+    Rloop = Rs + Rr + 0.03          # J6 + J19 + 3-pin + adapter terminal contacts
+    v = D["vout_set"][0] - i_st * Rloop
+    rec(ck7, "PASS" if v >= S["v_min"] else "FAIL", "head servo voltage at a full stall",
+        f"network supply {Rs*1e3:.0f} + return {Rr*1e3:.0f} + contacts 30 mOhm = {Rloop*1e3:.0f} mOhm: {v:.2f} V at {i_st} A "
+        f"(buck {D['vout_set'][0]} V min; servo min {S['v_min']} V)")
 
 
 def _servo_paths_rev_c3_unused():
@@ -1296,31 +1264,29 @@ def c07():
         rec(ck, "PASS" if v >= DEV["UVC_WRIST"]["v_min"] else "WARN", "VBUS at the elbow wrist webcam",
             f"{v:.2f} V worst (hub out {v_hub:.2f} V, {R:.2f} ohm W8010 + W8000, 28 AWG assumed) vs {DEV['UVC_WRIST']['v_min']} V; typical port 5.0 V -> "
             f"{v + 5.0 - v_port:.2f} V. Bring-up: meter VBUS at J17 while streaming; low -> >= 24 AWG power-core extension for W8010")
-    # ---- DFR1015
-    n_servo = len({n.split(':')[0] for r in ROWS for ep in EPS[r['id']] for n in ep['nodes'] if n.startswith('SER0044')})
-    if not any("elbow" in n.lower() for r in ROWS for ep in EPS[r['id']] for n in ep['nodes'] if n.startswith('SER0044')) and \
-            any("elbow" in r["to"].lower() and "SER0044" in r["to"] for r in ROWS):
-        n_servo += 1  # rev C3: the elbow SER0044 hangs off the gripper board (its endpoint is not parsed as a device)
-    S = DEV["SER0044"]
-    i5 = n_servo * S["stall_A_5V"]  # rev C3: the rail is 5 V (the 6 V stall figure overstated it)
-    D = DEV["DFR1015"]
-    rec(ck, "PASS" if i5 <= der * D["i_max_A"] else "FAIL", "DFR1015 5 V", f"{n_servo} x SER0044 stall {S['stall_A_5V']} A at 5 V = {i5:.1f} A vs {D['i_max_A']} A heatsinked (R-P1) (80 % = {der*D['i_max_A']:.1f} A)")
+    # ---- LM2596 head buck (rev C10; was the DFR1015 5 V servo rail)
+    S, D = DEV["STS3215_HEAD"], DEV["BUCK_HEAD"]
+    i_stall = S["stall_A"]
+    i_head = S["stall_A"] * S["torque_limit_pct"] / 100.0 + S["idle_A"]     # torque-limited stall (head_driver Torque_Limit)
+    rec(ck, "PASS" if i_stall <= D["i_max_A"] else "FAIL", "LM2596 head buck, full stall (peak)",
+        f"STS3215 stall {i_stall} A at 100 % torque (power-up, before head_driver writes Torque_Limit) vs {D['i_max_A']} A module rating; the servo overload protection ends it")
+    rec(ck, "PASS" if i_head <= der * D["i_cont_A"] else "FAIL", "LM2596 head buck, continuous",
+        f"torque-limited stall {S['torque_limit_pct']} % = {i_head:.2f} A vs {der} x {D['i_cont_A']} A (no heatsink) = {der*D['i_cont_A']:.1f} A")
     # ---- branch fuses vs loads
     B = DB["battery"]
     fv, fp = RULES["fuse_vs_continuous"], RULES["fuse_vs_peak"]
     ilim = drv_limit()
-    i_buck_in = i5 * D["vout_tol_max"] / (D["efficiency"] * B["V_min_operating"])
-    # every relay coil on the e-stop loop is fed through F5 and the button (rev C8: only RLY; the brake relays are gone)
-    n_coils = len(coil_relays())
-    coil = n_coils * B["V_max"] / DEV["RELAY"]["coil_ohm"]
+    i_buck_in = i_stall * D["vout_tol_max"] / (D["efficiency"] * B["V_min_operating"])        # peak (full stall)
+    i_buck_cont = i_head * D["vout_tol_max"] / (D["efficiency"] * B["V_min_operating"])
+    coil = 0.0   # rev C9: no relay coil (no e-stop loop, no F5)
     checks = [
         ("F2", "2 x DRV8871 at fallback ILIM (transient <= 2 s)", 2 * ilim, "peak"),
         ("F2", "2 x FIT0185 continuous (<= 25 % stall)", 2 * 0.25 * DEV["FIT0185"]["stall_A_12V"], "cont"),
         ("F3", "lift TMC2209 VM (rev C8: F3 on BUS_AO, lift only)", DEV["TMC2209"]["supply_A_per_driver_max"], "cont"),
-        ("F4", f"buck input at {n_servo} servos stalled, 12.0 V + stage TMC2209 VM (rev C8)",
-         i_buck_in + DEV["TMC2209"]["supply_A_per_driver_max"], "cont"),
-        ("F5", f"{n_coils} relay coil(s) at 14.6 V", coil, "cont"),
-        ("F6", f"{n_servo} servos stalled", i5, "cont"),
+        ("F4", "head buck input, head servo at its Torque_Limit, 12.0 V + stage TMC2209 VM (rev C10)",
+         i_buck_cont + DEV["TMC2209"]["supply_A_per_driver_max"], "cont"),
+        ("F4", "head buck input, head servo FULL stall (<= 2 s, overload protection), 12.0 V + stage TMC2209 VM (rev C10)",
+         i_buck_in + DEV["TMC2209"]["supply_A_per_driver_max"], "peak"),
     ]
     for f, what, i, kind in checks:
         if f not in FUSES:
@@ -1333,22 +1299,20 @@ def c07():
     # excluded by R-P2), so it is checked against the 5 s rating; the continuous rating gets the realistic continuous load.
     rec(ck, "PASS" if total_peak <= B.get("bms_5s_A", B["bms_continuous_A"]) else "FAIL", "battery BMS peak",
         f"every load at its limit at once {total_peak:.1f} A vs BMS {B.get('bms_5s_A')} A for 5 s (each stall ends <= 1 s by firmware)")
-    i_cont = 2 * 1.8 + 2 * DEV["TMC2209"]["supply_A_per_driver_max"] + 2.5 * D["vout_tol_max"] / (D["efficiency"] * B["V_min_operating"]) + coil + 0.05
+    i_cont = 2 * 1.8 + 2 * DEV["TMC2209"]["supply_A_per_driver_max"] + i_buck_cont + coil + 0.05
     rec(ck, "PASS" if i_cont <= B["bms_continuous_A"] else "FAIL", "battery BMS continuous",
-        f"2 x 1.8 A drive mean (R-D2) + TMC VM + servo rail 2.5 A planned (R-P2) + coil = {i_cont:.1f} A vs {B['bms_continuous_A']} A")
+        f"2 x 1.8 A drive mean (R-D2) + TMC VM + head buck {i_buck_cont:.2f} A (torque-limited) = {i_cont:.1f} A vs {B['bms_continuous_A']} A")
+    rec(ck, "PASS" if "F6" not in FUSES else "FAIL", "no F6 (rev C10)", "the 5 V servo rail fuse is gone with the DFR1015" if "F6" not in FUSES else "F6 still in the wiring notes")
     rec(ck, "PASS" if FUSES.get("F1", 0) >= total_peak else "FAIL", "F1 main", f"{FUSES.get('F1')} A vs {total_peak:.1f} A all-limits peak; BMS trip {B['bms_trip_A']} A is above F1 (F1 is the real protection)")
-    rec(ck, "PASS" if DEV["ESTOP"]["contact_A"] >= FUSES.get("F5", 99) else "FAIL", "e-stop contact", f"NC contact {DEV['ESTOP']['contact_A']} A >= F5 {FUSES.get('F5')} A")
-    rec(ck, "PASS" if coil <= 0.5 * DEV["ESTOP"]["contact_A"] and coil * RULES["fuse_vs_continuous"] <= 1.0 else "WARN", "e-stop loop current",
-        f"{n_coils} coils x {B['V_max']} V / {DEV['RELAY']['coil_ohm']} ohm = {coil:.2f} A: <= 50 % of the {DEV['ESTOP']['contact_A']} A button contact "
-        f"(each coil clamped by its own 1N4007, so the button breaks a resistive current) and fits even the 1 A F5 option ({coil*RULES['fuse_vs_continuous']:.2f} A x 1.25)")
-    rec(ck, "PASS" if DEV["RELAY"]["contact_A"] >= FUSES.get("F1", 99) else "FAIL", "relay contact", f"{DEV['RELAY']['contact_A']} A >= F1 {FUSES.get('F1')} A")
+    rec(ck, "PASS" if "F5" not in FUSES else "FAIL", "no F5 (rev C9)", "the e-stop loop fuse is gone with the loop" if "F5" not in FUSES else "F5 still in the wiring notes")
     # voltage ranges of supplies vs device ratings
     T = DEV["TMC2209"]
     rec(ck, "PASS" if B["V_max"] <= T["vm_max"] and B["V_min_operating"] >= T["vm_min"] else "FAIL", "TMC2209 VM range", f"{B['V_min_operating']}-{B['V_max']} V inside {T['vm_min']}-{T['vm_max']} V")
     Dd = DEV["DRV8871"]
     rec(ck, "PASS" if Dd["vm_range"][0] <= B["V_min_operating"] and B["V_max"] <= Dd["vm_range"][1] else "FAIL", "DRV8871 VM range", f"inside {Dd['vm_range']} V")
-    rec(ck, "PASS" if B["V_max"] <= D["vin_max"] else "FAIL", "DFR1015 VIN", f"{B['V_max']} V <= {D['vin_max']} V")
-    rec(ck, "PASS" if S["v_min"] <= D["vout"] and D["vout_tol_max"] <= S["v_max"] else "FAIL", "SER0044 supply", f"{D['vout']}-{D['vout_tol_max']} V inside {S['v_min']}-{S['v_max']} V (drop checked per servo)")
+    rec(ck, "PASS" if B["V_max"] <= D["vin_max"] else "FAIL", "LM2596 VIN", f"{B['V_max']} V <= {D['vin_max']} V")
+    rec(ck, "PASS" if S["v_min"] <= D["vout_set"][0] and D["vout_set"][1] <= S["v_max"] else "FAIL", "STS3215 7.4 V head supply",
+        f"buck set {D['vout_set'][0]}-{D['vout_set'][1]} V inside the servo's {S['v_min']}-{S['v_max']} V (drop at stall: servo_paths)")
     so100_branch(ck, total_peak, coil)
 
 
@@ -1420,13 +1384,13 @@ def so100_branch(ck, drive_mode_peak, coil):
         rec(ck, "PASS" if (ok_v and ok_t) else "FAIL", "STS3215 12 V supply rating vs the pack",
             f"register limit {lim} V (read G0); supply '{sup_now}': servo max {v_srv_max:.2f} V, hold {v_h_fit:.2f} V at the {v_stop} V stop "
             f"(min {T['design_v_min'] if sup_now != 'diode2' else T['torque_derated_v_min']} V)")
-    # rev C4.1 (review H3): numbers for the SO-100 ground-fault guard (driver.py, CR-C4-SW3). vsw_mV is GPIO35 on the relay-coil node
-    # (pack side of F5/e-stop), so the servo reads lower by the F1/F7/harness/chain drop under load + both meters' errors.
+    # rev C4.1 (review H3): numbers for the SO-100 ground-fault guard (driver.py, CR-C4-SW3). Rev C10: the GPIO35 battery sense is
+    # back, so the guard has its reference again (it was inactive in rev C9).
     r_up = 0.012 + 0.010 + Rloop + 0.034    # F1 + F7 holder + J12 loop + stock chain (both legs) [ohm] (rev C8: no relay)
     e_adc = 0.35                                      # GPIO35 1 % divider + ADC1 (calibrated) at ~13 V, plus STS3215 0.1 V LSB / accuracy
     d_hold, d_jam = i_hold * r_up, i_jam * r_up
     d_open = 1.5 * DEV["USB_GND_PATH"]["ohm_est"]
-    rec(ck, "INFO", "SO-100 ground-fault guard budget (CR-C4-SW3)",
+    rec(ck, "INFO", "SO-100 ground-fault guard budget (CR-C4-SW3; rev C10: active again, GPIO35 sense back)",
         f"normal vsw - V_servo: {d_hold:.2f} V at a {i_hold} A hold, {d_jam:.2f} V in a {i_jam} A jam, +/- {e_adc} V meter error -> an absolute "
         f"1.0 V trip can fire on a hold. Open return without isolator: {d_open:.1f} V at 1.5 A moving (~{DEV['USB_GND_PATH']['ohm_est']} ohm USB path). "
         f"Guard: zero the offset at enable (arm idle), trip on > 1.5 V below baseline for >= 0.3 s, outside a reported jam")
@@ -1437,7 +1401,7 @@ def so100_branch(ck, drive_mode_peak, coil):
     drive = drive_mode_peak + seated
     bms5 = B.get("bms_5s_A")
     rec(ck, "PASS" if manip <= bms5 else "FAIL", "battery peak, manipulating (base still by interlock)",
-        f"SO-100 jam {T['jam_A']} A + steppers/head/logic {T['other_loads_manip_A']} A + coil {coil:.2f} A = {manip:.1f} A vs BMS {bms5} A for 5 s")
+        f"SO-100 jam {T['jam_A']} A + steppers/head/logic {T['other_loads_manip_A']} A = {manip:.1f} A vs BMS {bms5} A for 5 s")
     rec(ck, "PASS" if drive <= bms5 else "FAIL", "battery peak, driving (arm seated, 30 % torque)",
         f"rev C3 all-limits {drive_mode_peak:.1f} A + seated arm bumped {seated} A = {drive:.1f} A vs BMS {bms5} A for 5 s")
     both = drive_mode_peak + T["jam_A"]
@@ -1445,7 +1409,7 @@ def so100_branch(ck, drive_mode_peak, coil):
         f"{both:.1f} A: above the BMS 15 A / 5 s, below its {B['bms_trip_A']} A trip; F1 15 A ATC carries 125 % for minutes. Each stall is ended by firmware or the servo in <= 2 s")
     rec(ck, "PASS" if FUSES.get("F1", 0) >= max(manip, drive) else "FAIL", "F1 main vs SO-100 modes", f"{FUSES.get('F1')} A >= {max(manip, drive):.1f} A")
     cont = T["hold_A_design"] + T["other_loads_manip_A"] + coil
-    rec(ck, "PASS" if cont <= B["bms_continuous_A"] else "FAIL", "battery continuous, manipulating", f"hold {T['hold_A_design']} A + {T['other_loads_manip_A']} A + coil = {cont:.1f} A vs {B['bms_continuous_A']} A")
+    rec(ck, "PASS" if cont <= B["bms_continuous_A"] else "FAIL", "battery continuous, manipulating", f"hold {T['hold_A_design']} A + {T['other_loads_manip_A']} A = {cont:.1f} A vs {B['bms_continuous_A']} A")
 
 
 # ============================================================================= C08 I2C
@@ -1519,7 +1483,7 @@ def c09():
                 rec(ck, "FAIL", f"{con}:{p}", f"pin carries more than one net: {sorted(s)}")
         else:
             rec(ck, "PASS", con, f"{len(pins[con])} pins, one net each: " + ", ".join(f"{p}={'/'.join(sorted({fam(x) for x in s}))}" for p, s in sorted(pins[con].items(), key=lambda kv: (len(kv[0]), kv[0]))))
-    for con, npin in (("J5", 16), ("J6", 4), ("J14", 4), ("J15", 10)):   # rev C4: J15 = stage-bracket module connector
+    for con, npin in (("J5", 16), ("J6", 3), ("J14", 4), ("J15", 10)):   # rev C10: J6 = 3-pin head bus (Micro-Fit 2x2, pin 4 empty)   # rev C4: J15 = stage-bracket module connector
         if con == "J15" and con not in pins:
             continue  # pre-rev-C4 wiring tables have no J15
         have = {int(p) for p in pins[con] if p.isdigit()}
@@ -1543,101 +1507,86 @@ def c09():
     rec(ck, "INFO", "MAST-16", "pinmap mast16_pinout +5V assignments cross-checked against the J5 wiring rows")
 
 
-# ============================================================================= C10 e-stop
+# ============================================================================= C10 stop / power-off (rev C9)
 def c10():
-    ck = "C10 e-stop logic"
-    # loop topology
-    chain = []
-    for wid in ("W026", "W027", "W040", "W041", "W029", "W030"):
-        if wid in ROW:
-            chain.append(wid)
-    loop_rows = [r for r in ROWS if r["signal"] in ("ESTOP_LOOP", "COIL+")]
-    nodes = [n for r in loop_rows for ep in EPS[r["id"]] for n in ep["nodes"]]
-    has_nc = any(n.startswith("ESTOP_MAST:NC") for n in nodes)
-    gpio_in_loop = any(n.startswith("ESP32") for n in nodes)
-    seq_ok = has_nc and any(n == "RLY:86" for n in nodes) and any(re.match(r"F\d:out", n) for n in nodes)
-    rec(ck, "PASS" if seq_ok and not gpio_in_loop else "FAIL", "loop topology",
-        "fuse -> J7 -> mast e-stop NC -> J7 -> relay 86, 85 -> GND; no GPIO/software in the loop; open loop (press, broken wire, unplugged J7, blown F5, dead battery) = relay off")
-    n_btn = len({n.split(":")[0] for n in nodes if n.startswith("ESTOP")})
-    rec(ck, "PASS" if n_btn == 1 else "WARN", "buttons", f"{n_btn} e-stop button(s) in the loop (spec: ONE, mast-mounted)")
-    # what is cut / kept (rev C8: the e-stop cuts the wheels, the servo buck and the STAGE stepper; the LIFT stepper and the
-    # SO-100 bus stay on the always-on bus so the carriage and the arm hold their pose)
-    def fed_via_relay(node):
-        ch = upstream_chain(node)
-        return "RLY:87" in ch
+    """Rev C9 (user decision 2026-12-05: no hardware e-stop, "lets just unplug battery"). The stop is software STOP /
+    DISARM (firmware outputs off) or J1 out (every actuator supply off). Checks: nothing of the e-stop is left, every
+    actuator branch has its own fuse on the always-on bus, J1 is the one plug that removes them all, outputs are safe
+    through a reset / with the battery in and the ESP32 unpowered, and laptop USB cannot back-power the motor rails."""
+    ck = "C10 stop / power-off (rev C9)"
+    left = sorted({n.split(":")[0] for r in ROWS for ep in EPS[r["id"]] for n in ep["nodes"]
+                   if re.match(r"^(RLY|BRK\d|ESTOP|J7|F5)\b", n)})
+    sigs = sorted({r["signal"] for r in ROWS if re.match(r"^(VBAT_SW|ESTOP_LOOP|COIL|ADC_VSW)", r["signal"])})
+    rec(ck, "PASS" if not left and not sigs else "FAIL", "no e-stop hardware left",
+        "no relay, e-stop button, J7, F5, coil diode or GPIO35 sense in the wiring table" if not left and not sigs
+        else f"left: devices {left}, signals {sigs}")
+    sw_bus = [r["id"] for r in ROWS if "BUS_SW" in r["from"] or "BUS_SW" in r["to"]]
+    rec(ck, "PASS" if not sw_bus else "FAIL", "one actuator bus", "BUS_SW merged into BUS_AO" if not sw_bus else f"rows still on BUS_SW: {sw_bus}")
+    g35 = GPIO_PM.get(35, {}).get("net")
+    w35 = wires_for_gpio(35)
+    ok35 = g35 == "ADC_VBAT" and len(w35) == 1 and "BUS_AO via 100k" in w35[0]["from"]
+    rec(ck, "PASS" if ok35 else "FAIL", "GPIO35 = battery sense only (rev C10)",
+        f"pinmap net {g35}, wires {[r['id'] for r in w35]}: 100k from BUS_AO at the source end; pack voltage only (no e-stop meaning, firmware never stops on it)")
     loads = {
-        "drive DRV8871 L/R (VM)": "DRV_L:VM+",
-        "servo buck DFR1015 (head pan SER0044)": "BUCK:VIN+",
-        "stage TMC2209 VM": "PERF:VM_STAGE",
-        "lift TMC2209 VM": "PERF:VM_LIFT",
-        "relay coil loop": "RLY:86",
+        "drive DRV8871 L/R (VM)": ("DRV_L:VM+", "F2"),
+        "head servo buck LM2596 (head pan STS3215 7.4 V)": ("BUCK:VIN+", "F4"),
+        "stage TMC2209 VM": ("PERF:VM_STAGE", "F4"),
+        "lift TMC2209 VM": ("PERF:VM_LIFT", "F3"),
+        "SO-100 bus (J12 ARM-12V)": ("J12:+", "F7"),
     }
-    if "F7" in FUSES:
-        loads["SO-100 bus (F7, J12 ARM-12V)"] = "F7:in"   # rev C4
-    cut, kept = [], []
-    for k, n in loads.items():
-        (cut if fed_via_relay(n) else kept).append(k)
-        rec(ck, "INFO", f"supply chain: {k}", " <- ".join([n] + upstream_chain(n)))
-    rec(ck, "INFO", "cut by relay (87 -> BUS_SW)", ", ".join(cut))
-    rec(ck, "INFO", "always-on (BUS_AO)", ", ".join(kept))
-    for need in ("drive DRV8871 L/R (VM)", "servo buck DFR1015 (head pan SER0044)", "stage TMC2209 VM"):
-        rec(ck, "PASS" if need in cut else "FAIL", need, "power removed by the e-stop" if need in cut else "NOT cut by the e-stop")
-    for need, why in (("lift TMC2209 VM", "the lift driver holds the Tr8x8 carriage through an e-stop (no brake, stays homed)"),
-                      ("SO-100 bus (F7, J12 ARM-12V)", "the SO-100 keeps torque and holds pose + item; the so100 driver stops commanding motion")):
-        if need in loads:
-            rec(ck, "PASS" if need in kept else "FAIL", need + " always-on (rev C8)", why if need in kept else "cut by the e-stop (rev C8 wants it on BUS_AO)")
+    for k, (n, f) in loads.items():
+        up = upstream_chain(n)
+        fused = any(x == f or x.startswith(f + ":") for x in up)
+        via_j1 = "F1" in up and "BAT" in up      # BAT -> F1 -> J1 -> BUS_AO -> branch fuse: J1 out removes it
+        rec(ck, "PASS" if fused and via_j1 else "FAIL", f"{k}: own fuse, behind J1",
+            " <- ".join([n] + up) + ("" if fused and via_j1 else f"  (want {f} and BUS_AO/J1 upstream)"))
+    j1 = [r for r in ROWS if r["id"] == "W004"]
+    ok = j1 and "STOP" in j1[0]["notes"] and "reachable" in j1[0]["notes"]
+    rec(ck, "PASS" if ok else "FAIL", "J1 is the stop",
+        "W004: J1 XT60 on the open tray top behind the laptop, plugged from +X, red PULL tag on the battery half, robot half "
+        "zip-tied to the tray; nothing may cover it" if ok else "W004 notes do not state the J1 stop / reachability")
+    rec(ck, "INFO", "stop paths",
+        "software STOP / DISARM: firmware stops STEP and drives the DRV inputs LOW (coast); the steppers, the SO-100 and the head "
+        "servo keep torque (hold; their laptop drivers stop commanding). Heartbeat 250 ms: same. J1 out: every actuator loses power; the lift TVS brakes a raised "
+        "carriage to ~0.2 m/s (C12), the SO-100 goes limp. No hardware path stops the motors while J1 is in and the firmware is hung "
+        "(task WDT 200 ms resets it: the outputs fall to their reset state below)")
     en = [r for r in ROWS if r["signal"] in ("EN pull-down",) or "STEP_EN" in r["signal"]]
     src87a = [r["id"] for r in en if "87A" in r["from"] or "87a" in r["from"]]
-    rec(ck, "FAIL" if src87a else "PASS", "TMC EN", ("still driven from 87a: " + str(src87a)) if src87a else "tied to GND: each driver enabled whenever its VM is present (stage: relay; lift: always)")
-    rec(ck, "INFO", "lift on e-stop", "rev C8: VM kept (BUS_AO, F3): the driver holds at full current (IHOLD = IRUN) while firmware stops STEP; a stationary lift stays homed. Power loss: see C12 (TVS)")
-    # kept alive
-    rec(ck, "INFO", "kept alive through an e-stop", "ESP32 + all 3V3 sensors + encoders (laptop USB), lidar, webcam, laptop; GPIO35 reads the e-stop state")
-    vsw = [r for r in ROWS if re.search(r"BUS_SW|RLY:86", r["from"]) and any(g in DEV["ESP32"]["adc1"] for g in EPS[r["id"]][1]["gpios"])]
-    if not vsw:
-        rec(ck, "FAIL", "e-stop state sensed", "no BUS_SW / relay-coil sense on an ADC1 pin")
-    else:
-        r0 = vsw[0]
-        g = EPS[r0["id"]][1]["gpios"][0]
-        if "RLY:86" in r0["from"]:
-            rec(ck, "PASS", "e-stop state sensed", f"relay coil + (86) -> ADC1 GPIO{g} ({r0['id']}): falls to ~0 V within 1 ms of a press (coil clamped by the 1N4007), so every press is seen; armed it reads the pack voltage")
-        else:
-            rec(ck, "WARN", "e-stop state sensed", f"BUS_SW -> ADC1 GPIO{g} ({r0['id']}): BUS_SW decays for 180-310 ms after a press (bulk caps), so a short tap can be missed (spice check 1c)")
-    leds = [r["id"] for r in ROWS if r["signal"] == "LED_ARMED" and "BUS_SW" in r["from"]]
-    uart = any(r["signal"] == "TMC_UART" for r in ROWS)
-    if uart:  # rev C7: a TMC2209 answers only with VM present; rev C8: only the stage driver is on BUS_SW
-        rec(ck, "PASS", "welded relay contact", "detected in firmware: > 3 s into an e-stop (GPIO35 ~0 V) the STAGE TMC2209 (BUS_SW) still answers on the UART = BUS_SW still live -> F_DRIVER 9 (latched), ARM refused. The lift driver is on BUS_AO and is not probed (rev C8)")
-    else:
-        rec(ck, "INFO", "welded relay contact (accepted risk)", "one relay; not caught in hardware. Pre-session check: press the e-stop, the ARMED LED on BUS_SW " + (f"({leds[0]}) " if leds else "") + "must go out within 1 s")
-    # flyback diode on the coil
-    rec(ck, "PASS" if any("1N4007" in r["notes"] for r in ROWS if "86" in r["to"]) else "FAIL", "coil flyback", "1N4007 across 86/85")
-    # ESP32 outputs default safe through reset
+    rec(ck, "FAIL" if src87a else "PASS", "TMC EN", ("still driven from 87a: " + str(src87a)) if src87a else "tied to GND: each driver enabled whenever J1 is in")
+    # ESP32 outputs default safe through reset (rev C9: this is now the only thing between a firmware reset and motion)
     pdn = {g for r in ROWS if "pull-down" in r["signal"] for g in EPS[r["id"]][0]["gpios"]}
-    need = [g for g, d in GPIO_PM.items() if d["net"].startswith(("DRV_", "STEP_", "PWM_"))]  # rev C3: from the pin map
-    # rev C7: the DRV8871 inputs have their own 100k pull-down (motor coasts); a hobby servo without valid 1-2 ms pulses
-    # does not move. Only the STEP pins need the external 10k (a floating STEP could count noise as steps).
+    need = [g for g, d in GPIO_PM.items() if d["net"].startswith(("DRV_", "STEP_", "PWM_"))]
     held = {g: "DRV8871 internal %gk pull-down" % (DEV["DRV8871"].get("in_pulldown_ohm", 100e3) / 1e3)
             for g, d in GPIO_PM.items() if d["net"].startswith("DRV_")}
     held.update({g: "servo input: no pulses = no motion" for g, d in GPIO_PM.items() if d["net"].startswith("PWM_")})
     missing = [g for g in need if g not in pdn and g not in held]
     rec(ck, "PASS" if not missing else "FAIL", "outputs safe through reset",
-        ("STEP pins: external 10k pull-downs; DRV inputs: DRV8871 internal 100k; servo PWM: no pulses = no motion (rev C7: 5 resistors removed)")
+        ("STEP pins: external 10k pull-downs; DRV inputs: DRV8871 internal 100k; servo PWM: no pulses = no motion. With the "
+         "actuators always powered (rev C9) this is what keeps a resetting / unplugged ESP32 from moving anything")
         if not missing else f"no pull-down on GPIO {missing}")
+    # laptop USB in, J1 out: can anything on the ESP32 side push current into BUS_AO / a motor rail?
+    paths = []
+    for r in ROWS:
+        a, b = EPS[r["id"]]
+        if not a["gpios"] and not r["from"].startswith("ESP32:3V3"):
+            continue
+        t = r["to"]
+        if re.search(r"DRV_[LR]:IN", t):
+            paths.append(f"{r['id']} DRV IN (logic input, abs max 7 V, no clamp to VM)")
+        elif re.search(r"TMC", t):
+            paths.append(f"{r['id']} TMC2209 VIO domain")
+        elif r["signal"].startswith("PWM_"):
+            ser = a["series"] or EPS[r["id"]][1]["series"]
+            paths.append(f"{r['id']} PWM via {ser/1e3:g}k into the unpowered servo (<= {(3.3-0.6)/ser*1e3:.1f} mA into its 5 V rail)" if ser
+                         else f"{r['id']} PWM with NO series resistor")
+    bad = [p for p in paths if "NO series" in p]
+    rec(ck, "PASS" if not bad else "WARN", "no laptop-USB back-power into the motor rails (J1 out)",
+        "; ".join(paths) + ". SO-100 USB through the ADuM3160; head adapter USB powers only its CH343 (servo power from the buck, rev C10); "
+        "GPIO35 sense through 100k (input only); lidar / cameras laptop-only; encoders, IMU, ladder 3V3-only. "
+        "Nothing on the ESP32 / USB side can lift BUS_AO, so unplugging J1 with the laptop connected is safe")
 
 
 # ============================================================================= C12 lift back-EMF clamp (rev C8)
-def coil_relays():
-    """relay devices whose coil (86) sits on the e-stop loop (COIL+ component of RLY:86)"""
-    root = UFC.f("RLY:86")
-    devs = set()
-    for r in ROWS:
-        for ep in EPS[r["id"]]:
-            for n in ep["nodes"]:
-                d, _, p = n.partition(":")
-                if p == "86" and UFC.f(n) == root:
-                    devs.add(d)
-    return sorted(devs)
-
-
 def c12():
     """Rev C8 (user decision 2026-11-23): no lift brake. The lift driver is on the always-on bus (holds through an
     e-stop); the one protection kept is a TVS across its VM/GND for a POWER LOSS with the lift raised (the back-driven
@@ -1653,15 +1602,30 @@ def c12():
     rec(ck, "INFO", "lift screw", f"{S['part']}: lead angle {math.degrees(lam):.1f} deg vs friction angle {math.degrees(phi_lo):.1f} deg at mu {mu_lo} -> "
         + ("self-locking" if selflock else "NOT self-locking (back-drives under the carriage weight)"))
     brk = sorted({n.split(":")[0] for r in ROWS for ep in EPS[r["id"]] for n in ep["nodes"] if re.match(r"^BRK\d", n)})
-    relays = coil_relays()
-    rec(ck, "PASS" if not brk and relays == ["RLY"] else "FAIL", "no brake relays",
-        f"relays on the e-stop loop: {relays}; 1 of the {V['relay_pack_qty']}-pack used, {V['relay_pack_qty'] - 1} spare" if not brk else f"brake relay rows left: {brk}")
+    relays = sorted({n.split(":")[0] for r in ROWS for ep in EPS[r["id"]] for n in ep["nodes"] if re.match(r"^RLY", n)})
+    rec(ck, "PASS" if not brk and not relays else "FAIL", "no relays",
+        "rev C9: no brake relays (C8) and no main relay (the relay 5-pack is not bought)" if not brk and not relays else f"relay rows left: {brk + relays}")
     up = upstream_chain("PERF:VM_LIFT")
-    rec(ck, "PASS" if "RLY:87" not in up and any(n.startswith("F3") for n in up) else "FAIL", "lift VM on the always-on bus",
-        " <- ".join(["PERF:VM_LIFT"] + up) + ": an e-stop leaves the lift driver powered (it holds)")
+    rec(ck, "PASS" if any(n.startswith("F3") for n in up) else "FAIL", "lift VM on the always-on bus",
+        " <- ".join(["PERF:VM_LIFT"] + up) + ": the lift driver holds whenever J1 is in")
     part = V["part"].split()[0]
     tvs = [r["id"] for r in ROWS if "PERF:VM_LIFT" in r["to"] and part in r["notes"]]
     rec(ck, "PASS" if tvs else "FAIL", "TVS on the lift VM", f"{part} noted on {tvs} (across the TMC1 VM/GND socket pins)" if tvs else f"no row feeding PERF:VM_LIFT names the {part}")
+    # rev C10: Schottky D3 in series F3 -> VM_LIFT: the generated VM stays on the lift side (only the TVS sees it)
+    Dd = DEV["D_LIFT"]
+    feeds = [r for r in ROWS if any(n == "PERF:VM_LIFT" for n in EPS[r["id"]][1]["nodes"]) and not r["signal"].startswith("GND")]
+    ok_d = feeds and all(EPS[r["id"]][0]["nodes"][0] == "D3:K" for r in feeds) and \
+        any(EPS[r["id"]][0]["nodes"][0] == "F3:out" and "D3:A" in EPS[r["id"]][1]["nodes"] for r in ROWS)
+    rec(ck, "PASS" if ok_d else "FAIL", "lift back-EMF blocked from BUS_AO (D3, rev C10)",
+        ("F3:out -> D3 (Schottky) -> PERF:VM_LIFT is the only feed of the lift VM: on a power loss the back-driven motor can lift "
+         "VM_LIFT only (TVS-clamped); the DRVs, the stage driver, the head buck and the SO-100 (F7) never see it")
+        if ok_d else f"rows feeding PERF:VM_LIFT: {[r['id'] for r in feeds]} (want only D3:K, with F3:out -> D3:A)")
+    i_lift = T["supply_A_per_driver_max"]
+    ok_r = Dd["assumed_if_A"] >= Dd["required_if_A"] >= 2 * i_lift and Dd["assumed_vrrm_V"] >= Dd["required_vrrm_V"] > V["v_br"][1]
+    rec(ck, "PASS" if ok_r else "FAIL", "D3 rating",
+        f"required >= {Dd['required_if_A']} A (lift supply <= {i_lift} A) and >= {Dd['required_vrrm_V']} V (reverse <= TVS V_BR max {V['v_br'][1]} V "
+        f"on a J1 pull); assumed {Dd['assumed_if_A']} A / {Dd['assumed_vrrm_V']} V until the marking is read (B0). Drop ~{Dd['vf_V']} V: "
+        f"VM_LIFT {B['V_min_operating'] - Dd['vf_V']:.1f} V at the 12.0 V stop (TMC2209 min {T['vm_min']} V)")
     rec(ck, "PASS" if V["v_rwm"] >= B["V_max"] else "FAIL", "TVS stand-off vs the full pack",
         f"V_RWM {V['v_rwm']} V >= {B['V_max']} V: never conducts in normal operation (charging is off-robot)")
     # worst current the generator can push: both phases inductance-limited at speed, <= Ke / (Nr L) each
@@ -1684,7 +1648,7 @@ def c12():
         f"the TVS clamp also brakes the drop: impact {V['sim_impact_m_s']} m/s (0.9-1.2 m/s with nothing on VM, sim/lift8/tvs_clamp.py); a TVS that fails short "
         "blows F3 and leaves the phases on the body diodes into ~0 V (a strong brake). Accepted residual (user decision 2026-11-23): a lift motor lead unplugged "
         "or a phase open with the lift up = no hold (catch it by hand)")
-    rec(ck, "INFO", "arm stage stepper", "horizontal GT2 axis on BUS_SW: no gravity load, limp during an e-stop; re-homes after it")
+    rec(ck, "INFO", "arm stage stepper", "horizontal GT2 axis, rev C9 on the always-on bus via F4: holds whenever J1 is in; no gravity load; re-homes after a power loss")
 
 
 # ============================================================================= C11 misc
@@ -1699,26 +1663,32 @@ def c11():
             if "LED" in r["to"]:
                 i = (vb - led["vf"]) / R
             else:
-                i = vb / (R + 15e3) if "VSW" in r["to"] else vb / (R + 10e3)
+                i = vb / (R + 15e3) if re.search(r"VSW|VBAT", r["to"]) else vb / (R + 10e3)
             p = i * i * R
             st = "PASS" if p <= 0.5 * DEV["RESISTOR"]["p_rating_W"] and i * 1e3 <= led["i_max_mA"] else "FAIL"
             rec(ck, st, f"{r['id']} {R/1e3:g}k", f"{i*1e3:.2f} mA, {p*1e3:.0f} mW (<= 50 % of 1/4 W)")
     # hot-plug transient on BUS_AO -> TMC VM (abs max 29 V)
     B = DB["battery"]
     L = B["hotplug_loop_L_uH"] * 1e-6
-    C = max(470e-6 + 470e-6, 2 * 220e-6 + 220e-6 + 220e-6)   # rev C8: J1 hot-plug sees lift VM + SO-100 deck; relay close sees DRV + buck + stage
+    C = 2 * 220e-6 + DEV["BUCK_HEAD"]["onboard_cin_uF"] * 1e-6 + 220e-6 + 470e-6 + 470e-6   # J1 hot-plug charges every bulk cap (DRV x2, LM2596 module (rev C10), stage, lift via D3, SO-100 deck)
     esr = B["bulk_esr_min_ohm"]
     zeta = esr / 2 * math.sqrt(C / L)
     peak = vb * (1 + math.exp(-zeta * math.pi / math.sqrt(1 - zeta ** 2))) if zeta < 1 else vb
     st = "PASS" if peak <= DEV["TMC2209"]["vm_max"] else ("WARN" if peak <= DEV["TMC2209"]["vm_abs_max"] else "FAIL")
-    rec(ck, st, "J1 hot-plug / relay-close overshoot on the bulk-capacitor buses", f"L {L*1e6:.1f} uH, bulk {C*1e6:.0f} uF, ESR >= {esr} ohm: zeta {zeta:.2f}, peak {peak:.1f} V (VM max {DEV['TMC2209']['vm_max']} V, abs {DEV['TMC2209']['vm_abs_max']} V). Keep general-purpose electrolytics (not low-ESR polymer) on the VM bus.")
+    rec(ck, st, "J1 hot-plug overshoot on BUS_AO (every bulk cap, rev C9)", f"L {L*1e6:.1f} uH, bulk {C*1e6:.0f} uF, ESR >= {esr} ohm: zeta {zeta:.2f}, peak {peak:.1f} V (VM max {DEV['TMC2209']['vm_max']} V, abs {DEV['TMC2209']['vm_abs_max']} V). Keep general-purpose electrolytics (not low-ESR polymer) on the VM bus.")
+    # rev C9: J1 plug-in inrush now charges every bulk cap at once (was: relay close into ~880 uF, spice 2d 86 A / 120 us > 30 A)
+    rec(ck, "WARN", "J1 plug-in inrush into ~%.0f uF (rev C9/C10)" % (C * 1e6),
+        "no relay: plugging J1 charges every bulk cap at once (spice 2d, relay close into 880 uF: 86 A peak, > 30 A for 120 us; "
+        "2e, J1 into 470 uF: 120-132 A for us). Expect a similar peak for ~2x longer: an XT60 spark is normal; a BMS short-circuit "
+        "trip is possible (it recovers, nothing is damaged). Day-0 gate B5: 10 J1 plug-ins on the real pack, the BMS never cuts out; "
+        "fallback (spice 2d): DRV caps 220 -> 100 uF (rev C10: the LM2596 module has no external cap to remove)")
     # back-powering an unpowered ESP32 (USB unplugged, battery plugged)
-    i35 = (vb - 0.6) / 100e3 * 1e3
+    i35 = sum((vb - 0.6) / 100e3 * 1e3 for r in ROWS if r["signal"] in ("ADC_VSW", "ADC_VBAT"))   # rev C10: GPIO35 divider back
     en87 = [EPS[r["id"]][0]["series"] for r in ROWS if "STEP_EN" in r["signal"] and "87A" in r["from"] and EPS[r["id"]][0]["series"]]
     ien = vb / en87[0] * 1e3 if en87 else 0.0
     rec(ck, "PASS" if max(i35, ien) <= RULES["fault_injection_max_mA"] else "WARN", "ESP32/TMC unpowered, battery on",
-        f"GPIO35 via 100k: {i35:.2f} mA; " + (f"EN net via {en87[0]/1e3:g}k into an unpowered TMC VIO: <= {ien:.2f} mA; " if en87 else "EN net not driven from the battery (tied to GND); ")
-        + "servo PWM inputs via 1k only if the servo pulls its input up (day-0: measure servo signal-pin open voltage <= 3.3 V)")
+        (f"GPIO35 via 100k from BUS_AO: <= {i35:.2f} mA into the clamp of an unpowered ESP32; " if i35 else "no battery-side conductor reaches the ESP32; ") + (f"EN net via {en87[0]/1e3:g}k into an unpowered TMC VIO: <= {ien:.2f} mA; " if en87 else "EN net not driven from the battery (tied to GND); ")
+        + "no servo PWM pins (rev C10: the head servo is on its own bus)")
 
 
 # ============================================================================= C04b encoder lead (rev C7)
@@ -1794,7 +1764,64 @@ def c13():
     baud = T["uart_baud"]
     bytes_s = (12 + 12) * (1000 / T["uart_poll_ms"])  # GSTAT + DRV_STATUS read (4 out + 8 back each) per poll
     rec(ck, "INFO", "bus load", f"{baud} baud; polling {bytes_s:.0f} B/s = {100*bytes_s*10/baud:.1f} % of the wire; configure program 7 writes + 7 reads per driver (~20 ms)")
-    rec(ck, "INFO", "VM loss", "a TMC2209 forgets every register when VM goes: the STAGE driver at every e-stop (BUS_SW), the LIFT driver only on a power loss (BUS_AO, rev C8). Firmware re-configures + reads back (IOIN chip/straps, IFCNT +7, GCONF/CHOPCONF/PWMCONF, GSTAT) whenever a driver regains VM, before ARM; GSTAT.reset polled every 100 ms catches a VM dip it did not see; a silent / reset lift driver un-homes the lift")
+    rec(ck, "INFO", "VM loss", "a TMC2209 forgets every register when VM goes: rev C9 both drivers are on BUS_AO, so only on a power loss (J1 out, a fuse) - a silent driver = battery out (F_DRIVER 1, ARM refused). Firmware re-configures + reads back (IOIN chip/straps, IFCNT +7, GCONF/CHOPCONF/PWMCONF, GSTAT) whenever a driver regains VM, before ARM; GSTAT.reset polled every 100 ms catches a VM dip it did not see; a silent / reset lift driver un-homes the lift")
+
+
+# ============================================================================= C15 head servo bus (rev C10)
+def c15():
+    """User correction 2026-12-05: the head STS3215 is the 7.4 V version and must NEVER see the 12 V arm bus."""
+    ck = "C15 head servo bus (rev C10)"
+    S, D = DEV["STS3215_HEAD"], DEV["BUCK_HEAD"]
+    vb = DB["battery"]["V_max"]
+    head_nodes = {"STS3215_HEAD:V+"}
+    comp = comp_nodes("STS3215_HEAD:V+")
+    # (a) the head supply node traces to the buck output only
+    up = upstream_chain("STS3215_HEAD:V+")
+    ok_a = bool(up) and up[0] == "BUCK:VOUT+" and "F4" in up
+    rec(ck, "PASS" if ok_a else "FAIL", "only supply = LM2596 7.0 V buck",
+        "STS3215_HEAD:V+ <- " + " <- ".join(up) + (" (F4 on BUS_AO feeds only the buck input; nothing at battery level joins the head side)" if ok_a else ""))
+    # (b) no battery-level conductor touches the head-bus conductor component
+    hot = sorted({r["id"] for r in ROWS if re.match(r"^(VBAT|VM_|VBUCK)", r["signal"])
+                  and any(UFP.f(n) == UFP.f("STS3215_HEAD:V+") for ep in EPS[r["id"]] for n in ep["nodes"])})
+    adp = sorted({r["id"] for r in ROWS if any(n.startswith("HEAD_ADP:") for ep in EPS[r["id"]] for n in ep["nodes"])
+                  and re.match(r"^(VBAT|VM_|VBUCK)", r["signal"])})
+    rec(ck, "PASS" if not hot and not adp else "FAIL", "no 12 V conductor on the head bus",
+        f"head supply component {sorted(comp)[:6]}...: no VBAT / VM / VBUCK row lands on it or on HEAD_ADP" if not hot and not adp else f"battery-level rows on the head bus: {hot + adp}")
+    # (c) keying: the head-bus connectors mate with no connector that carries battery voltage
+    fam = {}
+    for r in ROWS:
+        for ep in EPS[r["id"]]:
+            for n in ep["nodes"]:
+                m = re.match(r"^(J\d+[MHS]?):", n)
+                if m and m.group(1) not in fam:
+                    f, _ = housing(r["connector"])
+                    if f:
+                        fam[m.group(1)] = f
+    hot_con = sorted({n.split(":")[0] for r in ROWS if re.match(r"^(VBAT|VM_)", r["signal"]) for ep in EPS[r["id"]] for n in ep["nodes"]
+                      if re.match(r"^J\d+[MHS]?:", n) and n.split(":")[0] not in ("J1",)})
+    for k in ("J6", "J19"):
+        if k not in fam:
+            rec(ck, "FAIL", f"{k} keying", f"{k} housing not recognised in the wiring table")
+            continue
+        clash = [h for h in hot_con if fam.get(h) == fam[k]]
+        rec(ck, "PASS" if not clash else "FAIL", f"{k} keying vs every 12 V connector",
+            f"{k} = {fam[k]}; battery-level connectors {', '.join(f'{h} ({fam.get(h)})' for h in hot_con)}: none shares the housing, so the head leg "
+            "cannot be plugged into a 12 V bus leg" if not clash else f"{k} shares its housing with {clash}")
+    rec(ck, "INFO", "head servo's own 3-pin plug",
+        "the stock 3-pin plug at the servo body only mates inside the cradle (J19 below it); the arm adapter's 3-pin ports are on the deck. "
+        "Rules: YELLOW tape '7.4 V HEAD ONLY - ID 7' on the servo body; never fit a 12 V arm servo in the head or the head servo in the arm "
+        "(the bench ID / model check in head_calibrate shows which one it is)")
+    # (d) setpoint vs rating, and the buck failure residual
+    rec(ck, "PASS" if D["vout_set"][1] <= S["v_nom"] <= S["v_max"] and D["vout_set"][0] >= S["v_min"] else "FAIL", "buck setpoint vs the 7.4 V servo",
+        f"set {D['vout_set'][0]}-{D['vout_set'][1]} V (pot locked, metered before the adapter is connected) <= {S['v_nom']} V nominal, rating {S['v_min']}-{S['v_max']} V")
+    rec(ck, "INFO", "buck failure (residual)",
+        f"{D['failure_note']}. A buck that fails shorted would put up to {vb} V on the head servo only (never the arm or anything else); "
+        "the head is the cheapest part to lose: the fallback pin fixes the head at pan 0 and the demo runs")
+    # (e) IDs
+    rec(ck, "PASS" if S["servo_id"] not in S["arm_ids"] else "FAIL", "head servo ID",
+        f"ID {S['servo_id']} on its own bus (HEAD_ADP, /dev/autocart_head); arm IDs {S['arm_ids']} on the SO-100 bus: a head servo plugged into the arm chain cannot alias an arm joint")
+    usb = [r for r in ROWS if r["from"].startswith("HEAD_ADP:USB")]
+    rec(ck, "PASS" if usb else "FAIL", "own USB", f"{usb[0]['id']}: HEAD_ADP -> hub port 3 'HEAD' (udev by port path)" if usb else "no HEAD_ADP USB row")
 
 
 # ============================================================================= C14 wiring-table references (rev C7.1)
@@ -1819,7 +1846,7 @@ def c14():
 
 # ============================================================================= run + report
 def main():
-    for fn in (c01, c02, c03, c04, c04b, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14):
+    for fn in (c01, c02, c03, c04, c04b, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14, c15):
         try:
             fn()
         except Exception as e:  # a crash in one check must not hide the others

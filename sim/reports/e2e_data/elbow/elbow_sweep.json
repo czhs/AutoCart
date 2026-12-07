@@ -1,0 +1,902 @@
+{
+ "assumptions": {
+  "L": 0.13,
+  "elbow_axis": "vertical, on the arm_link origin (today TCP), dropped by `drop`",
+  "gripper": "CAD palm + fixed/driven fingers re-mounted at the forearm tip, gap 0.107",
+  "park_standoff": 0.405,
+  "min_clearance": 0.005,
+  "lift_grid": "0.290..0.985 step 0.025 (hard range)",
+  "arm_grid": "0, .05, .1, .2, .339",
+  "theta_grid": "0..180 step 5"
+ },
+ "drops": {
+  "0.0": {
+   "n_poses": 5180,
+   "n_collisions": 2520,
+   "collisions": {
+    "palm x carrier": {
+     "n": 2520,
+     "thetas": "95..180",
+     "lifts": "0.290..0.965",
+     "arms": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.339
+     ]
+    }
+   },
+   "min_clearance": {
+    "carrier": [
+     -0.0396,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "arm_spine": [
+     0.0054,
+     {
+      "lift": 0.965,
+      "arm": 0.2,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "storage_bin": [
+     0.077,
+     {
+      "lift": 0.29,
+      "arm": 0.2,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "arm_root": [
+     0.0969,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "lidar_stand": [
+     0.1248,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 95,
+      "part": "finger_l"
+     }
+    ],
+    "laptop_box": [
+     0.1384,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 0,
+      "part": "palm"
+     }
+    ],
+    "chassis": [
+     0.167,
+     {
+      "lift": 0.29,
+      "arm": 0.2,
+      "theta": 180,
+      "part": "palm"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": 0.09
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": 0.09
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  },
+  "0.03": {
+   "n_poses": 5180,
+   "n_collisions": 2520,
+   "collisions": {
+    "palm x carrier": {
+     "n": 2520,
+     "thetas": "95..180",
+     "lifts": "0.290..0.965",
+     "arms": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.339
+     ]
+    }
+   },
+   "min_clearance": {
+    "carrier": [
+     -0.0096,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "arm_spine": [
+     0.0354,
+     {
+      "lift": 0.965,
+      "arm": 0.2,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "storage_bin": [
+     0.047,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 0,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "arm_root": [
+     0.0969,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "laptop_box": [
+     0.1085,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "lidar_stand": [
+     0.1172,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 95,
+      "part": "finger_l"
+     }
+    ],
+    "chassis": [
+     0.137,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 0,
+      "part": "palm"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": 0.06
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": 0.06
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  },
+  "0.05": {
+   "n_poses": 5180,
+   "n_collisions": 0,
+   "collisions": {},
+   "min_clearance": {
+    "carrier": [
+     0.0104,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "storage_bin": [
+     0.027,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "arm_spine": [
+     0.0554,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 170,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "laptop_box": [
+     0.0884,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 5,
+      "part": "palm"
+     }
+    ],
+    "arm_root": [
+     0.0969,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "chassis": [
+     0.117,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "lidar_stand": [
+     0.1172,
+     {
+      "lift": 0.315,
+      "arm": 0.0,
+      "theta": 95,
+      "part": "finger_l"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": 0.04
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": 0.04
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  },
+  "0.06": {
+   "n_poses": 5180,
+   "n_collisions": 0,
+   "collisions": {},
+   "min_clearance": {
+    "storage_bin": [
+     0.017,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carrier": [
+     0.0204,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "arm_spine": [
+     0.0654,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "laptop_box": [
+     0.0784,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 15,
+      "part": "palm"
+     }
+    ],
+    "arm_root": [
+     0.0969,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "chassis": [
+     0.107,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "caster_block_b": [
+     0.115,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 180,
+      "part": "palm"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": 0.03
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": 0.03
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  },
+  "0.07": {
+   "n_poses": 5180,
+   "n_collisions": 0,
+   "collisions": {},
+   "min_clearance": {
+    "storage_bin": [
+     0.007,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carrier": [
+     0.0304,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "laptop_box": [
+     0.0684,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 25,
+      "part": "palm"
+     }
+    ],
+    "arm_spine": [
+     0.0754,
+     {
+      "lift": 0.765,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "arm_root": [
+     0.0969,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "chassis": [
+     0.097,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "caster_block_b": [
+     0.105,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 180,
+      "part": "palm"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": 0.02
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": 0.02
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  },
+  "0.08": {
+   "n_poses": 5180,
+   "n_collisions": 172,
+   "collisions": {
+    "palm x storage_bin": {
+     "n": 82,
+     "thetas": "0..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1
+     ]
+    },
+    "finger_l x storage_bin": {
+     "n": 66,
+     "thetas": "95..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    "finger_r x storage_bin": {
+     "n": 24,
+     "thetas": "150..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   },
+   "min_clearance": {
+    "storage_bin": [
+     -0.003,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carrier": [
+     0.0404,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "laptop_box": [
+     0.0584,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 35,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "arm_spine": [
+     0.0854,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "chassis": [
+     0.087,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "caster_block_b": [
+     0.095,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "arm_root": [
+     0.097,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": 0.01
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": 0.01
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  },
+  "0.09": {
+   "n_poses": 5180,
+   "n_collisions": 311,
+   "collisions": {
+    "forearm_bar x storage_bin": {
+     "n": 65,
+     "thetas": "0..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1
+     ]
+    },
+    "elbow_block x storage_bin": {
+     "n": 74,
+     "thetas": "0..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05
+     ]
+    },
+    "palm x storage_bin": {
+     "n": 82,
+     "thetas": "0..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1
+     ]
+    },
+    "finger_l x storage_bin": {
+     "n": 66,
+     "thetas": "95..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    "finger_r x storage_bin": {
+     "n": 24,
+     "thetas": "150..180",
+     "lifts": "0.290..0.290",
+     "arms": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   },
+   "min_clearance": {
+    "storage_bin": [
+     -0.013,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "laptop_box": [
+     0.0484,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 45,
+      "part": "palm"
+     }
+    ],
+    "carrier": [
+     0.0504,
+     {
+      "lift": 0.965,
+      "arm": 0.339,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "carriage": [
+     0.0759,
+     {
+      "lift": 0.965,
+      "arm": 0.0,
+      "theta": 150,
+      "part": "finger_l"
+     }
+    ],
+    "chassis": [
+     0.077,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "caster_block_b": [
+     0.085,
+     {
+      "lift": 0.29,
+      "arm": 0.0,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "battery_cradle": [
+     0.089,
+     {
+      "lift": 0.29,
+      "arm": 0.05,
+      "theta": 180,
+      "part": "palm"
+     }
+    ],
+    "motor_r": [
+     0.095,
+     {
+      "lift": 0.29,
+      "arm": 0.1,
+      "theta": 180,
+      "part": "palm"
+     }
+    ]
+   },
+   "theta0_retracted": {
+    "tcp_y": -0.39,
+    "fingertip_y": -0.47,
+    "fingertip_past_shelf_face_m": 0.065
+   },
+   "basket": {
+    "x": [
+     -0.2,
+     -0.03
+    ],
+    "y": [
+     -0.285,
+     -0.045
+    ],
+    "rim_z": 0.2
+   },
+   "drop_points_theta180": [
+    {
+     "arm": 0.0,
+     "tcp_y": -0.13,
+     "tcp_above_rim": -0.0
+    },
+    {
+     "arm": 0.12,
+     "tcp_y": -0.25,
+     "tcp_above_rim": -0.0
+    }
+   ],
+   "drop_tcp_y_range": [
+    -0.13,
+    -0.25
+   ]
+  }
+ }
+}

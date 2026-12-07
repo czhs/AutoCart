@@ -21,7 +21,7 @@ uint16 fault_bits
 string[] active_faults          # names from contract 1.5
 string[] homed_joints
 string[] moving_joints
-float32 battery_voltage         # V, 5 s mean
+float32 battery_voltage         # V, 5 s mean (elec rev C9: 0 = not measured, the ESP32 has no battery sense)
 float32 cliff_range             # m, NaN if invalid
 bool imu_ok
 bool tof_ok

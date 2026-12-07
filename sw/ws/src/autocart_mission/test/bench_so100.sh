@@ -14,7 +14,10 @@ pids=()
 cleanup() { for p in "${pids[@]}"; do kill -INT -- -$p 2>/dev/null || kill -INT $p 2>/dev/null; done; sleep 2;
             for p in "${pids[@]}"; do kill -9 -- -$p 2>/dev/null; done; rm -f "$LINK"; }
 trap cleanup EXIT
-setsid ros2 run autocart_hw_bridge fake_esp32 --link "$LINK" > "$OUT/fake_esp32.log" 2>&1 &
+setsid ros2 run autocart_hw_bridge fake_esp32 --link "$LINK" --c10 > "$OUT/fake_esp32.log" 2>&1 &
+pids+=($!)
+# elec rev C10: head_pan_joint from the head_driver (simulated bus), not the ESP32
+setsid ros2 run autocart_so100 head_driver --ros-args -p fake:=true > "$OUT/head.log" 2>&1 &
 pids+=($!)
 sleep 2
 setsid ros2 launch autocart_hw_bridge bridge.launch.py port:="$LINK" > "$OUT/bridge.log" 2>&1 &

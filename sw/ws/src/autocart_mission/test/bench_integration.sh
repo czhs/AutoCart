@@ -3,7 +3,7 @@
 # The emulated gripper stops on a 50 mm object (GRIP_CONTACT). Order 1 (width 0.05) must be 'picked': VERIFY ok ->
 # lift-off slip test -> RETRACT -> LOWER -> DROP on the real bridge. Order 3 (ordered width 0.03) must fail the width
 # check twice -> skipped grip_failed (the retry path on the real bridge).
-# Order 2 presses the e-stop (SIGUSR1) mid-order, checks PAUSED, releases it, sends the operator resume and expects the
+# Order 2 unplugs the battery (SIGUSR1; elec rev C9: no e-stop) mid-order, checks PAUSED, plugs it back, sends the operator resume and expects the
 # order to finish. Every grip attempt is logged to $OUT/picks.csv.
 # Usage (after colcon build, with the workspace sourced):  bash test/bench_integration.sh [outdir]
 set -u
@@ -84,13 +84,13 @@ assert it['status'] == 'picked' and it['grip_attempts'] == 1, it
 EOF
 if [ -s "$OUT/picks.csv" ]; then echo "picks.csv:"; cat "$OUT/picks.csv"; else echo "no picks.csv"; rc=1; fi
 
-echo "== order 2 (e-stop mid-order, release, operator resume)"
+echo "== order 2 (battery unplugged mid-order, plugged back, operator resume)"
 curl -s -X POST -H 'Content-Type: application/json' -d '{"items":[{"shelf_id":"A","tag_id":5}]}' $BASE/api/order; echo
 for i in $(seq 1 60); do s=$(state); case "$s" in *LIFT*|*REACH*|*LOOK*) break;; esac; sleep 0.5; done
 echo "before e-stop: $s"
 kill -USR1 $FAKE; sleep 3
 s=$(state); echo "after e-stop: $s"
-case "$s" in PAUSED*estop*) ;; *) echo "expected PAUSED estop"; rc=1;; esac
+case "$s" in PAUSED*) ;; *) echo "expected PAUSED"; rc=1;; esac
 kill -USR1 $FAKE; sleep 2
 curl -s -X POST -H 'Content-Type: application/json' -d '{}' $BASE/api/resume; echo
 o2=$(wait_idle 300 "$o1") || { echo "order 2 did not finish"; rc=1; }

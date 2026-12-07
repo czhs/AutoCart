@@ -1,0 +1,1371 @@
+{
+ "per_scenario": {
+  "sim_autocart/crash_arm_in": {
+   "duration_s": 7.0,
+   "F2_drive_A": {
+    "peak": 0.012,
+    "mean": 0.006,
+    "rms": 0.006
+   },
+   "F3_stepper_A": {
+    "peak": 0.065,
+    "mean": 0.039,
+    "rms": 0.041
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.202,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.356,
+    "mean": 0.329,
+    "rms": 0.33,
+    "max_5s_mean": 0.332,
+    "max_1s_mean": 0.355
+   },
+   "battery_Ah": 0.00064,
+   "wheel_motor_A_peak": 0.178,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/crash_arm_out": {
+   "duration_s": 7.0,
+   "F2_drive_A": {
+    "peak": 0.012,
+    "mean": 0.006,
+    "rms": 0.006
+   },
+   "F3_stepper_A": {
+    "peak": 0.065,
+    "mean": 0.041,
+    "rms": 0.043
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.202,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.356,
+    "mean": 0.331,
+    "rms": 0.331,
+    "max_5s_mean": 0.334,
+    "max_1s_mean": 0.355
+   },
+   "battery_Ah": 0.00064,
+   "wheel_motor_A_peak": 0.172,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/crash_lift_bottom": {
+   "duration_s": 7.0,
+   "F2_drive_A": {
+    "peak": 0.012,
+    "mean": 0.006,
+    "rms": 0.006
+   },
+   "F3_stepper_A": {
+    "peak": 0.299,
+    "mean": 0.147,
+    "rms": 0.195
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.202,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.59,
+    "mean": 0.438,
+    "rms": 0.456,
+    "max_5s_mean": 0.484,
+    "max_1s_mean": 0.59
+   },
+   "battery_Ah": 0.00085,
+   "wheel_motor_A_peak": 0.184,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/crash_lift_top": {
+   "duration_s": 7.0,
+   "F2_drive_A": {
+    "peak": 0.011,
+    "mean": 0.006,
+    "rms": 0.006
+   },
+   "F3_stepper_A": {
+    "peak": 0.424,
+    "mean": 0.165,
+    "rms": 0.201
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.201,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.715,
+    "mean": 0.456,
+    "rms": 0.47,
+    "max_5s_mean": 0.49,
+    "max_1s_mean": 0.673
+   },
+   "battery_Ah": 0.00089,
+   "wheel_motor_A_peak": 0.156,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/drive_estop_raised": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.478,
+    "mean": 0.203,
+    "rms": 0.53
+   },
+   "F3_stepper_A": {
+    "peak": 0.054,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.101,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.215,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.796,
+    "mean": 0.52,
+    "rms": 0.714,
+    "max_5s_mean": 0.915,
+    "max_1s_mean": 1.848
+   },
+   "battery_Ah": 0.00217,
+   "wheel_motor_A_peak": 1.69,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/drive_estop_stowed": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.491,
+    "mean": 0.203,
+    "rms": 0.529
+   },
+   "F3_stepper_A": {
+    "peak": 0.047,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.105,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.224,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.808,
+    "mean": 0.52,
+    "rms": 0.714,
+    "max_5s_mean": 0.915,
+    "max_1s_mean": 1.847
+   },
+   "battery_Ah": 0.00217,
+   "wheel_motor_A_peak": 1.546,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/elevator_enter": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.437,
+    "mean": 0.339,
+    "rms": 0.607
+   },
+   "F3_stepper_A": {
+    "peak": 0.088,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.111,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.236,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 3.761,
+    "mean": 0.657,
+    "rms": 0.828,
+    "max_5s_mean": 1.177,
+    "max_1s_mean": 1.571
+   },
+   "battery_Ah": 0.00292,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.26
+  },
+  "sim_autocart/elevator_enter_fast": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 4.507,
+    "mean": 0.398,
+    "rms": 0.832
+   },
+   "F3_stepper_A": {
+    "peak": 0.047,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.109,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.233,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 4.835,
+    "mean": 0.715,
+    "rms": 1.023,
+    "max_5s_mean": 1.578,
+    "max_1s_mean": 2.208
+   },
+   "battery_Ah": 0.00318,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.2
+  },
+  "sim_autocart/elevator_enter_yaw15": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.25,
+    "mean": 0.282,
+    "rms": 0.556
+   },
+   "F3_stepper_A": {
+    "peak": 0.076,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.111,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.237,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 3.57,
+    "mean": 0.6,
+    "rms": 0.769,
+    "max_5s_mean": 1.192,
+    "max_1s_mean": 1.561
+   },
+   "battery_Ah": 0.00267,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.38
+  },
+  "sim_autocart/elevator_enter_yaw30": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 2.14,
+    "mean": 0.636,
+    "rms": 0.722
+   },
+   "F3_stepper_A": {
+    "peak": 0.067,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.105,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.223,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 2.459,
+    "mean": 0.954,
+    "rms": 1.014,
+    "max_5s_mean": 1.306,
+    "max_1s_mean": 1.815
+   },
+   "battery_Ah": 0.00424,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 2.62
+  },
+  "sim_autocart/elevator_exit": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 2.144,
+    "mean": 0.304,
+    "rms": 0.484
+   },
+   "F3_stepper_A": {
+    "peak": 0.054,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.107,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.227,
+    "mean": 0.2,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 2.464,
+    "mean": 0.621,
+    "rms": 0.727,
+    "max_5s_mean": 1.058,
+    "max_1s_mean": 1.164
+   },
+   "battery_Ah": 0.00276,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.02
+  },
+  "sim_autocart/estop_locked_raised": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.478,
+    "mean": 0.201,
+    "rms": 0.53
+   },
+   "F3_stepper_A": {
+    "peak": 0.058,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.101,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.215,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.796,
+    "mean": 0.519,
+    "rms": 0.713,
+    "max_5s_mean": 0.911,
+    "max_1s_mean": 1.848
+   },
+   "battery_Ah": 0.00216,
+   "wheel_motor_A_peak": 1.176,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/estop_locked_stowed": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.491,
+    "mean": 0.201,
+    "rms": 0.529
+   },
+   "F3_stepper_A": {
+    "peak": 0.054,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.108,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.229,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.808,
+    "mean": 0.519,
+    "rms": 0.713,
+    "max_5s_mean": 0.91,
+    "max_1s_mean": 1.847
+   },
+   "battery_Ah": 0.00216,
+   "wheel_motor_A_peak": 1.184,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/estop_power_cut_raised": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.478,
+    "mean": 0.216,
+    "rms": 0.536
+   },
+   "F3_stepper_A": {
+    "peak": 0.054,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.096,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.202,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.796,
+    "mean": 0.534,
+    "rms": 0.725,
+    "max_5s_mean": 0.955,
+    "max_1s_mean": 1.848
+   },
+   "battery_Ah": 0.00222,
+   "wheel_motor_A_peak": 1.176,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/lip_6mm": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.435,
+    "mean": 0.32,
+    "rms": 0.546
+   },
+   "F3_stepper_A": {
+    "peak": 0.048,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.107,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.228,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 3.754,
+    "mean": 0.638,
+    "rms": 0.776,
+    "max_5s_mean": 1.102,
+    "max_1s_mean": 1.299
+   },
+   "battery_Ah": 0.00283,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.12
+  },
+  "sim_autocart/lip_6mm_fast": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 4.236,
+    "mean": 0.37,
+    "rms": 0.734
+   },
+   "F3_stepper_A": {
+    "peak": 0.061,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.107,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.228,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 4.564,
+    "mean": 0.688,
+    "rms": 0.936,
+    "max_5s_mean": 1.491,
+    "max_1s_mean": 1.827
+   },
+   "battery_Ah": 0.00306,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.06
+  },
+  "sim_autocart/lip_6mm_yaw15": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.357,
+    "mean": 0.254,
+    "rms": 0.505
+   },
+   "F3_stepper_A": {
+    "peak": 0.051,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.108,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.23,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 3.675,
+    "mean": 0.572,
+    "rms": 0.72,
+    "max_5s_mean": 1.113,
+    "max_1s_mean": 1.275
+   },
+   "battery_Ah": 0.00254,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.16
+  },
+  "sim_autocart/lip_6mm_yaw30": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 2.282,
+    "mean": 0.637,
+    "rms": 0.716
+   },
+   "F3_stepper_A": {
+    "peak": 0.069,
+    "mean": 0.034,
+    "rms": 0.034
+   },
+   "F4_buck_in_A": {
+    "peak": 0.106,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.225,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 2.602,
+    "mean": 0.955,
+    "rms": 1.011,
+    "max_5s_mean": 1.273,
+    "max_1s_mean": 1.585
+   },
+   "battery_Ah": 0.00425,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 2.32
+  },
+  "sim_autocart/people_aisle_blind": {
+   "duration_s": 7.86,
+   "F2_drive_A": {
+    "peak": 1.934,
+    "mean": 0.911,
+    "rms": 0.924
+   },
+   "F3_stepper_A": {
+    "peak": 0.136,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.153,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.33,
+    "mean": 0.2,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 2.251,
+    "mean": 1.229,
+    "rms": 1.238,
+    "max_5s_mean": 1.257,
+    "max_1s_mean": 1.398
+   },
+   "battery_Ah": 0.00268,
+   "wheel_motor_A_peak": 1.12,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/people_aisle_lidar_stop": {
+   "duration_s": 32.0,
+   "F2_drive_A": {
+    "peak": 1.934,
+    "mean": 0.381,
+    "rms": 0.616
+   },
+   "F3_stepper_A": {
+    "peak": 0.047,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.096,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.203,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.251,
+    "mean": 0.699,
+    "rms": 0.85,
+    "max_5s_mean": 1.181,
+    "max_1s_mean": 1.398
+   },
+   "battery_Ah": 0.00621,
+   "wheel_motor_A_peak": 1.2,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/reach_high_shelf": {
+   "duration_s": 24.0,
+   "F2_drive_A": {
+    "peak": 0.058,
+    "mean": 0.007,
+    "rms": 0.009
+   },
+   "F3_stepper_A": {
+    "peak": 0.207,
+    "mean": 0.087,
+    "rms": 0.108
+   },
+   "F4_buck_in_A": {
+    "peak": 0.102,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.216,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 0.5,
+    "mean": 0.38,
+    "rms": 0.385,
+    "max_5s_mean": 0.474,
+    "max_1s_mean": 0.498
+   },
+   "battery_Ah": 0.00253,
+   "wheel_motor_A_peak": 0.543,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/reach_low_shelf": {
+   "duration_s": 24.0,
+   "F2_drive_A": {
+    "peak": 0.196,
+    "mean": 0.007,
+    "rms": 0.01
+   },
+   "F3_stepper_A": {
+    "peak": 0.207,
+    "mean": 0.087,
+    "rms": 0.108
+   },
+   "F4_buck_in_A": {
+    "peak": 0.104,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.222,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 0.546,
+    "mean": 0.38,
+    "rms": 0.385,
+    "max_5s_mean": 0.475,
+    "max_1s_mean": 0.497
+   },
+   "battery_Ah": 0.00253,
+   "wheel_motor_A_peak": 1.024,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/settle_idle": {
+   "duration_s": 3.0,
+   "F2_drive_A": {
+    "peak": 0.012,
+    "mean": 0.006,
+    "rms": 0.006
+   },
+   "F3_stepper_A": {
+    "peak": 0.047,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.201,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.344,
+    "mean": 0.323,
+    "rms": 0.323,
+    "max_5s_mean": 0.323,
+    "max_1s_mean": 0.324
+   },
+   "battery_Ah": 0.00027,
+   "wheel_motor_A_peak": 0.181,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/shelf_push": {
+   "duration_s": 24.0,
+   "F2_drive_A": {
+    "peak": 0.031,
+    "mean": 0.008,
+    "rms": 0.01
+   },
+   "F3_stepper_A": {
+    "peak": 0.08,
+    "mean": 0.038,
+    "rms": 0.039
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.201,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.375,
+    "mean": 0.33,
+    "rms": 0.331,
+    "max_5s_mean": 0.345,
+    "max_1s_mean": 0.355
+   },
+   "battery_Ah": 0.0022,
+   "wheel_motor_A_peak": 0.305,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/shelf_push_worst": {
+   "duration_s": 24.0,
+   "F2_drive_A": {
+    "peak": 0.144,
+    "mean": 0.013,
+    "rms": 0.027
+   },
+   "F3_stepper_A": {
+    "peak": 0.071,
+    "mean": 0.037,
+    "rms": 0.039
+   },
+   "F4_buck_in_A": {
+    "peak": 0.095,
+    "mean": 0.094,
+    "rms": 0.094
+   },
+   "F6_servo5V_A": {
+    "peak": 0.201,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 0.474,
+    "mean": 0.335,
+    "rms": 0.336,
+    "max_5s_mean": 0.36,
+    "max_1s_mean": 0.43
+   },
+   "battery_Ah": 0.00223,
+   "wheel_motor_A_peak": 0.865,
+   "ilim_time_s": 0.0
+  },
+  "sim_autocart/threshold_13mm": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.569,
+    "mean": 0.351,
+    "rms": 0.614
+   },
+   "F3_stepper_A": {
+    "peak": 0.067,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.112,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.238,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 3.89,
+    "mean": 0.669,
+    "rms": 0.838,
+    "max_5s_mean": 1.173,
+    "max_1s_mean": 1.537
+   },
+   "battery_Ah": 0.00297,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.34
+  },
+  "sim_autocart/threshold_13mm_fast": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 4.507,
+    "mean": 0.4,
+    "rms": 0.8
+   },
+   "F3_stepper_A": {
+    "peak": 0.062,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.112,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.238,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 4.851,
+    "mean": 0.718,
+    "rms": 0.999,
+    "max_5s_mean": 1.587,
+    "max_1s_mean": 2.086
+   },
+   "battery_Ah": 0.00319,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.26
+  },
+  "sim_autocart/threshold_13mm_yaw15": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.099,
+    "mean": 0.29,
+    "rms": 0.571
+   },
+   "F3_stepper_A": {
+    "peak": 0.187,
+    "mean": 0.033,
+    "rms": 0.034
+   },
+   "F4_buck_in_A": {
+    "peak": 0.142,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.305,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 3.42,
+    "mean": 0.608,
+    "rms": 0.783,
+    "max_5s_mean": 1.197,
+    "max_1s_mean": 1.587
+   },
+   "battery_Ah": 0.0027,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 0.48
+  },
+  "sim_autocart/threshold_13mm_yaw30": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 3.414,
+    "mean": 0.897,
+    "rms": 1.041
+   },
+   "F3_stepper_A": {
+    "peak": 0.129,
+    "mean": 0.036,
+    "rms": 0.036
+   },
+   "F4_buck_in_A": {
+    "peak": 0.113,
+    "mean": 0.096,
+    "rms": 0.096
+   },
+   "F6_servo5V_A": {
+    "peak": 0.241,
+    "mean": 0.202,
+    "rms": 0.203
+   },
+   "battery_A": {
+    "peak": 3.743,
+    "mean": 1.218,
+    "rms": 1.328,
+    "max_5s_mean": 1.602,
+    "max_1s_mean": 2.509
+   },
+   "battery_Ah": 0.00542,
+   "wheel_motor_A_peak": 2.138,
+   "ilim_time_s": 2.24
+  },
+  "sim_autocart/turn_high_reach": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 1.05,
+    "mean": 0.229,
+    "rms": 0.344
+   },
+   "F3_stepper_A": {
+    "peak": 0.077,
+    "mean": 0.04,
+    "rms": 0.042
+   },
+   "F4_buck_in_A": {
+    "peak": 0.096,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.204,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 1.368,
+    "mean": 0.553,
+    "rms": 0.608,
+    "max_5s_mean": 0.843,
+    "max_1s_mean": 0.91
+   },
+   "battery_Ah": 0.00246,
+   "wheel_motor_A_peak": 1.623,
+   "ilim_time_s": 0.0
+  },
+  "sim_ilim_fallback/drive_estop_raised": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.478,
+    "mean": 0.205,
+    "rms": 0.532
+   },
+   "F3_stepper_A": {
+    "peak": 0.054,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.101,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.215,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.796,
+    "mean": 0.523,
+    "rms": 0.717,
+    "max_5s_mean": 0.923,
+    "max_1s_mean": 1.848
+   },
+   "battery_Ah": 0.00218,
+   "wheel_motor_A_peak": 2.635,
+   "ilim_time_s": 0.1
+  },
+  "sim_ilim_fallback/drive_estop_stowed": {
+   "duration_s": 15.0,
+   "F2_drive_A": {
+    "peak": 2.491,
+    "mean": 0.205,
+    "rms": 0.532
+   },
+   "F3_stepper_A": {
+    "peak": 0.047,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.108,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.23,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.808,
+    "mean": 0.522,
+    "rms": 0.717,
+    "max_5s_mean": 0.922,
+    "max_1s_mean": 1.847
+   },
+   "battery_Ah": 0.00218,
+   "wheel_motor_A_peak": 2.635,
+   "ilim_time_s": 0.1
+  },
+  "sim_ilim_fallback/elevator_enter": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 6.311,
+    "mean": 0.349,
+    "rms": 0.697
+   },
+   "F3_stepper_A": {
+    "peak": 0.088,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.109,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.231,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 6.641,
+    "mean": 0.667,
+    "rms": 0.899,
+    "max_5s_mean": 1.212,
+    "max_1s_mean": 1.831
+   },
+   "battery_Ah": 0.00296,
+   "wheel_motor_A_peak": 3.335,
+   "ilim_time_s": 0.22
+  },
+  "sim_ilim_fallback/elevator_enter_fast": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 7.027,
+    "mean": 0.402,
+    "rms": 0.901
+   },
+   "F3_stepper_A": {
+    "peak": 0.048,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.119,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.254,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 7.354,
+    "mean": 0.72,
+    "rms": 1.081,
+    "max_5s_mean": 1.593,
+    "max_1s_mean": 2.338
+   },
+   "battery_Ah": 0.0032,
+   "wheel_motor_A_peak": 3.335,
+   "ilim_time_s": 0.18
+  },
+  "sim_ilim_fallback/elevator_enter_yaw30": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 5.176,
+    "mean": 2.062,
+    "rms": 2.478
+   },
+   "F3_stepper_A": {
+    "peak": 0.211,
+    "mean": 0.041,
+    "rms": 0.044
+   },
+   "F4_buck_in_A": {
+    "peak": 0.153,
+    "mean": 0.101,
+    "rms": 0.101
+   },
+   "F6_servo5V_A": {
+    "peak": 0.329,
+    "mean": 0.214,
+    "rms": 0.215
+   },
+   "battery_A": {
+    "peak": 5.503,
+    "mean": 2.394,
+    "rms": 2.763,
+    "max_5s_mean": 3.059,
+    "max_1s_mean": 3.275
+   },
+   "battery_Ah": 0.01065,
+   "wheel_motor_A_peak": 3.335,
+   "ilim_time_s": 7.26
+  },
+  "sim_ilim_fallback/lip_6mm": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 6.642,
+    "mean": 0.325,
+    "rms": 0.586
+   },
+   "F3_stepper_A": {
+    "peak": 0.063,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.109,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.233,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 6.961,
+    "mean": 0.642,
+    "rms": 0.807,
+    "max_5s_mean": 1.116,
+    "max_1s_mean": 1.367
+   },
+   "battery_Ah": 0.00286,
+   "wheel_motor_A_peak": 3.335,
+   "ilim_time_s": 0.1
+  },
+  "sim_ilim_fallback/people_aisle_lidar_stop": {
+   "duration_s": 32.0,
+   "F2_drive_A": {
+    "peak": 1.934,
+    "mean": 0.381,
+    "rms": 0.616
+   },
+   "F3_stepper_A": {
+    "peak": 0.047,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.096,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.203,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 2.251,
+    "mean": 0.699,
+    "rms": 0.85,
+    "max_5s_mean": 1.181,
+    "max_1s_mean": 1.398
+   },
+   "battery_Ah": 0.00621,
+   "wheel_motor_A_peak": 1.2,
+   "ilim_time_s": 0.0
+  },
+  "sim_ilim_fallback/threshold_13mm": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 4.356,
+    "mean": 0.348,
+    "rms": 0.634
+   },
+   "F3_stepper_A": {
+    "peak": 0.072,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.112,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.24,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 4.673,
+    "mean": 0.666,
+    "rms": 0.852,
+    "max_5s_mean": 1.169,
+    "max_1s_mean": 1.571
+   },
+   "battery_Ah": 0.00296,
+   "wheel_motor_A_peak": 3.335,
+   "ilim_time_s": 0.24
+  },
+  "sim_ilim_fallback/threshold_13mm_fast": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 4.315,
+    "mean": 0.396,
+    "rms": 0.798
+   },
+   "F3_stepper_A": {
+    "peak": 0.061,
+    "mean": 0.033,
+    "rms": 0.033
+   },
+   "F4_buck_in_A": {
+    "peak": 0.116,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.247,
+    "mean": 0.201,
+    "rms": 0.201
+   },
+   "battery_A": {
+    "peak": 4.673,
+    "mean": 0.714,
+    "rms": 0.996,
+    "max_5s_mean": 1.574,
+    "max_1s_mean": 2.051
+   },
+   "battery_Ah": 0.00317,
+   "wheel_motor_A_peak": 3.335,
+   "ilim_time_s": 0.22
+  },
+  "sim_ilim_fallback/turn_high_reach": {
+   "duration_s": 16.0,
+   "F2_drive_A": {
+    "peak": 1.05,
+    "mean": 0.231,
+    "rms": 0.348
+   },
+   "F3_stepper_A": {
+    "peak": 0.077,
+    "mean": 0.04,
+    "rms": 0.042
+   },
+   "F4_buck_in_A": {
+    "peak": 0.097,
+    "mean": 0.095,
+    "rms": 0.095
+   },
+   "F6_servo5V_A": {
+    "peak": 0.206,
+    "mean": 0.2,
+    "rms": 0.2
+   },
+   "battery_A": {
+    "peak": 1.368,
+    "mean": 0.555,
+    "rms": 0.611,
+    "max_5s_mean": 0.843,
+    "max_1s_mean": 0.91
+   },
+   "battery_Ah": 0.00247,
+   "wheel_motor_A_peak": 2.635,
+   "ilim_time_s": 0.06
+  }
+ },
+ "rank_5s_mean": [
+  "sim_ilim_fallback/elevator_enter_yaw30",
+  "sim_autocart/threshold_13mm_yaw30",
+  "sim_ilim_fallback/elevator_enter_fast",
+  "sim_autocart/threshold_13mm_fast",
+  "sim_autocart/elevator_enter_fast",
+  "sim_ilim_fallback/threshold_13mm_fast",
+  "sim_autocart/lip_6mm_fast",
+  "sim_autocart/elevator_enter_yaw30"
+ ],
+ "rank_peak": [
+  "sim_ilim_fallback/elevator_enter_fast",
+  "sim_ilim_fallback/lip_6mm",
+  "sim_ilim_fallback/elevator_enter",
+  "sim_ilim_fallback/elevator_enter_yaw30",
+  "sim_autocart/threshold_13mm_fast",
+  "sim_autocart/elevator_enter_fast",
+  "sim_ilim_fallback/threshold_13mm",
+  "sim_ilim_fallback/threshold_13mm_fast"
+ ],
+ "pwl_exported": [
+  {
+   "key": "sim_ilim_fallback/elevator_enter_fast",
+   "t0": 0.04,
+   "dur": 7.9799999999999995
+  },
+  {
+   "key": "sim_ilim_fallback/lip_6mm",
+   "t0": 0.04,
+   "dur": 7.9799999999999995
+  },
+  {
+   "key": "sim_ilim_fallback/elevator_enter",
+   "t0": 0.04,
+   "dur": 7.9799999999999995
+  },
+  {
+   "key": "sim_ilim_fallback/elevator_enter_yaw30",
+   "t0": 3.92,
+   "dur": 7.98
+  },
+  {
+   "key": "sim_autocart/threshold_13mm_yaw30",
+   "t0": 2.12,
+   "dur": 7.9799999999999995
+  }
+ ]
+}

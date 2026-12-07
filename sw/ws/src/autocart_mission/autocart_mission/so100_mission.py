@@ -22,7 +22,8 @@ Same states and phases as the elbow mission (the list is frozen); each phase run
   DROP      L4 out, L5 lower, L6 slide in, release, U1 up, close, U2 stage 0, U3 joint move to stow (seated)
 Recovery: before the close, a chain is UNDONE (every executed step reversed: the same verified path backwards); after
 the close it is FINISHED forward (into the basket, with or without the item). People HOLD: wait in place, then resend the
-rest of the same path (the driver freeze keeps the gripper's close goal: the grip never relaxes). E-stop (elec rev C8):
+rest of the same path (the driver freeze keeps the gripper's close goal: the grip never relaxes). E-stop (elec rev C8;
+elec rev C9: the hardware e-stop is deleted, this path now only runs on a battery unplug / fault or in the mocks):
 the SO-100 bus and the lift driver stay powered, so the arm HOLDS its pose (and the item) and the lift stays homed; only
 the stage driver (and the wheels) lose power, so the stage re-homes after the resume. The stage is homed only with the
 arm seated on its rest (the encoder-based `seated`, no switch since rev C8): if it is not, the operator turns the arm's
@@ -476,7 +477,7 @@ class So100MissionStateMachine(MissionStateMachine):
             self._move_ok({R.LIFT: self.p.travel_lift}, 'lower for travel')
         pan = clamp(self.p.travel_pan, self.geo.pan_min, self.geo.pan_max)
         if abs(q.get(R.PAN, pan) - pan) > 0.05:
-            self._move_ok({R.PAN: pan}, 'head forward')
+            self._pan_to(pan, 'head forward')
 
     def _drive(self, pose, tag):
         if not self._seated():

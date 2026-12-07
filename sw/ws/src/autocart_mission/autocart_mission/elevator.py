@@ -11,7 +11,7 @@ staging pose (0.85 m out on the entry line, facing the door; Nav2 brings it ther
   progress check: < progress_dist (3 cm) in progress_window_s (1.4 s) -> stop, back off backoff_dist (0.55 m) at
          backoff_speed (0.15 m/s) - the ONE scripted reverse (CR-E8) -, re-skew, retry (max_retries = 2).
   preconditions: arm retracted, elbow stowed, gripper empty, battery >= battery_min_mV (CR-E4). A person holds the door.
-  safety: e-stop / fault / link loss -> stop and fail; something in the lidar corridor closer than hold_dist (0.25 m
+  safety: stop / fault (incl. battery unplugged) / link loss -> stop and fail; something in the lidar corridor closer than hold_dist (0.25 m
          inside the cab: its back wall is ahead) -> stop and wait (a person), then continue the same leg.
 
 The robot object provides: now(), sleep(dt), base_pose() -> (x, y, yaw) on odom (IMU yaw), cmd_vel(v, w),

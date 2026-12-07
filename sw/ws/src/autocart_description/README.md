@@ -6,6 +6,6 @@ the rev2 numbers, except the head, which follows head rev3.1 (pan axis 25 mm for
 
 Args: `tilt` (default **false**, spec: fixed tilt), `head_tilt_fixed` (**-0.698** rad = head rev3.1 -40 deg),
 `head_cam_x_up` (false; portrait C270 raw-image orientation, check on day 1), `arm_two_stage` (false),
-`pan_limit` (2.356 = SER0044 +-135 deg), `arm_max` (0.330).
+`pan_limit` (2.042 = +-117 deg soft, constants `pan.limit`; elec rev C10: STS3215 7.4 V head servo, was SER0044), `arm_max` (0.330).
 
     ros2 launch autocart_description description.launch.py

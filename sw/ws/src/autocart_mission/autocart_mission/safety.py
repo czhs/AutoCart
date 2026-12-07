@@ -1,6 +1,7 @@
 """Mission-level safety supervisor. Pure Python (no ROS).
 
-The hard safety layer is NOT here: the mast e-stop cuts motor power (VSW), the ESP32 blocks forward driving on a cliff,
+The hard safety layer is NOT here (elec rev C9: there is no hardware e-stop any more: stop = software STOP / DISARM, or
+unplug the battery J1; the ESP32 never reports MODE_ESTOP, so the ESTOP level below never fires on the robot), the ESP32 blocks forward driving on a cliff,
 stops on heartbeat loss and clamps every joint to its soft limits (CONTRACT 1.4-1.6). This supervisor makes the
 mission react sensibly to those events and adds the behaviours only the laptop can do: the people slow/stop zone,
 cancelling Nav2 on a cliff, and refusing to continue after a fault until an operator says so.
@@ -12,7 +13,7 @@ Levels (higher = more severe):
   HOLD   - a person is too close: stop motion now; the mission waits in place and re-issues the SAME absolute joint
            target once the zone has been clear for hold_clear_s (no restart of the pick)
   STOP   - cliff / fault / link lost / unexpectedly disarmed: stop, wait for an operator "resume"
-  ESTOP  - e-stop pressed: wait for release + operator "resume", then re-arm and re-home (arm, pan) before continuing
+  ESTOP  - (pre-rev-C9 / mocks only) e-stop pressed: wait for release + operator "resume", then re-arm and re-home (arm, pan) before continuing
 """
 import math
 from dataclasses import dataclass, field

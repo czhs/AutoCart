@@ -1,0 +1,61 @@
+* AutoCart rev C - CHECK 2b: XT60 (J1) hot-plug into the always-on bus with the e-stop pressed (rule:
+* "press the e-stop before plugging J1"). Verifies the "~29 V hot-plug ringing" statement in section 2 and
+* the TMC2209 VM limit (29 V operating max) and 25/35 V capacitor ratings.
+* BUS_AO loads with the e-stop pressed: TMC VM bus (F3 + 18 AWG, 470 uF + 100 nF per carrier),
+* POWER LED 2.2k, 87a -> 33k -> EN, GPIO35 divider is on BUS_SW (not connected: relay de-energised).
+*BEGIN_PARAMS
+.param VOC=14.6 RBAT=0.04 ESR470=0.05 LSRC=0.6u
+*END_PARAMS
+.model SJ1 SW(VT=0.5 VH=0.1 RON=2m ROFF=1e8)
+.model DLED D(IS=1e-20 N=2 RS=10)
+Vbat bp 0 {VOC}
+Rbat bp b1 {RBAT}
+Lsrc b1 b2 {LSRC}
+* XT60 mating with one 20 us bounce at 30 us
+Vj1 j1c 0 PWL(0 0 1m 0 1.0001m 1 1.03m 1 1.0301m 0 1.05m 0 1.0501m 1)
+Sj1 b2 ao j1c 0 SJ1
+Rf1 ao ao2 12m
+* wiring / relay socket / terminal stray capacitance on BUS_AO
+Cstr ao2 0 2n
+* POWER LED
+Rledp ao2 ledp 2.2k
+Dledp ledp 0 DLED
+* 87a (relay de-energised, 87a = 30 = BUS_AO) -> 33k -> EN (10k)
+R33 ao2 en 33k
+Ren en 0 10k
+Cen en 0 30p
+* F3 5 A + 18 AWG to the VM bus
+Rf3 ao2 vma 25m
+Lf3 vma vm 0.25u
+Cvm vm vme 470u
+Rvme vme 0 {ESR470}
+Lvme vme 0 10n
+* carrier 1 and 2: 10 cm solid 18 AWG bus to each StepStick, 100 nF X7R at each carrier
+Lc1 vm c1a 0.1u
+Rc1 c1a c1 3m
+Cc1 c1 0 100n
+Lc2 vm c2a 0.15u
+Rc2 c2a c2 4m
+Cc2 c2 0 100n
+.tran 5n 3m 0 20n uic
+.control
+run
+meas tran vao_max max v(ao2) from=0.9m to=3m
+meas tran vao_min min v(ao2) from=0.9m to=3m
+meas tran vvm_max max v(vm) from=0.9m to=3m
+meas tran vc1_max max v(c1) from=0.9m to=3m
+meas tran vc2_max max v(c2) from=0.9m to=3m
+meas tran ipk max i(Vbat) from=0.9m to=3m
+let ip = -i(Vbat)
+meas tran ipk2 max ip from=0.9m to=3m
+meas tran en_max max v(en) from=0.9m to=3m
+echo RESULT vbusao_max $&vao_max
+echo RESULT vbusao_min $&vao_min
+echo RESULT vtmc_bulk_max $&vvm_max
+echo RESULT vtmc_carrier1_max $&vc1_max
+echo RESULT vtmc_carrier2_max $&vc2_max
+echo RESULT i_plug_pk $&ipk2
+echo RESULT en_max $&en_max
+wrdata ~/autocart/runs/spice/final/c2b_lowesr.dat v(ao2) v(vm) v(c1) v(c2) ip
+.endc
+.end

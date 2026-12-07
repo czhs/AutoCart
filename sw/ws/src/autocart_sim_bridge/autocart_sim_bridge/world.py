@@ -87,7 +87,7 @@ class SimWorld:
         # zone ray tables (optical frame: x right, y down, z forward)
         self.tof_dirs = self._grid_dirs(8, math.radians(45.0), 1)
         self.thermal_dirs = self._grid_dirs(8, math.radians(60.0), 3)
-        self.estop = False
+        self.estop = False      # elec rev C9: = battery J1 unplugged (/sim/estop; no hardware e-stop any more)
         self.vsw_mV = 12600
         self.cache = {'cliff_mm': 67, 'tof': [0] * 64, 'thermal': (25.0, [22.0] * 64)}
         self.reset()

@@ -1,0 +1,714 @@
+{
+ "mujoco_version": "3.3.7",
+ "nbody": 15,
+ "njnt": 11,
+ "nu": 6,
+ "ngeom": 61,
+ "nmesh": 26,
+ "joints": [
+  "robot/base_free",
+  "robot/left_wheel_joint",
+  "robot/right_wheel_joint",
+  "robot/caster_f_swivel_joint",
+  "robot/caster_f_wheel_joint",
+  "robot/caster_b_swivel_joint",
+  "robot/caster_b_wheel_joint",
+  "robot/lift_joint",
+  "robot/arm_joint",
+  "robot/gripper_joint",
+  "robot/head_pan_joint"
+ ],
+ "actuators": {
+  "robot/left_wheel_motor": {
+   "ctrlrange": [
+    -1.18,
+    1.18
+   ],
+   "forcerange": [
+    0.0,
+    0.0
+   ]
+  },
+  "robot/right_wheel_motor": {
+   "ctrlrange": [
+    -1.18,
+    1.18
+   ],
+   "forcerange": [
+    0.0,
+    0.0
+   ]
+  },
+  "robot/lift_act": {
+   "ctrlrange": [
+    0.29,
+    0.985
+   ],
+   "forcerange": [
+    -170.0,
+    170.0
+   ]
+  },
+  "robot/arm_act": {
+   "ctrlrange": [
+    -0.003,
+    0.342
+   ],
+   "forcerange": [
+    -8.0,
+    8.0
+   ]
+  },
+  "robot/pan_act": {
+   "ctrlrange": [
+    -2.3562,
+    2.3562
+   ],
+   "forcerange": [
+    -1.47,
+    1.47
+   ]
+  },
+  "robot/grip_act": {
+   "ctrlrange": [
+    0.0,
+    0.107
+   ],
+   "forcerange": [
+    -18.0,
+    18.0
+   ]
+  }
+ },
+ "mass": 11.1666,
+ "com_stow_ros": [
+  -0.0317,
+  0.0287,
+  0.2441
+ ],
+ "runs": [
+  {
+   "tag": "plane_stow",
+   "payload": 0.0,
+   "base_xyz": [
+    -0.0,
+    0.0,
+    -6e-05
+   ],
+   "drift_xy_m_after_settle": 1e-06,
+   "base_speed_max_after_settle": 1.3e-05,
+   "tilt_deg_end": 0.094,
+   "pitch_deg": -0.094,
+   "roll_deg": -0.003,
+   "tilt_max_deg": 0.105,
+   "max_penetration_mm": 0.77,
+   "joint_drift": {
+    "lift_joint": -8.3e-05,
+    "arm_joint": -0.0,
+    "head_pan_joint": -1e-06,
+    "gripper_joint": -1e-06
+   },
+   "wheels": "hold",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.0,
+    "robot/right_wheel_motor": 0.0,
+    "robot/lift_act": 16.518,
+    "robot/arm_act": 0.0,
+    "robot/pan_act": 0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "gnd_floor",
+     "robot/caster_b"
+    ],
+    [
+     "gnd_floor",
+     "robot/left_wheel"
+    ],
+    [
+     "gnd_floor",
+     "robot/right_wheel"
+    ]
+   ],
+   "tcp": [
+    -0.1105,
+    -0.26,
+    0.2997
+   ],
+   "stands_still": true,
+   "com_ros": [
+    -0.0321,
+    0.0287,
+    0.242
+   ],
+   "renders": [
+    "~/autocart/runs/integration/val/plane_stow_cam_iso.png",
+    "~/autocart/runs/integration/val/plane_stow_cam_right.png"
+   ]
+  },
+  {
+   "tag": "plane_default",
+   "payload": 0.0,
+   "base_xyz": [
+    -0.0,
+    0.0,
+    -6e-05
+   ],
+   "drift_xy_m_after_settle": 1e-06,
+   "base_speed_max_after_settle": 5.9e-05,
+   "tilt_deg_end": 0.094,
+   "pitch_deg": -0.094,
+   "roll_deg": -0.002,
+   "tilt_max_deg": 0.113,
+   "max_penetration_mm": 0.761,
+   "joint_drift": {
+    "lift_joint": -8.3e-05,
+    "arm_joint": -0.0,
+    "head_pan_joint": -1e-06,
+    "gripper_joint": -1e-06
+   },
+   "wheels": "hold",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.0,
+    "robot/right_wheel_motor": 0.0,
+    "robot/lift_act": 16.518,
+    "robot/arm_act": 0.0,
+    "robot/pan_act": 0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "gnd_floor",
+     "robot/caster_b"
+    ],
+    [
+     "gnd_floor",
+     "robot/left_wheel"
+    ],
+    [
+     "gnd_floor",
+     "robot/right_wheel"
+    ]
+   ],
+   "tcp": [
+    -0.111,
+    -0.41,
+    0.5997
+   ],
+   "stands_still": true
+  },
+  {
+   "tag": "plane_high_reach",
+   "payload": 0.0,
+   "base_xyz": [
+    -0.0,
+    -0.0,
+    -6e-05
+   ],
+   "drift_xy_m_after_settle": 0.0,
+   "base_speed_max_after_settle": 0.000179,
+   "tilt_deg_end": 0.095,
+   "pitch_deg": -0.095,
+   "roll_deg": -0.001,
+   "tilt_max_deg": 0.121,
+   "max_penetration_mm": 0.753,
+   "joint_drift": {
+    "lift_joint": -8.3e-05,
+    "arm_joint": -0.0,
+    "head_pan_joint": 2e-06,
+    "gripper_joint": -1e-06
+   },
+   "wheels": "hold",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.0,
+    "robot/right_wheel_motor": 0.0,
+    "robot/lift_act": 16.518,
+    "robot/arm_act": 0.0,
+    "robot/pan_act": -0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "gnd_floor",
+     "robot/caster_b"
+    ],
+    [
+     "gnd_floor",
+     "robot/left_wheel"
+    ],
+    [
+     "gnd_floor",
+     "robot/right_wheel"
+    ]
+   ],
+   "tcp": [
+    -0.1115,
+    -0.59,
+    0.8797
+   ],
+   "stands_still": true
+  },
+  {
+   "tag": "plane_high_reach_payload",
+   "payload": 0.5,
+   "base_xyz": [
+    2e-05,
+    0.00016,
+    -6e-05
+   ],
+   "drift_xy_m_after_settle": 0.0,
+   "base_speed_max_after_settle": 0.000156,
+   "tilt_deg_end": 0.108,
+   "pitch_deg": -0.108,
+   "roll_deg": 0.002,
+   "tilt_max_deg": 0.134,
+   "max_penetration_mm": 0.902,
+   "joint_drift": {
+    "lift_joint": -0.000107,
+    "arm_joint": 0.0,
+    "head_pan_joint": 3e-06,
+    "gripper_joint": -1e-06
+   },
+   "wheels": "hold",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.0,
+    "robot/right_wheel_motor": 0.0,
+    "robot/lift_act": 21.423,
+    "robot/arm_act": -0.0,
+    "robot/pan_act": -0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "gnd_floor",
+     "robot/caster_b"
+    ],
+    [
+     "gnd_floor",
+     "robot/left_wheel"
+    ],
+    [
+     "gnd_floor",
+     "robot/right_wheel"
+    ]
+   ],
+   "tcp": [
+    -0.1118,
+    -0.5898,
+    0.8796
+   ],
+   "stands_still": true,
+   "com_ros": [
+    -0.0324,
+    0.0112,
+    0.3294
+   ],
+   "renders": [
+    "~/autocart/runs/integration/val/plane_high_reach_payload_cam_iso.png",
+    "~/autocart/runs/integration/val/plane_high_reach_payload_cam_right.png"
+   ]
+  },
+  {
+   "tag": "plane_stow_unpowered",
+   "payload": 0.0,
+   "base_xyz": [
+    0.0,
+    -0.0,
+    -6e-05
+   ],
+   "drift_xy_m_after_settle": 0.0,
+   "base_speed_max_after_settle": 1.2e-05,
+   "tilt_deg_end": 0.094,
+   "pitch_deg": -0.094,
+   "roll_deg": -0.003,
+   "tilt_max_deg": 0.107,
+   "max_penetration_mm": 0.767,
+   "joint_drift": {
+    "lift_joint": -8.3e-05,
+    "arm_joint": -0.0,
+    "head_pan_joint": -1e-06,
+    "gripper_joint": -1e-06
+   },
+   "wheels": "coast",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.0,
+    "robot/right_wheel_motor": 0.0,
+    "robot/lift_act": 16.518,
+    "robot/arm_act": 0.0,
+    "robot/pan_act": 0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "gnd_floor",
+     "robot/caster_b"
+    ],
+    [
+     "gnd_floor",
+     "robot/left_wheel"
+    ],
+    [
+     "gnd_floor",
+     "robot/right_wheel"
+    ]
+   ],
+   "tcp": [
+    -0.1105,
+    -0.26,
+    0.2997
+   ],
+   "stands_still": true
+  },
+  {
+   "tag": "store_world_stow",
+   "payload": 0.0,
+   "base_xyz": [
+    -0.00039,
+    0.0,
+    -1e-05
+   ],
+   "drift_xy_m_after_settle": 0.000351,
+   "base_speed_max_after_settle": 7.5e-05,
+   "tilt_deg_end": 0.018,
+   "pitch_deg": -0.018,
+   "roll_deg": -0.0,
+   "tilt_max_deg": 0.031,
+   "max_penetration_mm": 0.158,
+   "joint_drift": {
+    "lift_joint": -8.3e-05,
+    "arm_joint": -0.0,
+    "head_pan_joint": -0.0,
+    "gripper_joint": -0.0
+   },
+   "wheels": "hold",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.002,
+    "robot/right_wheel_motor": 0.004,
+    "robot/lift_act": 16.518,
+    "robot/arm_act": 0.0,
+    "robot/pan_act": 0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "item_001_body",
+     "shelfA_board0"
+    ],
+    [
+     "item_003_body",
+     "shelfA_board0"
+    ],
+    [
+     "item_004_body",
+     "shelfA_board1"
+    ],
+    [
+     "item_006_body",
+     "shelfA_board1"
+    ],
+    [
+     "item_009_body",
+     "shelfB_board0"
+    ],
+    [
+     "item_011_body",
+     "shelfB_board0"
+    ],
+    [
+     "item_012_body",
+     "shelfB_board1"
+    ],
+    [
+     "item_014_body",
+     "shelfB_board1"
+    ],
+    [
+     "robot/caster_b",
+     "gnd_floor"
+    ],
+    [
+     "robot/left_wheel",
+     "gnd_floor"
+    ],
+    [
+     "robot/right_wheel",
+     "gnd_floor"
+    ],
+    [
+     "shelfA_board0",
+     "item_000_body"
+    ],
+    [
+     "shelfA_board0",
+     "item_002_body"
+    ],
+    [
+     "shelfA_board1",
+     "item_005_body"
+    ],
+    [
+     "shelfA_board1",
+     "item_007_body"
+    ],
+    [
+     "shelfB_board0",
+     "item_008_body"
+    ],
+    [
+     "shelfB_board0",
+     "item_010_body"
+    ],
+    [
+     "shelfB_board1",
+     "item_013_body"
+    ],
+    [
+     "shelfB_board1",
+     "item_015_body"
+    ]
+   ],
+   "tcp": [
+    -0.1106,
+    -0.2599,
+    0.2999
+   ],
+   "stands_still": true
+  },
+  {
+   "tag": "store_world_high_reach_payload",
+   "payload": 0.5,
+   "base_xyz": [
+    -0.00044,
+    0.00012,
+    -1e-05
+   ],
+   "drift_xy_m_after_settle": 0.000409,
+   "base_speed_max_after_settle": 9.2e-05,
+   "tilt_deg_end": 0.021,
+   "pitch_deg": -0.021,
+   "roll_deg": 0.0,
+   "tilt_max_deg": 0.036,
+   "max_penetration_mm": 0.335,
+   "joint_drift": {
+    "lift_joint": -0.000107,
+    "arm_joint": 0.0,
+    "head_pan_joint": 1e-06,
+    "gripper_joint": -0.0
+   },
+   "wheels": "hold",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.002,
+    "robot/right_wheel_motor": 0.006,
+    "robot/lift_act": 21.423,
+    "robot/arm_act": -0.0,
+    "robot/pan_act": -0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "item_001_body",
+     "shelfA_board0"
+    ],
+    [
+     "item_003_body",
+     "shelfA_board0"
+    ],
+    [
+     "item_004_body",
+     "shelfA_board1"
+    ],
+    [
+     "item_006_body",
+     "shelfA_board1"
+    ],
+    [
+     "item_009_body",
+     "shelfB_board0"
+    ],
+    [
+     "item_011_body",
+     "shelfB_board0"
+    ],
+    [
+     "item_012_body",
+     "shelfB_board1"
+    ],
+    [
+     "item_014_body",
+     "shelfB_board1"
+    ],
+    [
+     "robot/caster_b",
+     "gnd_floor"
+    ],
+    [
+     "robot/left_wheel",
+     "gnd_floor"
+    ],
+    [
+     "robot/right_wheel",
+     "gnd_floor"
+    ],
+    [
+     "shelfA_board0",
+     "item_000_body"
+    ],
+    [
+     "shelfA_board0",
+     "item_002_body"
+    ],
+    [
+     "shelfA_board1",
+     "item_005_body"
+    ],
+    [
+     "shelfA_board1",
+     "item_007_body"
+    ],
+    [
+     "shelfB_board0",
+     "item_008_body"
+    ],
+    [
+     "shelfB_board0",
+     "item_010_body"
+    ],
+    [
+     "shelfB_board1",
+     "item_013_body"
+    ],
+    [
+     "shelfB_board1",
+     "item_015_body"
+    ]
+   ],
+   "tcp": [
+    -0.1116,
+    -0.5897,
+    0.8798
+   ],
+   "stands_still": true
+  },
+  {
+   "tag": "store_world_stow_unpowered",
+   "payload": 0.0,
+   "base_xyz": [
+    -2e-05,
+    0.0,
+    -1e-05
+   ],
+   "drift_xy_m_after_settle": 3.7e-05,
+   "base_speed_max_after_settle": 8e-06,
+   "tilt_deg_end": 0.018,
+   "pitch_deg": -0.018,
+   "roll_deg": -0.0,
+   "tilt_max_deg": 0.032,
+   "max_penetration_mm": 0.158,
+   "joint_drift": {
+    "lift_joint": -8.3e-05,
+    "arm_joint": -0.0,
+    "head_pan_joint": -0.0,
+    "gripper_joint": -0.0
+   },
+   "wheels": "coast",
+   "actuator_force": {
+    "robot/left_wheel_motor": 0.0,
+    "robot/right_wheel_motor": 0.0,
+    "robot/lift_act": 16.518,
+    "robot/arm_act": 0.0,
+    "robot/pan_act": 0.0,
+    "robot/grip_act": 0.0
+   },
+   "contacts": [
+    [
+     "item_001_body",
+     "shelfA_board0"
+    ],
+    [
+     "item_003_body",
+     "shelfA_board0"
+    ],
+    [
+     "item_004_body",
+     "shelfA_board1"
+    ],
+    [
+     "item_006_body",
+     "shelfA_board1"
+    ],
+    [
+     "item_009_body",
+     "shelfB_board0"
+    ],
+    [
+     "item_011_body",
+     "shelfB_board0"
+    ],
+    [
+     "item_012_body",
+     "shelfB_board1"
+    ],
+    [
+     "item_014_body",
+     "shelfB_board1"
+    ],
+    [
+     "robot/caster_b",
+     "gnd_floor"
+    ],
+    [
+     "robot/left_wheel",
+     "gnd_floor"
+    ],
+    [
+     "robot/right_wheel",
+     "gnd_floor"
+    ],
+    [
+     "shelfA_board0",
+     "item_000_body"
+    ],
+    [
+     "shelfA_board0",
+     "item_002_body"
+    ],
+    [
+     "shelfA_board1",
+     "item_005_body"
+    ],
+    [
+     "shelfA_board1",
+     "item_007_body"
+    ],
+    [
+     "shelfB_board0",
+     "item_008_body"
+    ],
+    [
+     "shelfB_board0",
+     "item_010_body"
+    ],
+    [
+     "shelfB_board1",
+     "item_013_body"
+    ],
+    [
+     "shelfB_board1",
+     "item_015_body"
+    ]
+   ],
+   "tcp": [
+    -0.1101,
+    -0.26,
+    0.2999
+   ],
+   "stands_still": true
+  }
+ ],
+ "store_world": {
+  "robot_source": "explicit",
+  "nbody": 34,
+  "nu": 6
+ }
+}

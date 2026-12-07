@@ -1,0 +1,2612 @@
+{
+ "variant": "B_final: SO-100 upright on a deck on the telescoping-stage carrier; uncut 500 spine, stroke 0..339",
+ "params": {
+  "pan_x0": 41.0,
+  "zb_off": 132.0,
+  "r_hard": [
+   -3.0,
+   342.0
+  ],
+  "r_soft": [
+   0.0,
+   339.0
+  ],
+  "tcp_in_gripper_m": [
+   -0.017,
+   -0.088,
+   0.0
+  ],
+  "deleted_parts": [
+   "bar_2020",
+   "ribbon_floor_1",
+   "ribbon_floor_2",
+   "ribbon_floor_3",
+   "ribbon_bridge_tray",
+   "elbow_yoke",
+   "elbow_strip",
+   "servo_elbow",
+   "bearing_608_upper",
+   "bearing_608_lower",
+   "elbow_axle",
+   "stop_0deg",
+   "stop_180deg",
+   "stop_sleeve_0deg",
+   "stop_sleeve_180deg",
+   "switch_block",
+   "elbow_switch",
+   "elbow_switch_lever",
+   "gripper_board",
+   "yoke_cables",
+   "elbow_hub",
+   "elbow_horn",
+   "striker_m5",
+   "forearm_2020",
+   "gripper_frame",
+   "servo_ser0044",
+   "wristcam",
+   "cam_spacers",
+   "servo_lead",
+   "servo_feedback_lead",
+   "usb_wrist_local",
+   "finger_root_fixed",
+   "finray_fixed",
+   "finger_root_driven",
+   "finray_driven"
+  ]
+ },
+ "so100_geometry": {
+  "base_footprint_mm": [
+   111.0,
+   96.0
+  ],
+  "base_height_mm": 83.5,
+  "pan_axis_from_base_front_mm": 25.8,
+  "pan_axis_from_base_rear_mm": 70.2,
+  "shoulder_lift_above_base_bottom_mm": 119.0,
+  "shoulder_ahead_of_pan_mm": 30.6,
+  "upper_arm_mm": 116.0,
+  "forearm_mm": 135.0,
+  "wrist_flex_to_tcp_mm": 149.1,
+  "max_reach_shoulder_to_tcp_mm": 400.1,
+  "mass_on_robot_kg": 0.829,
+  "urdf_link_masses_kg": {
+   "base": 1.0,
+   "shoulder": 0.119226,
+   "upper_arm": 0.162409,
+   "lower_arm": 0.147968,
+   "wrist": 0.0661321,
+   "gripper": 0.0929859,
+   "jaw": 0.0202444
+  }
+ },
+ "reach_sweep": [
+  {
+   "shelf": "low",
+   "x": 470.0,
+   "depth_behind_face": 50.0,
+   "z": 390.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 5.1,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.3,
+   "sf_74V": 5.42,
+   "sf_12V": 8.33,
+   "maxpl_74V_SF2": 1.238,
+   "maxpl_12V_SF2": 1.996,
+   "maxpl_74V_SF3": 0.769,
+   "maxpl_12V_SF3": 1.274,
+   "q": [
+    -0.11,
+    1.596,
+    -0.0615,
+    -0.3053,
+    0.6204
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 470.0,
+   "depth_behind_face": 50.0,
+   "z": 450.0,
+   "z_arm": 300.0,
+   "r": 300.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "elbow_flex",
+   "tau_035_Nm": 0.641,
+   "sf_74V": 2.54,
+   "sf_12V": 3.9,
+   "maxpl_74V_SF2": 0.527,
+   "maxpl_12V_SF2": 0.977,
+   "maxpl_74V_SF3": 0.248,
+   "maxpl_12V_SF3": 0.549,
+   "q": [
+    -0.0005,
+    1.5502,
+    -0.7469,
+    0.4259,
+    3.138
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 520.0,
+   "depth_behind_face": 100.0,
+   "z": 390.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.648,
+   "sf_74V": 2.51,
+   "sf_12V": 3.86,
+   "maxpl_74V_SF2": 0.504,
+   "maxpl_12V_SF2": 0.912,
+   "maxpl_74V_SF3": 0.251,
+   "maxpl_12V_SF3": 0.523,
+   "q": [
+    0.0,
+    1.8778,
+    -0.4649,
+    -0.1837,
+    0.0
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 520.0,
+   "depth_behind_face": 100.0,
+   "z": 450.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "elbow_flex",
+   "tau_035_Nm": 0.671,
+   "sf_74V": 2.42,
+   "sf_12V": 3.72,
+   "maxpl_74V_SF2": 0.483,
+   "maxpl_12V_SF2": 0.895,
+   "maxpl_74V_SF3": 0.228,
+   "maxpl_12V_SF3": 0.503,
+   "q": [
+    0.1078,
+    1.5594,
+    -0.7561,
+    0.4259,
+    -2.0528
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 570.0,
+   "depth_behind_face": 150.0,
+   "z": 390.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.994,
+   "sf_74V": 1.64,
+   "sf_12V": 2.52,
+   "maxpl_74V_SF2": 0.234,
+   "maxpl_12V_SF2": 0.514,
+   "maxpl_74V_SF3": 0.061,
+   "maxpl_12V_SF3": 0.247,
+   "q": [
+    -0.0,
+    2.1387,
+    -0.9215,
+    0.012,
+    0.0
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 570.0,
+   "depth_behind_face": 150.0,
+   "z": 450.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.93,
+   "sf_74V": 1.75,
+   "sf_12V": 2.69,
+   "maxpl_74V_SF2": 0.275,
+   "maxpl_12V_SF2": 0.555,
+   "maxpl_74V_SF3": 0.102,
+   "maxpl_12V_SF3": 0.288,
+   "q": [
+    -0.0,
+    1.7713,
+    -0.9908,
+    0.4487,
+    0.0
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 620.0,
+   "depth_behind_face": 200.0,
+   "z": 390.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 1.34,
+   "sf_74V": 1.21,
+   "sf_12V": 1.87,
+   "maxpl_74V_SF2": 0.094,
+   "maxpl_12V_SF2": 0.307,
+   "maxpl_74V_SF3": 0.0,
+   "maxpl_12V_SF3": 0.104,
+   "q": [
+    -0.0,
+    2.4336,
+    -1.4651,
+    0.2607,
+    0.0
+   ]
+  },
+  {
+   "shelf": "low",
+   "x": 620.0,
+   "depth_behind_face": 200.0,
+   "z": 450.0,
+   "z_arm": 300.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 1.3,
+   "sf_74V": 1.25,
+   "sf_12V": 1.92,
+   "maxpl_74V_SF2": 0.113,
+   "maxpl_12V_SF2": 0.326,
+   "maxpl_74V_SF3": 0.0,
+   "maxpl_12V_SF3": 0.123,
+   "q": [
+    -0.0,
+    2.1642,
+    -1.5321,
+    0.5971,
+    0.0
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 470.0,
+   "depth_behind_face": 50.0,
+   "z": 890.0,
+   "z_arm": 840.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.507,
+   "sf_74V": 3.21,
+   "sf_12V": 4.93,
+   "maxpl_74V_SF2": 0.878,
+   "maxpl_12V_SF2": 1.633,
+   "maxpl_74V_SF3": 0.41,
+   "maxpl_12V_SF3": 0.914,
+   "q": [
+    0.0884,
+    2.3437,
+    -0.445,
+    -0.6695,
+    -2.655
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 470.0,
+   "depth_behind_face": 50.0,
+   "z": 950.0,
+   "z_arm": 840.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "elbow_flex",
+   "tau_035_Nm": 0.422,
+   "sf_74V": 3.85,
+   "sf_12V": 5.93,
+   "maxpl_74V_SF2": 0.984,
+   "maxpl_12V_SF2": 1.694,
+   "maxpl_74V_SF3": 0.545,
+   "maxpl_12V_SF3": 1.018,
+   "q": [
+    -0.0004,
+    1.5264,
+    -0.3208,
+    0.0236,
+    3.1397
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 520.0,
+   "depth_behind_face": 100.0,
+   "z": 890.0,
+   "z_arm": 760.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "elbow_flex",
+   "tau_035_Nm": 0.658,
+   "sf_74V": 2.47,
+   "sf_12V": 3.8,
+   "maxpl_74V_SF2": 0.486,
+   "maxpl_12V_SF2": 0.872,
+   "maxpl_74V_SF3": 0.248,
+   "maxpl_12V_SF3": 0.505,
+   "q": [
+    -0.0684,
+    1.4981,
+    -0.5134,
+    0.2446,
+    0.5981
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 520.0,
+   "depth_behind_face": 100.0,
+   "z": 950.0,
+   "z_arm": 840.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.608,
+   "sf_74V": 2.67,
+   "sf_12V": 4.11,
+   "maxpl_74V_SF2": 0.541,
+   "maxpl_12V_SF2": 0.949,
+   "maxpl_74V_SF3": 0.289,
+   "maxpl_12V_SF3": 0.56,
+   "q": [
+    -0.0,
+    1.6581,
+    -0.4594,
+    0.0305,
+    0.0
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 570.0,
+   "depth_behind_face": 150.0,
+   "z": 890.0,
+   "z_arm": 760.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.948,
+   "sf_74V": 1.71,
+   "sf_12V": 2.64,
+   "maxpl_74V_SF2": 0.263,
+   "maxpl_12V_SF2": 0.543,
+   "maxpl_74V_SF3": 0.09,
+   "maxpl_12V_SF3": 0.277,
+   "q": [
+    -0.0,
+    1.8722,
+    -0.9409,
+    0.2979,
+    0.0
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 570.0,
+   "depth_behind_face": 150.0,
+   "z": 950.0,
+   "z_arm": 760.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": false,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 0.908,
+   "sf_74V": 1.79,
+   "sf_12V": 2.75,
+   "maxpl_74V_SF2": 0.289,
+   "maxpl_12V_SF2": 0.569,
+   "maxpl_74V_SF3": 0.116,
+   "maxpl_12V_SF3": 0.302,
+   "q": [
+    -0.0,
+    1.6462,
+    -1.1663,
+    0.7493,
+    0.0
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 620.0,
+   "depth_behind_face": 200.0,
+   "z": 890.0,
+   "z_arm": 760.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": true,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 21.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 1.311,
+   "sf_74V": 1.24,
+   "sf_12V": 1.91,
+   "maxpl_74V_SF2": 0.107,
+   "maxpl_12V_SF2": 0.32,
+   "maxpl_74V_SF3": 0.0,
+   "maxpl_12V_SF3": 0.117,
+   "q": [
+    -0.0,
+    2.2371,
+    -1.4836,
+    0.4757,
+    0.0
+   ]
+  },
+  {
+   "shelf": "high",
+   "x": 620.0,
+   "depth_behind_face": 200.0,
+   "z": 950.0,
+   "z_arm": 760.0,
+   "r": 339.0,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "ok": true,
+   "pregrasp_ok": false,
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 28.6,
+   "worst_joint": "shoulder_lift",
+   "tau_035_Nm": 1.287,
+   "sf_74V": 1.26,
+   "sf_12V": 1.94,
+   "maxpl_74V_SF2": 0.119,
+   "maxpl_12V_SF2": 0.332,
+   "maxpl_74V_SF3": 0.0,
+   "maxpl_12V_SF3": 0.129,
+   "q": [
+    -0.0,
+    2.0804,
+    -1.7138,
+    0.8626,
+    0.0
+   ]
+  }
+ ],
+ "basket_drop_points": [
+  {
+   "x": 110,
+   "y": -165,
+   "r": 0.0,
+   "z_arm": 300.0,
+   "ok": true,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 8.0,
+   "q": [
+    -0.673,
+    2.652,
+    -0.6006,
+    -0.8222,
+    3.1416
+   ]
+  },
+  {
+   "x": 200,
+   "y": -165,
+   "r": 50.0,
+   "z_arm": 300.0,
+   "ok": true,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 7.7,
+   "q": [
+    -0.4818,
+    2.6239,
+    -0.8354,
+    -0.5592,
+    3.0373
+   ]
+  },
+  {
+   "x": 300,
+   "y": -165,
+   "r": 150.0,
+   "z_arm": 300.0,
+   "ok": true,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": 7.7,
+   "q": [
+    -0.4823,
+    2.6239,
+    -0.8354,
+    -0.5593,
+    3.0336
+   ]
+  },
+  {
+   "x": 110,
+   "y": -50,
+   "r": 0.0,
+   "z_arm": 300.0,
+   "ok": false,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": -1.1,
+   "q": [
+    0.5287,
+    2.7016,
+    -0.5121,
+    -0.9603,
+    1.5711
+   ]
+  },
+  {
+   "x": 200,
+   "y": -50,
+   "r": 100.0,
+   "z_arm": 300.0,
+   "ok": false,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": -0.6,
+   "q": [
+    0.7938,
+    2.6625,
+    -0.5758,
+    -0.8575,
+    -3.1416
+   ]
+  },
+  {
+   "x": 300,
+   "y": -50,
+   "r": 200.0,
+   "z_arm": 300.0,
+   "ok": false,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": -0.9,
+   "q": [
+    0.8713,
+    2.667,
+    -0.5667,
+    -0.8711,
+    -2.7485
+   ]
+  },
+  {
+   "x": 110,
+   "y": -140,
+   "r": 0.0,
+   "z_arm": 300.0,
+   "ok": false,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": -6.0,
+   "q": [
+    -0.1897,
+    2.762,
+    -0.4526,
+    -1.0801,
+    -1.8264
+   ]
+  },
+  {
+   "x": 300,
+   "y": -140,
+   "r": 100.0,
+   "z_arm": 300.0,
+   "ok": false,
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "pos_err": 0.0,
+   "dir_err": 0.0,
+   "box_min": -5.0,
+   "q": [
+    -0.194,
+    2.6278,
+    -0.8813,
+    -0.5173,
+    0.0717
+   ]
+  }
+ ],
+ "poses": {
+  "pick_low": {
+   "name": "pick_low",
+   "target": [
+    520.0,
+    -110.0,
+    410.0
+   ],
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 339.0,
+   "z_arm": 300.0,
+   "feasible": true,
+   "q": [
+    -0.0,
+    1.6581,
+    -0.4594,
+    0.0305,
+    0.0
+   ],
+   "pos_err_mm": 0.0,
+   "dir_err_deg": 0.0,
+   "box_min_mm": 28.6,
+   "tcp": [
+    520.0,
+    -110.0,
+    410.0
+   ],
+   "approach_actual": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "joints_deg": {
+    "shoulder_pan": -0.0,
+    "shoulder_lift": 95.0,
+    "elbow_flex": -26.3,
+    "wrist_flex": 1.7,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "pan_axis_xy": [
+    380.0,
+    -110.0
+   ],
+   "so100_base_z": 432.0,
+   "box_clearance_top5": [
+    {
+     "obstacle": "stage/wheel_front_top",
+     "min_mm": 28.6,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/axle_strip_top",
+     "min_mm": 29.0,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/bumper_nose",
+     "min_mm": 30.5,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/end_cap",
+     "min_mm": 32.5,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/carrier",
+     "min_mm": 32.5,
+     "link": "shoulder"
+    }
+   ],
+   "mesh_clearance_top6": [
+    [
+     16.5,
+     "shoulder",
+     "stage/so100_deck"
+    ],
+    [
+     28.8,
+     "shoulder",
+     "stage/axle_strip_top"
+    ],
+    [
+     29.4,
+     "shoulder",
+     "stage/wheel_front_top"
+    ]
+   ],
+   "torque_Nm": {
+    "0.0kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.232,
+     "elbow_flex": 0.205,
+     "wrist_flex": -0.001,
+     "wrist_roll": 0.0,
+     "gripper": 0.0
+    },
+    "0.35kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.608,
+     "elbow_flex": 0.54,
+     "wrist_flex": 0.057,
+     "wrist_roll": 0.0,
+     "gripper": 0.0
+    },
+    "0.5kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.769,
+     "elbow_flex": 0.684,
+     "wrist_flex": 0.082,
+     "wrist_roll": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "servo_sf_hot": {
+    "0.0kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.232,
+     "7.4V servo @7.4V (19.5 kg.cm)": 7.0,
+     "7.4V servo @6.0V (16.5 kg.cm)": 5.92,
+     "12V servo @12V (30 kg.cm)": 10.77
+    },
+    "0.35kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.608,
+     "7.4V servo @7.4V (19.5 kg.cm)": 2.67,
+     "7.4V servo @6.0V (16.5 kg.cm)": 2.26,
+     "12V servo @12V (30 kg.cm)": 4.11
+    },
+    "0.5kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.769,
+     "7.4V servo @7.4V (19.5 kg.cm)": 2.11,
+     "7.4V servo @6.0V (16.5 kg.cm)": 1.79,
+     "12V servo @12V (30 kg.cm)": 3.25
+    }
+   },
+   "max_payload_kg": {
+    "7.4V servo @7.4V (19.5 kg.cm) SF2": 0.541,
+    "7.4V servo @7.4V (19.5 kg.cm) SF3": 0.289,
+    "7.4V servo @6.0V (16.5 kg.cm) SF2": 0.424,
+    "7.4V servo @6.0V (16.5 kg.cm) SF3": 0.211,
+    "12V servo @12V (30 kg.cm) SF2": 0.949,
+    "12V servo @12V (30 kg.cm) SF3": 0.56
+   },
+   "stability_0.0kg": {
+    "stock": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      13.8,
+      -39.1,
+      263.8
+     ],
+     "weakest": {
+      "edge": "R wheel - rear caster",
+      "kind": "tip edge",
+      "margin_mm": 83.6,
+      "push_N_at_tcp": 24.6
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      13.8,
+      -39.1,
+      263.8
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 130.9,
+      "push_N_at_tcp": 38.6
+     }
+    }
+   },
+   "carriage_0.0kg": {
+    "M_Nm": 7.68,
+    "lift_wheel_N": 24.0
+   },
+   "carrier_wheels_0.0kg": {
+    "W_N": 12.9,
+    "d_mm": 24.9,
+    "front_top_N": 15.5,
+    "rear_bottom_N": 2.7,
+    "torsion_Nm": 0.03,
+    "lateral_per_wheel_N": 0.4
+   },
+   "arm_mass_0.0kg": 2.097,
+   "stability_0.5kg": {
+    "stock": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      33.5,
+      -41.9,
+      269.5
+     ],
+     "weakest": {
+      "edge": "R wheel - rear caster",
+      "kind": "tip edge",
+      "margin_mm": 68.8,
+      "push_N_at_tcp": 21.1
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      33.5,
+      -41.9,
+      269.5
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 128.1,
+      "push_N_at_tcp": 39.3
+     }
+    }
+   },
+   "carriage_0.5kg": {
+    "M_Nm": 10.85,
+    "lift_wheel_N": 33.9
+   },
+   "carrier_wheels_0.5kg": {
+    "W_N": 17.8,
+    "d_mm": 61.7,
+    "front_top_N": 26.9,
+    "rear_bottom_N": 9.1,
+    "torsion_Nm": 0.03,
+    "lateral_per_wheel_N": 0.4
+   },
+   "arm_mass_0.5kg": 2.597
+  },
+  "pick_high": {
+   "name": "pick_high",
+   "target": [
+    520.0,
+    -110.0,
+    910.0
+   ],
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 339.0,
+   "z_arm": 760.0,
+   "feasible": true,
+   "q": [
+    -0.0851,
+    1.5983,
+    -0.7958,
+    0.4267,
+    2.3659
+   ],
+   "pos_err_mm": 0.0,
+   "dir_err_deg": 0.0,
+   "box_min_mm": 28.6,
+   "tcp": [
+    520.0,
+    -110.0,
+    910.0
+   ],
+   "approach_actual": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "joints_deg": {
+    "shoulder_pan": -4.9,
+    "shoulder_lift": 91.6,
+    "elbow_flex": -45.6,
+    "wrist_flex": 24.4,
+    "wrist_roll": 135.6,
+    "gripper": 0.0
+   },
+   "pan_axis_xy": [
+    380.0,
+    -110.0
+   ],
+   "so100_base_z": 892.0,
+   "box_clearance_top5": [
+    {
+     "obstacle": "stage/wheel_front_top",
+     "min_mm": 28.6,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/axle_strip_top",
+     "min_mm": 28.8,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/bumper_nose",
+     "min_mm": 30.5,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/end_cap",
+     "min_mm": 32.5,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/carrier",
+     "min_mm": 32.5,
+     "link": "shoulder"
+    }
+   ],
+   "mesh_clearance_top6": [
+    [
+     16.5,
+     "shoulder",
+     "stage/so100_deck"
+    ],
+    [
+     28.7,
+     "shoulder",
+     "stage/axle_strip_top"
+    ],
+    [
+     29.4,
+     "shoulder",
+     "stage/wheel_front_top"
+    ]
+   ],
+   "torque_Nm": {
+    "0.0kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.298,
+     "elbow_flex": 0.3,
+     "wrist_flex": 0.001,
+     "wrist_roll": -0.0,
+     "gripper": 0.0
+    },
+    "0.35kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.672,
+     "elbow_flex": 0.657,
+     "wrist_flex": -0.041,
+     "wrist_roll": 0.0,
+     "gripper": 0.0
+    },
+    "0.5kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.832,
+     "elbow_flex": 0.81,
+     "wrist_flex": -0.059,
+     "wrist_roll": 0.0,
+     "gripper": 0.0
+    }
+   },
+   "servo_sf_hot": {
+    "0.0kg": {
+     "worst_joint": "elbow_flex",
+     "tau_Nm": 0.3,
+     "7.4V servo @7.4V (19.5 kg.cm)": 5.42,
+     "7.4V servo @6.0V (16.5 kg.cm)": 4.59,
+     "12V servo @12V (30 kg.cm)": 8.34
+    },
+    "0.35kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.672,
+     "7.4V servo @7.4V (19.5 kg.cm)": 2.42,
+     "7.4V servo @6.0V (16.5 kg.cm)": 2.05,
+     "12V servo @12V (30 kg.cm)": 3.72
+    },
+    "0.5kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.832,
+     "7.4V servo @7.4V (19.5 kg.cm)": 1.95,
+     "7.4V servo @6.0V (16.5 kg.cm)": 1.65,
+     "12V servo @12V (30 kg.cm)": 3.01
+    }
+   },
+   "max_payload_kg": {
+    "7.4V servo @7.4V (19.5 kg.cm) SF2": 0.482,
+    "7.4V servo @7.4V (19.5 kg.cm) SF3": 0.228,
+    "7.4V servo @6.0V (16.5 kg.cm) SF2": 0.365,
+    "7.4V servo @6.0V (16.5 kg.cm) SF3": 0.15,
+    "12V servo @12V (30 kg.cm) SF2": 0.892,
+    "12V servo @12V (30 kg.cm) SF3": 0.501
+   },
+   "stability_0.0kg": {
+    "stock": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      14.3,
+      -39.5,
+      352.2
+     ],
+     "weakest": {
+      "edge": "R wheel - rear caster",
+      "kind": "tip edge",
+      "margin_mm": 83.0,
+      "push_N_at_tcp": 11.0
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      14.3,
+      -39.5,
+      352.2
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 130.5,
+      "push_N_at_tcp": 17.3
+     }
+    }
+   },
+   "carriage_0.0kg": {
+    "M_Nm": 7.75,
+    "lift_wheel_N": 24.2
+   },
+   "carrier_wheels_0.0kg": {
+    "W_N": 12.9,
+    "d_mm": 30.0,
+    "front_top_N": 16.1,
+    "rear_bottom_N": 3.2,
+    "torsion_Nm": -0.02,
+    "lateral_per_wheel_N": 0.2
+   },
+   "arm_mass_0.0kg": 2.097,
+   "stability_0.5kg": {
+    "stock": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      34.0,
+      -42.2,
+      373.9
+     ],
+     "weakest": {
+      "edge": "R wheel - rear caster",
+      "kind": "tip edge",
+      "margin_mm": 68.2,
+      "push_N_at_tcp": 9.4
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      34.0,
+      -42.2,
+      373.9
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 127.8,
+      "push_N_at_tcp": 17.7
+     }
+    }
+   },
+   "carriage_0.5kg": {
+    "M_Nm": 10.91,
+    "lift_wheel_N": 34.1
+   },
+   "carrier_wheels_0.5kg": {
+    "W_N": 17.8,
+    "d_mm": 65.3,
+    "front_top_N": 27.4,
+    "rear_bottom_N": 9.7,
+    "torsion_Nm": -0.02,
+    "lateral_per_wheel_N": 0.2
+   },
+   "arm_mass_0.5kg": 2.597
+  },
+  "place_basket": {
+   "name": "place_basket",
+   "target": [
+    200.0,
+    -165.0,
+    324.0
+   ],
+   "approach": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "r": 50.0,
+   "z_arm": 300.0,
+   "feasible": true,
+   "q": [
+    -0.4818,
+    2.6239,
+    -0.8354,
+    -0.5592,
+    3.0373
+   ],
+   "pos_err_mm": 0.0,
+   "dir_err_deg": 0.0,
+   "box_min_mm": 7.7,
+   "tcp": [
+    200.0,
+    -165.0,
+    324.0
+   ],
+   "approach_actual": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "joints_deg": {
+    "shoulder_pan": -27.6,
+    "shoulder_lift": 150.3,
+    "elbow_flex": -47.9,
+    "wrist_flex": -32.0,
+    "wrist_roll": 174.0,
+    "gripper": 0.0
+   },
+   "pan_axis_xy": [
+    91.0,
+    -110.0
+   ],
+   "so100_base_z": 432.0,
+   "box_clearance_top5": [
+    {
+     "obstacle": "stage/so100_bus_loop",
+     "min_mm": 7.7,
+     "link": "jaw"
+    },
+    {
+     "obstacle": "stage/spine_2020",
+     "min_mm": 17.7,
+     "link": "jaw"
+    },
+    {
+     "obstacle": "stage/wheel_front_top",
+     "min_mm": 28.6,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/axle_strip_top",
+     "min_mm": 28.7,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/carrier",
+     "min_mm": 32.5,
+     "link": "shoulder"
+    }
+   ],
+   "mesh_clearance_top6": [
+    [
+     7.7,
+     "jaw",
+     "stage/so100_bus_loop"
+    ],
+    [
+     12.1,
+     "gripper",
+     "stage/so100_bus_loop"
+    ],
+    [
+     16.5,
+     "shoulder",
+     "stage/so100_deck"
+    ],
+    [
+     17.8,
+     "jaw",
+     "stage/spine_2020"
+    ],
+    [
+     22.3,
+     "gripper",
+     "stage/spine_2020"
+    ],
+    [
+     28.7,
+     "shoulder",
+     "stage/axle_strip_top"
+    ]
+   ],
+   "torque_Nm": {
+    "0.0kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.428,
+     "elbow_flex": 0.016,
+     "wrist_flex": 0.001,
+     "wrist_roll": 0.0,
+     "gripper": 0.0
+    },
+    "0.35kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.742,
+     "elbow_flex": -0.018,
+     "wrist_flex": -0.057,
+     "wrist_roll": -0.0,
+     "gripper": 0.0
+    },
+    "0.5kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": 0.877,
+     "elbow_flex": -0.033,
+     "wrist_flex": -0.082,
+     "wrist_roll": -0.0,
+     "gripper": 0.0
+    }
+   },
+   "servo_sf_hot": {
+    "0.0kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.428,
+     "7.4V servo @7.4V (19.5 kg.cm)": 3.8,
+     "7.4V servo @6.0V (16.5 kg.cm)": 3.21,
+     "12V servo @12V (30 kg.cm)": 5.84
+    },
+    "0.35kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.742,
+     "7.4V servo @7.4V (19.5 kg.cm)": 2.19,
+     "7.4V servo @6.0V (16.5 kg.cm)": 1.85,
+     "12V servo @12V (30 kg.cm)": 3.37
+    },
+    "0.5kg": {
+     "worst_joint": "shoulder_lift",
+     "tau_Nm": 0.877,
+     "7.4V servo @7.4V (19.5 kg.cm)": 1.85,
+     "7.4V servo @6.0V (16.5 kg.cm)": 1.57,
+     "12V servo @12V (30 kg.cm)": 2.85
+    }
+   },
+   "max_payload_kg": {
+    "7.4V servo @7.4V (19.5 kg.cm) SF2": 0.429,
+    "7.4V servo @7.4V (19.5 kg.cm) SF3": 0.127,
+    "7.4V servo @6.0V (16.5 kg.cm) SF2": 0.289,
+    "7.4V servo @6.0V (16.5 kg.cm) SF3": 0.034,
+    "12V servo @12V (30 kg.cm) SF2": 0.916,
+    "12V servo @12V (30 kg.cm) SF3": 0.452
+   },
+   "stability_0.0kg": {
+    "stock": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      -15.9,
+      -41.6,
+      261.2
+     ],
+     "weakest": {
+      "edge": "rear caster - L wheel",
+      "kind": "tip edge",
+      "margin_mm": 80.3,
+      "push_N_at_tcp": 30.0
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      -15.9,
+      -41.6,
+      261.2
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 128.4,
+      "push_N_at_tcp": 47.9
+     }
+    }
+   },
+   "carriage_0.0kg": {
+    "M_Nm": 4.1,
+    "lift_wheel_N": 12.8
+   },
+   "carrier_wheels_0.0kg": {
+    "W_N": 12.9,
+    "d_mm": 35.4,
+    "front_top_N": 16.7,
+    "rear_bottom_N": 3.8,
+    "torsion_Nm": -0.27,
+    "lateral_per_wheel_N": 3.5
+   },
+   "arm_mass_0.0kg": 2.097,
+   "stability_0.5kg": {
+    "stock": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      -7.4,
+      -46.4,
+      263.7
+     ],
+     "weakest": {
+      "edge": "rear caster - L wheel",
+      "kind": "tip edge",
+      "margin_mm": 82.1,
+      "push_N_at_tcp": 31.8
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      -7.4,
+      -46.4,
+      263.7
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 123.6,
+      "push_N_at_tcp": 48.0
+     }
+    }
+   },
+   "carriage_0.5kg": {
+    "M_Nm": 5.7,
+    "lift_wheel_N": 17.8
+   },
+   "carrier_wheels_0.5kg": {
+    "W_N": 17.8,
+    "d_mm": 60.7,
+    "front_top_N": 26.7,
+    "rear_bottom_N": 9.0,
+    "torsion_Nm": -0.54,
+    "lateral_per_wheel_N": 6.9
+   },
+   "arm_mass_0.5kg": 2.597
+  },
+  "stow": {
+   "name": "stow",
+   "r": 0.0,
+   "z_arm": 300.0,
+   "q": [
+    0.0,
+    0.25,
+    0.0,
+    0.46,
+    0.0
+   ],
+   "feasible": true,
+   "so100_top_z_mm": 600.8,
+   "box_min_mm": 28.7,
+   "tcp": [
+    182.9,
+    -110.0,
+    463.6
+   ],
+   "approach_actual": [
+    0.496,
+    0.0,
+    -0.868
+   ],
+   "joints_deg": {
+    "shoulder_pan": 0.0,
+    "shoulder_lift": 14.3,
+    "elbow_flex": 0.0,
+    "wrist_flex": 26.4,
+    "wrist_roll": 0.0,
+    "gripper": 0.0
+   },
+   "pan_axis_xy": [
+    41.0,
+    -110.0
+   ],
+   "so100_base_z": 432.0,
+   "box_clearance_top5": [
+    {
+     "obstacle": "stage/wheel_front_top",
+     "min_mm": 28.6,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/axle_strip_top",
+     "min_mm": 29.0,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/carrier",
+     "min_mm": 32.5,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/axle_front_top",
+     "min_mm": 33.3,
+     "link": "shoulder"
+    },
+    {
+     "obstacle": "stage/so100_bus_loop",
+     "min_mm": 34.8,
+     "link": "gripper"
+    }
+   ],
+   "mesh_clearance_top6": [
+    [
+     16.5,
+     "shoulder",
+     "stage/so100_deck"
+    ],
+    [
+     28.8,
+     "shoulder",
+     "stage/axle_strip_top"
+    ],
+    [
+     29.4,
+     "shoulder",
+     "stage/wheel_front_top"
+    ]
+   ],
+   "torque_Nm": {
+    "0.0kg": {
+     "shoulder_pan": -0.0,
+     "shoulder_lift": -0.061,
+     "elbow_flex": 0.41,
+     "wrist_flex": 0.061,
+     "wrist_roll": 0.0,
+     "gripper": -0.003
+    }
+   },
+   "servo_sf_hot": {
+    "0.0kg": {
+     "worst_joint": "elbow_flex",
+     "tau_Nm": 0.41,
+     "7.4V servo @7.4V (19.5 kg.cm)": 3.96,
+     "7.4V servo @6.0V (16.5 kg.cm)": 3.35,
+     "12V servo @12V (30 kg.cm)": 6.09
+    }
+   },
+   "max_payload_kg": {
+    "7.4V servo @7.4V (19.5 kg.cm) SF2": 0.184,
+    "7.4V servo @7.4V (19.5 kg.cm) SF3": 0.06,
+    "7.4V servo @6.0V (16.5 kg.cm) SF2": 0.127,
+    "7.4V servo @6.0V (16.5 kg.cm) SF3": 0.022,
+    "12V servo @12V (30 kg.cm) SF2": 0.384,
+    "12V servo @12V (30 kg.cm) SF3": 0.193
+   },
+   "stability_0.0kg": {
+    "stock": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      -25.0,
+      -39.1,
+      263.1
+     ],
+     "weakest": {
+      "edge": "rear caster - L wheel",
+      "kind": "tip edge",
+      "margin_mm": 76.4,
+      "push_N_at_tcp": 19.9
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.315,
+     "cg_mm": [
+      -25.0,
+      -39.1,
+      263.1
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 130.9,
+      "push_N_at_tcp": 34.1
+     }
+    }
+   },
+   "carriage_0.0kg": {
+    "M_Nm": 3.0,
+    "lift_wheel_N": 9.4
+   },
+   "carrier_wheels_0.0kg": {
+    "W_N": 12.9,
+    "d_mm": -0.2,
+    "front_top_N": 12.8,
+    "rear_bottom_N": -0.0,
+    "torsion_Nm": 0.03,
+    "lateral_per_wheel_N": 0.4
+   },
+   "arm_mass_0.0kg": 2.097,
+   "stability_0.5kg": {
+    "stock": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      -16.9,
+      -41.9,
+      270.9
+     ],
+     "weakest": {
+      "edge": "rear caster - L wheel",
+      "kind": "tip edge",
+      "margin_mm": 79.5,
+      "push_N_at_tcp": 21.6
+     }
+    },
+    "corner_casters": {
+     "mass_kg": 12.815,
+     "cg_mm": [
+      -16.9,
+      -41.9,
+      270.9
+     ],
+     "weakest": {
+      "edge": "R corner caster - L corner caster",
+      "kind": "tip edge",
+      "margin_mm": 128.1,
+      "push_N_at_tcp": 34.7
+     }
+    }
+   },
+   "carriage_0.5kg": {
+    "M_Nm": 4.51,
+    "lift_wheel_N": 14.1
+   },
+   "carrier_wheels_0.5kg": {
+    "W_N": 17.8,
+    "d_mm": 44.0,
+    "front_top_N": 24.3,
+    "rear_bottom_N": 6.5,
+    "torsion_Nm": 0.03,
+    "lateral_per_wheel_N": 0.4
+   },
+   "arm_mass_0.5kg": 2.597
+  }
+ },
+ "lift_sweep_stow": [
+  {
+   "z_arm": 300.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 300.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 300.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 375.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 375.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 375.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 450.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 450.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 450.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 525.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 525.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 525.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 600.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 600.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 600.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 675.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 675.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 675.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 750.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 750.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 750.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 825.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 825.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 825.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 900.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 900.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 900.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 975.0,
+   "r": 0.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 975.0,
+   "r": 170.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  },
+  {
+   "z_arm": 975.0,
+   "r": 339.0,
+   "pose": "stow",
+   "min": [
+    16.5,
+    "shoulder",
+    "stage/so100_deck"
+   ]
+  }
+ ],
+ "envelope": [
+  {
+   "r": 0.0,
+   "z_arm": 975.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": -9.9,
+     "n_hit": 9,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": -28.3,
+     "n_hit": 13,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": -110.0,
+     "n_hit": 8007,
+     "hit_fraction": 0.186
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": -52.2,
+     "n_hit": 387,
+     "hit_fraction": 0.009
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 4030,
+     "hit_fraction": 0.094
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 722.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 678.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 882.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 0.0,
+   "z_arm": 975.0,
+   "pan_lim_rad": [
+    -1.0,
+    1.0
+   ],
+   "n_configs": 22815,
+   "obstacles": {
+    "mast column": {
+     "min_mm": -9.9,
+     "n_hit": 9,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": -28.3,
+     "n_hit": 13,
+     "hit_fraction": 0.001
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": -110.0,
+     "n_hit": 5793,
+     "hit_fraction": 0.254
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": -52.2,
+     "n_hit": 258,
+     "hit_fraction": 0.011
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 2784,
+     "hit_fraction": 0.122
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 722.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 678.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 882.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 100.0,
+   "z_arm": 975.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": -10.0,
+     "n_hit": 5,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": -16.1,
+     "n_hit": 4,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": -110.0,
+     "n_hit": 852,
+     "hit_fraction": 0.02
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": -43.4,
+     "n_hit": 31,
+     "hit_fraction": 0.001
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 3998,
+     "hit_fraction": 0.093
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 722.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 678.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 882.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 150.0,
+   "z_arm": 975.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": -9.6,
+     "n_hit": 2,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": -2.9,
+     "n_hit": 1,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": -109.8,
+     "n_hit": 524,
+     "hit_fraction": 0.012
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": -42.1,
+     "n_hit": 21,
+     "hit_fraction": 0.0
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 3919,
+     "hit_fraction": 0.091
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 722.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 678.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 882.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 200.0,
+   "z_arm": 975.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": 22.8,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": 30.3,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": -105.8,
+     "n_hit": 263,
+     "hit_fraction": 0.006
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": -39.4,
+     "n_hit": 10,
+     "hit_fraction": 0.0
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 3734,
+     "hit_fraction": 0.087
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 722.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 678.3,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 882.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 0.0,
+   "z_arm": 300.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": -10.0,
+     "n_hit": 306,
+     "hit_fraction": 0.007
+    },
+    "lift carriage + adapter": {
+     "min_mm": -28.3,
+     "n_hit": 13,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": 121.8,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": -52.2,
+     "n_hit": 387,
+     "hit_fraction": 0.009
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 4030,
+     "hit_fraction": 0.094
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 47.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 3.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 207.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 339.0,
+   "z_arm": 300.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": 138.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": 149.3,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": 275.6,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": 44.4,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 2572,
+     "hit_fraction": 0.06
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 101.9,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 12.4,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 207.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  },
+  {
+   "r": 339.0,
+   "z_arm": 975.0,
+   "pan_lim_rad": [
+    -2.0,
+    2.0
+   ],
+   "n_configs": 43095,
+   "obstacles": {
+    "mast column": {
+     "min_mm": 153.6,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "lift carriage + adapter": {
+     "min_mm": 149.3,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "head pan envelope (r 130)": {
+     "min_mm": 28.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "stage bracket + motor (fixed)": {
+     "min_mm": 44.4,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "spine + end cap + nose + belt (fixed)": {
+     "min_mm": -23.0,
+     "n_hit": 2572,
+     "hit_fraction": 0.06
+    },
+    "base deck / tray / laptop (z <= 160)": {
+     "min_mm": 732.5,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "basket (to rim)": {
+     "min_mm": 678.9,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    },
+    "floor": {
+     "min_mm": 882.1,
+     "n_hit": 0,
+     "hit_fraction": 0.0
+    }
+   }
+  }
+ ],
+ "current_rev5_at_cap": {
+  "z300_0.0kg": {
+   "tcp": [
+    599.0,
+    -110.0,
+    255.0
+   ],
+   "stock": {
+    "mass_kg": 11.954,
+    "cg_mm": [
+     2.9,
+     -37.9,
+     246.0
+    ],
+    "weakest": {
+     "edge": "R wheel - rear caster",
+     "kind": "tip edge",
+     "margin_mm": 91.5,
+     "push_N_at_tcp": 42.1
+    }
+   },
+   "corner_casters": {
+    "mass_kg": 11.954,
+    "cg_mm": [
+     2.9,
+     -37.9,
+     246.0
+    ],
+    "weakest": {
+     "edge": "R corner caster - L corner caster",
+     "kind": "tip edge",
+     "margin_mm": 132.1,
+     "push_N_at_tcp": 60.7
+    }
+   },
+   "carriage": {
+    "M_Nm": 6.1,
+    "lift_wheel_N": 19.0
+   },
+   "arm_mass": 1.836
+  },
+  "z300_0.5kg": {
+   "tcp": [
+    599.0,
+    -110.0,
+    255.0
+   ],
+   "stock": {
+    "mass_kg": 12.454,
+    "cg_mm": [
+     26.8,
+     -40.8,
+     246.4
+    ],
+    "weakest": {
+     "edge": "R wheel - rear caster",
+     "kind": "tip edge",
+     "margin_mm": 73.9,
+     "push_N_at_tcp": 35.4
+    }
+   },
+   "corner_casters": {
+    "mass_kg": 12.454,
+    "cg_mm": [
+     26.8,
+     -40.8,
+     246.4
+    ],
+    "weakest": {
+     "edge": "R corner caster - L corner caster",
+     "kind": "tip edge",
+     "margin_mm": 129.2,
+     "push_N_at_tcp": 61.9
+    }
+   },
+   "carriage": {
+    "M_Nm": 9.65,
+    "lift_wheel_N": 30.1
+   },
+   "arm_mass": 2.336
+  },
+  "z880_0.0kg": {
+   "tcp": [
+    599.0,
+    -110.0,
+    835.0
+   ],
+   "stock": {
+    "mass_kg": 11.954,
+    "cg_mm": [
+     2.9,
+     -37.9,
+     347.0
+    ],
+    "weakest": {
+     "edge": "R wheel - rear caster",
+     "kind": "tip edge",
+     "margin_mm": 91.5,
+     "push_N_at_tcp": 12.9
+    }
+   },
+   "corner_casters": {
+    "mass_kg": 11.954,
+    "cg_mm": [
+     2.9,
+     -37.9,
+     347.0
+    ],
+    "weakest": {
+     "edge": "R corner caster - L corner caster",
+     "kind": "tip edge",
+     "margin_mm": 132.1,
+     "push_N_at_tcp": 18.5
+    }
+   },
+   "carriage": {
+    "M_Nm": 6.1,
+    "lift_wheel_N": 19.0
+   },
+   "arm_mass": 1.836
+  },
+  "z880_0.5kg": {
+   "tcp": [
+    599.0,
+    -110.0,
+    835.0
+   ],
+   "stock": {
+    "mass_kg": 12.454,
+    "cg_mm": [
+     26.8,
+     -40.8,
+     366.6
+    ],
+    "weakest": {
+     "edge": "R wheel - rear caster",
+     "kind": "tip edge",
+     "margin_mm": 73.9,
+     "push_N_at_tcp": 10.8
+    }
+   },
+   "corner_casters": {
+    "mass_kg": 12.454,
+    "cg_mm": [
+     26.8,
+     -40.8,
+     366.6
+    ],
+    "weakest": {
+     "edge": "R corner caster - L corner caster",
+     "kind": "tip edge",
+     "margin_mm": 129.2,
+     "push_N_at_tcp": 18.9
+    }
+   },
+   "carriage": {
+    "M_Nm": 9.65,
+    "lift_wheel_N": 30.1
+   },
+   "arm_mass": 2.336
+  }
+ },
+ "current_rev5_carrier_wheels": {
+  "empty": {
+   "front_top": 21.2,
+   "rear_bottom": 11.2
+  },
+  "payload_0p5kg": {
+   "front_top": 41.1,
+   "rear_bottom": 26.2
+  },
+  "note": "independent of reach (stations move with the load); CAD moving-group mass 1.016 kg, CG 135 mm ahead of the front axle"
+ },
+ "renders": [
+  "renders/B_pick_low_iso.png",
+  "renders/B_pick_low_side.png",
+  "renders/B_pick_low_top.png",
+  "renders/B_pick_high_iso.png",
+  "renders/B_pick_high_side.png",
+  "renders/B_pick_high_top.png",
+  "renders/B_place_basket_iso.png",
+  "renders/B_place_basket_side.png",
+  "renders/B_place_basket_top.png",
+  "renders/B_stow_iso.png",
+  "renders/B_stow_side.png",
+  "renders/B_stow_top.png",
+  "renders/B_lift_range_iso.png",
+  "renders/B_lift_range_side.png"
+ ],
+ "runtime_s": 3310.1
+}

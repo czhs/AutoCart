@@ -219,7 +219,9 @@ class FakeServo:
             goal = float(self.get('Goal_Position'))
             acc = self.get('Acceleration') * 100.0 or 1e6
             err = goal - self.pos
-            vmax = min(self.max_speed, math.sqrt(2 * acc * abs(err)) if acc < 1e6 else self.max_speed)
+            gs = abs(self.get('Goal_Speed'))         # 0 = full speed (Feetech)
+            cap = min(self.max_speed, gs) if gs else self.max_speed
+            vmax = min(cap, math.sqrt(2 * acc * abs(err)) if acc < 1e6 else cap)
             vdes = math.copysign(min(vmax, abs(err) / max(dt, 1e-3)), err)
             dv = max(-acc * dt, min(acc * dt, vdes - self.vel))
             self.vel += dv

@@ -1,0 +1,322 @@
+"""Markdown writer for out/integration_report.md (called by `python3 src/assembly.py report`)."""
+import os
+import spec
+from common import OUT
+
+POSE_ORDER = ("stow", "default", "high_reach")
+POSES = {"stow": spec.POSE_STOW, "default": spec.DEFAULT_POSE, "high_reach": spec.POSE_HIGH_REACH}
+
+# Integrator findings / questions (edited by hand after reviewing the run; numbers come from the data).
+SUMMARY = [
+    "**Interference:** one real cross-subsystem clash found and fixed (mast foot cheek inside the base's new mast stub, 4.3 cm^3, "
+    "plus 2 bolt heads). After the fix: **0 clashes** at STOW / DEFAULT / HIGH_REACH, in all 16 lift-sweep configurations and all "
+    "36 head pan/tilt configurations. The only contacts left are the 2 head M5x20 threaded into the mast's tapped top bores (intended).",
+    "**Shelf:** HIGH_REACH at the spec's z_arm 880 is clear of the 850 board, because the arm clamps reach 330 to 163 and the finger "
+    "pivots (x 395) stay in front of the shelf face (x 420). With the gripper past the face, the board is hit at z_arm 300 (board 350) "
+    "and z_arm 800 (board 850): the gripper spans z_arm -59.5..+57.5.",
+    "**Mass:** 11.30 kg robot (11.80 kg with the 0.5 kg payload), CG z 272 / 324 / 395 mm at STOW / DEFAULT / HIGH_REACH. The CG "
+    "sits rear-left of centre (y -46..-48) because the mast, arm and head all sit at y -110.",
+    "**Stability:** the weakest edge is always **L wheel - rear caster**, margin 52 / 55 / 65 mm (tilt to tip 10.8 / 9.6 / 9.3 deg). "
+    "At HIGH_REACH a horizontal **14.3 N at TCP height in -X** (the reaction when the arm pushes into the shelf) starts the robot "
+    "rocking onto the rear-left roller, and once it is on the roller **14.9 N** carries it over. The arm's untaped hardware cap allows "
+    "**22.2 N**, which can tip the robot. The taped setting allows **12.2 N**, which is only 15 % under the limit. The weakest "
+    "direction at HIGH_REACH is rear-left, square to that edge: **8.5 N** at TCP height starts the robot rocking (straight -Y: 10.6 N).",
+    "**Lidar:** clear arc **298.1 deg** at all three poses. Blocked: mast group -120.7..-110.3 deg, e-stop + basket -90.2..-38.7 deg. "
+    "The base's keep-out estimate was 287.4.",
+    "**Printed parts:** all 74 STLs fit the A1 bed (2 of them are bench fixtures). **Web export:** 8 GLBs, 6.5 MB, plus rig.json.",
+]
+FINDINGS = [
+    "Tip-over vs arm force (the main integration risk): at HIGH_REACH the robot rocks about the L wheel - rear caster edge at 14.3 N "
+    "(-X) at the TCP. The corner rollers barely help at this CG height: the ~10 deg rock moves the CG ~70 mm outward, so going over "
+    "the roller takes 14.9 N. Required: (1) make the arm's taped setting (15 N belt cap -> 12.2 N at the TCP) mandatory, and use the "
+    "approach current (5 +- 4 N) for every contact move above z_arm 700. (2) Better: firmware-limit the belt force to <= 10 N whenever "
+    "z_arm > 700 (TCP push <= ~9 N, 1.6x margin). (3) Optional: move the battery/tray mass ~30 mm forward (CG y -48 -> ~-20 adds ~22 mm "
+    "to the critical margin, ~+35 %).",
+    "Driving with the lift high: the -Y (rearward) margin at HIGH_REACH is 64.6 mm at CG z 395, i.e. ~0.16 g of forward "
+    "deceleration/backward acceleration to start rocking (base estimated 0.197 g at DEFAULT). This is consistent with the mast "
+    "owner's 'crawl when z_arm > 450' ICR to navigation; integration recommends <= 0.1 g when z_arm > 450.",
+    "Statically the robot stands on 2 wheels + the rear caster (front spacer 2 mm short, base rev D). The diamond margins apply once "
+    "it rocks 0.7 deg onto the front caster. Caster contacts are taken at their inward trail (y +-140, base's worst case); with "
+    "casters trailing outward (contact y +-180) the critical margin is 18-20 mm better (e.g. 64.6 -> 84.8 mm at HIGH_REACH).",
+    "Shelf height rule for the gripper past the shelf face: z_arm >= board_top + 40 (arm's rule: lowest heads at z_arm-31.5) AND "
+    "z_arm <= board_above_bottom - 67 (servo/gripper frame top at z_arm+57.5, plus 10 mm). For spec.SHELF that gives z_arm 390..765 "
+    "for the lower board and >= 890 for the top board. The HIGH_REACH pose at z_arm 880 is only clear because reach is clamped to 163; "
+    "if the shelf face moves to 250-300 (the arm's demo stand-off request), use 890.",
+    "HIGH_REACH reach 330 is not achievable (arm software range 0..163, hard stops -3/166). All HIGH_REACH numbers here use 163 "
+    "(TCP x 423, fingertips x 471). The target can on the mock shelf sits just beyond the fingertips (x 482..518): with the shelf face "
+    "at x 420, only front-row items within ~50 mm of the face are reachable.",
+    "Head: no contact with the mast, arm or shelf anywhere in pan -180..180 x tilt -60/+20 at STOW or HIGH_REACH, even with the arm "
+    "carriage at z_arm 880 just below the head (the head starts at z 1110; the arm top at 880 reaches 937.5).",
+    "Lift sweep: nothing on the carriage or arm touches the base, the basket, the head or any mast part from z_arm 300 to 1000 at "
+    "reach 0 or 163. The arm's lowest point at z_arm 300 is z 240.5, which clears the basket top (200) by 40 mm.",
+]
+QUESTIONS = [
+    "SPEC owner: adopt the arm's requests REACH_MAX 330 -> 163 and POSE_HIGH_REACH reach 330 -> 163, z_arm 880 -> 890 (and the shelf "
+    "height rule above). Integration verified that z 890 is also clear (no shelf contact at reach 163).",
+    "SPEC / NAV: move SHELF.front_face_x from 420 to ~300 for the demo (arm request), so a 163 mm reach can grasp front-row items. "
+    "Integration has not re-run with it. With the face at 300, the HIGH_REACH gripper is past the face and z_arm 890 becomes mandatory.",
+    "ARM + BASE: accept a z_arm-dependent belt-force cap (<= 10 N belt above z_arm 700)? The hardware Vref cap alone (25 N untaped / "
+    "15 N taped) does not keep the TCP push below the 14.3 N rock threshold untaped.",
+    "BASE: is ~30 mm of forward CG shift available (battery cradle / tray position) to reduce the rear-left bias (CG y -46..-48)?",
+    "MAST: confirm the integration change to foot_cheek_px (L bracket onto the base stub top, 1x M5 + T-nut in the stub's top slot), "
+    "and update your assembly notes. The upright and the -X foot tie are unchanged.",
+]
+RENDER_NOTES = [
+    "Shelf rendered translucent (alpha 0.22) so the robot is visible through it in the iso/front views; STEP files keep it opaque.",
+    "Reviewed all 15 PNGs. The arm is above the basket at STOW, the gripper stops at the shelf face at HIGH_REACH with the payload "
+    "cylinder in the fingers, the head is turned to pan 90 / tilt -35, and the lift belt/ribbon follow the "
+    "carriage. Nothing floating or detached, and no visible overlaps.",
+]
+
+
+def _f(v, n=1):
+    return "-" if v is None else f"{v:.{n}f}"
+
+
+def _short(n):
+    return n.split("/", 1)[1] if "/" in n else n
+
+
+def write(D, REPORTS, EDITS):
+    import assembly as A
+    L = []
+    w = L.append
+    w("# AutoCart integration report (rev2)\n")
+    w("Generated by `src/assembly.py` (stages checks / sweeps / export / render / web / report) from `src/{base,mast,arm,head}.py` "
+      "and `out/*_report.json`, `out/*_joints.json`. Frame: X right (shelf side), Y forward, Z up, mm, origin on the floor under "
+      "the axle midpoint. Raw numbers: `out/integration_data/*.json`.\n")
+    if SUMMARY:
+        w("## Summary\n")
+        for x in SUMMARY:
+            w(f"- {x}")
+        w("")
+
+    # ---------------- poses
+    w("## 0. Poses\n")
+    w("| pose | z_arm | reach spec -> used | pan | tilt | grip | TCP (mm) | payload |")
+    w("|---|---|---|---|---|---|---|---|")
+    for pk in POSE_ORDER:
+        m = D.get(pk, {}).get("mass")
+        if not m:
+            continue
+        p = POSES[pk]
+        w(f"| {pk} | {p['z_arm']:.0f} | {p['reach']:.0f} -> {m['reach_used']:.0f} | {p['pan_deg']:.0f} | {p['tilt_deg']:.0f} | "
+          f"{p['grip_open']} | ({m['tcp'][0]:.0f}, {m['tcp'][1]:.0f}, {m['tcp'][2]:.0f}) | {'0.5 kg at TCP' if pk == 'high_reach' else '-'} |")
+    if D.get("pose_log"):
+        w("\nArm pose warnings: " + "; ".join(f"`{x}`" for x in D["pose_log"]) + "\n")
+
+    # ---------------- interferences
+    w("\n## 1. Global interference check (parts of different subsystems)\n")
+    w("Every part of each subsystem against every part of the other three (same-subsystem pairs are each owner's check), "
+      "exact OCC boolean intersection after a bounding-box filter, threshold 0.5 mm^3. Rows marked *intended* are interface "
+      "contacts by design (e.g. a screw in its tapped hole).\n")
+    w("| pose | part A | part B | volume mm^3 | status |")
+    w("|---|---|---|---|---|")
+    n = 0
+    for pk in POSE_ORDER:
+        for a, b, v, why in D.get(pk, {}).get("interferences", []):
+            w(f"| {pk} | {a} | {b} | {v} | {'intended: ' + why if why else '**CLASH**'} |"); n += 1
+    if n == 0:
+        w("| all | - | - | - | none |")
+    w("\n**Robot vs mock shelf** (spec.SHELF: front face x 420, boards 18 mm with tops at z 350 / 850, uprights y -500 / +282, "
+      "back panel, 3 boxes + a Ø36 target can on the TCP line just beyond the fingertips):\n")
+    w("| pose | robot part | shelf part | volume mm^3 |")
+    w("|---|---|---|---|")
+    n = 0
+    for pk in POSE_ORDER:
+        for a, b, v, _ in D.get(pk, {}).get("shelf_interferences", []):
+            w(f"| {pk} | {a} | {b} | {v} |"); n += 1
+    for a, b, v, _ in D.get("high_reach_z890_shelf", []):
+        w(f"| high_reach at z_arm 890 (arm's request) | {a} | {b} | {v} |"); n += 1
+    if not D.get("high_reach_z890_shelf"):
+        w("| high_reach at z_arm 890 (arm's request) | - | - | none |")
+    if n == 0:
+        w("| all | - | - | none |")
+
+    # ---------------- lift sweep
+    ls = D.get("lift_sweep")
+    if ls:
+        w("\n## 2. Lift sweep (z_arm 300..1000 step 100, reach 0 and 330 -> clamped)\n")
+        w("Arm parts vs mast/base/head, and mast moving parts (carriage, drive, belt runs, ribbon) vs base/head. Pan 0, tilt -20, "
+          "grip 0.7. Shelf contacts are listed separately - they show where the arm may NOT go at that reach (planning rule), "
+          "not design clashes.\n")
+        w("| reach cmd -> used | z_arm | arm z span | robot clashes | intended | shelf contacts |")
+        w("|---|---|---|---|---|---|")
+        for r in ls:
+            cl = [h for h in r["hits"] if not h[3]]
+            it = [h for h in r["hits"] if h[3]]
+            w(f"| {r['reach_cmd']:.0f} -> {r['reach_used']:.0f} | {r['z_arm']} | {r['arm_z_span'][0]:.0f}..{r['arm_z_span'][1]:.0f} | "
+              f"{'<br>'.join(f'{_short(a)} x {_short(b)} {v}' for a, b, v, _ in cl) or 'clear'} | {len(it) or '-'} | "
+              f"{'<br>'.join(f'{_short(a)} x {_short(b)} {v}' for a, b, v, _ in r['shelf_hits']) or '-'} |")
+    # ---------------- pan sweep
+    ps = D.get("pan_sweep")
+    if ps:
+        w("\n## 3. Head pan / tilt sweep (pan -180..180 step 45 x tilt -60 / +20) vs every non-head part and the shelf\n")
+        for pk in ("stow", "high_reach"):
+            rows = ps.get(pk)
+            if not rows:
+                continue
+            pans = [r["pan"] for r in rows if r["tilt"] == -60.0]
+            w(f"**{pk}** (z_arm {POSES[pk]['z_arm']:.0f})\n")
+            w("| tilt | " + " | ".join(str(p) for p in pans) + " |")
+            w("|---|" + "---|" * len(pans))
+            for tilt in (-60.0, 20.0):
+                cells = []
+                for r in rows:
+                    if r["tilt"] != tilt:
+                        continue
+                    cl = [h for h in r["hits"] if not h[3]]
+                    cells.append("clear" if not cl else "<br>".join(f"**{_short(a)} x {_short(b)} {v}**" for a, b, v, _ in cl))
+                w(f"| {tilt:.0f} | " + " | ".join(cells) + " |")
+            w("")
+        w("(The 2x head M5x20 into the mast's tapped bores are excluded as intended contacts.)\n")
+
+    # ---------------- mass
+    w("\n## 4. Mass, CG and static stability\n")
+    w("Masses: each subsystem report's part masses (bench fixtures excluded), CG of each part from its geometry at the pose "
+      "(base: the report's per-part cg). Planning adders: arm structural PETG at 0.75 density (+0.058 kg), head planning mass "
+      "(+0.098 kg, 0.72 infill + cables). HIGH_REACH adds the 0.5 kg payload at the TCP.\n")
+    w(f"Support polygon (normal running): **diamond** of wheels (+-190, 0) and caster contacts (0, +-140) (2\" swivel casters at "
+      f"+-160 taken at their inward trail - base's worst case). After rocking ~10 deg the corner **rollers** (+-165, +-160, 20 mm "
+      f"up) touch and the polygon becomes the hull of wheels + rollers. Margin = CG ground projection to the nearest edge "
+      f"(+ inside). Arm push limits (arm_report.belt_force): **{A.ARM_TCP_CAP_N} N** at the TCP with the 25 N untaped hardware "
+      f"cap, **{A.ARM_TCP_CAP_TAPED_N} N** taped (recommended), {A.ARM_TCP_FULL_N} N if the driver ran at full current.\n")
+    w("| pose | total kg | CG (x, y, z) | critical edge (diamond) | margin mm | tilt to tip deg | extra TCP load to tip kg | "
+      "min push at TCP height N (edge) | push -X (arm pushing into shelf) N | push +X (arm pulling) N | rollers: margin mm / -X push N |")
+    w("|---|---|---|---|---|---|---|---|---|---|---|")
+    for pk in POSE_ORDER:
+        d = D.get(pk, {})
+        if "mass" not in d:
+            continue
+        m, sd, sr = d["mass"], d["stab_diamond"], d["stab_rollers"]
+        c, ld, mp = sd["critical"], sd["min_tip_load"], sd["min_push"]
+        px, pxx = sd["dir_push"].get("-X"), sd["dir_push"].get("+X")
+        rx = sr["dir_push"].get("-X")
+        w(f"| {pk} | {m['M']:.2f} | ({m['cg'][0]}, {m['cg'][1]}, {m['cg'][2]}) | {c['edge']} | **{c['margin_mm']}** | {c['tilt_deg']} | "
+          f"{(_f(ld['tip_load_at_tcp_kg'], 2) + ' (' + ld['edge'] + ')') if ld else 'n/a (TCP inside polygon)'} | "
+          f"{mp['push_N_at_tcp_h']} ({mp['edge']}) | **{px[0] if px else '-'}** ({px[1] if px else ''}) | "
+          f"{pxx[0] if pxx else '-'} ({pxx[1] if pxx else ''}) | {sr['critical']['margin_mm']} / {rx[0] if rx else '-'} |")
+    w("\n**After rocking onto a corner roller.** The level-floor 'rollers' column above ignores that the robot has to tilt "
+      "~10 deg about a diamond edge before a roller (20 mm up) touches; that tilt moves a 0.3-0.4 m high CG 50-70 mm "
+      "outward. Below, CG and TCP are rotated with the robot about each diamond edge until the roller touches, then the "
+      "support is the triangle (edge wheel, edge caster, roller):\n")
+    w("| pose | rocked about | CG after rock (x, y, z) | weakest new edge | margin mm | push to go over, N at TCP height: -X / +X / -Y / +Y |")
+    w("|---|---|---|---|---|---|")
+    for pk in POSE_ORDER:
+        for r in D.get(pk, {}).get("stab_rocked", []):
+            dp = r["dir_push"]
+            w(f"| {pk} | {r['rocked_about']} | {tuple(r['cg_rocked'])} | {r['weakest']['edge']} | {r['weakest']['margin_mm']} | "
+              + " / ".join("-" if dp.get(k) is None else str(dp[k]) for k in ("-X", "+X", "-Y", "+Y")) + " |")
+    w("")
+    for pk in POSE_ORDER:
+        d = D.get(pk, {})
+        if "mass" not in d:
+            continue
+        w(f"<details><summary>{pk}: per-edge numbers and group breakdown</summary>\n")
+        w("| polygon | edge | CG margin mm | TCP to edge mm | tip load at TCP kg | push at TCP height N | tilt deg |")
+        w("|---|---|---|---|---|---|---|")
+        for key, lab in (("stab_diamond", "diamond"), ("stab_rollers", "rollers")):
+            for e in d[key]["edges"]:
+                w(f"| {lab} | {e['edge']} | {e['margin_mm']} | {e['tcp_to_edge_mm']} | {_f(e['tip_load_at_tcp_kg'], 2)} | "
+                  f"{e['push_N_at_tcp_h']} | {e['tilt_deg']} |")
+        w("\nPush at TCP height by direction (diamond): " + "; ".join(
+            f"{k}: {v[0]} N about {v[1]}" for k, v in d["stab_diamond"]["dir_push"].items() if v))
+        w("\n| group | kg | CG (mm) |")
+        w("|---|---|---|")
+        for k, (mm, c) in d["mass"]["groups"].items():
+            w(f"| {k} | {mm} | {c} |")
+        w("\n</details>\n")
+
+    # ---------------- lidar
+    w("\n## 5. Lidar clear arc (scan plane z 185, centre (0, 212))\n")
+    w("Actual geometry cut by the scan plane (+-1 mm) at each pose, angles from +X, CCW.\n")
+    w("| pose | blocked intervals deg | blocked deg | clear deg |")
+    w("|---|---|---|---|")
+    for pk in POSE_ORDER:
+        l = D.get(pk, {}).get("lidar")
+        if l:
+            w(f"| {pk} | {l['merged']} | {l['blocked']} | **{l['clear']}** |")
+    l = D.get("default", {}).get("lidar")
+    if l:
+        w("\nShadow casters (DEFAULT): " + "; ".join(f"{_short(n)} [{a}, {b}]" for n, a, b in l["shadows"]) + "\n")
+    la = REPORTS["base"]["lidar_clear_arc"]
+    w(f"Base report (keep-out based, conservative): clear {la['clear_deg']} deg, blocked {la['merged_blocked_intervals_deg']}.\n")
+
+    # ---------------- printed
+    rows = D.get("printed", [])
+    w("\n## 6. Printed parts (out/stl/)\n")
+    nf = sum(1 for r in rows if not r[3])
+    w(f"{len(rows)} STL files, print size = STL bounding box as exported (print orientation), Bambu A1 usable bed "
+      f"{spec.PRINT_BED[0]:.0f} x {spec.PRINT_BED[1]:.0f} x {spec.PRINT_BED[2]:.0f}. **{len(rows) - nf} fit, {nf} do not.**\n")
+    w("| subsystem | part | print size mm (x, y, z) | fits A1 | note |")
+    w("|---|---|---|---|---|")
+    for sub, name, dims, fits, note in rows:
+        w(f"| {sub} | {name} | {dims[0]} x {dims[1]} x {dims[2]} | {'yes' if fits else '**NO**'} | {note} |")
+
+    # ---------------- outputs
+    w("\n## 7. Exports\n")
+    st = D.get("step", {})
+    w("- STEP (full robot + mock shelf, payload at HIGH_REACH): " + ", ".join(f"`out/AutoCart_{k}.step` ({v} MB)" for k, v in st.items()))
+    w("- Renders: `out/AutoCart_<pose>_{iso,front,right,top,rear_iso}.png` for stow, default, high_reach.")
+    wb = D.get("web")
+    if wb:
+        w(f"- Web explorer: `out/web/` - {len(wb['files'])} mesh files, {wb['parts']} parts, {wb['triangles']} triangles, "
+          f"**{wb['total_mb']} MB** total (tessellation {wb['tol']} mm / {wb['ang']} rad), plus `out/web/rig.json` (joint type, "
+          f"axis, origin at the exported pose, range, parent, and per-part name / provenance / subsystem / mass / group).")
+        w("\n| file | MB |")
+        w("|---|---|")
+        for f, s in wb["sizes"].items():
+            w(f"| {f} | {s / 1e6:.2f} |")
+        w("\nMeshes are in the CAD frame (mm, Z up), exported at DEFAULT_POSE; `lift_flex.glb` holds the belt runs and the "
+          "ribbon loop, which stretch with z_arm (optional for the explorer).")
+    if RENDER_NOTES:
+        w("\nRender review:\n")
+        for x in RENDER_NOTES:
+            w(f"- {x}")
+
+    # ---------------- edits
+    w("\n## 8. Integration edits made in subsystem files\n")
+    for e in (EDITS or ["None."]):
+        w(f"- {e}")
+    if FINDINGS:
+        w("\n## 9. Integration findings\n")
+        for x in FINDINGS:
+            w(f"- {x}")
+
+    # ---------------- assumptions
+    w("\n## 10. Assumptions and placeholders\n")
+    w("Integration:\n")
+    for x in ("Mock shelf = spec.SHELF as given (front face x 420). The arm owner asks for a 250-300 face position for the demo - "
+              "not applied here; see open questions.",
+              "HIGH_REACH reach 330 is clamped by arm.clamp_pose to its 163 mm software range (TCP x 423); every HIGH_REACH number "
+              "uses 163. The lift sweep's 'reach 330' rows are the same clamp.",
+              "0.5 kg payload = point mass at the TCP (HIGH_REACH only); the grasp centre is ~20 mm further out (+1 % moment).",
+              "Stability is quasi-static on a level floor: no acceleration, no wheel side-slip limit, rigid tyres/casters. The robot "
+              "statically stands on 2 wheels + the rear caster (front spacer 2 mm short); the diamond applies once it rocks 0.7 deg.",
+              "Lumped report entries without geometry: arm fasteners (0.095 kg) at the arm CG, head fasteners at the pan axis z 1160, "
+              "base harness / T-nuts at the base-reported CGs.",
+              "Web meshes: lift belt runs / ribbon loop are only correct at z_arm 600 unless the explorer stretches them; the "
+              "arm ribbon loop is approximated as rigid with the lift carriage; head stop_shuttle (passive) is static."):
+        w(f"- {x}")
+    for s in ("base", "mast", "arm", "head"):
+        w(f"\n<details><summary>{s} assumptions ({len(REPORTS[s].get('assumptions', []))})</summary>\n")
+        for x in REPORTS[s].get("assumptions", []):
+            w(f"- {x}")
+        w("\n</details>")
+
+    # ---------------- open questions
+    w("\n## 11. Open questions\n")
+    if QUESTIONS:
+        w("Integration (need a team decision):\n")
+        for x in QUESTIONS:
+            w(f"- {x}")
+    for s in ("base", "mast", "arm", "head"):
+        w(f"\n<details><summary>{s}: interface change requests ({len(REPORTS[s].get('interface_change_requests', []))}) and "
+          f"open questions ({len(REPORTS[s].get('open_questions', []))})</summary>\n")
+        for x in REPORTS[s].get("interface_change_requests", []):
+            w(f"- ICR: {x}")
+        for x in REPORTS[s].get("open_questions", []):
+            w(f"- Q: {x}")
+        w("\n</details>")
+    with open(os.path.join(OUT, "integration_report.md"), "w") as f:
+        f.write("\n".join(L) + "\n")

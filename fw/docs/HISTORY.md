@@ -3,6 +3,16 @@
 Superseded notes from rev 3, rev C3 / PROTO 1.2 and the first PROTO 1.3 pass, kept verbatim for traceability.
 **Not current**: where this file disagrees with README.md, README.md wins (e.g. HELLO 1.1 / features 0x06 / arm_max 0.304, tilt 4 deg, cliff and ToF tasks).
 
+**2026-12-05, elec rev C10 (firmware):** head pan moved to an STS3215 on the laptop (pan PWM / feedback, slew, stall rule,
+`SV_PAN`, `ADC_PAN_FB`, `G::PAN_*` removed; GPIO16 / GPIO34 spare; HELLO `FEAT_PAN_EXTERNAL` 0x20). Battery sense back on
+GPIO35 (`ADC_VBAT`): `vsw_mV`, BATTERY_WARN / LOW (only from a valid reading), duty cap 12 / V. 74 native tests.
+
+**2026-12-05, elec rev C9 (firmware):** hardware e-stop deleted (relay, button, F5, GPIO35 divider). Removed: VSW
+sampling / thresholds / divider, the optional digital e-stop sense (`Hal::estopSense`), every entry into MODE_ESTOP,
+battery mean + BATTERY_WARN / BATTERY_LOW, the welded-relay probe (`EV_WELD`, F_DRIVER 9, `Bus::weld()`), the "e-stop while
+stepping" lift un-home rule. `tmc::Bus::tick(hal, now[, vm_lift, vm_arm])`: the robot assumes VM; a silent driver is
+code 1 (retried every 2 s) and un-homes its axis. Drive cap 12 / 14.0 V (`DRIVE_V_ASSUMED_MV`). 73 native tests.
+
 **2026-11-23, elec rev C8 (firmware):** lift brake, SO100_STOWED lever, nut-separation switch and ladder B deleted in
 hardware. Firmware: per-driver VM in `tmc::Bus::tick(hal, now, vm_lift, vm_arm, surely_off)` (lift on the always-on bus,
 stage on the relay bus); weld probe = stage driver only; a stationary lift stays homed through an e-stop, un-homed on a

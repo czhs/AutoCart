@@ -1,0 +1,7 @@
+up [{"pan_deg": 0, "z_arm": null}]
+inv [{"pan_deg": 0, "z_arm": null}, {"pan_deg": 90, "z_arm": null}, {"pan_deg": -90, "z_arm": null}]
+drop250y-75 [{"pan_deg": 0, "z_arm": null}, {"pan_deg": 90, "z_arm": null}, {"pan_deg": -90, "z_arm": null}]
+Traceback (most recent call last):
+  File "cad/out/floor_reach/arm_reach_down/stow_stab.py", line 95, in <module>
+    s = min(s, key=lambda v: v["z_arm"])
+ValueError: min() arg is an empty sequence

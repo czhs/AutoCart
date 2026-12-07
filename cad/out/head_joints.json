@@ -1,6 +1,6 @@
 {
  "subsystem": "head",
- "rev": "rev3.5 (rev3.4 CR-MECH1 metal yaw stop + review: module-aware, 3x M5x35, lobe-to-rim rib, go/no-go checks, pan-repeatability gate), 2026-11-22",
+ "rev": "rev3.6 (pan servo SER0044 -> STS3215 7.4 V bus servo ID 7; stop simply +-120; camera pose unchanged), 2026-12-05",
  "frame": "global mm (X right/arm side, Y forward, Z up)",
  "exported_pose": {
   "pan_deg": 0.0,
@@ -35,7 +35,7 @@
    ],
    "positive": "CCW from above; pan 0 = optical axis +X; +90 = +Y (drive direction)",
    "parent": "fixed",
-   "actuator": "SER0044 direct drive, absolute (PAN_FB) - no homing; fallback: pinned at 0",
+   "actuator": "STS3215 7.4 V bus servo ID 7, direct drive, absolute 12-bit encoder - no homing; fallback: pinned at 0",
    "vmax_deg_s": 90.0,
    "parts": [
     "head/cam_bracket",
@@ -110,7 +110,7 @@
  },
  "fixed_parts": [
   "head/head_cradle",
-  "head/pan_servo_SER0044",
+  "head/pan_servo_STS3215",
   "head/head_xh4_connector",
   "head/m5x20_shcs_mast_0",
   "head/mast_sleeve_8x5x8_0",

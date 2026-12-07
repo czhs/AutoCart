@@ -27,7 +27,7 @@ end_effector: so100
 # tr8x8 = TR8x8 (LEAD 8 mm, 4-start, NOT self-locking), bought out of pocket: 4x the speed at the same motor rpm (DEFAULT)
 # tr8x2 = TR8x2 (LEAD 2 mm, single start, self-locking), still on the frozen Build18 order: the FALLBACK
 # gen_constants.py copies lift_screws[lift_screw] into the lift: block below, so this ONE line switches steps/mm, speeds,
-# accel, homing speed and the firmware e-stop homed rule together. Change it, regenerate, rebuild + flash the firmware,
+# accel, homing speed and the firmware homed rule together. Change it, regenerate, rebuild + flash the firmware,
 # restart the bridge (it sends CONFIG 4 / 19). Swapping the screw without this line = every lift move 4x off.
 lift_screw: tr8x8
 lift_screws:
@@ -40,10 +40,10 @@ lift_screws:
     vmax_cap: 0.050         # 375 rpm, both directions: no faster on 12 V (sim/reports/lift_tr8x8.md: 80 mm/s rejected, back-EMF)
     accel: 0.10             # m/s^2 = the validated sim run (lift_tr8x8.md s5, limits_lift8.yaml): 20 000 steps/s^2 (< the 40 000
                             # the TR8x2 ran at 0.05), ramp 0.48 s / 11.5 mm; inertia torque < 2 % of the lift torque
-    home_fast: 0.024        # homing approach (180 rpm): ~30 s from the top (elec rev C8: needed only after a power loss
-                            # or an e-stop pressed while the lift was stepping; the lift driver holds through an e-stop)
+    home_fast: 0.024        # homing approach (180 rpm): ~30 s from the top (needed only after a power loss / driver
+                            # reset: the lift driver holds whenever the battery is in; elec rev C9: no hardware e-stop)
     self_locking: false     # back-drives on a POWER LOSS (J1 out / F3 blown): it falls, braked by its driver's body diodes
-                            # into the VM TVS (~0.2 m/s, elec rev C8). An e-stop does not unpower it (lift VM on BUS_AO).
+                            # into the VM TVS (~0.2 m/s, elec rev C8). Rev C9: only J1 out / a blown fuse unpowers it.
   tr8x2:                    # FALLBACK (frozen Build18 order): self-locking, 0.012 m/s with its own 0.015 cap
     lead_mm: 2.0
     steps_per_m: 800000.0
@@ -51,12 +51,12 @@ lift_screws:
     vmax_cap: 0.015
     accel: 0.05
     home_fast: 0.012
-    self_locking: true      # holds on a power loss too. E-stop homed rule identical for both screws (rev C8)
+    self_locking: true      # holds on a power loss too. Homed rule identical for both screws (rev C8/C9)
 
 # ==== STEPPER DRIVERS: TMC2209 in UART mode (elec rev C7; elec/BUILD_GUIDE.md) ====
 # The firmware writes these to both drivers at every boot and whenever a driver regains VM (a TMC2209 loses its registers
-# when VM goes away; rev C8: the stage driver after every e-stop, the lift driver only after a power loss: it is on the
-# always-on bus), reads them back and refuses ARM (detail 8) until both drivers verify. The Vref potentiometers do
+# when VM goes away; rev C9: both drivers are on the always-on bus, so only after J1 out / a blown fuse / a reset),
+# reads them back and refuses ARM (detail 8) until both drivers verify. The Vref potentiometers do
 # NOTHING (GCONF I_scale_analog = 0): there is no pot to dial in. To change a current: edit here, run
 # sw/tools/gen_constants.py, rebuild + flash the firmware. gen_constants.py turns amps into IRUN/IHOLD + vsense.
 tmc:
@@ -93,11 +93,21 @@ arm:                      # arm_joint = reach (robot's right, ROS -y)
   vmax_cap: 0.050
   accel: 0.20             # actuators R-A2
 
-pan:                      # head_pan_joint, SER0044 #2
-  limit: 2.0420           # +-117 deg soft (head rev 3.3 URDF); mech yaw stop +-120 = M5 bolt + TPU sleeve (CR-MECH1/2)
+pan:                      # head_pan_joint. ELEC REV C10 (2026-12-05): Feetech STS3215 **7.4 V version** (team spare), NOT the ESP32:
+                          # its own servo bus = the backup arm's Waveshare Bus Servo Adapter (A) on the tray, 7.0 V from an
+                          # LM2596 buck on F4, USB to the hub port 3 'HEAD'. Driven by autocart_so100 head_driver (laptop).
+  limit: 2.0420           # +-117 deg soft (unchanged); mech yaw stop +-120 = M5 bolt + TPU sleeve (CR-MECH1/2)
   vmax: 1.57              # actuators R-H2 ceiling
   vmax_cap: 1.57
   accel: 3.0
+  servo_id: 7             # own ID (never 1-6: a head servo plugged into the arm chain cannot alias an arm joint)
+  port: /dev/autocart_head          # udev by-path alias of the hub port 3 CH343 (both adapters share VID:PID)
+  baud: 1000000
+  center_ticks: 2048      # head_pan_joint = 0 (camera along CAD +X); set by `head_calibrate` (writes the servo offset)
+  direction: 1            # +1: CCW from above = +rad (URDF +z)
+  torque_limit_pct: 30.0  # Torque_Limit: the camera needs < 0.05 N.m; 30 % of ~1.7 N.m (7.4 V version at 7.0 V) is gentle on the yaw stop
+  accel_reg: 30           # STS Acceleration register (x100 steps/s^2 = 4.6 rad/s^2 >= accel 3.0)
+  supply_V: [6.0, 7.6]    # head_driver health window (buck set 7.0 V); outside = relax + fault (never 12 V: elec C10)
 
 elbow:                    # elbow_joint, SER0044 #3 (team-bought), vertical axis at the arm carrier tip
   min: 0.0                # forearm along the reach (towards the shelf): picking
@@ -140,8 +150,15 @@ interlocks:               # firmware hard interlocks (spec SAFETY_INTERLOCKS + a
   tilt_travel_deg: 8.0    # in the travel pose (elevator crossing tilts 3.2-6.1 deg)
   brake_max_v: 0.10       # m/s: never brake (IN1 = IN2 = HIGH) above this; coast instead (R-D6)
   drive_overload_s: 1.0   # R-D2 / CR-ACT3 (elevator CR-E3: verified OK in sim)
-  battery_low_mV: 12000
-  battery_warn_mV: 12400
+  # elec rev C10 (2026-12-05): battery sense is BACK on GPIO35 (100k from BUS_AO / 15k + 100 nF, ADC_VBAT; no e-stop
+  # meaning). The firmware reports STATE vsw_mV and caps the drive duty at 12.0 V / measured voltage; while the reading is
+  # not valid (< vbat_valid_min_mV, e.g. J1 out on USB power, or a broken divider) it falls back to drive_v_assumed_mV.
+  drive_v_assumed_mV: 14000
+  drive_v_nominal_mV: 13200
+  vbat_divider: 7.6667    # (100k + 15k) / 15k
+  vbat_valid_min_mV: 9000 # below this the reading is "no battery / no sense" (not a fault): fixed 14.0 V cap, no battery flags
+  battery_warn_mV: 12400  # F_BATTERY_WARN (info), 50-sample mean
+  battery_low_mV: 12000   # F_BATTERY_LOW: ARM refused (detail 3); pack BMS stays the hard under-voltage cut-off
 
 mission:
   travel_lift: 0.35       # lift_joint for driving
@@ -163,10 +180,10 @@ safety:                   # lidar corridor = primary person SLOW / HOLD (e2e sce
 
 elevator:                 # sim/reports/elevator.md RECIPE (rev B), CR-E1
   staging_dist: 0.85      # m out from the landing edge on the entry line
-  staging_side_offset: 0.10   # toward the e-stop side
+  staging_side_offset: 0.10   # toward the former e-stop side (button deleted, rev C9)
   lateral_tol: 0.05
   skew_in_deg: -10.0      # nose toward the arm side
-  skew_out_deg: 10.0      # nose toward the e-stop side
+  skew_out_deg: 10.0      # nose toward the former e-stop side
   skew_tol_deg: 3.0
   speed: 0.30             # never stop on the sill
   turn_point: 0.56        # robot centre past the landing edge (enter), turn 180 deg there

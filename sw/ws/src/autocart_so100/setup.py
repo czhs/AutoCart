@@ -26,6 +26,8 @@ setup(
         'console_scripts': [
             'so100_driver = autocart_so100.driver_node:main',
             'so100_calibrate = autocart_so100.calibrate:main',
+            'head_driver = autocart_so100.head_driver_node:main',
+            'head_calibrate = autocart_so100.head_calibrate:main',
         ],
     },
 )

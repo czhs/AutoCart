@@ -1,0 +1,1428 @@
+"""AutoCart full-robot integration (rev3 / FINAL: base rev G, mast rev3b Tr8x2 lead-screw lift, arm REV4 500-spine
+single stage + single-acting fin-ray jaw, head rev3.1 servo pan + fixed tilt).
+
+Stages (run from cad/; each stage writes its own out/integration_data/<stage>.json, so stages can run in parallel):
+  python3 src/assembly.py checks     # cross-subsystem interferences + shelf + mass/CG/stability (+0.5 kg) + clearance + reach + lidar
+  python3 src/assembly.py lift       # lift sweep: z_arm 290 (hard low) .. 985 (hard high) x reach 0 / 339 (+ shelf contacts)
+  python3 src/assembly.py pan        # head pan sweep -135..135 at STOW / DEFAULT / HIGH_REACH
+  python3 src/assembly.py export     # out/AutoCart_<pose>.step
+  python3 src/assembly.py render     # out/AutoCart_<pose>_{iso,front,right,top,rear_iso}.png
+  python3 src/assembly.py web        # out/web/<joint group>.glb + out/web/rig.json
+  python3 src/assembly.py robot      # URDF (sw/ws/src/autocart_description/urdf/autocart.urdf + meshes/) and MJCF (sim/model/autocart.xml + meshes/)
+  python3 src/assembly.py report     # out/integration_report_final.md (+ out/integration_report.md copy)
+"""
+import os, sys, json, math, glob, struct, time, warnings, fnmatch, shutil
+sys.path.insert(0, os.path.dirname(__file__))
+warnings.simplefilter("ignore")
+import numpy as np
+import cadquery as cq
+import spec
+from common import OUT, STL_DIR, VIEWS, C_BOUGHT, C_OWNED, C_PRINTED, C_DARK, C_ALU
+import base, mast, arm, head
+
+PROJ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SUBS = {"base": base, "mast": mast, "arm": arm, "head": head}
+POSES = {"stow": spec.POSE_STOW, "default": spec.DEFAULT_POSE, "high_reach": spec.POSE_HIGH_REACH}
+PAYLOAD = 0.5                                   # kg, LOAD_REQ / task: every pose is evaluated without and with it at the TCP
+G = 9.81
+STAGE = "misc"
+REPORTS = {s: json.load(open(os.path.join(OUT, f"{s}_report.json"))) for s in SUBS}
+JOINTS = {s: json.load(open(os.path.join(OUT, f"{s}_joints.json"))) for s in SUBS}
+T0 = time.time()
+
+# limits taken from the subsystem joint files (the spec still carries the rev2 numbers - see report change requests)
+MJ = JOINTS["mast"]["joints"]["z_arm"]
+Z_HARD = tuple(MJ["range"])                     # 290 / 985 (mast hard stops)
+Z_SOFT = tuple(MJ["software_range"])            # 300 / 975
+AJ = JOINTS["arm"]["joints"]
+R_SOFT = tuple(AJ["reach"]["range"])            # 0 / 339
+R_HARD = tuple(AJ["reach"]["hard_stops"])       # -3 / 342
+HJ = JOINTS["head"]["joints"]["pan_deg"]
+PAN_SOFT = tuple(HJ["range_soft_deg"])          # -130 / 130
+PAN_MECH = tuple(HJ["range_mech_deg"])          # -135 / 135
+PAN_ORIGIN = tuple(HJ["origin"])                # (-165, -85, 1166.5)
+GRIP_PIVOT_DXY = (arm.GX - spec.TCP_RETRACTED_X, arm.PIV_Y - spec.ARM_Y)   # driven-finger pivot relative to the TCP: (-28, +37)
+THETA = lambda g: -45.0 + 94.5 * g              # driven finger angle (deg) vs grip_open (arm_joints.json)
+G_PARALLEL = 45.0 / 94.5                        # grip_open at theta 0 (parallel jaws, 55 mm)
+
+# Integration edits / interface mismatches fixed in THIS stream (file + reason). Filled by hand after reviewing the runs.
+EDITS = [
+    "`cad/src/assembly.py` rewritten for the rev3 subsystems: rev2 worm/omega lift, 163 mm arm clamp, two-finger gripper and head tilt axis removed; joint "
+    "ranges now come from `cad/out/{mast,arm,head}_joints.json` (spec.py still has rev2 values): lift 290..985 hard / 300..975 soft (spec 300..1000), reach "
+    "-3..342 hard / 0..339 soft (spec 330), pan +-135 mech / +-130 soft (spec +-180), tilt fixed -40 (spec poses carry -20/-30/-35, ignored).",
+    "`cad/src/assembly.py` stability: base rev G contacts (rear caster contact (0,-160) inward trail, front caster = catch wheel 11 mm up at (0,+160), rear "
+    "fixed skids (+-165,-160) at 20 mm, NO front skids) replace the rev2 4-roller hull; added the forward-rock check and 0.5 kg payload at every pose.",
+    "`cad/src/assembly.py` mock shelf: target can moved from (500,-110) to the HIGH_REACH grasp centre (610,-114), Ø40, so HIGH_REACH really holds it; "
+    "contacts with `item_target*` count as the intended grasp (none occur at grip_open 0.4).",
+    "`sw/ws/src/autocart_description/urdf/autocart.urdf` (new, generated): contract frame numbers updated to the integrated CAD - laser 0.212 -> 0.234 m "
+    "(base LIDAR_XY (0,234)), cliff_tof (0.230,0,0.022, pitch pi/2) -> (0.252,0,0.023, pitch 0.960: the sensor is tilted 35 deg forward of vertical), imu "
+    "z 0.075 -> 0.0746, head_pan origin (-0.110, 0.165, 1.065) -> (-0.085, 0.165, 1.1215) (servo axis 25 mm forward of the mast axis, horn top z 1166.5), "
+    "head_tilt (0,0,0.125) -> (0.0373, 0.030, 0.0355) pitch 0.698 fixed; limits lift 0.300..0.975, arm 0..0.339, pan +-2.269, gripper gap 0..0.107; "
+    "wheel effort 1.18 N m (elec rev C2 DRV8871 ILIM 2.13 A) - note motors.json's kt x ilim gives 1.41, the elec table's 1.18 is net of the no-load current.",
+    "Gripper interface: arm REV4 is a single-acting jaw with a revolute driven finger but the contract's `gripper_joint` is a fingertip GAP: URDF keeps the "
+    "gap joint and drives `left_finger_link` (driven fin-ray, +Y side = left when looking along the approach) as a revolute mimic; `right_finger_link` = "
+    "the fixed fin-ray (fixed joint). MJCF: prismatic driven jaw on the same gap scale.",
+    "`sim/model/autocart.xml` (new, generated) to the sim README contract: casters are real swivel + wheel joints at the inward-trail position (front "
+    "11 mm up), rear skids as `antitip_*` spheres, lidar puck in group 3, battery/laptop as mass geoms on base_footprint (com_x mod still works), lift "
+    "self-locking modelled by the position hold (no double-counted screw friction, see the file comment).",
+]
+
+
+def log(*a):
+    print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
+
+
+# ------------------------------------------------------------------ mock shelf
+def _box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+TARGET = dict(x=spec.TCP_RETRACTED_X + spec.POSE_HIGH_REACH["reach"] + 20.0, y=-114.0, d=40.0, h=120.0)
+
+
+def shelf_parts():
+    """spec.SHELF: two 18 mm boards (tops 350 / 850), two 18 mm uprights, 6 mm back, three boxes clear of the arm line and
+    a Ø40 target can at the HIGH_REACH grasp centre (TCP + 20 mm, touching the fixed jaw face y -135 + 1)."""
+    S = spec.SHELF
+    x0, x1 = S["front_face_x"], S["front_face_x"] + S["depth"]
+    y0, y1 = S["y"]
+    t = S["board_thk"]
+    top = max(S["board_top_z"]) + 250
+    P = [(f"board_z{int(zt)}", _box(x0, x1, y0 + t, y1 - t, zt - t, zt)) for zt in S["board_top_z"]]
+    P += [("upright_ny", _box(x0, x1, y0, y0 + t, 0, top)), ("upright_py", _box(x0, x1, y1 - t, y1, 0, top)),
+          ("back_panel", _box(x1 - 6, x1, y0 + t, y1 - t, 0, top))]
+    P += [("item_box_upper_a", _box(470, 550, 20, 100, 850, 1040)),
+          ("item_box_upper_b", _box(450, 530, -330, -230, 850, 970)),
+          ("item_box_lower_a", _box(460, 560, -260, -170, 350, 470)),
+          ("item_target_can", cq.Workplane("XY").circle(TARGET["d"] / 2).extrude(TARGET["h"]).translate((TARGET["x"], TARGET["y"], 850)))]
+    return P
+
+
+SHELF_COL = cq.Color(0.80, 0.68, 0.50)
+ITEM_COL = cq.Color(0.85, 0.30, 0.30)
+
+
+# ------------------------------------------------------------------ parts
+def _shape(wp):
+    if isinstance(wp, cq.Workplane):
+        v = [x for x in wp.vals() if isinstance(x, cq.Shape)]
+        return v[0] if len(v) == 1 else cq.Compound.makeCompound(v)
+    return wp
+
+
+_SUBCACHE = {}
+
+
+def sub_parts(s, pose):
+    keys = {"base": (), "mast": ("z_arm",), "arm": ("z_arm", "reach", "grip_open"), "head": ("pan_deg",)}[s]
+    k = (s,) + tuple(float(pose[x]) for x in keys)
+    if k not in _SUBCACHE:
+        _SUBCACHE[k] = [(n, prov, _shape(w)) for n, prov, w in SUBS[s].parts(pose)]
+    return _SUBCACHE[k]
+
+
+def all_parts(pose):
+    return [(s, n, prov, sh) for s in SUBS for n, prov, sh in sub_parts(s, pose)]
+
+
+def reach_used(pose):
+    return arm.clamp_pose(pose)[1]
+
+
+def tcp(pose):
+    return (spec.TCP_RETRACTED_X + reach_used(pose), spec.ARM_Y, pose["z_arm"])
+
+
+# ------------------------------------------------------------------ interference engine
+INTENDED = [
+    ("head/m5x20_shcs_mast_*", "mast/mast_2040x1000", "head M5x20 threaded into the mast's tapped centre bores (spec MAST_TOP_BORES_XY)"),
+    ("arm/*", "shelf/item_target*", "intended grasp: the target can sits in the jaw at HIGH_REACH"),
+]
+
+
+def _intended(a, b):
+    for pa, pb, why in INTENDED:
+        if (fnmatch.fnmatch(a, pa) and fnmatch.fnmatch(b, pb)) or (fnmatch.fnmatch(b, pa) and fnmatch.fnmatch(a, pb)):
+            return why
+    return None
+
+
+_BB = {}
+
+
+def _bb(sh):
+    k = id(sh)
+    if k not in _BB:
+        b = sh.BoundingBox()
+        _BB[k] = (sh, (b.xmin, b.ymin, b.zmin, b.xmax, b.ymax, b.zmax))
+    return _BB[k][1]
+
+
+_IX = {}
+
+
+def _ivol(sa, sb):
+    k = (id(sa), id(sb))
+    if k not in _IX:
+        try:
+            _IX[k] = sa.intersect(sb).Volume()
+        except Exception:
+            _IX[k] = -1.0
+    return _IX[k]
+
+
+def cross_hits(A, B, min_vol=0.5):
+    out = []
+    for a, sa in A:
+        ba = _bb(sa)
+        for b, sb in B:
+            bb = _bb(sb)
+            if ba[3] < bb[0] or bb[3] < ba[0] or ba[4] < bb[1] or bb[4] < ba[1] or ba[5] < bb[2] or bb[5] < ba[2]:
+                continue
+            v = _ivol(sa, sb)
+            if v > min_vol or v < 0:
+                out.append([a, b, round(v, 1), _intended(a, b)])
+    return out
+
+
+_SHELF = None
+
+
+def shelf_shapes():
+    global _SHELF
+    if _SHELF is None:
+        _SHELF = [(f"shelf/{n}", _shape(w)) for n, w in shelf_parts()]
+    return _SHELF
+
+
+def global_interferences(pose):
+    P = all_parts(pose)
+    by = {s: [(f"{s}/{n}", sh) for ss, n, _, sh in P if ss == s] for s in SUBS}
+    hits = []
+    names = list(SUBS)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            hits += cross_hits(by[names[i]], by[names[j]])
+    robot = [x for s in names for x in by[s]]
+    return hits, cross_hits(robot, shelf_shapes())
+
+
+# ------------------------------------------------------------------ sweeps
+MAST_MOVING = set(MJ["rigid_parts"]) | {p["part"] for p in MJ["stretch_parts"]} | set(MJ["half_speed_parts"])
+LIFT_Z = [Z_HARD[0], Z_SOFT[0], 400.0, 500.0, 600.0, 700.0, 800.0, 850.0, 900.0, Z_SOFT[1], Z_HARD[1]]
+
+
+def lift_sweep():
+    """z_arm hard-low .. hard-high at reach 0 and the software max (339). Arm + mast carriage/ribbon vs base/head (and arm vs
+    every mast part); shelf contacts are planning information (where the arm may not be at that reach)."""
+    res = []
+    for reach in (0.0, R_SOFT[1]):
+        for z in LIFT_Z:
+            pose = dict(spec.DEFAULT_POSE, z_arm=float(z), reach=reach)
+            P = all_parts(pose)
+            arm_p = [(f"arm/{n}", sh) for s, n, _, sh in P if s == "arm"]
+            mast_mv = [(f"mast/{n}", sh) for s, n, _, sh in P if s == "mast" and f"mast/{n}" in MAST_MOVING]
+            mast_all = [(f"mast/{n}", sh) for s, n, _, sh in P if s == "mast"]
+            others = [(f"{s}/{n}", sh) for s, n, _, sh in P if s in ("base", "head")]
+            hits = cross_hits(arm_p, mast_all + others) + cross_hits(mast_mv, others)
+            sh_hits = cross_hits(arm_p + mast_mv, shelf_shapes())
+            lo = min(_bb(sh)[2] for _, sh in arm_p)
+            hi = max(_bb(sh)[5] for _, sh in arm_p)
+            head_lo = min(_bb(sh)[2] for s, n, _, sh in P if s == "head" and not n.startswith(("m5x20", "mast_sleeve")))   # bolts sit inside the mast
+            res.append(dict(z_arm=z, reach=reach, hits=hits, shelf_hits=sh_hits, arm_z_span=[round(lo, 1), round(hi, 1)],
+                            gap_arm_top_to_head_mm=round(head_lo - hi, 1)))
+            log(f"  lift z {z} reach {reach}: hits {[h[:3] for h in hits if not h[3]]} shelf {[(h[0], h[1]) for h in sh_hits]}")
+    return res
+
+
+PAN_LIST = [PAN_MECH[0], PAN_SOFT[0], -90.0, -45.0, 0.0, 45.0, 90.0, PAN_SOFT[1], PAN_MECH[1]]
+
+
+def pan_sweep(pk):
+    base_pose = POSES[pk]
+    others = [(f"{s}/{n}", sh) for s, n, _, sh in all_parts(base_pose) if s != "head"]
+    res = []
+    for pan in PAN_LIST:
+        pose = dict(base_pose, pan_deg=float(pan))
+        hp = [(f"head/{n}", sh) for n, _, sh in sub_parts("head", pose)]
+        hits = cross_hits([x for x in hp if x[0] in HJ["parts"]], others + shelf_shapes())   # moving parts only (fixed ones: stage checks)
+        # swept radius of the moving head parts about the pan axis
+        r = 0.0
+        for n, sh in hp:
+            if n in HJ["parts"]:
+                vs, _ = sh.tessellate(1.0)
+                r = max([r] + [math.hypot(v.x - PAN_ORIGIN[0], v.y - PAN_ORIGIN[1]) for v in vs])
+        res.append(dict(pan=pan, hits=hits, swept_r=round(r, 1)))
+        log(f"  pan {pk} {pan}: {[h for h in hits if not h[3]]}")
+    return res
+
+
+# ------------------------------------------------------------------ mass / CG / inertia
+def _com(sh):
+    try:
+        c = cq.Shape.centerOfMass(sh)
+    except Exception:
+        c = sh.Center()
+    return (c.x, c.y, c.z)
+
+
+ARM_MOVING_PARTS = set(AJ["reach"]["parts"])
+
+
+def _rname(s, e):
+    return e["name"].split("/", 1)[1] if e["name"].startswith(s + "/") else e["name"]
+
+
+def mass_items(pose, payload=0.0):
+    """[(label, kg, (x, y, z), shape_or_None)] at this pose: report masses, CG from each part's geometry at the pose
+    (lumped report items at their report CG; arm lumps at the arm CG; head lumps at the pan axis)."""
+    geo = {(s, n): sh for s, n, _, sh in all_parts(pose)}
+    items, unplaced, arm_geo = [], [], []
+    for s in SUBS:
+        for e in REPORTS[s]["parts"]:
+            m = e.get("mass_kg") or 0.0
+            n = _rname(s, e)
+            if "NOT on the" in n or "bench" in n:
+                continue
+            if (s, n) in geo:
+                sh = geo[(s, n)]
+                c = _com(sh)
+                items.append((f"{s}/{n}", m, c, sh))
+                if s == "arm":
+                    arm_geo.append((n, m, c))
+            elif e.get("cg_mm"):
+                items.append((f"{s}/{n[:40]} (lumped)", m, tuple(e["cg_mm"]), None))
+            else:
+                unplaced.append((s, n, m))
+    car = [(n, m, c) for n, m, c in arm_geo if n not in ARM_MOVING_PARTS]
+    mov = [(n, m, c) for n, m, c in arm_geo if n in ARM_MOVING_PARTS]
+    cgf = lambda L: tuple(sum(m * c[i] for _, m, c in L) / sum(m for _, m, _ in L) for i in range(3))
+    cg_car, cg_mov = cgf(car), cgf(mov)
+    m_car, m_mov = sum(m for _, m, _ in car), sum(m for _, m, _ in mov)
+    for s, n, m in unplaced:
+        if s == "arm":       # lumped fasteners: split carriage / moving by mass
+            items.append((f"arm/{n[:24]} (lumped, carriage share)", m * m_car / (m_car + m_mov), cg_car, None))
+            items.append((f"arm/{n[:24]} (lumped, moving share)", m * m_mov / (m_car + m_mov), cg_mov, None))
+        elif s == "head":
+            items.append((f"head/{n[:30]} (lumped, pan axis)", m, (PAN_ORIGIN[0], PAN_ORIGIN[1], 1150.0), None))
+        else:
+            items.append((f"{s}/{n[:30]} (UNPLACED at origin)", m, (0.0, 0.0, 0.0), None))
+    ab = REPORTS["arm"]["mass_breakdown"]
+    s75 = ab["with_structural_print_density_075"]
+    items.append(("arm/adder: structural print 0.75 (carriage)", round(s75["carriage"] - ab["carried_by_lift_carriage"]["mass_kg"], 4), cg_car, None))
+    items.append(("arm/adder: structural print 0.75 (moving)", round(s75["moving"] - ab["moving_stage_plus_gripper"]["mass_kg"], 4), cg_mov, None))
+    hp = REPORTS["head"]["planning_mass"]["mass_kg"]
+    hsum = sum(m for lab, m, _, _ in items if lab.startswith("head/"))
+    if hp - hsum > 1e-3:
+        items.append(("head/adder: planning mass", round(hp - hsum, 4), (PAN_ORIGIN[0], PAN_ORIGIN[1], 1150.0), None))
+    if payload:
+        items.append((f"payload {payload} kg at TCP", payload, tcp(pose), None))
+    return items
+
+
+def cg_of(items):
+    M = sum(it[1] for it in items)
+    return M, tuple(sum(it[1] * it[2][i] for it in items) / M for i in range(3))
+
+
+def group_totals(items):
+    d = {}
+    for it in items:
+        k = "payload" if it[0].startswith("payload") else it[0].split("/")[0]
+        d.setdefault(k, []).append(it)
+    return {k: cg_of(v) for k, v in d.items()}
+
+
+# ------------------------------------------------------------------ stability (base rev G contacts)
+_SI = REPORTS["base"]["stability_for_integrator"]
+WHEELS = [tuple(p[:2]) for p in _SI["contacts_mm"]["wheels"]]                     # (+-190, 0)
+CASTERS = [tuple(p[:2]) for p in _SI["contacts_mm"]["caster_contacts_used"]]      # (0, +-160) inward trail (worst case)
+SKIDS = [tuple(p) for p in _SI["skid_contact_points_mm"]]                         # (-165,-160,20), (165,-160,20)
+FRONT_CATCH_GAP = base.FRONT_CASTER_LIFT                                          # 11 mm
+CF = [c for c in CASTERS if c[1] > 0][0]
+CB = [c for c in CASTERS if c[1] < 0][0]
+DIAMOND = [(190.0, 0.0), CF, (-190.0, 0.0), CB]
+DIAMOND_NAMES = ["R wheel - front caster", "front caster - L wheel", "L wheel - rear caster", "rear caster - R wheel"]
+ARM_FORCE = REPORTS["arm"]["belt_force"]
+ARM_TCP_CAP_N = ARM_FORCE["tmc2209"]["tcp_push_at_cap_N"]                         # 8 N (Vref-set stall)
+ARM_TCP_FULL_N = ARM_FORCE["belt_force_at_holding_torque_N"]                      # 62.8 N if the Vref cap is lost
+
+
+def _sd(p, a, b):
+    ex, ey = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(ex, ey)
+    return (ex * (p[1] - a[1]) - ey * (p[0] - a[0])) / L, (ey / L, -ex / L)
+
+
+def stability(M, cg, t, poly, names, z_contact=0.0):
+    edges = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        d, nrm = _sd(cg[:2], a, b)
+        dt, _ = _sd(t[:2], a, b)
+        load = (M * d / -dt) if (dt < 0 < d) else None
+        h = t[2] - z_contact
+        edges.append(dict(edge=names[i], margin_mm=round(d, 1), tcp_to_edge_mm=round(dt, 1), normal=[round(nrm[0], 4), round(nrm[1], 4)],
+                          tip_load_at_tcp_kg=None if load is None else round(load, 2),
+                          push_N_at_tcp_h=round(M * G * d / h, 1) if d > 0 else 0.0,
+                          tilt_deg=round(math.degrees(math.atan2(d, cg[2] - z_contact)), 1),
+                          lat_accel_g=round(d / (cg[2] - z_contact), 3)))
+    crit = min(edges, key=lambda e: e["margin_mm"])
+    loads = [e for e in edges if e["tip_load_at_tcp_kg"] is not None]
+    dpush = {}
+    for k, u in {"-X": (-1, 0), "+X": (1, 0), "+Y": (0, 1), "-Y": (0, -1)}.items():
+        best = None
+        for e in edges:
+            c = u[0] * e["normal"][0] + u[1] * e["normal"][1]
+            if c > 1e-6 and e["margin_mm"] > 0:
+                f = M * G * e["margin_mm"] / ((t[2] - z_contact) * c)
+                if best is None or f < best[0]:
+                    best = (round(f, 1), e["edge"])
+        dpush[k] = best
+    return dict(edges=edges, critical=crit, min_tip_load=min(loads, key=lambda e: e["tip_load_at_tcp_kg"]) if loads else None,
+                min_push=min(edges, key=lambda e: e["push_N_at_tcp_h"]), dir_push=dpush)
+
+
+def _rot_about_edge(p, a, b, ang):
+    k = np.array([b[0] - a[0], b[1] - a[1], 0.0]); k /= np.linalg.norm(k)
+    v = np.array(p, dtype=float) - np.array([a[0], a[1], 0.0])
+    v = v * math.cos(ang) + np.cross(k, v) * math.sin(ang) + k * np.dot(k, v) * (1 - math.cos(ang))
+    return tuple(v + np.array([a[0], a[1], 0.0]))
+
+
+def rocked_stability(M, cg, t):
+    """Rear edges only (base rev G has fixed skids at the two REAR corners, none at the front): after the robot rocks about
+    a rear diamond edge until that corner's skid (lowest 20 mm) touches, the support is (edge wheel, rear caster, skid).
+    CG/TCP rotate with the robot. Returns margins and the push at TCP height that carries it over the skid."""
+    skid = {"L wheel - rear caster": SKIDS[0] if SKIDS[0][0] < 0 else SKIDS[1], "rear caster - R wheel": SKIDS[1] if SKIDS[1][0] > 0 else SKIDS[0]}
+    out = []
+    for i, name in enumerate(DIAMOND_NAMES):
+        if name not in skid:
+            continue
+        a, b = DIAMOND[i], DIAMOND[(i + 1) % 4]
+        r = skid[name]
+        d_r, _ = _sd(r[:2], a, b)
+        ang = math.atan2(r[2], -d_r)
+        cg2, t2, r2 = (_rot_about_edge(p, a, b, ang) for p in (cg, t, r))
+        tri = [a, (r2[0], r2[1]), b]
+        best = None
+        for j, nm in ((0, f"{name.split(' - ')[0]} - skid"), (1, f"skid - {name.split(' - ')[1]}")):
+            d, nrm = _sd(cg2[:2], tri[j], tri[j + 1])
+            d = float(d)
+            push = M * G * d / float(t2[2]) if d > 0 else 0.0
+            e = dict(edge=nm, margin_mm=round(d, 1), push_N_at_tcp_h=round(push, 1), tilt_further_deg=round(math.degrees(math.atan2(d, cg2[2])), 1))
+            if best is None or e["margin_mm"] < best["margin_mm"]:
+                best = e
+        out.append(dict(rocked_about=name, rock_deg=round(math.degrees(ang), 2), cg_rocked=[round(float(v), 1) for v in cg2], weakest=best))
+    return out
+
+
+def forward_rock(M, cg):
+    """Statics on the tripod (wheels + rear caster; front caster 11 mm up). Braking deceleration that unloads the rear caster
+    and rocks the robot onto the front catch caster, and the rock angle."""
+    d = -cg[1]                                   # CG behind the axle line (y = 0)
+    ang = math.degrees(math.atan2(FRONT_CATCH_GAP, CF[1]))
+    return dict(cg_behind_axle_mm=round(d, 1), decel_to_rock_g=round(d / cg[2], 3), decel_to_rock_m_s2=round(G * d / cg[2], 2),
+                rock_angle_deg=round(ang, 2), rear_caster_load_N=round(M * G * d / -CB[1], 1))
+
+
+# ------------------------------------------------------------------ ground clearance
+CLEAR_EXEMPT = ("wheel_L", "wheel_R", "hub_L", "hub_R", "caster_F", "caster_B", "antitip_skid")
+
+
+def ground_clearance(pose):
+    rows = []
+    for s, n, _, sh in all_parts(pose):
+        rows.append((round(_bb(sh)[2], 1), f"{s}/{n}", n.startswith(CLEAR_EXEMPT)))
+    rows.sort()
+    req = spec.TERRAIN_REQ["min_ground_clearance_mm"]
+    viol = [r for r in rows if not r[2] and r[0] < req - 0.05]
+    lowest = [r for r in rows if not r[2]][:6]
+    exempt = [r for r in rows if r[2]]
+    return dict(required_mm=req, violations=viol, lowest_non_exempt=lowest,
+                exempt_lowest=sorted({(r[1].split("/")[1][:12], r[0]) for r in exempt}, key=lambda x: x[1])[:8])
+
+
+# ------------------------------------------------------------------ reach / shelf windows
+def reach_check():
+    S = spec.SHELF
+    face = S["front_face_x"]
+    rmax = R_SOFT[1]
+    pose = dict(spec.DEFAULT_POSE, z_arm=600.0, reach=rmax, grip_open=1.0)
+    P = [(n, sh) for n, _, sh in sub_parts("arm", pose)]
+    past = [(n, _bb(sh)) for n, sh in P if _bb(sh)[3] > face]
+    zlo = min(b[2] for _, b in past) - 600.0
+    zhi = max(b[5] for _, b in past) - 600.0
+    xmax = max(_bb(sh)[3] for _, sh in P)
+    fixed_tip = max(_bb(sh)[3] for n, sh in P if n not in ARM_MOVING_PARTS and not n.startswith("ribbon"))
+    tcp_max = spec.TCP_RETRACTED_X + rmax
+    grasp_c = tcp_max + 20.0
+    boards = sorted(S["board_top_z"])
+    t = S["board_thk"]
+    windows = []
+    for i, zt in enumerate(boards):
+        lo = zt - zlo + 5.0
+        hi = (boards[i + 1] - t - zhi - 5.0) if i + 1 < len(boards) else Z_SOFT[1]
+        windows.append(dict(board_top=zt, z_arm_min=round(lo, 1), z_arm_max=round(min(hi, Z_SOFT[1]), 1),
+                            feasible=bool(lo <= min(hi, Z_SOFT[1]) and lo >= Z_SOFT[0])))
+    return dict(spec_REACH_MAX=spec.REACH_MAX, achieved_soft=rmax, hard_stops=list(R_HARD), tcp_x_range=[spec.TCP_RETRACTED_X, tcp_max],
+                requirement_tcp_x=560.0, meets_560=tcp_max >= 560.0, margin_mm=tcp_max - 560.0,
+                grasp_centre_x_max=grasp_c, depth_behind_face_max=grasp_c - face, items_required_behind_face=[50, 150],
+                fingertip_x_max=round(xmax, 1), fixed_spine_tip_x=round(fixed_tip, 1),
+                parts_past_face_z_rel=[round(zlo, 1), round(zhi, 1)], shelf_windows=windows,
+                lift_soft=list(Z_SOFT), lift_hard=list(Z_HARD), spec_z=[spec.Z_ARM_MIN, spec.Z_ARM_MAX])
+
+
+# ------------------------------------------------------------------ lidar
+def lidar_arc(pose):
+    lx, ly = base.LIDAR_XY
+    zs = base.LIDAR_SCAN_Z
+    slab = cq.Solid.makeBox(1400, 1400, 2.0, pnt=cq.Vector(-700, -700, zs - 1.0))
+    shadows = []
+    for s, n, _, sh in all_parts(pose):
+        if n in ("rplidar_c1",):
+            continue
+        b = _bb(sh)
+        if b[2] > zs + 1 or b[5] < zs - 1:
+            continue
+        try:
+            cut = sh.intersect(slab)
+            if cut.Volume() < 1e-3:
+                continue
+            vs, _ = cut.tessellate(0.5)
+        except Exception:
+            continue
+        ang = [math.degrees(math.atan2(v.y - ly, v.x - lx)) for v in vs if math.hypot(v.x - lx, v.y - ly) > 32]
+        if not ang:
+            continue
+        a0 = ang[0]
+        rel = [((a - a0 + 180) % 360) - 180 for a in ang]
+        shadows.append((f"{s}/{n}", round(a0 + min(rel), 1), round(a0 + max(rel), 1)))
+    iv = []
+    for _, lo, hi in shadows:
+        lo2 = ((lo + 180) % 360) - 180
+        hi2 = lo2 + (hi - lo)
+        iv += [(lo2, 180.0), (-180.0, hi2 - 360)] if hi2 > 180 else [(lo2, hi2)]
+    iv.sort()
+    merged = []
+    for lo, hi in iv:
+        if merged and lo <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], hi)
+        else:
+            merged.append([lo, hi])
+    blocked = sum(h - l for l, h in merged)
+    return dict(shadows=shadows, merged=[[round(a, 1), round(b, 1)] for a, b in merged], blocked=round(blocked, 1), clear=round(360 - blocked, 1))
+
+
+# ------------------------------------------------------------------ printed parts
+def stl_bbox(path):
+    with open(path, "rb") as f:
+        data = f.read()
+    mn, mx = [1e9] * 3, [-1e9] * 3
+    if data[:5] == b"solid" and b"facet" in data[:400]:
+        for line in data.decode(errors="ignore").splitlines():
+            line = line.strip()
+            if line.startswith("vertex"):
+                v = [float(t) for t in line.split()[1:4]]
+                mn = [min(a, b) for a, b in zip(mn, v)]; mx = [max(a, b) for a, b in zip(mx, v)]
+    else:
+        n = struct.unpack("<I", data[80:84])[0]
+        V = np.frombuffer(data[84:84 + 50 * n], dtype=np.dtype([("n", "<3f4"), ("v", "<3f4", (3,)), ("a", "<u2")]), count=n)["v"].reshape(-1, 3)
+        mn, mx = V.min(0).tolist(), V.max(0).tolist()
+    return [round(mx[i] - mn[i], 1) for i in range(3)]
+
+
+def printed_list():
+    bed = spec.PRINT_BED
+    rows = []
+    for p in sorted(glob.glob(os.path.join(STL_DIR, "*.stl"))):
+        bn = os.path.basename(p)[:-4]
+        if "__" not in bn:
+            continue
+        sub, name = bn.split("__", 1)
+        dims = stl_bbox(p)
+        fits = all(sorted(dims)[i] <= sorted(bed)[i] for i in range(3))
+        rows.append([sub, name, dims, fits, "fixture/fallback (not on robot)" if ("bench" in name or "FALLBACK" in name) else ""])
+    return rows
+
+
+# ------------------------------------------------------------------ STEP / render
+SHELF_COL_RENDER = cq.Color(0.80, 0.68, 0.50, 0.22)
+
+
+def full_assembly(pk, for_render=False, payload=True):
+    pose = POSES[pk]
+    a = cq.Assembly(name=f"AutoCart_{pk}")
+    for s, mod in SUBS.items():
+        a.add(mod.build(pose), name=s)
+    sh = cq.Assembly(name="shelf")
+    for n, w in shelf_parts():
+        if n.startswith("item_target") and pk != "high_reach":
+            continue
+        sh.add(w, name=f"shelf/{n}", color=ITEM_COL if n.startswith("item") else (SHELF_COL_RENDER if for_render else SHELF_COL))
+    a.add(sh, name="shelf")
+    return a
+
+
+def render_views(assy, prefix, views=("iso", "front", "right", "top", "rear_iso"), size=(1400, 1050)):
+    import vtk
+    from cadquery.occ_impl.assembly import toVTK
+    ren = toVTK(assy, tolerance=0.4, angularTolerance=0.35)
+    ren.SetBackground(1, 1, 1)
+    win = vtk.vtkRenderWindow(); win.SetOffScreenRendering(1); win.AddRenderer(ren); win.SetSize(*size)
+    paths = []
+    for v in views:
+        cam = ren.GetActiveCamera()
+        d, up = VIEWS[v]
+        cam.SetFocalPoint(0, 0, 0); cam.SetPosition(*d); cam.SetViewUp(*up)
+        cam.SetParallelProjection(v not in ("iso", "rear_iso"))
+        ren.ResetCamera(); cam.Zoom(1.1)
+        win.Render()
+        f = vtk.vtkWindowToImageFilter(); f.SetInput(win); f.ReadFrontBufferOff(); f.Update()
+        w = vtk.vtkPNGWriter(); p = f"{prefix}_{v}.png"; w.SetFileName(p); w.SetInputConnection(f.GetOutputPort()); w.Write()
+        paths.append(p)
+    return paths
+
+
+# ------------------------------------------------------------------ joint groups (web explorer + robot description)
+DRIVEN = set(AJ["grip_open"]["members"][0]["parts"])          # finger_root_driven, finray_driven
+FIXED_FINGER = {"finger_root_fixed", "finray_fixed"}
+MAST_RIGID = {p.split("/", 1)[1] for p in MJ["rigid_parts"]}
+MAST_FLEX = {p["part"].split("/", 1)[1] for p in MJ["stretch_parts"]} | {p.split("/", 1)[1] for p in MJ["half_speed_parts"]}
+SCREW = {p.split("/", 1)[1] for cr in MJ["coupled_rotations"] if "lead_screw" in str(cr["parts"]) for p in cr["parts"]}
+HEAD_PAN = {p.split("/", 1)[1] for p in HJ["parts"]}
+
+
+def web_group(s, n):
+    if s == "base":
+        if n in ("wheel_L", "hub_L"): return "wheel_L"
+        if n in ("wheel_R", "hub_R"): return "wheel_R"
+        if n in ("caster_F", "caster_B"): return n
+        return "static"
+    if s == "mast":
+        if n in MAST_RIGID: return "lift_carriage"
+        if n in MAST_FLEX: return "lift_flex"
+        if n in SCREW: return "lead_screw"
+        return "static"
+    if s == "arm":
+        if n in DRIVEN: return "gripper_driven"
+        if n in ARM_MOVING_PARTS: return "arm_moving"
+        return "lift_carriage"
+    if s == "head":
+        return "head_pan" if n in HEAD_PAN else "static"
+    return "static"
+
+
+def _colour_class(s, n, prov):
+    if (s == "base" and base._is_alu(n)) or n.startswith(("mast_2040", "brace_2020", "spine_2020", "bar_2020", "axle_strip")):
+        return "alu"
+    if s == "base" and n == "rplidar_c1":
+        return "lidar"
+    return {"bought": "bought", "owned": "owned", "printed": "printed"}.get(prov, "dark")
+
+
+CLS_RGBA = {"alu": (0.78, 0.80, 0.82, 1), "printed": (0.18, 0.56, 0.51, 1), "bought": (0.89, 0.44, 0.12, 1),
+            "owned": (0.55, 0.58, 0.62, 1), "dark": (0.15, 0.15, 0.17, 1), "lidar": (0.10, 0.10, 0.11, 1)}
+
+
+def _tess(sh, tol, ang):
+    vs, tris = sh.tessellate(tol, ang)
+    if not tris:
+        return None, None
+    return np.array([(v.x, v.y, v.z) for v in vs], dtype=np.float64), np.array(tris, dtype=np.int64)
+
+
+def web_export(tol=0.6, ang=0.6):
+    import trimesh
+    wdir = os.path.join(OUT, "web")
+    os.makedirs(wdir, exist_ok=True)
+    for f in glob.glob(os.path.join(wdir, "*")):
+        os.remove(f)
+    pose = spec.DEFAULT_POSE
+    masses = {}
+    for s in SUBS:
+        for e in REPORTS[s]["parts"]:
+            masses[(s, _rname(s, e))] = (e.get("mass_kg"), e.get("source"))
+    scenes, meta = {}, []
+    for s, n, prov, sh in all_parts(pose):
+        g = web_group(s, n)
+        try:
+            V, F = _tess(sh, tol, ang)
+        except Exception as ex:
+            log("tessellate failed", s, n, ex); continue
+        if V is None:
+            continue
+        cls = _colour_class(s, n, prov)
+        rgba = [int(255 * x) for x in CLS_RGBA[cls][:3]] + [255]
+        m = trimesh.Trimesh(vertices=V.astype(np.float32), faces=F, process=False)
+        m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
+            baseColorFactor=rgba, metallicFactor=0.6 if cls == "alu" else 0.1, roughnessFactor=0.7))
+        node = f"{s}/{n}"
+        scenes.setdefault(g, trimesh.Scene()).add_geometry(m, node_name=node, geom_name=node)
+        mk, src = masses.get((s, n), (None, None))
+        meta.append(dict(name=node, subsystem=s, provenance=prov, group=g, mass_kg=mk, source=src, triangles=int(len(F)), colour=cls))
+    files, sizes = {}, {}
+    for g, sc in scenes.items():
+        p = os.path.join(wdir, f"{g}.glb")
+        sc.export(p)
+        files[g] = f"{g}.glb"
+        sizes[files[g]] = os.path.getsize(p)
+    rig = rig_json(pose, meta, files, sizes)
+    json.dump(rig, open(os.path.join(wdir, "rig.json"), "w"), indent=1)
+    tot = sum(sizes.values())
+    log("web export", sizes, "total MB", round(tot / 1e6, 2))
+    return dict(files=files, sizes=sizes, total_mb=round(tot / 1e6, 2), parts=len(meta), tol=tol, ang=ang,
+                triangles=sum(m["triangles"] for m in meta), groups=sorted(files))
+
+
+def rig_json(p, meta, files, sizes):
+    r = reach_used(p)
+    return {
+        "robot": "AutoCart", "revision": "integration FINAL (base G, mast 3b, arm REV4, head 3.1)",
+        "frame": "CAD global frame (spec.py): X right (shelf/arm side), Y forward, Z up, millimetres. Meshes are stored in this frame "
+                 "(NOT glTF Y-up metres): in three.js put everything under one root with rotation.x = -PI/2 and scale 0.001.",
+        "exported_at_pose": p, "reach_used_at_export": r,
+        "how_to_pose": "Every mesh is already placed at exported_at_pose. For a joint value v apply (v - value_at_export) about/along "
+                       "`axis` through `origin` (origin at the exported pose), parent first (child origins move with the parent). "
+                       "Angles in degrees, + = right-hand rule about the axis.",
+        "groups": {
+            "static": dict(type="fixed", file=files.get("static"), note="base frame/tray/laptop/bin/lidar, mast + lift motor + foot/top, head cradle + servo"),
+            "wheel_L": dict(type="continuous", joint="left_wheel_joint", axis=[1, 0, 0], origin=[-spec.WHEEL_CX, 0.0, spec.AXLE_Z], file=files.get("wheel_L"),
+                            note="ROS axis +y = CAD +X; forward rolling = +rotation about CAD +X... (cosmetic)"),
+            "wheel_R": dict(type="continuous", joint="right_wheel_joint", axis=[1, 0, 0], origin=[spec.WHEEL_CX, 0.0, spec.AXLE_Z], file=files.get("wheel_R")),
+            "caster_F": dict(type="passive swivel", axis=[0, 0, 1], origin=[0.0, base.CASTER_YF, 0.0], file=files.get("caster_F"), note="front catch caster, 11 mm off the floor"),
+            "caster_B": dict(type="passive swivel", axis=[0, 0, 1], origin=[0.0, base.CASTER_YB, 0.0], file=files.get("caster_B")),
+            "lift_carriage": dict(type="prismatic", joint="z_arm", axis=[0, 0, 1], origin=[spec.CARRIAGE_FACE_X, spec.ARM_Y, p["z_arm"]],
+                                  range=list(Z_SOFT), hard_range=list(Z_HARD), value_at_export=p["z_arm"], parent=None, file=files.get("lift_carriage"),
+                                  note="V-wheel carriage + lead nut + the arm's fixed stage (500 spine, stage bracket, arm motor, end cap, ribbon trough)"),
+            "lead_screw": dict(type="rotation coupled to z_arm", axis=[0, 0, 1], origin=MJ["coupled_rotations"][0]["origin"],
+                               deg_per_mm=MJ["coupled_rotations"][0]["deg_per_mm"], file=files.get("lead_screw"), note="Tr8x2 screw + coupler; cosmetic"),
+            "lift_flex": dict(type="stretch (optional)", joint="z_arm", file=files.get("lift_flex"), stretch_parts=MJ["stretch_parts"],
+                              half_speed_parts=MJ["half_speed_parts"], note="mast ribbon rolling loop"),
+            "arm_moving": dict(type="prismatic", joint="reach", axis=[1, 0, 0], origin=[spec.TCP_RETRACTED_X + r, spec.ARM_Y, p["z_arm"]],
+                               range=list(R_SOFT), hard_stops=list(R_HARD), value_at_export=r, parent="lift_carriage", file=files.get("arm_moving"),
+                               note="carrier + 215 bar + gripper frame/servo/ToF + FIXED fin-ray; TCP = origin"),
+            "gripper_driven": dict(type="revolute", joint="grip_open", axis=[0, 0, 1],
+                                   origin=[arm.GX + r, arm.PIV_Y, p["z_arm"]], angle_deg="theta(g) = -45 + 94.5*g (0 = closed stop, 0.476 = parallel 55 mm, 1 = open stop)",
+                                   range_deg=[-45.0, 49.5], value_at_export=p["grip_open"], angle_at_export_deg=round(THETA(p["grip_open"]), 3),
+                                   parent="arm_moving", file=files.get("gripper_driven"), note="single-acting jaw: only the driven finger moves"),
+            "head_pan": dict(type="revolute", joint="pan_deg", axis=[0, 0, 1], origin=list(PAN_ORIGIN), range=list(PAN_SOFT), mech_range=list(PAN_MECH),
+                             value_at_export=p["pan_deg"], parent=None, file=files.get("head_pan"), note="SER0044 direct; tilt FIXED -40 deg (no tilt group)"),
+        },
+        "mesh_bytes": sizes, "parts": meta,
+        "colours": {k: "#%02x%02x%02x" % tuple(int(255 * c) for c in v[:3]) for k, v in CLS_RGBA.items()},
+    }
+
+
+# ================================================================== robot description (URDF + MJCF)
+C2R = np.array([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])     # CAD (X right, Y fwd) -> ROS (x fwd, y left)
+RZm90 = np.array([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])   # Rz(-90 deg)
+REF = dict(z_arm=600.0, reach=150.0, pan_deg=0.0, tilt_deg=-40.0, grip_open=G_PARALLEL)
+
+# link frames: CAD origin (mm) at REF and rotation of the link frame w.r.t. ROS base axes
+LINKS = {
+    "base_link": dict(o=(0.0, 0.0, spec.AXLE_Z), R=np.eye(3)),
+    "mast_link": dict(o=(spec.MAST_AXIS_XY[0], spec.MAST_AXIS_XY[1], spec.DECK_Z), R=np.eye(3)),
+    "left_wheel_link": dict(o=(-spec.WHEEL_CX, 0.0, spec.AXLE_Z), R=np.eye(3)),
+    "right_wheel_link": dict(o=(spec.WHEEL_CX, 0.0, spec.AXLE_Z), R=np.eye(3)),
+    "lift_link": dict(o=(spec.CARRIAGE_FACE_X, spec.ARM_Y, REF["z_arm"]), R=np.eye(3)),
+    "arm_link": dict(o=(spec.TCP_RETRACTED_X + REF["reach"], spec.ARM_Y, REF["z_arm"]), R=np.eye(3)),
+    "left_finger_link": dict(o=(arm.GX + REF["reach"], arm.PIV_Y, REF["z_arm"]), R=np.eye(3)),
+    "right_finger_link": dict(o=(spec.TCP_RETRACTED_X + REF["reach"], spec.ARM_Y, REF["z_arm"]), R=np.eye(3)),
+    "head_pan_link": dict(o=PAN_ORIGIN, R=RZm90),
+    "caster_F": dict(o=(0.0, base.CASTER_YF, 0.0), R=np.eye(3)),       # URDF: part of base_link; MJCF: own bodies (primitives)
+    "caster_B": dict(o=(0.0, base.CASTER_YB, 0.0), R=np.eye(3)),
+}
+
+
+def robot_link(s, n):
+    if s == "base":
+        if n in ("wheel_L", "hub_L"): return "left_wheel_link"
+        if n in ("wheel_R", "hub_R"): return "right_wheel_link"
+        if n in ("caster_F", "caster_B"): return n
+        return "base_link"
+    if s == "mast":
+        if n in MAST_RIGID or n == "ribbon_moving_run": return "lift_link"
+        return "mast_link"
+    if s == "arm":
+        if n in DRIVEN: return "left_finger_link"
+        if n in FIXED_FINGER: return "right_finger_link"
+        if n in ARM_MOVING_PARTS: return "arm_link"
+        return "lift_link"
+    if s == "head":
+        return "head_pan_link" if n in HEAD_PAN else "mast_link"
+    raise KeyError(s)
+
+
+def _to_link(L, P_mm):
+    """CAD points (N,3 mm) -> link frame (m)."""
+    o = np.array(LINKS[L]["o"])
+    M = LINKS[L]["R"].T @ C2R
+    return ((np.asarray(P_mm, float) - o) @ M.T) / 1000.0
+
+
+def _rot_to_link(L):
+    return LINKS[L]["R"].T @ C2R
+
+
+def part_inertia(sh, m):
+    """(com_cad_mm, I_about_com_cad kg*m^2) for a part of mass m with its geometry (uniform density); bbox box fallback."""
+    try:
+        vol = sh.Volume()
+        if vol > 1.0:
+            c = cq.Shape.centerOfMass(sh)
+            I = np.array(cq.Shape.matrixOfInertia(sh), float) * (m / vol) * 1e-6
+            if np.all(np.isfinite(I)) and np.trace(I) > 0:
+                return (c.x, c.y, c.z), I
+    except Exception:
+        pass
+    b = _bb(sh)
+    dx, dy, dz = (b[3] - b[0]) / 1000, (b[4] - b[1]) / 1000, (b[5] - b[2]) / 1000
+    I = m / 12.0 * np.diag([dy * dy + dz * dz, dx * dx + dz * dz, dx * dx + dy * dy])
+    return ((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2), I
+
+
+def link_inertials(items, link_of):
+    """items from mass_items(REF) -> {link: (mass, com_link_m, I_link_about_com)} (parallel-axis combined, rotated to link axes)."""
+    acc = {}
+    for lab, m, c, sh in items:
+        if m <= 0:
+            continue
+        L = link_of(lab)
+        if sh is not None:
+            com, I = part_inertia(sh, m)
+        else:
+            com, I = c, np.zeros((3, 3))
+        acc.setdefault(L, []).append((m, np.array(com, float), I))
+    out = {}
+    for L, lst in acc.items():
+        M = sum(m for m, _, _ in lst)
+        com = sum(m * c for m, c, _ in lst) / M
+        Itot = np.zeros((3, 3))
+        for m, c, I in lst:
+            d = (c - com) / 1000.0
+            Itot += I + m * (np.dot(d, d) * np.eye(3) - np.outer(d, d))
+        R = _rot_to_link(L)
+        Il = R @ Itot @ R.T
+        # floor tiny principal moments (point masses, thin parts) so physics engines accept the tensor
+        w, V = np.linalg.eigh((Il + Il.T) / 2)
+        w = np.maximum(w, max(1e-7, 1e-4 * w.max()))
+        w = np.maximum(w, 0)
+        a, b2, c3 = sorted(w)
+        if c3 > a + b2:                                       # triangle inequality
+            w = w + (c3 - a - b2) / 2 + 1e-9
+        Il = V @ np.diag(w) @ V.T
+        out[L] = (M, _to_link(L, com[None, :])[0], Il)
+    return out
+
+
+def _lab_link(lab):
+    s, rest = lab.split("/", 1)
+    if lab.startswith("payload"):
+        return None
+    if " (lumped" in rest or rest.startswith("adder"):
+        if s == "arm":
+            return "lift_link" if ("carriage" in rest) else "arm_link"
+        if s == "head":
+            return "mast_link"
+        if s == "mast":
+            return "mast_link"
+        return "base_link"
+    return robot_link(s, rest)
+
+
+# ---- simplified collision geometry: union bbox (in link axes) of named part groups
+COLL = {
+    "base_link": {
+        "chassis": ["base/side_rail_*", "base/end_rail_*", "base/member_*", "base/corner_bracket_*", "base/mast_stub*"],
+        "motor_l": ["base/gearmotor_L", "base/motor_bracket_L"], "motor_r": ["base/gearmotor_R", "base/motor_bracket_R"],
+        "battery_cradle": ["base/battery_cradle", "base/battery_EP1210"],
+        "laptop_box": ["base/laptop_P1_gen7", "base/laptop_clip_*", "base/clip_foam_*", "base/laptop_strap"],
+        "storage_bin": ["base/storage_bin"], "lidar_stand": ["base/lidar_stand", "base/tof_wedge", "base/crash_foam_10mm", "base/dropoff_tof*"],
+        "caster_block_f": ["base/caster_block_F"], "caster_block_b": ["base/caster_block_B"],
+    },
+    "mast_link": {
+        "mast": ["mast/mast_2040x1000", "mast/lift_top_*", "mast/top_*", "mast/bearing_608"],
+        "lift_foot": ["mast/nema17_lift", "mast/lift_foot", "mast/coupler", "mast/foot_*", "mast/stop_bottom"],
+        "brace": ["mast/brace_2020", "mast/brace_foot", "mast/brace_top"],
+        "estop": ["mast/estop_mast", "mast/estop_bracket"],
+        "head_base": ["head/head_cradle", "head/pan_servo_SER0044"],
+    },
+    "lift_link": {
+        "carriage": ["mast/carriage_adapter", "mast/v_wheels", "mast/wheel_hardware", "mast/lead_nut", "arm/stage_bracket"],
+        "arm_root": ["arm/motor_plate", "arm/nema17", "arm/gt2_pulley_20t", "arm/pad_rear", "arm/limit_switch*", "arm/idc_fixed"],
+        "arm_spine": ["arm/spine_2020", "arm/end_cap", "arm/pad_front", "arm/bumper_nose", "arm/gt2_idler"],
+    },
+    "arm_link": {
+        "carrier": ["arm/carrier", "arm/bar_2020", "arm/wheel_*", "arm/axle_*", "arm/belt_clamp", "arm/ribbon_bridge_tray"],
+        "gripper": ["arm/gripper_frame", "arm/servo_ser0044", "arm/gripper_board"],
+    },
+    "left_finger_link": {"finger_l": ["arm/finray_driven", "arm/finger_root_driven"]},
+    "right_finger_link": {"finger_r": ["arm/finray_fixed", "arm/finger_root_fixed"]},
+    "head_pan_link": {"camera": ["head/cam_bracket", "head/webcam_C270_PLACEHOLDER"]},
+}
+
+
+def collision_boxes(parts_ref):
+    out = {}
+    for L, groups in COLL.items():
+        for gname, pats in groups.items():
+            pts = []
+            for s, n, _, sh in parts_ref:
+                if any(fnmatch.fnmatch(f"{s}/{n}", p) for p in pats):
+                    b = _bb(sh)
+                    pts += [(x, y, z) for x in (b[0], b[3]) for y in (b[1], b[4]) for z in (b[2], b[5])]
+            if not pts:
+                log("collision group empty", L, gname); continue
+            P = _to_link(L, np.array(pts))
+            lo, hi = P.min(0), P.max(0)
+            out.setdefault(L, []).append((gname, (lo + hi) / 2, (hi - lo) / 2))
+    return out
+
+
+def export_meshes(parts_ref, mesh_dirs, tol=0.5, ang=0.5):
+    """One binary STL per (link, colour class) in the link frame (metres). Returns {link: [(file, cls, ntri)]}."""
+    import trimesh
+    acc = {}
+    for s, n, prov, sh in parts_ref:
+        L = robot_link(s, n)
+        cls = _colour_class(s, n, prov)
+        try:
+            V, F = _tess(sh, tol, ang)
+        except Exception as ex:
+            log("tess fail", s, n, ex); continue
+        if V is None:
+            continue
+        acc.setdefault((L, cls), []).append((_to_link(L, V), F))
+    res = {}
+    for d in mesh_dirs:
+        os.makedirs(d, exist_ok=True)
+        for f in glob.glob(os.path.join(d, "*.stl")):
+            os.remove(f)
+    for (L, cls), lst in sorted(acc.items()):
+        Vs, Fs, off = [], [], 0
+        for V, F in lst:
+            Vs.append(V); Fs.append(F + off); off += len(V)
+        m = trimesh.Trimesh(vertices=np.vstack(Vs), faces=np.vstack(Fs), process=True)
+        fn = f"{L}__{cls}.stl"
+        for d in mesh_dirs:
+            m.export(os.path.join(d, fn))
+        res.setdefault(L, []).append((fn, cls, int(len(m.faces))))
+    return res
+
+
+def _f(v, n=6):
+    out = []
+    for x in v:
+        t = f"{float(x):.{n}f}".rstrip("0").rstrip(".")
+        out.append("0" if t in ("-0", "", "-") else t)
+    return " ".join(out)
+
+
+def _inertia_attrs(I):
+    return (f'ixx="{I[0, 0]:.6g}" ixy="{I[0, 1]:.6g}" ixz="{I[0, 2]:.6g}" iyy="{I[1, 1]:.6g}" iyz="{I[1, 2]:.6g}" izz="{I[2, 2]:.6g}"')
+
+
+def _rpy_from_R(R):
+    """URDF rpy (fixed XYZ) from a rotation matrix."""
+    sy = -R[2, 0]
+    p = math.asin(max(-1.0, min(1.0, sy)))
+    if abs(abs(sy) - 1) < 1e-9:
+        r, y = 0.0, math.atan2(-R[0, 1], R[1, 1])
+    else:
+        r, y = math.atan2(R[2, 1], R[2, 2]), math.atan2(R[1, 0], R[0, 0])
+    return (r, p, y)
+
+
+def sensor_frames():
+    bj = JOINTS["base"]["sensor_frames"]
+    lz = spec.AXLE_Z / 1000.0
+    las = bj["laser"]["origin"]; imu = bj["imu_link"]["origin"]
+    # close-out 2026-11-22: the VL53L4CD cliff ToF is removed (team); base no longer publishes cliff_tof -> no cliff_tof_link
+    cl = bj["cliff_tof"]["origin"] if "cliff_tof" in bj else None
+    tilt = math.radians(bj["cliff_tof"]["rpy_deg"][0]) if cl else 0.0
+    tof = JOINTS["arm"]["sensors"]["vl53l5cx"]["origin_rel_tcp_mm"]
+    hu = JOINTS["head"]["urdf"]
+    return dict(laser=(las[1] / 1000, -las[0] / 1000, las[2] / 1000 - lz), imu=(imu[1] / 1000, -imu[0] / 1000, imu[2] / 1000 - lz),
+                cliff=(cl[1] / 1000, -cl[0] / 1000, cl[2] / 1000 - lz) if cl else None, cliff_pitch=math.pi / 2 - tilt,
+                tof_in_tcp=(tof[0] / 1000, tof[1] / 1000, tof[2] / 1000),     # gripper_tcp: x = approach (CAD +X), y = CAD +Y, z up
+                cam_in_pan=tuple(hu["head_camera_link"]["xyz_m_in_head_pan_link"]), cam_rpy=tuple(hu["head_camera_link"]["rpy_rad"]))
+
+
+def _limits():
+    mot = json.load(open(os.path.join(PROJ, "sim", "harness", "motors.json")))
+    dc = mot["drive_dc"]
+    ls = mot["steppers"]["lift_joint"]
+    tau_w = 1.18          # N*m per wheel at the stock DRV8871 ILIM 2.13 A (elec rev C2 sec. 7: 0.66 N*m/A net of no-load; range 1.06-1.30)
+    w_max = round((12.0 - dc["i_noload_A"] * dc["R_ohm"]) / dc["ke_V_s_per_rad"], 2)
+    lift_hold_N = round(2 * math.pi * ls["hold_Nm_at_rated"] * ls["eff"] / ls["lead_m"], 0)
+    return dict(wheel_effort=tau_w, wheel_vel=w_max,
+                lift_effort=JOINTS["mast"]["urdf"]["lift_joint"]["effort_N"], lift_vel=JOINTS["mast"]["urdf"]["lift_joint"]["velocity_m_s"],
+                lift_vel_cap=JOINTS["mast"]["urdf"]["lift_joint"]["velocity_stretch_m_s"], lift_hold_N_rated=lift_hold_N,
+                arm_effort=ARM_TCP_CAP_N, arm_effort_full=ARM_TCP_FULL_N, arm_vel=0.100,
+                pan_effort=mot["servos"]["head_pan_joint"]["stall_Nm"], pan_vel=JOINTS["head"]["urdf"]["head_pan_link"]["velocity_rad_s"],
+                grip_effort=18.0, grip_vel=0.10)
+
+
+GAP_MAX = 0.107          # m, gap at the grasp centre (x 280 + reach) at the open stop (arm_report gripper.gap_table: 107.4 mm)
+TH_LO, TH_HI = math.radians(-45.0), math.radians(49.5)
+GAP_K = (TH_HI - TH_LO) / GAP_MAX       # rad per m: finger angle = TH_LO + GAP_K * gap (linear two-point fit of the gap table)
+GAP_REF = -TH_LO / GAP_K                # gap at theta 0 (parallel)
+
+
+def write_urdf(path, inert, coll, meshes, lim):
+    sf = sensor_frames()
+    pkg = "package://autocart_description/meshes/visual"
+    L = []
+    A = L.append
+    A('<?xml version="1.0"?>')
+    A("<!--")
+    A("  AutoCart URDF - GENERATED by cad/src/assembly.py (stage `robot`) from the integrated CAD (base rev G, mast rev3b,")
+    A("  arm REV4, head rev3.1). Do not hand-edit: re-run `python3 src/assembly.py robot` from cad/.")
+    A("  Frames/joint names follow sw/CONTRACT.md 2.2/2.4.  CAD -> ROS: x = Y/1000, y = -X/1000, z = Z/1000.")
+    A("  Link masses / CoM / inertia: per-part report masses x part geometry (uniform density) from the CAD, combined per link")
+    A("  (arm incl. the 0.75 structural-print adders; head = planning mass). Visual meshes: meshes/visual/<link>__<colour>.stl")
+    A("  in the link frame (metres). Collision: boxes = bounding boxes of part groups (link axes), wheels = cylinders.")
+    A("  URDF limits = SOFTWARE ranges (lift 0.300..0.975, reach 0..0.339, pan +-130 deg); the MJCF uses the hard stops.")
+    A("  Single-acting gripper: right_finger_link (fixed fin-ray) is rigid; left_finger_link (driven fin-ray) is a revolute")
+    A(f"  mimic of gripper_joint (fingertip gap at the grasp centre, m): angle = {GAP_K:.3f} * gap {TH_LO:+.4f} rad.")
+    A("  Casters are part of base_link here (no joint_states for them); the MJCF has real swivel + wheel joints.")
+    A("-->")
+    A('<robot name="autocart">')
+    for cls, c in CLS_RGBA.items():
+        A(f'  <material name="{cls}"><color rgba="{c[0]:.3f} {c[1]:.3f} {c[2]:.3f} {c[3]:.0f}"/></material>')
+
+    def link(name, extra_vis=(), extra_coll=()):
+        A(f'  <link name="{name}">')
+        if name in inert:
+            M, com, I = inert[name]
+            A(f'    <inertial><origin xyz="{_f(com)}" rpy="0 0 0"/><mass value="{M:.4f}"/><inertia {_inertia_attrs(I)}/></inertial>')
+        for fn, cls, _ in meshes.get(name, []):
+            A(f'    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="{pkg}/{fn}"/></geometry><material name="{cls}"/></visual>')
+        for v in extra_vis:
+            A(v)
+        for g, c, h in coll.get(name, []):
+            A(f'    <collision name="{g}"><origin xyz="{_f(c)}" rpy="0 0 0"/><geometry><box size="{_f(2 * h)}"/></geometry></collision>')
+        for c in extra_coll:
+            A(c)
+        A("  </link>")
+
+    def joint(name, typ, parent, child, xyz, rpy=(0, 0, 0), axis=None, limit=None, mimic=None, extra=""):
+        A(f'  <joint name="{name}" type="{typ}">')
+        A(f'    <parent link="{parent}"/><child link="{child}"/><origin xyz="{_f(xyz)}" rpy="{_f(rpy)}"/>')
+        if axis:
+            A(f'    <axis xyz="{_f(axis)}"/>')
+        if limit:
+            A("    <limit " + " ".join(f'{k}="{v}"' for k, v in limit.items()) + "/>")
+        if mimic:
+            A(f'    <mimic joint="{mimic[0]}" multiplier="{mimic[1]:.5f}" offset="{mimic[2]:.5f}"/>')
+        if extra:
+            A(extra)
+        A("  </joint>")
+
+    def frame(name, parent, xyz, rpy=(0, 0, 0), jname=None):
+        A(f'  <link name="{name}"/>')
+        joint(jname or f"{name}_joint", "fixed", parent, name, xyz, rpy)
+
+    lz = spec.AXLE_Z / 1000
+    A('  <link name="base_footprint"/>')
+    # base_link also carries the two casters (mesh + contact spheres at the inward-trail contacts)
+    cas_vis, cas_coll = [], []
+    for cn in ("caster_F", "caster_B"):
+        for fn, cls, _ in meshes.get(cn, []):
+            o = _to_link("base_link", np.array([LINKS[cn]["o"]]))[0]
+            cas_vis.append(f'    <visual><origin xyz="{_f(o)}" rpy="0 0 0"/><geometry><mesh filename="{pkg}/{fn}"/></geometry><material name="{cls}"/></visual>')
+    for (x, y), dz, nm in ((CF, FRONT_CATCH_GAP, "caster_f"), (CB, 0.0, "caster_b")):
+        o = _to_link("base_link", np.array([[x, y, 25.0 + dz]]))[0]
+        cas_coll.append(f'    <collision name="{nm}"><origin xyz="{_f(o)}"/><geometry><sphere radius="0.025"/></geometry></collision>')
+    for x, y, z in SKIDS:
+        o = _to_link("base_link", np.array([[x, y, z + 20.0]]))[0]
+        cas_coll.append(f'    <collision name="antitip_{"l" if x < 0 else "r"}"><origin xyz="{_f(o)}"/><geometry><sphere radius="0.020"/></geometry></collision>')
+    link("base_link", cas_vis, cas_coll)
+    joint("base_link_joint", "fixed", "base_footprint", "base_link", (0, 0, lz))
+    for side, x in (("left", -spec.WHEEL_CX), ("right", spec.WHEEL_CX)):
+        ln = f"{side}_wheel_link"
+        wcol = f'    <collision name="{side}_wheel"><origin xyz="0 0 0" rpy="{math.pi / 2:.5f} 0 0"/><geometry><cylinder radius="{spec.WHEEL_D / 2000:.4f}" length="{spec.WHEEL_W / 1000:.4f}"/></geometry></collision>'
+        link(ln, (), (wcol,))
+        joint(f"{side}_wheel_joint", "continuous", "base_link", ln, (0, -x / 1000, 0), axis=(0, 1, 0),
+              limit=dict(effort=lim["wheel_effort"], velocity=lim["wheel_vel"]))
+    frame("laser", "base_link", sf["laser"])
+    frame("imu_link", "base_link", sf["imu"])
+    if sf["cliff"] is not None:
+        frame("cliff_tof_link", "base_link", sf["cliff"], (0, sf["cliff_pitch"], 0))
+    # mast
+    mo = LINKS["mast_link"]["o"]
+    link("mast_link")
+    joint("mast_link_joint", "fixed", "base_link", "mast_link", (mo[1] / 1000, -mo[0] / 1000, mo[2] / 1000 - lz))
+    # lift
+    link("lift_link")
+    lo_ = LINKS["lift_link"]["o"]
+    joint("lift_joint", "prismatic", "base_link", "lift_link", (lo_[1] / 1000, -lo_[0] / 1000, -lz), axis=(0, 0, 1),
+          limit=dict(lower=f"{Z_SOFT[0] / 1000:.3f}", upper=f"{Z_SOFT[1] / 1000:.3f}", effort=lim["lift_effort"], velocity=lim["lift_vel"]))
+    # arm
+    link("arm_link")
+    joint("arm_joint", "prismatic", "lift_link", "arm_link", (0, -(spec.TCP_RETRACTED_X - spec.CARRIAGE_FACE_X) / 1000, 0), axis=(0, -1, 0),
+          limit=dict(lower=f"{R_SOFT[0] / 1000:.3f}", upper=f"{R_SOFT[1] / 1000:.3f}", effort=lim["arm_effort"], velocity=lim["arm_vel"]))
+    frame("gripper_tcp", "arm_link", (0, 0, 0), (0, 0, -math.pi / 2))
+    frame("gripper_tof_link", "gripper_tcp", sf["tof_in_tcp"])
+    frame("gripper_tof_optical_frame", "gripper_tof_link", (0, 0, 0), (-math.pi / 2, 0, -math.pi / 2))
+    A('  <link name="gripper_gap_link"/>')
+    joint("gripper_joint", "prismatic", "gripper_tcp", "gripper_gap_link", (0, 0, 0), axis=(0, 1, 0),
+          limit=dict(lower="0.0", upper=f"{GAP_MAX:.3f}", effort=lim["grip_effort"], velocity=lim["grip_vel"]))
+    link("left_finger_link")
+    pv = _to_link("arm_link", np.array([LINKS["left_finger_link"]["o"]]))[0]
+    joint("left_finger_joint", "revolute", "arm_link", "left_finger_link", pv, axis=(0, 0, 1),
+          limit=dict(lower=f"{TH_LO:.4f}", upper=f"{TH_HI:.4f}", effort=1.47, velocity=5.0), mimic=("gripper_joint", GAP_K, TH_LO))
+    link("right_finger_link")
+    joint("right_finger_joint", "fixed", "arm_link", "right_finger_link", (0, 0, 0))
+    # head
+    link("head_pan_link")
+    po = PAN_ORIGIN
+    joint("head_pan_joint", "revolute", "base_link", "head_pan_link", (po[1] / 1000, -po[0] / 1000, po[2] / 1000 - lz), (0, 0, -math.pi / 2),
+          axis=(0, 0, 1), limit=dict(lower=f"{math.radians(PAN_SOFT[0]):.4f}", upper=f"{math.radians(PAN_SOFT[1]):.4f}",
+                                     effort=lim["pan_effort"], velocity=lim["pan_vel"]))
+    A("  <!-- head_tilt_joint is FIXED (spec: no tilt axis; printed -40 deg = pitch +0.698 rad in head_pan_link, whose x = look direction) -->")
+    frame("head_tilt_link", "head_pan_link", sf["cam_in_pan"], sf["cam_rpy"], jname="head_tilt_joint")
+    frame("head_camera_link", "head_tilt_link", (0, 0, 0))
+    frame("head_camera_optical_frame", "head_camera_link", (0, 0, 0), (0, math.pi / 2, 0))
+    frame("thermal_link", "head_tilt_link", (0, 0, 0))
+    frame("thermal_optical_frame", "thermal_link", (0, 0, 0), (-math.pi / 2, 0, -math.pi / 2))
+    A("</robot>")
+    txt = "\n".join(L) + "\n"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(txt)
+    return txt
+
+
+def write_mjcf(path, inert, coll, meshes, lim, items_ref):
+    """MJCF following sim/README 'Robot MJCF contract'."""
+    sf = sensor_frames()
+    lz = spec.AXLE_Z / 1000
+    E = []
+    A = E.append
+
+    def inertial(name, pad=6):
+        M, com, I = inert[name]
+        return (" " * pad + f'<inertial pos="{_f(com)}" mass="{M:.4f}" fullinertia="{I[0, 0]:.6g} {I[1, 1]:.6g} {I[2, 2]:.6g} '
+                f'{I[0, 1]:.6g} {I[0, 2]:.6g} {I[1, 2]:.6g}"/>')
+
+    def vis(name, pad=6):
+        out = []
+        for fn, cls, _ in meshes.get(name, []):
+            grp = 3 if cls == "lidar" else 2
+            nm = "lidar_puck" if cls == "lidar" else f"{name}_{cls}_vis"
+            out.append(" " * pad + f'<geom name="{nm}" class="visual" mesh="{fn[:-4]}" material="m_{cls}" group="{grp}"/>')
+        return out
+
+    def boxes(name, pad=6, prefix=""):
+        return [" " * pad + f'<geom name="{prefix}{g}" type="box" pos="{_f(c)}" size="{_f(h)}"/>' for g, c, h in coll.get(name, [])]
+
+    A('<mujoco model="autocart">')
+    A("  <!-- GENERATED by cad/src/assembly.py (stage `robot`) from the integrated CAD (base rev G, mast rev3b, arm REV4, head rev3.1).")
+    A("       Do not hand-edit; re-run `python3 src/assembly.py robot` in cad/. Contract: sim/README.md 'Robot MJCF contract'.")
+    A("       Frame: base_footprint on the floor under the axle midpoint, x forward, y left, z up (sw/CONTRACT.md 2.1).")
+    A("       Masses/inertias: per-link sums of the CAD parts (report masses, geometry inertia); battery + laptop are mass geoms")
+    A("       on base_footprint (harness mod com_x moves them); everything else is an explicit <inertial>. Joint ranges = HARD stops.")
+    A("       Robot geoms: contype 2 / conaffinity 1 (collide with the world, not with each other). Visual meshes group 2, lidar puck group 3. -->")
+    A('  <compiler angle="radian" autolimits="true" meshdir="meshes"/>')
+    A(f'  <custom><numeric name="lift_self_lock_frictionloss_N" data="{LIFT_FRICTIONLOSS:.0f}"/></custom>')
+    A('  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>')
+    A("  <default>")
+    A('    <default class="robot">')
+    A('      <geom contype="2" conaffinity="1" group="1" rgba="0.35 0.38 0.42 0.4" friction="0.6 0.005 0.0001" solref="0.004 1" mass="0"/>')
+    A('      <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>')
+    A('      <default class="mass"><geom contype="0" conaffinity="0" group="4"/></default>')
+    A('      <default class="wheel"><geom type="cylinder" friction="1.0 0.005 0.0001" rgba="0.1 0.1 0.1 1" solref="0.004 1" condim="3"/></default>')
+    A('      <default class="caster_wheel"><geom type="cylinder" friction="0.8 0.005 0.0001" rgba="0.6 0.6 0.6 1" solref="0.004 1" condim="3"/></default>')
+    A('      <default class="skid"><geom type="sphere" friction="0.3 0.005 0.0001" rgba="0.18 0.56 0.51 1" solref="0.004 1" condim="3"/></default>')
+    A('      <default class="finger"><geom friction="0.6 0.01 0.0001" rgba="0.85 0.75 0.2 0.6" solref="0.004 1" condim="4"/></default>')
+    A("    </default>")
+    A("  </default>")
+    A("  <asset>")
+    for cls, c in CLS_RGBA.items():
+        A(f'    <material name="m_{cls}" rgba="{c[0]:.3f} {c[1]:.3f} {c[2]:.3f} 1" specular="{0.5 if cls == "alu" else 0.2}"/>')
+    for L_ in meshes:
+        for fn, cls, _ in meshes[L_]:
+            if L_ in ("caster_F", "caster_B"):
+                continue
+            A(f'    <mesh name="{fn[:-4]}" file="{fn}" inertia="shell"/>')
+    A("  </asset>")
+    A("  <worldbody>")
+    A('    <body name="base_footprint" pos="0 0 0" childclass="robot">')
+    A('      <freejoint name="base_free"/>')
+    # battery + laptop as mass boxes (exact CAD mass + bbox) on base_footprint
+    refp = {f"{s}/{n}": sh for s, n, _, sh in all_parts(REF)}
+    mm = {lab: m for lab, m, _, _ in items_ref}
+    for lab, gname in (("base/battery_EP1210", "battery"), ("base/laptop_P1_gen7", "laptop")):
+        b = _bb(refp[lab])
+        P = _to_link("base_link", np.array([[b[0], b[1], b[2]], [b[3], b[4], b[5]]]))
+        c = P.mean(0) + np.array([0, 0, lz]); h = np.abs(P[1] - P[0]) / 2
+        A(f'      <geom name="{gname}" class="mass" type="box" pos="{_f(c)}" size="{_f(h)}" mass="{mm[lab]:.4f}" rgba="0.2 0.25 0.55 0"/>')
+    A(f'      <site name="laser" pos="{_f((sf["laser"][0], sf["laser"][1], sf["laser"][2] + lz))}"/>')
+    A(f'      <site name="imu" pos="{_f((sf["imu"][0], sf["imu"][1], sf["imu"][2] + lz))}"/>')
+    A(f'      <body name="base_link" pos="0 0 {lz:.4f}">')
+    A(inertial("base_link_mjcf", 8))
+    E.extend(vis("base_link", 8))
+    E.extend(boxes("base_link", 8))
+    for x, y, z in SKIDS:
+        o = _to_link("base_link", np.array([[x, y, z + 20.0]]))[0]
+        A(f'        <geom name="antitip_{"l" if x < 0 else "r"}" class="skid" pos="{_f(o)}" size="0.020"/>')
+    A(f'        <camera name="rear_view" pos="-1.2 -0.9 1.0" xyaxes="0.6 -0.8 0 0.35 0.26 0.9" fovy="50"/>')
+    # wheels
+    for side, x in (("left", -spec.WHEEL_CX), ("right", spec.WHEEL_CX)):
+        ln = f"{side}_wheel_link"
+        A(f'        <body name="{ln}" pos="0 {-x / 1000:.4f} 0">')
+        A(inertial(ln, 10))
+        A(f'          <joint name="{side}_wheel_joint" type="hinge" axis="0 1 0" damping="0.02" armature="0.02"/>')
+        A(f'          <geom name="{side}_wheel" class="wheel" zaxis="0 1 0" size="{spec.WHEEL_D / 2000:.4f} {spec.WHEEL_W / 2000:.4f}"/>')
+        E.extend(vis(ln, 10))
+        A("        </body>")
+    # casters: swivel + wheel joints, primitives (2" top-plate caster: Ø50 x 18 wheel, trail 20, 63.5 overall), inward trail
+    trail = base.CASTER_TRAIL
+    for cn, (x, y), dz in (("caster_f", CF, FRONT_CATCH_GAP), ("caster_b", CB, 0.0)):
+        yy = base.CASTER_YF if y > 0 else base.CASTER_YB
+        top = base.CASTER_H + dz
+        ax = _to_link("base_link", np.array([[0.0, yy, top - 8.0]]))[0]
+        wc = _to_link("base_link", np.array([[0.0, y, 25.0 + dz]]))[0] - ax
+        mtot = mm.get(f"base/{'caster_F' if y > 0 else 'caster_B'}", 0.07)
+        A(f'        <body name="{cn}_swivel" pos="{_f(ax)}">')
+        A(f'          <inertial pos="{_f(wc / 2)}" mass="{0.6 * mtot:.4f}" diaginertia="2e-5 2e-5 2e-5"/>')
+        A(f'          <joint name="{cn}_swivel_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="2e-5"/>')
+        A(f'          <geom name="fork_{cn[-1]}_vis" type="box" pos="{_f(wc / 2 + np.array([0, 0, 0.012]))}" size="0.0125 {abs(wc[0]) / 2 + 0.008:.4f} 0.012" contype="0" conaffinity="0" group="2" rgba="0.55 0.58 0.62 1"/>')
+        A(f'          <body name="{cn}_wheel_link" pos="{_f(wc)}">')
+        A(f'            <inertial pos="0 0 0" mass="{0.4 * mtot:.4f}" diaginertia="1.2e-5 2.2e-5 1.2e-5"/>')
+        A(f'            <joint name="{cn}_wheel_joint" type="hinge" axis="0 1 0" damping="0.0002"/>')
+        A(f'            <geom name="{cn}" class="caster_wheel" zaxis="0 1 0" size="0.025 0.009"/>')
+        A("          </body>")
+        A("        </body>")
+    A(f'        <geom name="plate_f_vis" type="box" pos="{_f(_to_link("base_link", np.array([[0.0, base.CASTER_YF, base.CASTER_H + FRONT_CATCH_GAP - 4.0]]))[0])}" size="0.021 0.021 0.004" contype="0" conaffinity="0" group="2" rgba="0.55 0.58 0.62 1"/>')
+    A(f'        <geom name="plate_b_vis" type="box" pos="{_f(_to_link("base_link", np.array([[0.0, base.CASTER_YB, base.CASTER_H - 4.0]]))[0])}" size="0.021 0.021 0.004" contype="0" conaffinity="0" group="2" rgba="0.55 0.58 0.62 1"/>')
+    # mast (welded)
+    mo = LINKS["mast_link"]["o"]
+    A(f'        <body name="mast_link" pos="{_f((mo[1] / 1000, -mo[0] / 1000, mo[2] / 1000 - lz))}">')
+    A(inertial("mast_link", 10))
+    E.extend(vis("mast_link", 10))
+    E.extend(boxes("mast_link", 10))
+    A("        </body>")
+    # lift
+    lo_ = LINKS["lift_link"]["o"]
+    zr = Z_SOFT[0] / 1000
+    A(f"        <!-- lift: Tr8x2 lead screw driven directly (self-locking brass nut). q = z_arm (m); body drawn at q = ref = {zr} (STOW).")
+    A(f"             SELF-LOCKING SLIDE: the lift is position-controlled and never back-drives while the stepper holds (power_cut in the")
+    A(f"             harness keeps the setpoint). Screw friction is NOT added as joint frictionloss while powered: the harness converts")
+    A(f"             actuator force to motor torque through eff 0.30, which already contains it (adding it twice would halve the SF).")
+    A(f"             For an unpowered lift set dof_frictionloss = custom numeric lift_self_lock_frictionloss_N ({LIFT_FRICTIONLOSS:.0f} N >= the")
+    A(f"             static lift load incl. 0.5 kg payload, {LIFT_STATIC_N:.0f} N) and zero the actuator gains. armature = rotor 54 g*cm^2 reflected")
+    A(f"             through the 2 mm lead = 53 kg (ESTIMATE, motors.json). -->")
+    A(f'        <body name="lift_link" pos="{_f((lo_[1] / 1000, -lo_[0] / 1000, -lz + zr))}">')
+    A(inertial("lift_link", 10))
+    A(f'          <joint name="lift_joint" type="slide" axis="0 0 1" ref="{zr:.3f}" range="{Z_HARD[0] / 1000:.3f} {Z_HARD[1] / 1000:.3f}" '
+      f'damping="20" armature="53" frictionloss="1"/>')
+    E.extend(vis("lift_link", 10))
+    E.extend(boxes("lift_link", 10))
+    A(f'          <body name="arm_link" pos="0 {-(spec.TCP_RETRACTED_X - spec.CARRIAGE_FACE_X) / 1000:.4f} 0">')
+    A("            <!-- arm REV4: single stage on 4 V-wheels, GT2 20T belt; soft 0..0.339, hard stops -0.003/0.342; armature = rotor reflected through the 20T pulley (0.13 kg) -->")
+    A(inertial("arm_link", 12))
+    A(f'            <joint name="arm_joint" type="slide" axis="0 -1 0" range="{R_HARD[0] / 1000:.3f} {R_HARD[1] / 1000:.3f}" damping="5" armature="0.13"/>')
+    E.extend(vis("arm_link", 12))
+    E.extend(boxes("arm_link", 12))
+    A('            <site name="gripper_tcp" pos="0 0 0"/>')
+    A('            <site name="grasp_centre" pos="0 -0.020 0"/>')
+    tof = sf["tof_in_tcp"]
+    A(f'            <site name="gripper_tof" pos="{_f((tof[1], -tof[0], tof[2]))}"/>')
+    A(f"            <!-- gripper: single-acting jaw. gripper_joint = fingertip gap at the grasp centre (m, contract) as a PRISMATIC driven jaw")
+    A(f"                 (robust contact + a meaningful force limit; the real fin-ray swings -45..+49.5 deg about its pivot, which the URDF")
+    A(f"                 mimics). Body drawn at theta 0 (= gap ref {GAP_REF:.4f} on the contract's linear two-point gap scale); the jaw")
+    A(f"                 closes along -x (towards the fixed fin-ray). armature = SER0044 gear train reflected to the jaw (ESTIMATE). -->")
+    pv = _to_link("arm_link", np.array([LINKS["left_finger_link"]["o"]]))[0]
+    A(f'            <body name="left_finger_link" pos="{_f(pv)}">')
+    A(inertial("left_finger_link", 14))
+    A(f'              <joint name="gripper_joint" type="slide" axis="1 0 0" ref="{GAP_REF:.5f}" range="0 {GAP_MAX:.3f}" damping="2" armature="0.05"/>')
+    E.extend(vis("left_finger_link", 14))
+    for g, c, h in coll.get("left_finger_link", []):
+        A(f'              <geom name="{g}" class="finger" type="box" pos="{_f(c)}" size="{_f(h)}"/>')
+    A("            </body>")
+    A('            <body name="right_finger_link" pos="0 0 0">')
+    A(inertial("right_finger_link", 14))
+    E.extend(vis("right_finger_link", 14))
+    for g, c, h in coll.get("right_finger_link", []):
+        A(f'              <geom name="{g}" class="finger" type="box" pos="{_f(c)}" size="{_f(h)}"/>')
+    A("            </body>")
+    A("          </body>")
+    A("        </body>")
+    # head
+    po = PAN_ORIGIN
+    cam = sf["cam_in_pan"]; tl = sf["cam_rpy"][1]
+    A("        <!-- head rev3.1: SER0044 pan direct (soft +-130, mech +-135 deg), FIXED tilt -40 deg, C270 PORTRAIT (v 45.3 deg). Body x = look direction (pan 0 = ROS -y). -->")
+    A(f'        <body name="head_pan_link" pos="{_f((po[1] / 1000, -po[0] / 1000, po[2] / 1000 - lz))}" euler="0 0 {-math.pi / 2:.6f}">')
+    A(inertial("head_pan_link", 10))
+    A(f'          <joint name="head_pan_joint" type="hinge" axis="0 0 1" range="{math.radians(PAN_MECH[0]):.4f} {math.radians(PAN_MECH[1]):.4f}" damping="0.2" armature="0.01"/>')
+    E.extend(vis("head_pan_link", 10))
+    E.extend(boxes("head_pan_link", 10))
+    A(f'          <camera name="head_camera" pos="{_f(cam)}" xyaxes="0 -1 0 {math.sin(tl):.4f} 0 {math.cos(tl):.4f}" fovy="45.3"/>')
+    A("        </body>")
+    A("      </body>")
+    A("    </body>")
+    A("  </worldbody>")
+    A("  <contact>")
+    A('    <exclude body1="left_finger_link" body2="right_finger_link"/>')
+    A("  </contact>")
+    A("  <actuator>")
+    A(f"    <!-- wheels: torque at the wheel at the stock DRV8871 ILIM 2.13 A = {lim['wheel_effort']} N*m (elec rev C2 sec. 7; harness runs the PI speed loop) -->")
+    A(f'    <motor name="left_wheel_motor" joint="left_wheel_joint" ctrlrange="{-lim["wheel_effort"]} {lim["wheel_effort"]}"/>')
+    A(f'    <motor name="right_wheel_motor" joint="right_wheel_joint" ctrlrange="{-lim["wheel_effort"]} {lim["wheel_effort"]}"/>')
+    A(f"    <!-- lift: position servo; thrust cap {lim['lift_effort']} N (mast_joints urdf effort; rated-hold upper bound {lim['lift_hold_N_rated']:.0f} N at eff 0.3); the harness")
+    A("         re-clamps forcerange each tick from motors.json (speed-derated) -->")
+    A(f'    <position name="lift_act" joint="lift_joint" kp="200000" kv="6000" forcerange="-{lim["lift_effort"]} {lim["lift_effort"]}" ctrlrange="{Z_HARD[0] / 1000:.3f} {Z_HARD[1] / 1000:.3f}"/>')
+    A(f"    <!-- arm: belt force capped at {lim['arm_effort']} N by the TMC2209 Vref (arm_report; {lim['arm_effort_full']} N at full current if the cap is lost) -->")
+    A(f'    <position name="arm_act" joint="arm_joint" kp="3000" kv="40" forcerange="-{lim["arm_effort"]} {lim["arm_effort"]}" ctrlrange="{R_HARD[0] / 1000:.3f} {R_HARD[1] / 1000:.3f}"/>')
+    A(f'    <position name="pan_act" joint="head_pan_joint" kp="20" kv="1" forcerange="-{lim["pan_effort"]} {lim["pan_effort"]}" ctrlrange="{math.radians(PAN_MECH[0]):.4f} {math.radians(PAN_MECH[1]):.4f}"/>')
+    A(f"    <!-- gripper: SER0044 at the 0.9 N*m design torque over a 40-69 mm contact lever = 13-23 N grip (arm_report contact table): gap force cap {lim['grip_effort']} N -->")
+    A(f'    <position name="grip_act" joint="gripper_joint" kp="300" kv="5" forcerange="-{lim["grip_effort"]} {lim["grip_effort"]}" ctrlrange="0 {GAP_MAX:.3f}"/>')
+    A("  </actuator>")
+    A("  <sensor>")
+    A('    <jointpos name="lift_pos" joint="lift_joint"/>')
+    A('    <jointpos name="arm_pos" joint="arm_joint"/>')
+    A('    <jointpos name="pan_pos" joint="head_pan_joint"/>')
+    A('    <jointpos name="grip_gap" joint="gripper_joint"/>')
+    A('    <framequat name="base_quat" objtype="body" objname="base_footprint"/>')
+    A("  </sensor>")
+    A("</mujoco>")
+    txt = "\n".join(E) + "\n"
+    open(path, "w").write(txt)
+    return txt
+
+
+LIFT_FRICTIONLOSS = 30.0          # applied only when the lift is unpowered (custom numeric for the harness), see write_mjcf
+LIFT_STATIC_N = 0.0
+
+
+def stage_robot(D):
+    """URDF + MJCF + meshes from the CAD at REF (z_arm 600, reach 150, pan 0, grip parallel)."""
+    global LIFT_STATIC_N
+    log("robot: parts at REF")
+    parts_ref = all_parts(REF)
+    items = mass_items(REF, 0.0)
+    inert = link_inertials(items, _lab_link)
+    # MJCF: base_link minus battery/laptop (mass geoms on base_footprint) minus casters (own bodies)
+    ex = ("base/battery_EP1210", "base/laptop_P1_gen7")
+    items_b = [it for it in items if it[0] not in ex]
+    inert_mj = link_inertials(items_b, _lab_link)
+    inert["base_link_mjcf"] = inert_mj["base_link"]
+    inert_urdf = link_inertials(items, lambda lab: "base_link" if _lab_link(lab) in ("caster_F", "caster_B") else _lab_link(lab))
+    lift_sub = sum(inert[k][0] for k in ("lift_link", "arm_link", "left_finger_link", "right_finger_link"))
+    LIFT_STATIC_N = (lift_sub + PAYLOAD) * G
+    coll = collision_boxes(parts_ref)
+    urdf_dir = os.path.join(PROJ, "sw", "ws", "src", "autocart_description")
+    mj_dir = os.path.join(PROJ, "sim", "model")
+    meshes = export_meshes(parts_ref, [os.path.join(urdf_dir, "meshes", "visual"), os.path.join(mj_dir, "meshes")])
+    lim = _limits()
+    write_urdf(os.path.join(urdf_dir, "urdf", "autocart.urdf"), inert_urdf, coll, meshes, lim)
+    write_mjcf(os.path.join(mj_dir, "autocart.xml"), inert, coll, meshes, lim, items)
+    tot = {k: round(v[0], 4) for k, v in inert_urdf.items()}
+    M, cg = cg_of(items)
+    D["robot"] = dict(link_mass=tot, total=round(sum(tot.values()), 4), total_items=round(M, 4), cg_ref=[round(c, 1) for c in cg],
+                      com_link={k: [round(x, 4) for x in v[1]] for k, v in inert_urdf.items()},
+                      inertia_diag={k: [float(f"{x:.4g}") for x in np.diag(v[2])] for k, v in inert_urdf.items()},
+                      meshes={k: v for k, v in meshes.items()}, limits=lim, gap=dict(max=GAP_MAX, k=GAP_K, ref=GAP_REF),
+                      lift_static_N=round(LIFT_STATIC_N, 1), lift_frictionloss=LIFT_FRICTIONLOSS,
+                      collision={k: [g for g, _, _ in v] for k, v in coll.items()})
+    log("robot: link masses", tot, "total", D["robot"]["total"])
+    save_data(D, STAGE)
+
+
+# ------------------------------------------------------------------ stages
+DATA_DIR = os.path.join(OUT, "integration_data")
+
+
+def load_data():
+    D = {}
+    for f in sorted(glob.glob(os.path.join(DATA_DIR, "*.json"))):
+        for k, v in json.load(open(f)).items():
+            if isinstance(v, dict) and isinstance(D.get(k), dict):
+                D[k].update(v)
+            else:
+                D[k] = v
+    return D
+
+
+def save_data(D, stage):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    json.dump(D, open(os.path.join(DATA_DIR, f"{stage}.json"), "w"), indent=1, default=str)
+
+
+def stage_checks(D):
+    arm.POSE_LOG.clear()
+    for pk, pose in POSES.items():
+        log(f"pose {pk}: parts")
+        all_parts(pose)
+        Dp = D.setdefault(pk, {})
+        hits, sh = global_interferences(pose)
+        Dp["interferences"], Dp["shelf_interferences"] = hits, sh
+        log(f"  interferences {hits}\n  shelf {sh}")
+        t = tcp(pose)
+        for tag, pl in (("nopay", 0.0), ("pay", PAYLOAD)):
+            items = mass_items(pose, pl)
+            M, cg = cg_of(items)
+            Dp[f"mass_{tag}"] = dict(M=round(M, 3), cg=[round(v, 1) for v in cg], tcp=[round(v, 1) for v in t], reach_used=reach_used(pose),
+                                     groups={k: [round(v[0], 3), [round(c, 1) for c in v[1]]] for k, v in group_totals(items).items()},
+                                     items=[[lab, round(m, 4), [round(c, 1) for c in cc]] for lab, m, cc, _ in items])
+            Dp[f"stab_{tag}"] = stability(M, cg, t, DIAMOND, DIAMOND_NAMES)
+            Dp[f"rocked_{tag}"] = rocked_stability(M, cg, t)
+            Dp[f"fwd_rock_{tag}"] = forward_rock(M, cg)
+            log(f"  {tag} M {M:.3f} cg {[round(c, 1) for c in cg]} crit {Dp[f'stab_{tag}']['critical']['edge']} {Dp[f'stab_{tag}']['critical']['margin_mm']}")
+        Dp["clearance"] = ground_clearance(pose)
+        log("  clearance", Dp["clearance"]["violations"], Dp["clearance"]["lowest_non_exempt"][:3])
+        Dp["lidar"] = lidar_arc(pose)
+        log(f"  lidar clear {Dp['lidar']['clear']} {Dp['lidar']['merged']}")
+        save_data(D, STAGE)
+    D["reach"] = reach_check()
+    log("reach", D["reach"])
+    D["pose_log"] = list(dict.fromkeys(arm.POSE_LOG))
+    D["printed"] = printed_list()
+    save_data(D, STAGE)
+
+
+def stage_lift(D):
+    D["lift_sweep"] = lift_sweep(); save_data(D, STAGE)
+
+
+def stage_pan(D):
+    D["pan_sweep"] = {pk: pan_sweep(pk) for pk in POSES}
+    save_data(D, STAGE)
+
+
+def stage_export(D):
+    for pk in POSES:
+        a = full_assembly(pk)
+        p = os.path.join(OUT, f"AutoCart_{pk}.step")
+        a.save(p)
+        log("STEP", p, round(os.path.getsize(p) / 1e6, 1), "MB")
+        D.setdefault("step", {})[pk] = round(os.path.getsize(p) / 1e6, 1)
+    save_data(D, STAGE)
+
+
+def stage_render(D):
+    for pk in POSES:
+        render_views(full_assembly(pk, for_render=True), os.path.join(OUT, f"AutoCart_{pk}"))
+        log("rendered", pk)
+
+
+def stage_web(D):
+    D["web"] = web_export(); save_data(D, STAGE)
+
+
+def stage_report(D):
+    import report_md
+    report_md.write(D, REPORTS, EDITS)
+    log("report written")
+
+
+if __name__ == "__main__":
+    st = sys.argv[1:] or ["all"]
+    if st == ["all"]:
+        st = ["checks", "lift", "pan", "export", "render", "web", "robot", "report"]
+    for s in st:
+        log("stage", s)
+        STAGE = s
+        globals()[f"stage_{s}"](load_data() if s == "report" else {})

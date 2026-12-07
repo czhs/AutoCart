@@ -1,0 +1,421 @@
+{
+ "mujoco_version": "3.3.7",
+ "so100_chains_slow": [
+  {
+   "name": "low_d50_x150_s0_z300",
+   "payload": 0.25,
+   "sim_time_s": 30.9,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.088,
+     "shoulder_lift": 0.738,
+     "elbow_flex": 0.526,
+     "wrist_flex": 0.141,
+     "wrist_roll": 0.197
+    },
+    "loaded": {
+     "shoulder_pan": 0.104,
+     "shoulder_lift": 0.998,
+     "elbow_flex": 0.899,
+     "wrist_flex": 0.178,
+     "wrist_roll": 0.095
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 3.1,
+    "loaded": 2.29
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 2.56,
+    "loaded": 2.2
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.09,
+     "shoulder_lift": 0.25,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.13
+    },
+    "loaded": {
+     "shoulder_pan": 0.1,
+     "shoulder_lift": 0.34,
+     "elbow_flex": 0.31,
+     "wrist_flex": 0.06,
+     "wrist_roll": 0.06
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0168,
+    "loaded": 0.0245
+   },
+   "tilt_max_deg": 0.079
+  },
+  {
+   "name": "low_d50_x150_s0_z300",
+   "payload": 0.35,
+   "sim_time_s": 30.9,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.088,
+     "shoulder_lift": 0.824,
+     "elbow_flex": 0.526,
+     "wrist_flex": 0.144,
+     "wrist_roll": 0.197
+    },
+    "loaded": {
+     "shoulder_pan": 0.105,
+     "shoulder_lift": 1.126,
+     "elbow_flex": 1.064,
+     "wrist_flex": 0.194,
+     "wrist_roll": 0.096
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.78,
+    "loaded": 2.03
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 2.29,
+    "loaded": 1.9
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.09,
+     "shoulder_lift": 0.28,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.13
+    },
+    "loaded": {
+     "shoulder_pan": 0.1,
+     "shoulder_lift": 0.38,
+     "elbow_flex": 0.36,
+     "wrist_flex": 0.07,
+     "wrist_roll": 0.07
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.019,
+    "loaded": 0.0277
+   },
+   "tilt_max_deg": 0.082
+  },
+  {
+   "name": "low_d100_x220_s0_z300",
+   "payload": 0.25,
+   "sim_time_s": 29.9,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.079,
+     "shoulder_lift": 0.89,
+     "elbow_flex": 0.537,
+     "wrist_flex": 0.142,
+     "wrist_roll": 0.169
+    },
+    "loaded": {
+     "shoulder_pan": 0.106,
+     "shoulder_lift": 1.122,
+     "elbow_flex": 0.867,
+     "wrist_flex": 0.19,
+     "wrist_roll": 0.095
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.57,
+    "loaded": 2.04
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 2.12,
+    "loaded": 1.96
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.08,
+     "shoulder_lift": 0.3,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.12
+    },
+    "loaded": {
+     "shoulder_pan": 0.1,
+     "shoulder_lift": 0.38,
+     "elbow_flex": 0.3,
+     "wrist_flex": 0.06,
+     "wrist_roll": 0.06
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0206,
+    "loaded": 0.0275
+   },
+   "tilt_max_deg": 0.079
+  },
+  {
+   "name": "low_d100_x220_s0_z300",
+   "payload": 0.35,
+   "sim_time_s": 29.9,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.079,
+     "shoulder_lift": 1.003,
+     "elbow_flex": 0.537,
+     "wrist_flex": 0.142,
+     "wrist_roll": 0.169
+    },
+    "loaded": {
+     "shoulder_pan": 0.109,
+     "shoulder_lift": 1.271,
+     "elbow_flex": 1.031,
+     "wrist_flex": 0.208,
+     "wrist_roll": 0.096
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.28,
+    "loaded": 1.8
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 1.88,
+    "loaded": 1.7
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.08,
+     "shoulder_lift": 0.34,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.12
+    },
+    "loaded": {
+     "shoulder_pan": 0.11,
+     "shoulder_lift": 0.43,
+     "elbow_flex": 0.35,
+     "wrist_flex": 0.07,
+     "wrist_roll": 0.07
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0234,
+    "loaded": 0.0313
+   },
+   "tilt_max_deg": 0.082
+  },
+  {
+   "name": "high_d150_x290_s0_z800",
+   "payload": 0.25,
+   "sim_time_s": 153.5,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.079,
+     "shoulder_lift": 0.89,
+     "elbow_flex": 0.539,
+     "wrist_flex": 0.141,
+     "wrist_roll": 0.169
+    },
+    "loaded": {
+     "shoulder_pan": 0.11,
+     "shoulder_lift": 1.122,
+     "elbow_flex": 0.897,
+     "wrist_flex": 0.19,
+     "wrist_roll": 0.096
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.57,
+    "loaded": 2.04
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 2.13,
+    "loaded": 1.96
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.08,
+     "shoulder_lift": 0.3,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.12
+    },
+    "loaded": {
+     "shoulder_pan": 0.11,
+     "shoulder_lift": 0.38,
+     "elbow_flex": 0.31,
+     "wrist_flex": 0.06,
+     "wrist_roll": 0.07
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0206,
+    "loaded": 0.0275
+   },
+   "tilt_max_deg": 0.079
+  },
+  {
+   "name": "high_d150_x290_s0_z800",
+   "payload": 0.35,
+   "sim_time_s": 153.5,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.079,
+     "shoulder_lift": 1.002,
+     "elbow_flex": 0.539,
+     "wrist_flex": 0.142,
+     "wrist_roll": 0.169
+    },
+    "loaded": {
+     "shoulder_pan": 0.114,
+     "shoulder_lift": 1.271,
+     "elbow_flex": 1.074,
+     "wrist_flex": 0.214,
+     "wrist_roll": 0.097
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.28,
+    "loaded": 1.8
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 1.88,
+    "loaded": 1.7
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.08,
+     "shoulder_lift": 0.34,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.12
+    },
+    "loaded": {
+     "shoulder_pan": 0.11,
+     "shoulder_lift": 0.43,
+     "elbow_flex": 0.37,
+     "wrist_flex": 0.07,
+     "wrist_roll": 0.07
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0234,
+    "loaded": 0.0313
+   },
+   "tilt_max_deg": 0.082
+  },
+  {
+   "name": "high_d100_x220_s10_z800",
+   "payload": 0.25,
+   "sim_time_s": 154.9,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.079,
+     "shoulder_lift": 0.89,
+     "elbow_flex": 0.537,
+     "wrist_flex": 0.142,
+     "wrist_roll": 0.169
+    },
+    "loaded": {
+     "shoulder_pan": 0.107,
+     "shoulder_lift": 1.122,
+     "elbow_flex": 0.868,
+     "wrist_flex": 0.19,
+     "wrist_roll": 0.095
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.57,
+    "loaded": 2.04
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 2.12,
+    "loaded": 1.96
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.08,
+     "shoulder_lift": 0.3,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.12
+    },
+    "loaded": {
+     "shoulder_pan": 0.1,
+     "shoulder_lift": 0.38,
+     "elbow_flex": 0.3,
+     "wrist_flex": 0.06,
+     "wrist_roll": 0.06
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0206,
+    "loaded": 0.0275
+   },
+   "tilt_max_deg": 0.079
+  },
+  {
+   "name": "high_d100_x220_s10_z800",
+   "payload": 0.35,
+   "sim_time_s": 154.9,
+   "ramp_s": 0.6,
+   "loaded_speed": 0.5,
+   "peak_Nm": {
+    "empty": {
+     "shoulder_pan": 0.079,
+     "shoulder_lift": 1.003,
+     "elbow_flex": 0.537,
+     "wrist_flex": 0.142,
+     "wrist_roll": 0.169
+    },
+    "loaded": {
+     "shoulder_pan": 0.11,
+     "shoulder_lift": 1.271,
+     "elbow_flex": 1.033,
+     "wrist_flex": 0.21,
+     "wrist_roll": 0.096
+    }
+   },
+   "sf_dynamic_design": {
+    "empty": 2.28,
+    "loaded": 1.8
+   },
+   "sf_dynamic_speed_derated": {
+    "empty": 1.88,
+    "loaded": 1.7
+   },
+   "peak_over_torque_limit": {
+    "empty": {
+     "shoulder_pan": 0.08,
+     "shoulder_lift": 0.34,
+     "elbow_flex": 0.18,
+     "wrist_flex": 0.05,
+     "wrist_roll": 0.12
+    },
+    "loaded": {
+     "shoulder_pan": 0.11,
+     "shoulder_lift": 0.43,
+     "elbow_flex": 0.35,
+     "wrist_flex": 0.07,
+     "wrist_roll": 0.07
+    }
+   },
+   "tracking_max_rad": {
+    "empty": 0.0234,
+    "loaded": 0.0313
+   },
+   "tilt_max_deg": 0.082
+  }
+ ]
+}

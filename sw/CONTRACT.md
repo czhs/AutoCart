@@ -1,5 +1,15 @@
 # AutoCart software interfaces contract (v1.3, PROTO 1.2, 2026-11-22)
 
+> **Elec rev C10 (2026-12-05, section 15, no wire change): `head_pan_joint` is a Feetech STS3215 (7.4 V version), ID 7, on
+> its OWN servo bus `/dev/autocart_head` driven by `autocart_so100` `head_driver`, not the ESP32. HELLO bit5
+> FEAT_PAN_EXTERNAL; CMD pan ignored, STATE `pan_pos` = 0. STATE `vsw_mV` is the measured battery again (supersedes the
+> rev C9 "vsw_mV = 0" lines). Callers still move the head with `/autocart/move_joints`. Section 15 overrides every pan line below.**
+>
+> **Elec rev C9 (2026-12-05, section 14, no wire change): NO HARDWARE E-STOP. The button, relay, F5 and the GPIO35 sense
+> are deleted; every actuator is on the always-on battery bus. Stop = software STOP / DISARM, heartbeat timeout, or unplug
+> the battery (J1). MODE_ESTOP / F_ESTOP / BATTERY_WARN / BATTERY_LOW / ARM details 1, 3 / F_DRIVER code 9 are never sent;
+> STATE `vsw_mV` = 0 and `battery_voltage` = 0 (unknown). Section 14 overrides every e-stop / VSW line below.**
+>
 > **Elec rev C8 (2026-11-23, section 13, no wire change): no lift brake, no SO100_STOWED / nut switch, no ladder B. The
 > lift stepper and the SO-100 stay powered through an e-stop: the lift STAYS HOMED, the arm holds its pose. "Stowed" = the
 > so100 driver's encoder flag; the bridge holds the wheels and sets TCP_CLEAR from it.** Section 13 overrides 1.4 / 9-11.
@@ -109,13 +119,13 @@ nothing and there is no command queue to get out of step.
 | 2 | `wheel_r` | f32 | rad/s | right wheel |
 | 3 | `lift_pos` | f32 | m | `lift_joint` target (= arm centreline height above floor), 0.300..1.000 |
 | 4 | `arm_pos` | f32 | m | `arm_joint` target (reach), 0..`arm_max` (HELLO) |
-| 5 | `pan_pos` | f32 | rad | `head_pan_joint` target, soft limit +-2.967 (+-170 deg) |
+| 5 | `pan_pos` | f32 | rad | `head_pan_joint` target, soft limit +-2.967 (+-170 deg). **Rev C10 (HELLO bit5): ignored, the bridge sends 0** |
 | 6 | `tilt_pos` | f32 | rad | `head_tilt_joint` target, -1.047..+0.349; ignored if tilt not fitted |
 | 7 | `grip_gap` | f32 | m | `gripper_joint` target fingertip gap |
 | 8 | `lift_vmax` | f32 | m/s | 0 = default **0.048** with the TR8x8 (360 rpm, 9.6 kHz STEP; Tr8x2 fallback 0.012). Firmware cap 0.050; no faster on 12 V (sim/reports/lift_tr8x8.md); Tr8x2 cap 0.015. Section 11 |
 | 9 | `arm_vmax` | f32 | m/s | 0 = default (0.100) |
-| 10 | `pan_vmax` | f32 | rad/s | 0 = default (1.57) |
-| 11 | `joint_mask` | u8 | bits | bit0 lift, bit1 arm, bit2 pan, bit3 tilt, bit4 grip. **Set = track this target. Clear = stop (decelerate) and hold where you are.** |
+| 10 | `pan_vmax` | f32 | rad/s | 0 = default (1.57). **Rev C10: ignored** |
+| 11 | `joint_mask` | u8 | bits | bit0 lift, bit1 arm, bit2 pan, bit3 tilt, bit4 grip. **Set = track this target. Clear = stop (decelerate) and hold where you are.** Rev C10: bit2 ignored (the bridge never sets it) |
 | 12 | `flags` | u8 | bits | bit0 `drive_enable` (0 = wheels ramp to 0 regardless of wheel_l/r); **bit1 `cliff_override`** (1.6); bits 2-7 = 0 |
 
 Out-of-range targets are clamped by the ESP and raise SOFT_LIMIT for one STATE (not latched). Joint targets are ignored
@@ -132,7 +142,7 @@ for an axis that is not homed.
 | 5,6 | `enc_l`, `enc_r` | i32 | cumulative quadrature counts (x4), + = forward; never reset while powered |
 | 7 | `lift_pos` | f32 | m, from the step counter |
 | 8 | `arm_pos` | f32 | m |
-| 9 | `pan_pos` | f32 | rad |
+| 9 | `pan_pos` | f32 | rad. **Rev C10 (HELLO bit5): always 0** (the head_driver publishes `head_pan_joint`) |
 | 10 | `tilt_pos` | f32 | rad, the commanded (ramped) servo angle (MG90S has no feedback) |
 | 11 | `grip_gap` | f32 | m, from SER0044 feedback via the CONFIG 15-18 two-point calibration |
 | 12-14 | `yaw`, `pitch`, `roll` | i16 x3 | 0.01 deg, latest BNO085 UART-RVC sample (RVC gives no rate). Valid only while `health.bit1 imu_ok` |
@@ -140,7 +150,7 @@ for an axis that is not homed.
 | 16 | `moving_mask` | u8 | axis still moving towards its target |
 | 17 | `switch_bits` | u8 | debounced: bit0 lift home, bit1 arm home, bit2 pan home; bit7 ladder out of range (raw, before the 100 ms latch rule) |
 | 18 | `grip_flags` | u8 | bit0 contact (feedback stalled short of target), bit1 holding (squeeze-hold active) |
-| 19 | `vsw_mV` | u16 | relay-switched bus voltage (0 = e-stopped) |
+| 19 | `vsw_mV` | u16 | relay-switched bus voltage (0 = e-stopped). ~~Rev C9: always 0 (not measured)~~ **Rev C10: measured battery voltage (GPIO35 divider); 0 or < 9000 = not sensed / J1 out** |
 | 20 | `ladder_mV` | u16 | raw home-ladder reading (calibration/debug) |
 | 21 | `grip_fb_mV` | u16 | raw SER0044 feedback (calibration/debug) |
 | 22 | `cliff_mm` | u16 | VL53L4CD range, 0xFFFF = invalid |
@@ -159,13 +169,14 @@ it); 0 = invalid zone (target status not 5 or 9).
 row-major. Until implemented, HELLO bit4 = 0, ACTION THERMAL returns BAD_ARG, and the emulator sends nothing.
 
 **ACK 0x05**: `acked_seq:u8, acked_type:u8, result:u8, detail:u8`. result 0 OK, 1 BAD_ARG, 2 REFUSED_STATE,
-3 BUSY, 4 UNKNOWN_KEY. For a refused ARM, `detail` = 1 VSW low, 2 CONFIG incomplete, 3 BATTERY_LOW, 4 not DISARMED,
+3 BUSY, 4 UNKNOWN_KEY. For a refused ARM, `detail` = 1 VSW low (never since rev C9), 2 CONFIG incomplete, 3 BATTERY_LOW (never since rev C9), 4 not DISARMED,
 5 latched fault. The bridge resends an un-ACKed ACTION/CONFIG after 100 ms, 3 tries, then reports an error. All
 ACTIONs and CONFIGs are idempotent.
 
 **HELLO 0x06**: `proto_major:u8, proto_minor:u8, git_hash:u32 (first 8 hex digits), reset_reason:u8, features:u8,
 arm_max:f32 (m), lift_steps_per_m:f32 (compiled default), pan_steps_per_rad:f32`. features: bit0 tilt fitted, bit1 grip
-feedback fitted, bit2 pan is a servo (no homing), bit3 arm is two-stage, bit4 thermal implemented. The bridge refuses
+feedback fitted, bit2 pan is a servo (no homing), bit3 arm is two-stage, bit4 thermal implemented, **bit5
+FEAT_PAN_EXTERNAL (rev C10): pan is not on the ESP32, ignore STATE `pan_pos`**. The bridge refuses
 to arm if `proto_major` differs from its own and publishes the reason.
 
 **LOG 0x7E**: `level:u8` (10 DEBUG, 20 INFO, 30 WARN, 40 ERROR) + text. Republished to `/rosout` as `[esp32] text`.
@@ -177,7 +188,7 @@ to arm if `proto_major` differs from its own and publishes the reason.
 
 | op | Name | arg | Accepted in mode | Effect |
 |---|---|---|---|---|
-| 1 | ARM | 0 (0xB5 = bench-only base ARM, `fw/tools/bench.py arm base`; the bridge never sends it) | DISARMED, VSW > 11.0 V for 20 ms, **config_ok** | -> ARMED. Gripper commanded to its measured position first; tilt ramps. Base ARM (elec build guide step 6): skips the TMC2209 / SO100_STOWED / module checks, ignores every joint in CMD, refuses HOME, driver errors do not latch; the wheels run (slow clamp, stage unhomed). |
+| 1 | ARM | 0 (0xB5 = bench-only base ARM, `fw/tools/bench.py arm base`; the bridge never sends it) | DISARMED, VSW > 11.0 V for 20 ms (rev C9: no VSW; both TMC2209 verified instead), **config_ok** | -> ARMED. Gripper commanded to its measured position first; tilt ramps. Base ARM (elec build guide step 6): skips the TMC2209 / SO100_STOWED / module checks, ignores every joint in CMD, refuses HOME, driver errors do not latch; the wheels run (slow clamp, stage unhomed). |
 | 2 | DISARM | 0 | any | -> DISARMED. Wheels coast, steps stop, axes keep their homed state. Also cancels HOMING. |
 | 3 | HOME | axis mask (0 = all) | ARMED | -> HOMING (1.8). Order lift, arm, pan. -> ARMED when done, FAULT (HOMING_TIMEOUT) on timeout. |
 | 4 | CLEAR_FAULT | 0 | FAULT | -> DISARMED if the cause is gone, else REFUSED_STATE |
@@ -218,8 +229,8 @@ Gripper: gap is linear between the two points (gap_max = `gripper_joint` upper l
 ### 1.4 Firmware mode machine (identical in the sim emulator)
 
 ```
-BOOT --sensors up--> DISARMED --ACTION ARM (VSW ok, config_ok)--> ARMED <--> HOMING
-  any --VSW < 10.0 V (1 ms tick)--> ESTOP --VSW > 11.0 V for 20 ms--> DISARMED (needs a fresh ARM)
+BOOT --sensors up--> DISARMED --ACTION ARM (config_ok, both TMC2209 verified)--> ARMED <--> HOMING
+  (rev C9: the ESTOP mode and its VSW transitions are deleted with the hardware e-stop; section 14)
   ARMED/HOMING --latched fault--> FAULT --CLEAR_FAULT--> DISARMED
 ```
 
@@ -232,7 +243,7 @@ BOOT --sensors up--> DISARMED --ACTION ARM (VSW ok, config_ok)--> ARMED <--> HOM
   | Event | lift homed | arm homed | pan homed |
   |---|---|---|---|
   | DISARM, heartbeat loss, FAULT | kept | kept | kept |
-  | **ESTOP** (press, broken loop, blown F5) | **kept** (driver holding; rev C8, either screw) unless the lift ran in the last 300 ms (stopped dead: a step may slip) | cleared (stage VM is cut; re-homes in ~4 s, only with the arm seated) | cleared (~4 s) |
+  | ~~ESTOP~~ (rev C9: no hardware e-stop) | **kept** (driver holding; rev C8, either screw) unless the lift ran in the last 300 ms (stopped dead: a step may slip) | cleared (stage VM is cut; re-homes in ~4 s, only with the arm seated) | cleared (~4 s) |
   | **Power loss** (J1 out, F1/F3 blown, dead pack) or a lift driver fault (no reply / reset / over-temp / short) | **cleared** (the TR8x8 back-drives; re-homes after the stage, ~30 s from the top) | cleared | cleared |
   | Any ESP32 reset (power-on, EN, brownout, panic, watchdog, REBOOT) | cleared, except the RTC rule below | cleared | cleared |
   | UNEXPECTED_SWITCH on that axis | cleared | cleared | cleared |
@@ -261,13 +272,13 @@ BOOT --sensors up--> DISARMED --ACTION ARM (VSW ok, config_ok)--> ARMED <--> HOM
 | bit | Name | Latching | Source |
 |---|---|---|---|
 | 0 | HEARTBEAT | no | no CMD for 250 ms |
-| 1 | ESTOP | no | VSW < 10.0 V |
+| 1 | ESTOP | no | VSW < 10.0 V. **Rev C9: never set** |
 | 2 | DRIVE_STALL | yes | duty > 40 %, encoder < 2 % expected for 0.5 s |
 | 3 | DRIVE_OVERLOAD | no | duty > 70 %, speed < 25 % cmd for 2 s (1 s back-off) |
 | 4 | HOMING_TIMEOUT | yes | no switch within the axis budget (1.8) |
 | 5 | LADDER_FAULT | yes, **only after the ladder is out of range (> 1.75 V or < 0.15 V) continuously for 100 ms** | home-switch ladder wiring |
-| 6 | BATTERY_WARN | no | 5 s mean < 12.4 V |
-| 7 | BATTERY_LOW | yes | 5 s mean < 12.0 V (refuses ARM) |
+| 6 | BATTERY_WARN | no | 5 s mean < 12.4 V. **Rev C9: never set (no battery sense)** |
+| 7 | BATTERY_LOW | yes | 5 s mean < 12.0 V (refuses ARM). **Rev C9: never set (no battery sense)** |
 | 8 | CLIFF | no | drop > cliff_drop_mm on **3 consecutive** valid samples: forward wheel motion blocked (unless override, 1.6) |
 | 9 | CLIFF_STALE | no | no valid cliff sample for 150 ms: forward blocked, cap 0.2 m/s (unless override) |
 | 10 | IMU_STALE | no | no RVC frame for 50 ms |
@@ -275,7 +286,7 @@ BOOT --sensors up--> DISARMED --ACTION ARM (VSW ok, config_ok)--> ARMED <--> HOM
 | 12 | THERMAL_ERR | no | AMG8833 errors (never blocks driving) |
 | 13 | SOFT_LIMIT | no | a target was clamped |
 | 14 | UNEXPECTED_SWITCH | **no** | a home switch closed outside homing: **stop that axis, clear its homed bit, FAULT event (axis, active=1), stay ARMED.** Cleared (active=0) when the axis is re-homed. Other axes and the wheels keep working. |
-| 15 | DRIVER | **yes while ARMED / HOMING** (-> FAULT); shown non-latching while DISARMED | elec rev C7, TMC2209 over UART: axis = lift / arm (0 = bus-wide), data = 1 no reply (the LOG line says which side: no echo of our own bytes = ESP32 side; echo OK, no answer = that driver), 2 wrong chip / straps, 3 write lost, 4 read-back mismatch, 5 driver reset (VM dip), 6 over-temperature, 7 short, 8 charge-pump UV, 9 drivers still powered > 3 s into an e-stop (**welded main relay contact**). CLEAR_FAULT refused while the cause persists. ARM is refused with **detail 8** until both drivers are configured + read back (~10-50 ms after boot and after every e-stop release) |
+| 15 | DRIVER | **yes while ARMED / HOMING** (-> FAULT); shown non-latching while DISARMED | elec rev C7, TMC2209 over UART: axis = lift / arm (0 = bus-wide), data = 1 no reply (the LOG line says which side: no echo of our own bytes = ESP32 side; echo OK, no answer = that driver), 2 wrong chip / straps, 3 write lost, 4 read-back mismatch, 5 driver reset (VM dip), 6 over-temperature, 7 short, 8 charge-pump UV (9, the welded e-stop relay, deleted in rev C9; code 1 on both drivers = battery J1 unplugged). CLEAR_FAULT refused while the cause persists. ARM is refused with **detail 8** until both drivers are configured + read back (~10-50 ms after boot; rev C9: up to ~2 s after the battery is plugged back) |
 
 **Switch debouncing:** the ladder is sampled at 1 kHz in the safety tick; a switch edge counts only after **5
 consecutive samples in the same band**. A latched fault in a demo must mean something is broken, not ADC noise.
@@ -340,7 +351,7 @@ never set by Nav2 or the mux.
 |---|---|---|---|---|---|---|
 | `lift_joint` | prismatic, +z | m (= arm centreline height above floor) | 0.300..1.000 | **0.048 m/s** (cap 0.050; no faster on 12 V (sim/reports/lift_tr8x8.md)), 0.10 m/s^2 | NEMA 17 MT-1704HS168A + **TR8x8** lead screw (lead 8, 4-start, not self-locking), 1/8 step = 200 steps/mm. Fallback TR8x2: 0.012 m/s, 800 steps/mm | bottom switch, trips at 0.297 |
 | `arm_joint` | prismatic, -y (robot's right, towards the shelf) | m (reach) | 0..0.330 (hardware may report a smaller `arm_max` in HELLO; rev2 = 0.163) | 0.100 m/s | NEMA 17 + GT2 20T, 40 steps/mm | retracted switch, trips at -0.003 |
-| `head_pan_joint` | revolute, +z (CCW from above) | rad | -2.042..2.042 (soft ±117°; M5-bolt yaw stop ±120°) | 1.57 rad/s, 3 rad/s^2 | SER0044 #2 (servo pan, HELLO bit2 = 1) | none: servo position (the NEMA 17 pan, ±2.967 + switch, is retired) |
+| `head_pan_joint` | revolute, +z (CCW from above) | rad | -2.042..2.042 (soft ±117°; M5-bolt yaw stop ±120°) | 1.57 rad/s, 3 rad/s^2 | ~~SER0044 #2~~ **rev C10: Feetech STS3215 7.4 V version, ID 7, own bus `/dev/autocart_head` (2nd Waveshare adapter, 7.0 V), `autocart_so100` `head_driver`** (HELLO bit2 = 1, bit5 = 1) | none: absolute servo encoder, center 2048 ticks = 0 (`head_calibrate`) (the NEMA 17 pan, ±2.967 + switch, is retired) |
 | `elbow_joint` (PROTO 1.2, axis 3) | revolute, vertical, axis (0 0 -1) at the arm carrier tip | rad | 0 (forearm along the reach) .. pi (stowed over the basket) | 2.618 rad/s, 10 rad/s^2 (firmware ramp) | SER0044 #3 (team-bought) | none: known from ARM with ELBOW_STOWED closed (section 9) |
 | ~~`head_tilt_joint`~~ | fixed (no tilt axis) | | | | | |
 | `gripper_joint` | prismatic (fingertip gap) | m | 0.0..0.074 (rev2 gripper) | servo speed | SER0044 + analog feedback | none (CONFIG 15-18) |
@@ -368,7 +379,7 @@ modelled (`cad/out/head_joints.json`). `gripper_joint` is the fingertip gap, not
 | `/cmd_vel` | geometry_msgs/Twist | nav2 (velocity_smoother) or apps | bridge | <= 20 Hz | Low-priority (NAV) drive command |
 | `/teleop/cmd_vel` | geometry_msgs/Twist | teleop_twist_joy (demo) / teleop_twist_keyboard (bench) | bridge | <= 20 Hz | High priority (TELEOP): **latches manual mode, see the mux rule below** |
 | `/odom` | nav_msgs/Odometry | bridge | slam, nav2 | 50 Hz | `odom` -> `base_footprint`; twist in `base_footprint` |
-| `/joint_states` | sensor_msgs/JointState | bridge | robot_state_publisher, apps | 50 Hz | all joints of 2.2 present on the robot; position only (+velocity for wheels) |
+| `/joint_states` | sensor_msgs/JointState | bridge | robot_state_publisher, apps | 50 Hz | all joints of 2.2 present on the robot; position only (+velocity for wheels). Rev C10: `head_pan_joint` comes from `head_driver`, `so100_*` from `so100_driver` |
 | `/scan` | sensor_msgs/LaserScan | sllidar_ros2 node `lidar` (hw) / sim | scan_mask | 10 Hz | `laser`; RPLIDAR C1, range 0.05-12 m |
 | `/scan_filtered` | sensor_msgs/LaserScan | `scan_mask` | slam_toolbox, nav2 | 10 Hz | `/scan` with the robot's own body removed (2.8) |
 | `/cliff/range` | sensor_msgs/Range | bridge | apps, nav2 (optional range layer) | 50 Hz | `cliff_tof_link`, INFRARED, fov 0.314, 0.001..1.3 m; `inf` when invalid |
@@ -376,8 +387,8 @@ modelled (`cad/out/head_joints.json`). `gripper_joint` is the fingertip gap, not
 | `/thermal/image` | sensor_msgs/Image | bridge (publisher always created) | people-safety app | 10 Hz when enabled | `thermal_optical_frame`, 8x8 `32FC1` degC; deferred (1.3) |
 | `/head_camera/image_raw` | sensor_msgs/Image | v4l2_camera node `head_camera` (hw) / sim | perception | 15-30 Hz | `head_camera_optical_frame`; the raw (possibly side-by-side stereo) frame. Perception owns `/head_camera/left/...`, `/head_camera/right/...` |
 | `/head_camera/camera_info` | sensor_msgs/CameraInfo | same | perception | same | from the calibration file |
-| `/battery_state` | sensor_msgs/BatteryState | bridge | apps | 1 Hz | voltage = 5 s mean of VSW while armed; `present=false` when e-stopped |
-| `/estop` | std_msgs/Bool | bridge | all | on change + 1 Hz | transient-local. true = e-stopped (VSW < 10 V) |
+| `/battery_state` | sensor_msgs/BatteryState | bridge | apps | 1 Hz | voltage = 5 s mean of VSW while armed; `present=false` when e-stopped. **Rev C9: voltage NaN, `present=false` (not measured)** |
+| `/estop` | std_msgs/Bool | bridge | all | on change + 1 Hz | transient-local. true = e-stopped (VSW < 10 V). **Rev C9: always false** |
 | `/autocart/status` | autocart_interfaces/RobotStatus | bridge | apps, RViz panel | 10 Hz + on change | 2.5 |
 | `/autocart/fault` | autocart_interfaces/Fault | bridge | apps, logging | event | one message per FAULT edge |
 | `/robot_description` | std_msgs/String | robot_state_publisher | RViz, sim | latched | `autocart_description/urdf/autocart.urdf.xacro` |
@@ -782,6 +793,7 @@ CR-FW1/FW2 below. The elbow path (sections 2.2, 9) is untouched and still tested
 | `/so100/powered` | std_msgs/Bool | bus answering |
 | `/so100/status` | std_msgs/String JSON 5 Hz | enabled, gate, fault, volt, seated, holding, load %, load model %, max load-over-model % (R3 log), load warnings, speed, temperature, torque limits |
 | `so100_calibrate` | CLI | `scan` (day-0 ID/voltage gate), `pose-b`, `record A|B`, `solve`, `check`, `write-limits --yes` |
+| node `head_driver` (rev C10, section 15) | `ros2 launch autocart_so100 head.launch.py [fake:=true]` | the head pan on its OWN bus: 2nd Waveshare adapter, `/dev/autocart_head`, ID 7 (never 1-6). Not part of the arm bus |
 
 **Driver hard rules** (same for teleop and missions): no bus write while the servos do not answer or before enable;
 gate = ESP32 ARMED/HOMING and no e-stop, 10.5 V < V < 13.8 V, calibrated; gate closing freezes and aborts; R1 workspace
@@ -887,3 +899,60 @@ User decision (demo: "just the thing working"). `elec/electrical_design.md` rev 
 - **No nut-separation switch:** F_NUT_SEPARATED is never raised, health bit3 never set, ACTION 8 OVERRIDE answers
   BAD_ARG. Lowering relies on homing + soft limits + stall / timeout.
 
+## 14. Elec rev C9 (2026-12-05): no hardware e-stop
+
+User decision: "lets just unplug battery". `elec/electrical_design.md` rev C9. **No wire change (PROTO 1.3).**
+
+- **Power:** no relay, no e-stop button / J7 harness, no F5, no GPIO35 divider (GPIO35 spare). The drive (F2), servo buck
+  + stage TMC2209 (F4), lift TMC2209 (F3) and SO-100 (F7) are all on the always-on battery bus: live whenever J1 is in.
+- **Stop:** software STOP / DISARM (mission, web page, bridge), the heartbeat timeout (wheels ramp to 0), or **unplug the
+  battery connector J1**. The ESP32 stays on laptop USB through an unplug.
+- **Firmware:** MODE_ESTOP and F_ESTOP are never sent; no battery sense: STATE `vsw_mV` = 0, F_BATTERY_WARN /
+  F_BATTERY_LOW and ARM details 1 / 3 never sent; drive duty cap = 12.0 V / 14.0 V (`interlocks.drive_v_assumed_mV`).
+  F_DRIVER code 9 (welded relay) is deleted. The TMC2209 VM is assumed: a driver that does not answer (battery out) is
+  F_DRIVER code 1 (shown while DISARMED, ARM detail 8; latching FAULT while ARMED / HOMING), retried every 2 s and
+  re-configured by itself when the battery is back. **Homed:** DISARM / STOP / heartbeat loss keep lift AND stage homed
+  (both drivers keep holding); a driver loss (battery out, fuse, reset) un-homes its axis.
+- **Bridge (superseded by rev C10, section 15: battery measured again):** `/estop` stays false, `battery_voltage` 0 (unknown), `/battery_state` voltage NaN / `present=false`. The
+  mission's `battery_mV()` falls back to the SO-100 bus voltage (`/so100/status` `volt`, F7 on the battery bus); unknown
+  -> the elevator battery check is skipped. The so100 ground-fault guard (|V_servo - V_battery|) is skipped (no reference).
+- **Emulator / sim:** the plant battery < 10 V = battery unplugged (F_DRIVER 1, lift + arm un-homed); `/sim/estop` (name
+  kept) and fake_esp32 SIGUSR1 now pull J1. SIL CtlPkt op 3 is ignored; op 4 = battery unplug.
+
+## 15. Elec rev C10 (2026-12-05): head pan = STS3215 on its own bus; battery sense restored
+
+**No wire change (PROTO 1.3).** `elec/electrical_design.md` rev C10.
+
+- **Hardware:** `head_pan_joint` = Feetech STS3215 **7.4 V version**, ID 7, on the backup arm's Waveshare Bus Servo
+  Adapter (A) on the tray, 7.0 V (LM2596 on F4), USB to hub port 3 'HEAD' -> `/dev/autocart_head`. The SO-100 bus
+  (`/dev/autocart_so100`, IDs 1-6, 12 V, hub port 1 'ARM') is unchanged and separate. Both adapters are CH343 (same
+  VID:PID): `udev/99-autocart.rules` keys BOTH on the hub port path (`ENV{ID_PATH}`), never VID:PID / serial.
+- **Firmware:** HELLO bit2 stays 1, **bit5 FEAT_PAN_EXTERNAL (0x20)**; CMD `pan_pos` / `pan_vmax` / `joint_mask` bit2
+  ignored; STATE `pan_pos` = 0; CONFIG pan keys accepted and ignored. STATE `vsw_mV` = measured battery (GPIO35 divider;
+  0 or < 9000 = not sensed / J1 out); F_BATTERY_WARN / F_BATTERY_LOW are sent again.
+- **`head_driver`** (`autocart_so100`, parameters generated from `sw/constants.yaml` `pan:` into `config/head.yaml`):
+  position mode via `sts.py`; `ticks = center_ticks + direction * q / (2 pi / 4096)`; targets clamped to +-`pan.limit`
+  (2.042); Goal_Speed from `pan.vmax`, Acceleration register `pan.accel_reg`, Torque_Limit `pan.torque_limit_pct`;
+  torque on at the present position when the servo answers, relaxed on shutdown. Present_Voltage outside `pan.supply_V`
+  (6.0..7.6 V) -> torque off + fault, back on when inside again; ever above 7.6 V -> error log + `overvolt` latched in the
+  status. Comm loss: no writes, the last position stays on `/joint_states` (the head holds where it is).
+
+| Interface | Type | Notes |
+|---|---|---|
+| `/joint_states` | sensor_msgs/JointState, 50 Hz | `head_pan_joint` (rad, URDF) from `head_driver` (the bridge publishes it only without HELLO bit5) |
+| `/head/pan_cmd` | std_msgs/Float64 | target rad (clamped); published by the bridge for MoveJoints goals |
+| `/head/status` | std_msgs/String JSON 10 Hz | ok, comm, enabled, fault, q, target, moving, volt, max_volt, overvolt, temp |
+| `/autocart/move_joints` | MoveJoints (unchanged) | with HELLO bit5 the bridge forwards the `head_pan_joint` part to `/head/pan_cmd` (re-sent every 0.5 s), SUCCESS when `/head/status` q is within 0.01 rad and not moving; FAULT at once (`head: ...`) when `/head/status` is older than 1 s or not ok. A pan-only goal does not need ARMED / homed. `/autocart/status` homed_joints / moving_joints show `head_pan_joint` from the head status |
+| `head_calibrate` | CLI | `head_calibrate` (read), `head_calibrate center --yes`: Homing_Offset so the present pose reads center_ticks |
+
+- **Bridge:** no CMD pan (mask bit2 cleared, pan_pos 0), no `head_pan_joint` from STATE, HOME never asks for pan.
+  `battery_voltage` / `/battery_state` from `vsw_mV` when >= 9 V (else 0 / NaN, present false). Without HELLO bit5 the
+  pre-C10 path (ESP32 pan) is unchanged.
+- **Mission:** head pans are best effort (`_pan_to`): a failed pan is a warning, the order goes on with the head where it
+  is (navigation, perception, picking continue); `MANIP_JOINTS` = lift, arm (the pan is never homed). `battery_mV()` =
+  ESP32 battery when >= 9.0 V, else the SO-100 bus voltage. The so100 ground-fault guard has its reference again.
+- **Launch / sim:** `robot.launch.py` starts `head_driver` (`head_port:=/dev/autocart_head`); `sim.launch.py` and
+  `fake_robot.launch.py` start `head_driver fake:=true` (ONE `head_pan_joint` publisher) with the emulator / fake_esp32 as
+  C10 firmware (`c10:=true` / `--c10`); in MuJoCo the head follows the head_driver's `/joint_states`, so the camera view
+  matches TF. The legacy launch tests (`sim_emulator_launch.py` with `c10:=false`, `bridge_fake_esp32_launch.py`) keep the
+  pre-C10 ESP32 pan path.

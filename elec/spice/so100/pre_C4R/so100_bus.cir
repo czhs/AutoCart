@@ -1,0 +1,127 @@
+* AutoCart rev C4: SO-ARM100 bus on BUS_SW (F7 10 A -> J12 -> J12S -> deck). Derived from erc/spice_vm_on_sw/02_inrush_12v.cir
+* (rev C2: TMC VM on BUS_SW) with rev C3 values (F2 10 A, ILIM 2.99 A) and the new arm branch:
+*   F7 ATC 10 A (~8 mohm + holder lead) -> J12 XT30 -> 2x 18 AWG per leg, 1.5 m (lift pwr loop) -> J12S XT30 ->
+*   SO-100 lead 2x 18 AWG 0.55 m -> 470 uF/35 V (general-purpose, ESR ~0.12 ohm) at the Waveshare adapter -> stock chain
+*   (~30 mohm) -> STS3215 x6 with their own input capacitance CSRV (unknown: swept 0 / 6 x 47 uF low-ESR).
+* Loads: ARMLOAD 0 = idle (6 x 0.06 A), 1 = 3.5 A grasp hold (constant current), 2 = 3-joint jam at TSTART
+* (3 x STS3215 locked rotor 13.2 V / 3.0 A = 4.4 ohm + 0.2 mH, + 0.6 A for the other three), released at TREL2.
+* HOTPLUG 1 = relay already closed and the SO-100 lead is mated at TPLUG (J12S hot-plug; forbidden by the rules, sized here).
+*BEGIN_PARAMS
+.param VOC=14.0 RBAT=0.04 ITRIP=3.22 TREL=5m RELAY_INIT=0 ARMLOAD=0 TSTART=5m TREL2=1.5 TSTOP=30m
+.param CSRV=1n ESRSRV=0.05 ESR470=0.12 ARMPRESENT=1 HOTPLUG=0 TPLUG=5m
+*END_PARAMS
+
+.model SREL SW(VT=0.5 VH=0.1 RON=1m ROFF=1e8)
+.model SSRV SW(VT=0.5 VH=0.1 RON=1m ROFF=1e8)
+.model SPLUG SW(VT=0.5 VH=0.1 RON=5m ROFF=1e9)
+.model DLED D(IS=1e-20 N=2 RS=10)
+
+* ---------------- battery, F1, J1, 14 AWG -> BUS_AO ----------------
+Vbat bp 0 {VOC}
+Rbat bp b1 {RBAT}
+Lbat b1 b2 0.3u
+Rf1 b2 ao 12m
+Lw1 ao ao2 0.3u
+Rdamp ao ao2 10
+* relay coil 85 ohm on BUS_AO via F5 (coil 86 = GPIO35 sense point since rev C2: 100k / 15k + 100 nF)
+Rcoil ao2 0 85.15
+Rs1 ao2 a35 100k
+Rs2 a35 0 15k
+Cs a35 0 100n IC={VOC*15/115}
+Rledp ao2 ledp 2.2k
+Dledp ledp 0 DLED
+
+* ---------------- relay contact 30 -> 87 -> BUS_SW ----------------
+Vrelc relc 0 PWL(0 {RELAY_INIT} {TREL} {RELAY_INIT} {TREL+1u} 1)
+Srel ao2 sw relc 0 SREL
+Rrel sw sw2 10m
+Lrel sw2 bsw 0.2u
+
+* ---------------- rev C2/C3 BUS_SW loads (lumped from 02_inrush_12v.cir) ----------------
+* TMC VM bus: F3 + 18 AWG, 470 uF/35 V (ESR 0.12), 2 x TMC2209 0.8 A only above UVLO
+Rf3 bsw vm 25m
+Cvm vm vme 470u IC={RELAY_INIT*VOC}
+Rvme vme 0 0.12
+Bitmc vm 0 I = 0.8*0.5*(1+tanh((V(vm)-4.5)/0.3))
+* drive branch F2: 2 x 220 uF (ESR 0.15) per DRV VM, drivers idle (the base is still while the arm works: interlock)
+Rf2 bsw f2 14m
+Rfd f2 vmd 2m
+Cd vmd cde 440u IC={RELAY_INIT*VOC}
+Rde cde 0 0.075
+Iqd vmd 0 6m
+* servo buck branch F4: 220 uF in, DFR1015 at ~0.1 A in (head pan holding), 470 uF out is behind the converter
+Rf4 bsw bi 35m
+Cbin bi bie 220u IC={RELAY_INIT*VOC}
+Rbie bie 0 0.15
+Bbin bi 0 I = 0.1*0.5*(1+tanh((V(bi)-6.5)/0.1))
+Rleda bsw leda 2.2k
+Dleda leda 0 DLED
+
+* ---------------- rev C4: SO-100 arm branch ----------------
+* F7 ATC 10 A (~8 mohm) + 14 AWG holder lead + tray 2x18 AWG link: 10 mohm; sense source for the fuse current
+Rf7 bsw f7a 10m
+Vf7 f7a f7 0
+* + leg: J12 + 2x18 AWG 1.5 m (15.8 mohm) + J12S + lead 2x18 AWG 0.55 m (5.8 mohm) + 2 XT30 contacts (2 mohm) = 24 mohm
+* twisted pair, ~0.5 uH/m loop -> 1.0 uH total, split over the two legs
+Rpa f7 p1 24m
+Lpa p1 p2 0.5u
+* J12S hot-plug switch (HOTPLUG=1) or permanently mated
+Vplug plg 0 PWL(0 {1-HOTPLUG} {TPLUG} {1-HOTPLUG} {TPLUG+1u} 1)
+Splug p2 dk plg 0 SPLUG
+Rabsent dk 0 {1e9 + (1-ARMPRESENT)*0}
+* deck: 470 uF/35 V at the adapter (present only when the module is fitted)
+Cdk dk cdke {ARMPRESENT*470u + 1p} IC={RELAY_INIT*VOC*(1-HOTPLUG)}
+Rdke cdke ag {ESR470}
+* - leg back to the star
+Rna ag n1 24m
+Lna n1 0 0.5u
+* stock chain to the servos (~30 mohm both legs lumped on +), servo-internal capacitance
+Rch dk sv 30m
+Csv sv csve {CSRV} IC={RELAY_INIT*VOC*(1-HOTPLUG)}
+Rcsv csve ag {ESRSRV}
+* loads
+* idle / other-joint currents only while the bus is up (servo electronics need > ~4 V)
+Bidle sv ag I = {ARMPRESENT*0.36}*0.5*(1+tanh((V(sv,ag)-4)/0.3))
+Bhold sv ag I = (ARMLOAD==1 ? 3.5 : 0)*0.5*(1+tanh((V(sv,ag)-6)/0.3))
+Vjam jm 0 PWL(0 0 {TSTART} 0 {TSTART+1u} {ARMLOAD==2 ? 1 : 0} {TREL2} {ARMLOAD==2 ? 1 : 0} {TREL2+1u} 0)
+Sjam sv jm1 jm 0 SSRV
+Rjm jm1 jm2 1.467
+Ljm jm2 jmx 0.067m
+Vjs jmx ag 0
+Bjmo sv ag I = {ARMLOAD==2 ? 0.6 : 0}*0.5*(1+tanh((V(sv,ag)-4)/0.3))
+
+.options method=gear reltol=2e-3 itl4=200
+.tran 0.5u {TSTOP} 0 2u uic
+.control
+run
+let ibat = -i(Vbat)
+let if7 = i(Vf7)
+let vadp = v(sv)-v(ag)
+let vdeck = v(dk)-v(ag)
+let vsw35 = v(a35)*115/15
+meas tran ibat_pk max ibat from=0 to=@TSTOP@
+meas tran if7_pk max if7 from=0 to=@TSTOP@
+let if7sq = if7*if7
+meas tran i2t_f7 integ if7sq from=0 to=@TSTOP@
+meas tran vbusao_min min v(ao2) from=1m to=@TSTOP@
+meas tran vbussw_end find v(bsw) at=@TSTOPM@
+meas tran vadp_min min vadp from=@TMIN0@ to=@TSTOP@
+meas tran vadp_max max vadp from=0 to=@TSTOP@
+meas tran vdeck_max max vdeck from=0 to=@TSTOP@
+meas tran vadp_end find vadp at=@TSTOPM@
+meas tran vgpio35view_min min vsw35 from=@TMIN0@ to=@TSTOP@
+meas tran ijam_max max i(Vjs) from=0 to=@TSTOP@
+echo RESULT ibat_pk $&ibat_pk
+echo RESULT if7_pk $&if7_pk
+echo RESULT i2t_f7_A2s $&i2t_f7
+echo RESULT vbusao_min $&vbusao_min
+echo RESULT vbussw_end $&vbussw_end
+echo RESULT vadapter_min $&vadp_min
+echo RESULT vadapter_max $&vadp_max
+echo RESULT vdeckcap_max $&vdeck_max
+echo RESULT vadapter_end $&vadp_end
+echo RESULT vsw_seen_by_gpio35_min $&vgpio35view_min
+echo RESULT ijam_max $&ijam_max
+wrdata @OUTDIR@/@NAME@.dat ibat if7 vadp v(bsw) v(ao2) vsw35
+.endc
+.end

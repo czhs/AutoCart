@@ -6,7 +6,7 @@
 rules:
   esp32_pin_max_V: 3.3          # team rule: no ESP32 pin ever above 3.3 V (datasheet abs max is VDD+0.3 = 3.6 V)
   rail_referenced_ok: true      # a node pulled/driven only from the ESP32's own 3V3 rail is <= VDD by construction
-  resistor_tol: 0.05            # rev C2: lab-stock 5 % parts (guide review). Ladder + GPIO35 divider are metered to 1 % (day-0 sheet)
+  resistor_tol: 0.05            # rev C2: lab-stock 5 % parts (guide review). Ladder metered to 1 % (day-0 sheet); rev C9: GPIO35 divider deleted
   fault_injection_max_mA: 2.0   # ASSUMPTION: Espressif publishes no injection limit; 2 mA through the ESD clamp
   fuse_vs_continuous: 1.25      # fuse rating >= 1.25 x continuous load (no nuisance blow)
   fuse_vs_peak: 1.0             # fuse rating >= transient peak that lasts <= 2 s (stall watchdogs)
@@ -25,7 +25,6 @@ battery:
   part: ExpertPower EP1210 (4S LiFePO4, 10 Ah)
   src: expertpower.us EP1210 spec sheet; parts.json
   V_min_operating: 12.0         # firmware battery_stop (pinmap safety_thresholds)
-  V_estop_check_min: 11.0       # lowest pack voltage at which the e-stop path must still be verified
   V_nom: 12.8
   V_max: 14.6                   # full charge (charger 14.4-14.6 V)
   V_max_robot: 14.0             # rev C4: charged only with J1 disconnected; surface charge 13.6-14.0 V for minutes after (rev C3 rule)
@@ -140,34 +139,50 @@ devices:
       OUT2: {type: out_power}
       GND: {type: ground}
 
-  DFR1015:
-    part: DFRobot DFR1015 multi-output buck, 5 V output used
-    src: DFRobot DFR1015 wiki / parts.json ("3.3V/5V 5A, 9V/12V 3.5A, 30V in")
-    vin_max: 30
-    vout: 5.0
-    vout_tol_max: 5.2                   # design: measure 5.0-5.2 V unloaded
-    i_max_A: 5.0
-    efficiency: 0.9
+  # rev C10 (2026-12-05): the DFR1015 5 V buck and the SER0044 head servo are deleted. Head pan = STS3215 7.4 V version on
+  # its own bus, fed by an LM2596 adjustable module set to 7.0 V (pot locked) from F4.
+  BUCK_HEAD:
+    part: LM2596 adjustable buck module (lab stock; else ~$2, search "LM2596 DC-DC buck converter adjustable module"), set 7.0 V
+    src: TI LM2596 datasheet (VIN 40 V max, 3 A, switch current limit 3.6 A typ / 6.9 A max) + generic module (onboard caps)
+    vin_max: 40
+    vout: 7.0
+    vout_set: [6.9, 7.1]               # bring-up: set + metered before the head adapter is connected, pot locked
+    vout_tol_max: 7.1
+    i_max_A: 3.0                       # module rating (peak)
+    i_cont_A: 2.0                      # without an extra heatsink (generic module listings)
+    i_limit_max_A: 6.9                 # LM2596 switch current limit, max (a shorted output is limited to this)
+    efficiency: 0.85
+    onboard_cin_uF: 100                # typ module input cap (charged by a J1 plug-in)
+    failure_note: "a shorted high-side switch or a turned pot passes VIN to VOUT: pot locked, metered at bring-up, head_driver over-voltage relax"
     pins:
       VIN+: {type: power_in}
-      VOUT+: {type: power_out, rail: +5V_SERVO}
+      VOUT+: {type: power_out, rail: +7V_HEAD}
 
-  SER0044:
-    part: DFRobot DSS-M15S 270 deg servo with analog feedback
-    src: DFRobot SER0044 wiki (4.8-7.2 V; stall 1.4 A at 6 V); design day-0 measurement plan
-    v_min: 4.8
-    v_max: 7.2
-    stall_A_5V: 1.2
-    stall_A_max: 1.4                    # use the 6 V figure as the worst case
-    hold_A_max: 0.9                     # gripper hold at <= 50 % of hot stall (actuators section 6/7); rev C3
-    idle_A: 0.1
-    fb_max_over_supply: 0.0             # ASSUMPTION: feedback pot is powered from servo V+, so FB <= V+ (design says 0-3.3 V)
-    verify: true
-    signal_input_pullup_ohm_min: 10000  # ASSUMPTION: some servos pull their signal input up to V+; >= 10k
+  STS3215_HEAD:
+    part: Feetech STS3215 7.4 V version (team spare), ID 7, head pan; NEVER on the 12 V arm bus
+    src: Feetech STS3215 (7.4 V, 19.5 kg.cm) listing; Waveshare ST3215 wiki (stall 2.7 A); same housing as the 12 V arm servos
+    v_min: 6.0
+    v_nom: 7.4
+    v_max: 8.4                         # 2S Li-ion full charge (vendor range); the design never goes above 7.1 V
+    stall_A: 2.7                       # at 7.4 V, torque limit 100 %
+    torque_limit_pct: 30               # sw/constants.yaml pan.torque_limit_pct (head_driver writes it at start)
+    idle_A: 0.05
+    moving_A: 0.2
+    servo_id: 7
+    arm_ids: [1, 2, 3, 4, 5, 6]
     pins:
-      signal: {type: in}
-      feedback: {type: out_analog}
       V+: {type: power_in}
+      DATA: {type: io}
+
+  # rev C10: the team-owned Schottky in series in the F3 lift branch (blocks lift back-EMF from BUS_AO).
+  D_LIFT:
+    part: team-owned Schottky rectifier (marking to be read on day 0; e.g. 1N5822 3 A / 40 V, SB540 5 A / 40 V, SS34 3 A / 40 V)
+    required_if_A: 2.0
+    required_vrrm_V: 30
+    assumed_if_A: 3.0                  # ASSUMED until the marking is read (B0): must be >= required_if_A
+    assumed_vrrm_V: 40
+    vf_V: 0.45                         # at ~1 A
+    verify: true
 
   FIT0185:
     part: DFRobot FIT0185 12 V 131:1 gearmotor, Hall encoder
@@ -223,21 +238,10 @@ devices:
     part: Logitech C270 webcam
     i_A: 0.2
 
-  RELAY:
-    part: 12 V 40 A ISO-mini relay, 5-pin (30/87/87a/85/86)
-    src: vendor listing; typical ISO-mini coil 85-90 ohm
-    coil_ohm: 85
-    contact_A: 40
-    must_release_V: 1.2
-    pins:
-      "30": {type: switch_common}
-      "87": {type: switch_no}
-      87a: {type: switch_nc}
-      "86": {type: coil}
-      "85": {type: coil}
+  # rev C9 (2026-12-05): RELAY (ISO-mini, main e-stop relay) deleted with the e-stop; no relay on the robot.
 
   # rev C5 (2026-11-23): lift lead screw Tr8x2 -> Tr8x8 (user decision, bought out of pocket; Tr8x2 stays on the frozen
-  # Build18 order as the fallback). Not self-locking. Rev C8: NO brake (the lift driver stays powered through an e-stop);
+  # Build18 order as the fallback). Not self-locking. Rev C8: NO brake (the lift driver stays powered whenever J1 is in);
   # a power loss with the lift up is clamped by TVS_LIFT. Model: ../../sim/lift8/tvs_clamp.py
   LIFT_SCREW:
     part: Tr8x8 (4-start, P2, lead 8 mm), brass/POM nut, cut to 780 mm (z 288-1068)
@@ -282,12 +286,8 @@ devices:
     sim_P_avg_W: 4.1            # worst 1 s average (V_BR at its max)
     sim_v_bus_pk: 23.1
     sim_impact_m_s: 0.24        # vs 0.9-1.2 m/s with no clamp (the clamp is also a dynamic brake)
-    relay_pack_qty: 5           # the e-stop relay 5-pack: 1 used (RLY), 4 spares
     verify: true
-  ESTOP:
-    part: uxcell 22 mm latching mushroom, 1NO + 1NC
-    src: parts.json note ("button contacts only 3 A")
-    contact_A: 3.0
+  # rev C9: ESTOP (22 mm mushroom, J7 loop) deleted: stop = software STOP / DISARM or pull J1.
 
   LED:
     vf: 2.0
@@ -339,7 +339,7 @@ devices:
     ohm_est: 1.0
 
   WAVESHARE_BSA:
-    part: Waveshare Bus Servo Adapter (A), USB mode (jumpers on B), CH343 USB-UART, on the deck
+    part: Waveshare Bus Servo Adapter (A), USB mode (jumpers on B), CH343 USB-UART; SO-100 on the deck, rev C10 a second one (HEAD_ADP) on the tray for the head servo
     src: https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)
     usb_A: 0.03
     passes_supply_to_servo_ports: true
@@ -378,14 +378,11 @@ i2c:
 # Hard-coded pass-through relations used to trace power from the battery to each load.
 # (They describe what the part does internally, not design choices.)
 pass_through:
-  - {from: "RLY:30", to: "RLY:87", kind: relay_no}
-  - {from: "RLY:30", to: "RLY:87a", kind: relay_nc}
-  - {from: "BUCK:VIN+", to: "BUCK:VOUT+", kind: converter, limit_A: 5.0}
+  - {from: "BUCK:VIN+", to: "BUCK:VOUT+", kind: converter, limit_A: 3.0}   # rev C10: LM2596 7.0 V head buck
+  - {from: "D3:A", to: "D3:K", kind: diode}                          # rev C10: lift-branch Schottky (F3 -> D3 -> VM_LIFT)
   - {from: "DRV_L:VM+", to: "DRV_L:OUT1", kind: driver, limit: drv}
   - {from: "DRV_L:VM+", to: "DRV_L:OUT2", kind: driver, limit: drv}
   - {from: "DRV_R:VM+", to: "DRV_R:OUT1", kind: driver, limit: drv}
   - {from: "DRV_R:VM+", to: "DRV_R:OUT2", kind: driver, limit: drv}
   - {from: "PERF:VM_LIFT", to: "TMC1:*", kind: driver, limit: tmc}     # rev C8: lift VM on BUS_AO (F3)
-  - {from: "PERF:VM_STAGE", to: "TMC2:*", kind: driver, limit: tmc}    # rev C8: stage VM on BUS_SW (F4)
-  - {from: "ESTOP_MAST:NC-a", to: "ESTOP_MAST:NC-b", kind: switch}
-  - {from: "RLY:86", to: "RLY:85", kind: coil}
+  - {from: "PERF:VM_STAGE", to: "TMC2:*", kind: driver, limit: tmc}    # rev C9: stage VM on BUS_AO (F4)

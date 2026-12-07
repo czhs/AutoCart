@@ -1,0 +1,148 @@
+* AutoCart rev C - CHECK 3: every divider / ladder still in the design, Monte Carlo over resistor tolerance
+* and supply ranges (DC operating points; the 100 nF pin capacitors do not change DC levels).
+*  L0-L3 : 2-switch home ladder on GPIO39 (section 4): 3V3 -10k- NODE -[2.2k||LIFT_NC]-[4.7k||ARM_NC]- 1.0k - GND,
+*          NODE -10k- GPIO39. States: none / lift / arm / both pressed. Switch closed = 0.05 ohm + wiring.
+*  VS    : GPIO35 VSW sense 100k/15k (battery-side source 0..14.6 V)
+*  FB    : servo feedback dividers 10k/10k (GPIO34, GPIO36), FB source 0..3.3 V + servo ground offset
+*  EN    : 87a -> 33k -> TMC EN (10k to GND), 87a = BUS_AO
+*  ENC   : encoder option 3 dividers: push-pull 5 V -> 10k series + 20k to GND; on-board 10k pull-up to 5 V + 15k
+* Random draws: uniform within tolerance (TOL, 1 % default; run again with 5 %).
+*BEGIN_PARAMS
+.param TOL=0.05 NRUN=4000
+*END_PARAMS
+.param V33=3.3 VBAT=14.6 VFB=3.3 V5=5.0
+* ---- ladder, 4 copies (one per switch state); the same physical resistors are altered identically ----
+Vl3 vl3 0 {V33}
+* none pressed: both NC closed
+Rt0 vl3 nd0 10k
+Rl0 nd0 m0 2.2k
+Rsl0 nd0 m0 0.6
+Ra0 m0 k0 4.7k
+Rsa0 m0 k0 1.4
+Rb0 k0 0 1.0k
+Rs0 nd0 adc0 10k
+Rp0 adc0 0 50Meg
+* lift pressed (lift NC open)
+Rt1 vl3 nd1 10k
+Rl1 nd1 m1 2.2k
+Ra1 m1 k1 4.7k
+Rsa1 m1 k1 1.4
+Rb1 k1 0 1.0k
+Rs1 nd1 adc1 10k
+Rp1 adc1 0 50Meg
+* arm pressed
+Rt2 vl3 nd2 10k
+Rl2 nd2 m2 2.2k
+Rsl2 nd2 m2 0.6
+Ra2 m2 k2 4.7k
+Rb2 k2 0 1.0k
+Rs2 nd2 adc2 10k
+Rp2 adc2 0 50Meg
+* both pressed
+Rt3 vl3 nd3 10k
+Rl3 nd3 m3 2.2k
+Ra3 m3 k3 4.7k
+Rb3 k3 0 1.0k
+Rs3 nd3 adc3 10k
+Rp3 adc3 0 50Meg
+* ---- VSW sense ----
+Vvb vb 0 {VBAT}
+Rvs1 vb a35 100k
+Rvs2 a35 0 15k
+* ---- servo FB divider ----
+Vfb fb 0 {VFB}
+Rf1 fb a36 10k
+Rf2 a36 0 10k
+* ---- EN divider ----
+V87 n87 0 {VBAT}
+R33 n87 en 33k
+Ren en 0 10k
+* ---- encoder dividers ----
+V5e v5 0 {V5}
+Rpp1 v5 e1 10k
+Rpp2 e1 0 20k
+Rop1 v5 e2 10k
+Rop2 e2 0 15k
+.control
+set noaskquit
+let n = 4000
+let i = 0
+let tol = 0.05
+let L0 = vector(n)
+let L1 = vector(n)
+let L2 = vector(n)
+let L3 = vector(n)
+let V33v = vector(n)
+let VSr = vector(n)
+let FBr = vector(n)
+let ENr = vector(n)
+let E1r = vector(n)
+let E2r = vector(n)
+let k = 0
+while i < n
+  * one draw per physical resistor (same part in every ladder state)
+  let rt = 10k*(1+tol*sunif(0))
+  let rl = 2.2k*(1+tol*sunif(0))
+  let ra = 4.7k*(1+tol*sunif(0))
+  let rb = 1.0k*(1+tol*sunif(0))
+  let rs = 10k*(1+tol*sunif(0))
+  alter Rt0 = rt
+  alter Rt1 = rt
+  alter Rt2 = rt
+  alter Rt3 = rt
+  alter Rl0 = rl
+  alter Rl1 = rl
+  alter Rl2 = rl
+  alter Rl3 = rl
+  alter Ra0 = ra
+  alter Ra1 = ra
+  alter Ra2 = ra
+  alter Ra3 = ra
+  alter Rb0 = rb
+  alter Rb1 = rb
+  alter Rb2 = rb
+  alter Rb3 = rb
+  alter Rs0 = rs
+  alter Rs1 = rs
+  alter Rs2 = rs
+  alter Rs3 = rs
+  * 3V3 from the USB LDO: 3.15 .. 3.35 V (check 2c)
+  let v33 = 3.25 + 0.10*sunif(0)
+  alter Vl3 = v33
+  alter Rvs1 = 100k*(1+tol*sunif(0))
+  alter Rvs2 = 15k*(1+tol*sunif(0))
+  alter Rf1 = 10k*(1+tol*sunif(0))
+  alter Rf2 = 10k*(1+tol*sunif(0))
+  alter R33 = 33k*(1+tol*sunif(0))
+  alter Ren = 10k*(1+tol*sunif(0))
+  alter Rpp1 = 10k*(1+tol*sunif(0))
+  alter Rpp2 = 20k*(1+tol*sunif(0))
+  alter Rop1 = 10k*(1+tol*sunif(0))
+  alter Rop2 = 15k*(1+tol*sunif(0))
+  op
+  let L0[i] = v(adc0)
+  let L1[i] = v(adc1)
+  let L2[i] = v(adc2)
+  let L3[i] = v(adc3)
+  let V33v[i] = v33
+  let VSr[i] = v(a35)/v(vb)
+  let FBr[i] = v(a36)/v(fb)
+  let ENr[i] = v(en)/v(n87)
+  let E1r[i] = v(e1)/v(v5)
+  let E2r[i] = v(e2)/v(v5)
+  let a0 = L0[i]
+  let a1 = L1[i]
+  let a2 = L2[i]
+  let a3 = L3[i]
+  let a4 = V33v[i]
+  let a5 = VSr[i]
+  let a6 = FBr[i]
+  let a7 = ENr[i]
+  let a8 = E1r[i]
+  let a9 = E2r[i]
+  echo MC $&a0 $&a1 $&a2 $&a3 $&a4 $&a5 $&a6 $&a7 $&a8 $&a9
+  let i = i + 1
+end
+echo RESULT done 1
+.endc
+.end

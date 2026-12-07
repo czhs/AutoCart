@@ -2,13 +2,18 @@
 safety behaviour, speaking PROTO 1.2 bytes. 1.2: axis 3 is the ELBOW servo (ramp <= 150 deg/s, 10 rad/s^2; moves only
 with base/lift/arm/pan still, lift >= swing height, arm retracted; base only with the elbow stowed and no item held),
 ladder B (ELBOW_STOWED, legacy elbow module). Elec rev C8: no LIFT_NUT_SEATED / SO100_STOWED switches (OVERRIDE answers
-BAD_ARG), the lift driver is on the always-on bus (a stationary lift stays homed through an e-stop).
+BAD_ARG). Elec rev C9: no hardware e-stop: MODE_ESTOP / F_ESTOP / BATTERY_* are never sent, STATE vsw_mV = 0. The plant
+battery (`Sensors.vsw_mV`, the pack voltage, not reported) < 10 V = battery unplugged = both stepper drivers silent:
+F_DRIVER code 1 (latching FAULT if ARMED / HOMING, shown while DISARMED), lift + arm un-homed, ARM refused detail 8
+until the battery is back for 20 ms (driver re-configure). Software DISARM keeps every axis homed.
+Elec rev C10 firmware (`c10=True`): HELLO bit5 FEAT_PAN_EXTERNAL, pan ignored (CMD pan / mask bit2; STATE pan_pos 0; no
+pan servo output: the laptop head_driver owns head_pan_joint), STATE vsw_mV = the plant battery again.
 No ROS, no MuJoCo: the physical world is behind `Hardware`.
 
-Implemented: 1.4 mode machine, heartbeat, e-stop via VSW, CONFIG/config_ok, HELLO/HELLO_REQ, ACK, homing against
+Implemented: 1.4 mode machine, heartbeat, battery-unplug (drivers lost), CONFIG/config_ok, HELLO/HELLO_REQ, ACK, homing against
 switches at the 1.8 trip points (approach, back-off, slow re-approach, retreat to the soft limit), soft limits,
 trapezoidal position control of lift/arm/pan with vmax and accel, velocity-servo wheels with wheel_accel ramp,
-cliff (3 samples) and cliff override, UNEXPECTED_SWITCH, homed-state rules across ESTOP and resets (lift RTC rule),
+cliff (3 samples) and cliff override, UNEXPECTED_SWITCH, homed-state rules across a battery unplug and resets (lift RTC rule),
 REBOOT, TOF and (optional) THERMAL frames, FAULT edges, LOG lines.
 Not implemented (as the contract allows): wheel PI, drive stall/overload, ladder wiring faults.
 
@@ -82,8 +87,10 @@ class Esp32Emulator:
 
     def __init__(self, hw, write, git_hash=0x51A0E1A7, arm_max=C['arm']['max'], elbow_fitted=True, pan_servo=False,
                  thermal_fitted=False, arm_two_stage=False, pan_limit=2.967, gap_max=C['gripper']['gap_max'],
-                 pan_steps_per_rad=1273.24, log=None, cliff_fitted=False):
+                 pan_steps_per_rad=1273.24, log=None, cliff_fitted=False, c10=False):
         self.hw, self.write = hw, write
+        self.c10 = c10
+        pan_servo = pan_servo or c10         # rev C10: bit2 stays 1 (no pan homing)
         self.cliff_fitted = cliff_fitted       # VL53L4CD removed 2026-11-22 (firmware CLIFF_FITTED_DEFAULT = false)
         self.git_hash, self.arm_max = git_hash, arm_max
         self.elbow_fitted, self.pan_servo, self.thermal_fitted = elbow_fitted, pan_servo, thermal_fitted
@@ -92,7 +99,7 @@ class Esp32Emulator:
         self.hostlog = log or (lambda s: None)
         self.features = ((P.FEAT_ELBOW if elbow_fitted else 0) | P.FEAT_GRIP_FB |
                          (P.FEAT_PAN_SERVO if pan_servo else 0) | (P.FEAT_ARM_TWO_STAGE if arm_two_stage else 0) |
-                         (P.FEAT_THERMAL if thermal_fitted else 0))
+                         (P.FEAT_THERMAL if thermal_fitted else 0) | (P.FEAT_PAN_EXTERNAL if c10 else 0))
         self.dec = P.FrameDecoder(accept={P.CMD, P.ACTION, P.CONFIG})
         self.rtc_lift = None        # (raw, zero) retained across SW/PANIC/WDT resets with the lift stationary
         self.boots = 0
@@ -143,8 +150,7 @@ class Esp32Emulator:
         self.sw_state = [False, False, False]
         self.sw_count = [0, 0, 0]
         self.sw_raw_prev = [None, None, None]
-        self.vsw_ok_since = None
-        self.vsw_hist = []
+        self.drivers_ok_since = None     # rev C9: battery (plant) present since; None = drivers silent (J1 out)
         self.cliff_hist = []
         self.cliff_last_valid_us = None
         self.cliff_mm = 0xFFFF
@@ -257,14 +263,12 @@ class Esp32Emulator:
         if op == P.OP_ARM:
             if self.mode != P.MODE_DISARMED:
                 return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 4 if self.mode != P.MODE_FAULT else 5)
-            if self.vsw_ok_since is None:
-                return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 1)
             if not self.config_ok():
                 return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 2)
-            if self.latched & (1 << P.F_BATTERY_LOW):
-                return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 3)
             if self.latched:
                 return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 5)
+            if not self._drivers_ready():       # rev C9: battery out / drivers not re-configured yet
+                return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 8)
             if self.elbow_fitted and not self.elbow_known:
                 if not self.elbow_stowed_sw:    # ARMR_ELBOW: operator swings the unpowered forearm to the stow by hand
                     return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE, 6)
@@ -293,7 +297,7 @@ class Esp32Emulator:
         if op == P.OP_CLEAR_FAULT:
             if self.mode != P.MODE_FAULT:
                 return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE)
-            if self.latched & (1 << P.F_BATTERY_LOW) and self._vsw_mean() < 12.0:
+            if self.latched & (1 << P.F_DRIVER) and not self._drivers_ready():
                 return self._ack(seq, P.ACTION, P.ACK_REFUSED_STATE)
             self.latched = 0
             self._enter_disarmed('CLEAR_FAULT')
@@ -320,8 +324,6 @@ class Esp32Emulator:
         self._ack(seq, P.ACTION, P.ACK_BAD_ARG)
 
     def _enter_disarmed(self, why):
-        if self.mode in (P.MODE_ESTOP,):
-            return
         if self.mode == P.MODE_FAULT and self.latched:
             return
         if self.mode != P.MODE_DISARMED:
@@ -343,10 +345,8 @@ class Esp32Emulator:
         self._fault_event(code, axis, True, data)
         self.log(P.LOG_ERROR, 'FAULT %s' % P.FAULT_NAMES[code])
 
-    def _vsw_mean(self):
-        if not self.vsw_hist:
-            return 12.6
-        return sum(v for _, v in self.vsw_hist) / len(self.vsw_hist)
+    def _drivers_ready(self):
+        return self.drivers_ok_since is not None and self.hw.now_us() - self.drivers_ok_since >= 20000
 
     # ------------------------------------------------------------------ motion
     def _move_axis(self, ax, target, vmax, accel, dt):
@@ -488,43 +488,21 @@ class Esp32Emulator:
         s = self.hw.read()
         cfg = self.cfg
 
-        # --- VSW / e-stop (1 ms tick semantics)
-        vsw = s.vsw_mV / 1000.0
-        if vsw > 10.0:
-            self.vsw_hist.append((now, vsw))
-        while self.vsw_hist and now - self.vsw_hist[0][0] > 5e6:
-            self.vsw_hist.pop(0)
-        if vsw < 10.0:
-            self.vsw_ok_since = None
-            if self.mode != P.MODE_ESTOP:
-                lift_moving = abs(self.vel[P.AX_LIFT]) > 1e-6
-                self.mode = P.MODE_ESTOP
-                self.homing = None
-                self.vel = [0.0] * 5
-                self.wheel = [0.0, 0.0]
-                self.homed[P.AX_ARM] = False
-                if lift_moving:
-                    # elec rev C8: the lift driver is on the always-on bus and holds through the e-stop; only a lift
-                    # stopped dead while stepping is un-homed (fw robot.cpp setMode, ESTOP_LIFT_UNHOME_MS)
-                    self.homed[P.AX_LIFT] = False
-                self.elbow_known = False        # servo power cut: the forearm may be pushed anywhere
+        # --- battery (elec rev C9: no hardware e-stop, no VSW sense). Battery unplugged = both TMC2209 silent.
+        if s.vsw_mV < 10000:
+            if self.drivers_ok_since is not None:
+                self.drivers_ok_since = None
+                for ax in (P.AX_LIFT, P.AX_ARM):
+                    self.homed[ax] = False       # driver lost: the position is no longer trusted (fw tmcTick)
                 if not self.pan_servo:
                     self.homed[P.AX_PAN] = False
-                self.log(P.LOG_WARN, 'ESTOP (VSW %.1f V)' % vsw)
-        elif vsw > 11.0:
-            if self.vsw_ok_since is None:
-                self.vsw_ok_since = now
-            if self.mode == P.MODE_ESTOP and now - self.vsw_ok_since >= 20000:
-                self.mode = P.MODE_DISARMED
-                self.log(P.LOG_INFO, 'ESTOP released -> DISARMED')
-        mean = self._vsw_mean()
-        if self.mode not in (P.MODE_ESTOP,) and vsw > 10.0 and len(self.vsw_hist) > 10:
-            if mean < 12.0 and not self.latched & (1 << P.F_BATTERY_LOW) and \
-                    now - self.vsw_hist[0][0] > 4.9e6:
+                self.elbow_known = False         # servo power gone: the forearm may be pushed anywhere
+                self.log(P.LOG_ERROR, 'TMC2209 lift: no reply, echo OK: battery out (J1) / fuse')
                 if self.mode in (P.MODE_ARMED, P.MODE_HOMING):
-                    self._latch(P.F_BATTERY_LOW)
-                else:
-                    self.latched |= 1 << P.F_BATTERY_LOW
+                    self._latch(P.F_DRIVER, P.AX_LIFT + 1, 1)
+        elif self.drivers_ok_since is None:
+            self.drivers_ok_since = now
+            self.log(P.LOG_INFO, 'TMC2209 lift configured + verified')
 
         # --- switches: 5-sample debounce
         for i in range(3):
@@ -606,7 +584,7 @@ class Esp32Emulator:
                     if self._stop_axis(ax, self._accel(ax), dt):
                         moving |= 1 << ax
             # servos: grip follows, pan servo ramps at pan_vmax (the elbow has its own ramp above); both wait for a flip
-            servo_axes = [P.AX_GRIP] + ([P.AX_PAN] if self.pan_servo else [])
+            servo_axes = [P.AX_GRIP] + ([P.AX_PAN] if self.pan_servo and not self.c10 else [])
             for ax in servo_axes:
                 if c is None or not hb_ok or not c.joint_mask & (1 << ax) or self.elbow_moving:
                     continue
@@ -664,7 +642,7 @@ class Esp32Emulator:
         servo = {P.AX_GRIP: self.servo_pos[P.AX_GRIP]}
         if self.elbow_fitted:
             servo[P.AX_ELBOW] = self.servo_pos[P.AX_ELBOW]
-        if self.pan_servo:
+        if self.pan_servo and not self.c10:
             servo[P.AX_PAN] = self.servo_pos[P.AX_PAN]
         self.hw.apply(powered, self.wheel[0], self.wheel[1], raw, servo)
 
@@ -672,10 +650,8 @@ class Esp32Emulator:
         fb = self.latched
         if self.mode in (P.MODE_ARMED, P.MODE_HOMING) and not hb_ok:
             fb |= 1 << P.F_HEARTBEAT
-        if self.mode == P.MODE_ESTOP:
-            fb |= 1 << P.F_ESTOP
-        if mean < 12.4:
-            fb |= 1 << P.F_BATTERY_WARN
+        if self.drivers_ok_since is None:
+            fb |= 1 << P.F_DRIVER                # shown while the battery is out (fw: anyError())
         if cliff:
             fb |= 1 << P.F_CLIFF
         if cliff_stale:
@@ -716,9 +692,9 @@ class Esp32Emulator:
             grip_rep = P.mv_to_gap(gap_mv, self.gap_max, cfg[17], cfg[18])
             payload = P.pack_payload(
                 P.STATE, now & 0xFFFFFFFF, self.cmd_seq, self.mode, fb, int(s.enc_l), int(s.enc_r),
-                self.pos(P.AX_LIFT), self.pos(P.AX_ARM), self.pos(P.AX_PAN), self.servo_pos[P.AX_ELBOW], grip_rep,
-                *self.ypr, self._homed_mask(), moving, sw_bits, self.grip_flags,
-                max(0, min(65535, int(s.vsw_mV))), ladder_mv(self.sw_state[0], self.sw_state[1]),
+                self.pos(P.AX_LIFT), self.pos(P.AX_ARM), 0.0 if self.c10 else self.pos(P.AX_PAN),
+                self.servo_pos[P.AX_ELBOW], grip_rep, *self.ypr, self._homed_mask(), moving, sw_bits, self.grip_flags,
+                int(s.vsw_mV) if self.c10 else 0, ladder_mv(self.sw_state[0], self.sw_state[1]),
                 int(max(0, min(3300, gap_mv))), ladder_mv(False, not self.elbow_stowed_sw),
                 int(min(255, cliff_age_us / 1000)), health, self.dec.crc_errors & 0xFFFF, 0, 0,
                 self.reset_reason, self.overruns)

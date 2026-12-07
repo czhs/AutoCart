@@ -1,5 +1,5 @@
 # AutoCart udev rules -> /dev/autocart_esp32, /dev/autocart_lidar, /dev/autocart_cam, /dev/autocart_wristcam (alias
-# /dev/autocart_wrist_cam), /dev/autocart_so100 (END_EFFECTOR so100)
+# /dev/autocart_wrist_cam), /dev/autocart_so100 (END_EFFECTOR so100), /dev/autocart_head (elec rev C10 head pan bus)
 # rev C6 (elec/electrical_design.md section 21): a user-owned USB hub sits on TB4 #2 and carries the SO-100 adapter (hub
 # port 1 'ARM' -> J17) and the wrist camera (hub port 2 'WRIST' -> J18). ESP32, lidar and head camera stay on direct
 # ports. Behind the hub the port paths gain a hub tier (e.g. ...-usb-0:3.1:1.0 / ...-usb-0:3.2:1.0): those two are
@@ -30,10 +30,17 @@ SUBSYSTEM=="video4linux", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", ATT
 # If the wrist camera is a 2nd C270: use ONLY the port-path rule and ALSO key the head-cam rule above on its port path.
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="XXXX", ATTRS{idProduct}=="XXXX", ATTR{index}=="0", SYMLINK+="autocart_wristcam autocart_wrist_cam", MODE="0666"
 #SUBSYSTEM=="video4linux", ENV{ID_PATH}=="pci-0000:XXX-usb-0:3.2:1.0", ATTR{index}=="0", SYMLINK+="autocart_wristcam autocart_wrist_cam", MODE="0666"
-# SO-100 Waveshare Bus Servo Adapter (A), USB mode (expected CH343, 1a86; CONFIRM with lsusb) behind the ADuM3160, on
-# hub port 1 'ARM' (rev C6; was TB4 #2 direct). It is the only 1a86 tty on the robot unless the ESP32 is a CH340/CH9102:
-# then add ATTRS{serial}=="<CH343 serial>" (or the hub-port path ...-usb-0:3.1:1.0).
-SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", SYMLINK+="autocart_so100", MODE="0666", ATTR{power/control}="on"
+# SO-100 Waveshare Bus Servo Adapter (A), USB mode (CH343, 1a86:55d3) behind the ADuM3160, on hub port 1 'ARM' (rev C6).
+# SUPERSEDED (elec rev C10): the VID:PID rule below matched BOTH Waveshare adapters (arm + head are the same CH343, and
+# serial keying would tie the rule to one board), so both are keyed on the HUB PORT PATH like the ESP32 / lidar:
+#   SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", SYMLINK+="autocart_so100", ...   (removed)
+# DAY 0: plug the arm adapter into hub port 1 'ARM' and the head adapter into hub port 3 'HEAD', then
+#     udevadm info -q property -n /dev/ttyACM0 | grep ID_PATH=     (and /dev/ttyACM1)
+# and replace the XXX / hub tier below (expected ...-usb-0:<TB4 #2 port>.1:1.0 and ....3:1.0). preflight.sh checks both.
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:XXX-usb-0:3.1:1.0", SYMLINK+="autocart_so100", MODE="0666", ATTR{power/control}="on"
+# Head pan servo bus (elec rev C10): the backup arm's Waveshare Bus Servo Adapter (A), 7.0 V, STS3215 7.4 V ID 7, on hub
+# port 3 'HEAD' (autocart_so100 head_driver).
+SUBSYSTEM=="tty", ENV{ID_PATH}=="pci-0000:XXX-usb-0:3.3:1.0", SYMLINK+="autocart_head", MODE="0666", ATTR{power/control}="on"
 # If `lsusb` shows the SO-100 adapter as FTDI (0403:6001/6014) instead of CH343: its default 16 ms latency timer makes the
 # 50 Hz sync read miss (23 ms read timeout in a 20 ms tick, 3 misses abort a path). Set it to 1 ms (uncomment; and change
 # ATTRS{idVendor} above to "0403"). so100_calibrate scan prints the read round-trip time to confirm.

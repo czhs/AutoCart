@@ -9,36 +9,29 @@
 
 namespace P {
 // ---- timing ----
-constexpr uint32_t SAFETY_DT_MS = 1;     // safety tick (VSW, ladder)
+constexpr uint32_t SAFETY_DT_MS = 1;     // safety tick (home ladder)
 constexpr uint32_t CONTROL_DT_MS = 5;    // 200 Hz control
 constexpr uint32_t STATE_DT_MS = 20;     // 50 Hz STATE
 constexpr uint32_t TICK_LOG_MS = 1000;   // bring-up: LOG(DEBUG) max tick time once a second
-constexpr float FB_IIR_ALPHA = 0.2f;     // servo feedback: one ADC read per channel per 5 ms tick, first-order IIR
+constexpr float FB_IIR_ALPHA = 0.2f;     // gripper feedback + battery: one ADC read per 5 ms tick, first-order IIR
 constexpr uint32_t HELLO_DT_MS = 1000;   // 1 Hz HELLO until first CMD
 constexpr uint32_t LOG_MAX_PER_S = 20;
 
-// ---- e-stop / battery (pinmap safety_thresholds) ----
-constexpr float VSW_DIVIDER = (100.0f + 15.0f) / 15.0f;  // GPIO35: 100k / 15k
-constexpr uint16_t VSW_ESTOP_MV = 10000;
-constexpr uint16_t VSW_ARM_MV = 11000;
-constexpr uint32_t VSW_OK_MS = 20;
-constexpr uint16_t VSW_SURELY_OFF_MV = 3000;  // rev C7: below this the relay coil is unpowered (e-stop open): the STAGE
-                                              // TMC driver (BUS_SW; rev C8: the lift one is on BUS_AO) must be silent
-                                              // after 3 s, else the main contact is welded
-constexpr uint8_t VSW_LOW_SAMPLES = 3;  // 3 consecutive 1 ms samples < 10.0 V (one noisy sample is not an e-stop)
-// Optional digital e-stop sense (TMC EN net via 10k to spare GPIO14; elec change request). When the Hal reports it
-// fitted it is the fast path (2 ms) and the VSW confirmation is raised to 10 samples.
-constexpr uint8_t ESTOP_SENSE_SAMPLES = 2;
-constexpr uint8_t VSW_LOW_SAMPLES_WITH_SENSE = 10;
-// E-stop homed rule for the lift (elec rev C8): the lift driver VM is on the always-on bus, so an e-stop does not
-// unpower it: a stationary lift is held (full current, no standstill reduction) and stays homed. A lift that was
-// stepping within ESTOP_LIFT_UNHOME_MS is stopped dead and un-homed (a step may slip). A real power loss (the lift
-// driver stops answering or reports a reset) un-homes it. LIFT_SELF_LOCKING (TR8x2 fallback) no longer changes the rule.
+// ---- power (elec rev C9: no hardware e-stop, no relay; rev C10: battery sense back on GPIO35, no e-stop meaning) ----
+// Every actuator is on the always-on battery bus. Stop = software STOP / DISARM, heartbeat timeout, or unplug J1.
+// Homed rule: software stops decelerate (both axes stay homed); a stepper driver that stops answering or reports a
+// reset (battery out, fuse, brownout) un-homes its axis. LIFT_SELF_LOCKING (TR8x2 fallback) does not change the rule.
 constexpr bool LIFT_SELF_LOCKING = G::LIFT_SELF_LOCKING;
-constexpr uint32_t ESTOP_LIFT_UNHOME_MS = 300;
-constexpr uint16_t BATT_WARN_MV = (uint16_t)G::BATT_WARN_MV;
-constexpr uint16_t BATT_LOW_MV = (uint16_t)G::BATT_LOW_MV;
-constexpr float DRIVE_VNOM = 12.0f;  // duty cap = min(1, 12.0 / VSW)
+constexpr float DRIVE_VNOM = 12.0f;  // the gear motors' rated voltage
+constexpr float DRIVE_V_ASSUMED = G::DRIVE_V_ASSUMED_MV * 1e-3f;  // no valid battery reading: cap = 12.0 / 14.0
+constexpr float DRIVE_V_NOMINAL = G::DRIVE_V_NOMINAL_MV * 1e-3f;  // no-load feed-forward
+// Battery sense (rev C10): GPIO35, 100k from the always-on bus / 15k to GND + 100 nF. Valid reading: duty cap =
+// min(1, 12.0 / V). Below VBAT_VALID_MIN_MV (J1 out on laptop USB, broken divider) = no sense: no battery flags, the
+// fixed DRIVE_V_ASSUMED cap. WARN / LOW use the mean of 50 samples taken every 100 ms (5 s).
+constexpr float VBAT_DIVIDER = G::VBAT_DIVIDER;
+constexpr uint16_t VBAT_VALID_MIN_MV = G::VBAT_VALID_MIN_MV;
+constexpr uint16_t BATT_WARN_MV = G::BATTERY_WARN_MV;
+constexpr uint16_t BATT_LOW_MV = G::BATTERY_LOW_MV;
 
 // ---- home-switch ladder (pinmap home_switch_ladder), mV at GPIO39 ----
 constexpr uint16_t LAD_NONE_LIFT = 550, LAD_LIFT_ARM = 1000, LAD_ARM_BOTH = 1330;
@@ -73,13 +66,7 @@ constexpr float HOME_SLOW = 0.002f;
 constexpr float HOME_BACKOFF_MAX = 0.020f;  // start-on-switch: move off at most this far
 constexpr uint32_t HOME_EXTRA_MS = 5000;
 
-// ---- head pan servo (SER0044 #2, 270 deg) ----
-constexpr float PAN_LIMIT = G::PAN_LIMIT;  // +-130 deg soft clamp
-constexpr float PAN_VMAX_DEFAULT = G::PAN_VMAX_DEFAULT;
-constexpr float PAN_VMAX_CAP = G::PAN_VMAX_CAP;  // actuators R-H2: <= 1.57 rad/s
-constexpr float PAN_STALL_ERR = 0.0873f;  // 5 deg
-constexpr uint32_t PAN_STALL_MS = 1000;
-constexpr float PAN_STILL_RAD = 0.01f;
+// ---- head pan: elec rev C10 moved it to an STS3215 bus servo driven by the laptop (not this MCU, GPIO16/34 spare) ----
 
 // ---- elbow servo (SER0044 #3, PROTO 1.2 axis 3; actuators R-E1..R-E9) ----
 // No ELBOW_FB on the strapping-free pin map (elec rev C3): flip done = ramp finished + settle; the stow is confirmed by
@@ -138,7 +125,7 @@ constexpr uint32_t TOF_STALE_MS = 500;
 
 // ---- ARM gate: after ARM a joint (or the drive) is ignored until the bridge shows it is not stale ----
 constexpr float ARM_GATE_LIN = 0.005f;   // m: target within 5 mm of the current position counts as fresh
-constexpr float ARM_GATE_PAN = 0.087f;   // rad (5 deg), also the elbow
+constexpr float ARM_GATE_ELBOW = 0.087f;  // rad (5 deg)
 constexpr float ARM_GATE_WHEEL = 0.01f;  // rad/s: drive enabled with both speeds this small counts as fresh
 
 // ---- end-effector module (PROTO 1.3, CONFIG 26; spec END_EFFECTOR = "so100" | "elbow") ----
@@ -154,11 +141,12 @@ constexpr float SO100_LIFT_R_TOL = 0.001f;  // counter tolerance on that check (
 constexpr uint16_t GRIP_FB_PRESENT_MV = 150;
 
 // ---- HELLO ----
-constexpr uint8_t FEATURES_ELBOW = 0x01 /*elbow (axis 3)*/ | 0x02 /*grip fb*/ | 0x04 /*pan servo*/;  // single-stage arm
-constexpr uint8_t FEATURES_SO100 = 0x04 /*pan servo only: no FEAT_ELBOW, no FEAT_GRIP_FB*/;
+// 0x04 FEAT_PAN_SERVO (pan needs no homing) + 0x20 FEAT_PAN_EXTERNAL (rev C10: pan on the laptop, STATE pan_pos = 0)
+constexpr uint8_t FEATURES_ELBOW = 0x01 /*elbow (axis 3)*/ | 0x02 /*grip fb*/ | 0x04 | 0x20;  // single-stage arm
+constexpr uint8_t FEATURES_SO100 = 0x04 | 0x20;  // no FEAT_ELBOW, no FEAT_GRIP_FB
 }  // namespace P
 
-// CONFIG keys (CONTRACT 1.3). 20-23 = pan, 24-25 = elbow servo calibration (PROTO 1.2, optional). 11 = elbow_rate.
+// CONFIG keys (CONTRACT 1.3). 6, 14, 20-23 = pan (rev C10: accepted with their ranges, ignored), 24-25 = elbow servo calibration (PROTO 1.2, optional). 11 = elbow_rate.
 // 26 = end_effector (PROTO 1.3, REQUIRED for config_ok; value before it arrives: SO-100).
 enum CfgKey : uint16_t {
   K_WHEEL_KP = 1, K_WHEEL_KI, K_WHEEL_ACCEL, K_LIFT_ACCEL, K_ARM_ACCEL, K_PAN_ACCEL, K_HB_TIMEOUT, K_GRIP_SQUEEZE,
@@ -184,7 +172,7 @@ static const CfgSpec CFG_SPEC[K_COUNT] = {
     {12.0f, 1, 40},         // 3 wheel_accel
     {G::LIFT_ACCEL, 0.01f, 0.2f}, // 4 lift_accel
     {G::ARM_ACCEL, 0.05f, 1.0f},  // 5 arm_accel
-    {G::PAN_ACCEL, 0.5f, 10},    // 6 pan_accel
+    {3.0f, 0.5f, 10},       // 6 pan_accel (ignored, rev C10)
     {250, 100, 1000},       // 7 heartbeat_timeout_ms
     {0.003f, 0, 0.01f},     // 8 grip_hold_squeeze
     {80, 30, 200},          // 9 cliff_drop_mm
@@ -192,15 +180,15 @@ static const CfgSpec CFG_SPEC[K_COUNT] = {
     {G::ELBOW_VMAX, 0.2f, G::ELBOW_VMAX},  // 11 elbow_rate (rad/s; was tilt_rate)
     {G::LIFT_HOME_POS, 0.25f, 0.35f}, // 12 lift_home_pos
     {G::ARM_HOME_POS, -0.02f, 0},     // 13 arm_home_pos
-    {3.02f, 2.9f, 3.14f},   // 14 pan_home_pos (ignored: pan is a servo)
+    {3.02f, 2.9f, 3.14f},   // 14 pan_home_pos (ignored)
     {2200, 500, 2500},      // 15 grip_us_open
     {900, 500, 2500},       // 16 grip_us_closed
     {1300, 0, 3300},        // 17 grip_fb_open_mV
     {500, 0, 3300},         // 18 grip_fb_closed_mV
     {G::LIFT_STEPS_PER_M, 1e5f, 2e6f},  // 19 lift_steps_per_m
-    {833, 500, 2500},       // 20 pan_us_neg90   (1500 - 90 deg * 7.41 us/deg)
+    {833, 500, 2500},       // 20 pan_us_neg90    (20-23 ignored since rev C10; ranges kept so a CONFIG push succeeds)
     {2167, 500, 2500},      // 21 pan_us_pos90
-    {275, 0, 3300},         // 22 pan_fb_neg90_mV (0-3.3 V over 270 deg, halved by the 10k/10k divider)
+    {275, 0, 3300},         // 22 pan_fb_neg90_mV
     {1375, 0, 3300},        // 23 pan_fb_pos90_mV
     {G::ELBOW_US_AT_MIN, 500, 2500},  // 24 elbow_us_0   (feeler calibration at the 0 deg stop, R-E3)
     {G::ELBOW_US_AT_MAX, 500, 2500},  // 25 elbow_us_180 (feeler calibration at the 180 deg stop)

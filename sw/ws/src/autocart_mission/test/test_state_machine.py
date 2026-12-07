@@ -766,3 +766,23 @@ def test_lidar_corridor_holds_the_drive_without_a_person_detector():
     assert rep['items'][0]['status'] == 'picked', rep
     assert rep['items'][0]['holds'] >= 1
     check_invariants(robot)
+
+
+def test_head_bus_down_mission_goes_on():
+    """Elec rev C10: the head pan is best effort. With the head bus dead (the bridge fails every head_pan_joint goal at
+    once) the order still completes with the head where it is; the failure is only a warning."""
+    robot, sm, smap = make()
+    real = robot.move_joints
+
+    def move(targets, timeout, interrupt, speed_fraction=1.0):
+        if set(targets) == {R.PAN}:
+            robot._record('move', dict(targets))
+            return R.MotionResult(R.FAILED, 'head: comm lost')
+        return real(targets, timeout, interrupt, speed_fraction)
+    robot.move_joints = move
+    rep = sm.run_order(order(smap, ('A', 3, 0.05)))
+    assert rep['outcome'] == 'completed', rep
+    assert [i['status'] for i in rep['items']] == ['picked']
+    assert robot.q[R.PAN] == 0.0
+    assert any('head pan failed' in str(e) for e in sm.status()['events'])
+    check_invariants(robot)

@@ -1,0 +1,888 @@
+{
+ "job": "full_order",
+ "mode": "fil_udp",
+ "started": "2026-11-22 00:55:48",
+ "seed": null,
+ "robot": "rev3",
+ "person_mode": "ideal",
+ "aim_dx": 0.028499999999999998,
+ "ready_wall_s": 11.0,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "A",
+   "tag_id": 10,
+   "name": "soup_can",
+   "width": 0.05
+  },
+  {
+   "shelf_id": "A",
+   "tag_id": 13,
+   "name": "juice_can",
+   "width": 0.05
+  },
+  {
+   "shelf_id": "B",
+   "tag_id": 12,
+   "name": "tea_box",
+   "width": 0.05
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 3
+  }
+ ],
+ "grasps": [
+  {
+   "t": 74.38,
+   "item": "item10",
+   "lat_tcp": 0.0284,
+   "depth_tcp": 0.0571,
+   "lat_err": -0.0001,
+   "dz": 0.0223,
+   "gap": 0.107,
+   "arm": 0.1125,
+   "lift": 0.4377
+  },
+  {
+   "t": 83.162,
+   "item": "item10",
+   "lat_tcp": 0.013,
+   "depth_tcp": 0.0554,
+   "lat_err": -0.0155,
+   "dz": 0.0223,
+   "gap": 0.107,
+   "arm": 0.1145,
+   "lift": 0.4377
+  },
+  {
+   "t": 125.064,
+   "item": "item13",
+   "lat_tcp": 0.0288,
+   "depth_tcp": 0.0567,
+   "lat_err": 0.0003,
+   "dz": 0.0211,
+   "gap": 0.107,
+   "arm": 0.1128,
+   "lift": 0.939
+  },
+  {
+   "t": 133.94,
+   "item": "item13",
+   "lat_tcp": 0.0134,
+   "depth_tcp": 0.0554,
+   "lat_err": -0.0151,
+   "dz": 0.0211,
+   "gap": 0.107,
+   "arm": 0.1138,
+   "lift": 0.939
+  },
+  {
+   "t": 212.25,
+   "item": "item12",
+   "lat_tcp": 0.0208,
+   "depth_tcp": 0.037,
+   "lat_err": -0.0077,
+   "dz": 0.0135,
+   "gap": 0.107,
+   "arm": 0.1605,
+   "lift": 0.4366
+  },
+  {
+   "t": 216.602,
+   "item": "item12",
+   "lat_tcp": 0.0004,
+   "depth_tcp": 0.0373,
+   "lat_err": -0.0281,
+   "dz": 0.0135,
+   "gap": 0.107,
+   "arm": 0.1605,
+   "lift": 0.4366
+  }
+ ],
+ "order_sim_s": 230.8,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "completed",
+  "note": "",
+  "picked": 0,
+  "skipped": 3,
+  "not_attempted": 0,
+  "items": [
+   {
+    "index": 0,
+    "name": "soup_can",
+    "shelf_id": "A",
+    "tag_id": 10,
+    "status": "skipped",
+    "reason": "grip_failed",
+    "detail": "empty (gap 0.0005 m) after 2 attempts",
+    "grip_attempts": 2,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1627687.204897655,
+    "finished": 1627741.331412047
+   },
+   {
+    "index": 1,
+    "name": "juice_can",
+    "shelf_id": "A",
+    "tag_id": 13,
+    "status": "skipped",
+    "reason": "grip_failed",
+    "detail": "empty (gap 0.0015 m) after 2 attempts",
+    "grip_attempts": 2,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1627741.332605731,
+    "finished": 1627792.064356822
+   },
+   {
+    "index": 2,
+    "name": "tea_box",
+    "shelf_id": "B",
+    "tag_id": 12,
+    "status": "skipped",
+    "reason": "grip_failed",
+    "detail": "empty (gap 0.0005 m) after 2 attempts",
+    "grip_attempts": 2,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1627792.06562775,
+    "finished": 1627875.22213935
+   }
+  ],
+  "finished": 1627896.523446226,
+  "wall_time": 1795337990.4199312
+ },
+ "outcome": "completed",
+ "picked": 0,
+ "items": [
+  {
+   "name": "soup_can",
+   "tag_id": 10,
+   "status": "skipped",
+   "reason": "grip_failed",
+   "detail": "empty (gap 0.0005 m) after 2 attempts",
+   "grip_attempts": 2,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1627687.204897655,
+   "finished": 1627741.331412047,
+   "duration_s": 54.1
+  },
+  {
+   "name": "juice_can",
+   "tag_id": 13,
+   "status": "skipped",
+   "reason": "grip_failed",
+   "detail": "empty (gap 0.0015 m) after 2 attempts",
+   "grip_attempts": 2,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1627741.332605731,
+   "finished": 1627792.064356822,
+   "duration_s": 50.7
+  },
+  {
+   "name": "tea_box",
+   "tag_id": 12,
+   "status": "skipped",
+   "reason": "grip_failed",
+   "detail": "empty (gap 0.0005 m) after 2 attempts",
+   "grip_attempts": 2,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1627792.06562775,
+   "finished": 1627875.22213935,
+   "duration_s": 83.2
+  }
+ ],
+ "in_basket": {
+  "item10": false,
+  "item11": false,
+  "item12": false,
+  "item13": false,
+  "item14": false
+ },
+ "home_err_m": 0.118,
+ "loc_err_max_m": 0.039,
+ "loc_err_mean_m": 0.015,
+ "home_err_yaw": 0.115,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1627687.21,
+   "dur": 23.8
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1627711.05,
+   "dur": 6.9
+  },
+  {
+   "item": 0,
+   "phase": "LIFT",
+   "t": 1627717.97,
+   "dur": 9.6
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1627727.53,
+   "dur": 0.7
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1627728.27,
+   "dur": 0.0
+  },
+  {
+   "item": 0,
+   "phase": "GRIP",
+   "t": 1627728.31,
+   "dur": 1.9
+  },
+  {
+   "item": 0,
+   "phase": "VERIFY",
+   "t": 1627730.25,
+   "dur": 1.9
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1627732.17,
+   "dur": 4.1
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1627736.26,
+   "dur": 0.7
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1627737.0,
+   "dur": 0.1
+  },
+  {
+   "item": 0,
+   "phase": "GRIP",
+   "t": 1627737.06,
+   "dur": 1.9
+  },
+  {
+   "item": 0,
+   "phase": "VERIFY",
+   "t": 1627739.01,
+   "dur": 2.3
+  },
+  {
+   "item": 1,
+   "phase": "NAVIGATE",
+   "t": 1627741.33,
+   "dur": 0.0
+  },
+  {
+   "item": 1,
+   "phase": "LOOK",
+   "t": 1627741.34,
+   "dur": 3.1
+  },
+  {
+   "item": 1,
+   "phase": "LIFT",
+   "t": 1627744.43,
+   "dur": 33.8
+  },
+  {
+   "item": 1,
+   "phase": "REACH",
+   "t": 1627778.21,
+   "dur": 0.7
+  },
+  {
+   "item": 1,
+   "phase": "ALIGN",
+   "t": 1627778.92,
+   "dur": 0.1
+  },
+  {
+   "item": 1,
+   "phase": "GRIP",
+   "t": 1627778.99,
+   "dur": 2.0
+  },
+  {
+   "item": 1,
+   "phase": "VERIFY",
+   "t": 1627780.98,
+   "dur": 1.9
+  },
+  {
+   "item": 1,
+   "phase": "ALIGN",
+   "t": 1627782.93,
+   "dur": 4.1
+  },
+  {
+   "item": 1,
+   "phase": "REACH",
+   "t": 1627787.03,
+   "dur": 0.7
+  },
+  {
+   "item": 1,
+   "phase": "ALIGN",
+   "t": 1627787.75,
+   "dur": 0.0
+  },
+  {
+   "item": 1,
+   "phase": "GRIP",
+   "t": 1627787.79,
+   "dur": 2.0
+  },
+  {
+   "item": 1,
+   "phase": "VERIFY",
+   "t": 1627789.77,
+   "dur": 2.3
+  },
+  {
+   "item": 2,
+   "phase": "NAVIGATE",
+   "t": 1627792.07,
+   "dur": 63.8
+  },
+  {
+   "item": 2,
+   "phase": "LOOK",
+   "t": 1627855.83,
+   "dur": 2.9
+  },
+  {
+   "item": 2,
+   "phase": "LIFT",
+   "t": 1627858.75,
+   "dur": 6.2
+  },
+  {
+   "item": 2,
+   "phase": "REACH",
+   "t": 1627864.92,
+   "dur": 1.0
+  },
+  {
+   "item": 2,
+   "phase": "ALIGN",
+   "t": 1627865.91,
+   "dur": 0.0
+  },
+  {
+   "item": 2,
+   "phase": "GRIP",
+   "t": 1627865.95,
+   "dur": 2.2
+  },
+  {
+   "item": 2,
+   "phase": "VERIFY",
+   "t": 1627868.1,
+   "dur": 2.2
+  },
+  {
+   "item": 2,
+   "phase": "ALIGN",
+   "t": 1627870.27,
+   "dur": 0.0
+  },
+  {
+   "item": 2,
+   "phase": "GRIP",
+   "t": 1627870.29,
+   "dur": 2.2
+  },
+  {
+   "item": 2,
+   "phase": "VERIFY",
+   "t": 1627872.47,
+   "dur": 2.8
+  }
+ ],
+ "events": [
+  {
+   "t": 1627667.74,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1627667.79,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1627684.66,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1627686.01,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.975 arm_max 0.339 vmax lift 0.0200 arm 0.100 (hardware: none reported)"
+  },
+  {
+   "t": 1627687.2,
+   "level": "info",
+   "msg": "gripper calibration: empty gap 0.0012 -> hold threshold 0.0042 m; ToF finger zones 0"
+  },
+  {
+   "t": 1627687.2,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1627687.2,
+   "level": "info",
+   "msg": "item 0 (soup_can) start: shelf A tag 10"
+  },
+  {
+   "t": 1627687.21,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1627690.49,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627701.98,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627703.19,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627711.05,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1627711.05,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627713.94,
+   "level": "info",
+   "msg": "nudge base 0.120 m"
+  },
+  {
+   "t": 1627717.97,
+   "level": "info",
+   "msg": "plan lift 0.438 reach 0.136 (pre 0.036) open 0.107"
+  },
+  {
+   "t": 1627717.97,
+   "level": "info",
+   "msg": "item 0: LIFT"
+  },
+  {
+   "t": 1627727.53,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1627728.27,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1627728.31,
+   "level": "info",
+   "msg": "item 0: GRIP"
+  },
+  {
+   "t": 1627730.25,
+   "level": "info",
+   "msg": "item 0: VERIFY"
+  },
+  {
+   "t": 1627730.25,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap 0.0005), attempt 1/2"
+  },
+  {
+   "t": 1627732.17,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1627732.19,
+   "level": "info",
+   "msg": "ToF lateral error -0.016 m: retract, nudge, re-reach"
+  },
+  {
+   "t": 1627732.92,
+   "level": "info",
+   "msg": "nudge base -0.076 m"
+  },
+  {
+   "t": 1627734.72,
+   "level": "info",
+   "msg": "nudge base 0.060 m"
+  },
+  {
+   "t": 1627736.26,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1627737.0,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1627737.06,
+   "level": "info",
+   "msg": "item 0: GRIP"
+  },
+  {
+   "t": 1627739.01,
+   "level": "info",
+   "msg": "item 0: VERIFY"
+  },
+  {
+   "t": 1627739.01,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap 0.0005), attempt 2/2"
+  },
+  {
+   "t": 1627739.8,
+   "level": "warn",
+   "msg": "item 0 skipped: grip_failed empty (gap 0.0005 m) after 2 attempts"
+  },
+  {
+   "t": 1627741.33,
+   "level": "info",
+   "msg": "item 0 skipped grip_failed"
+  },
+  {
+   "t": 1627741.33,
+   "level": "info",
+   "msg": "item 1 (juice_can) start: shelf A tag 13"
+  },
+  {
+   "t": 1627741.33,
+   "level": "info",
+   "msg": "item 1: NAVIGATE"
+  },
+  {
+   "t": 1627741.33,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627741.34,
+   "level": "info",
+   "msg": "already parked at shelf A"
+  },
+  {
+   "t": 1627741.34,
+   "level": "info",
+   "msg": "item 1: LOOK"
+  },
+  {
+   "t": 1627741.34,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627742.38,
+   "level": "info",
+   "msg": "nudge base 0.014 m"
+  },
+  {
+   "t": 1627744.42,
+   "level": "info",
+   "msg": "plan lift 0.939 reach 0.131 (pre 0.031) open 0.107"
+  },
+  {
+   "t": 1627744.43,
+   "level": "info",
+   "msg": "item 1: LIFT"
+  },
+  {
+   "t": 1627778.21,
+   "level": "info",
+   "msg": "item 1: REACH"
+  },
+  {
+   "t": 1627778.92,
+   "level": "info",
+   "msg": "item 1: ALIGN"
+  },
+  {
+   "t": 1627778.99,
+   "level": "info",
+   "msg": "item 1: GRIP"
+  },
+  {
+   "t": 1627780.98,
+   "level": "info",
+   "msg": "item 1: VERIFY"
+  },
+  {
+   "t": 1627780.98,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap 0.0003), attempt 1/2"
+  },
+  {
+   "t": 1627782.93,
+   "level": "info",
+   "msg": "item 1: ALIGN"
+  },
+  {
+   "t": 1627783.0,
+   "level": "info",
+   "msg": "ToF lateral error -0.016 m: retract, nudge, re-reach"
+  },
+  {
+   "t": 1627783.67,
+   "level": "info",
+   "msg": "nudge base -0.076 m"
+  },
+  {
+   "t": 1627785.5,
+   "level": "info",
+   "msg": "nudge base 0.060 m"
+  },
+  {
+   "t": 1627787.03,
+   "level": "info",
+   "msg": "item 1: REACH"
+  },
+  {
+   "t": 1627787.75,
+   "level": "info",
+   "msg": "item 1: ALIGN"
+  },
+  {
+   "t": 1627787.79,
+   "level": "info",
+   "msg": "item 1: GRIP"
+  },
+  {
+   "t": 1627789.77,
+   "level": "info",
+   "msg": "item 1: VERIFY"
+  },
+  {
+   "t": 1627789.77,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap 0.0015), attempt 2/2"
+  },
+  {
+   "t": 1627790.54,
+   "level": "warn",
+   "msg": "item 1 skipped: grip_failed empty (gap 0.0015 m) after 2 attempts"
+  },
+  {
+   "t": 1627792.06,
+   "level": "info",
+   "msg": "item 1 skipped grip_failed"
+  },
+  {
+   "t": 1627792.07,
+   "level": "info",
+   "msg": "item 2 (tea_box) start: shelf B tag 12"
+  },
+  {
+   "t": 1627792.07,
+   "level": "info",
+   "msg": "item 2: NAVIGATE"
+  },
+  {
+   "t": 1627792.07,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627834.68,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627836.98,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627846.99,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627848.08,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627855.83,
+   "level": "info",
+   "msg": "item 2: LOOK"
+  },
+  {
+   "t": 1627855.83,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627858.75,
+   "level": "info",
+   "msg": "plan lift 0.437 reach 0.161 (pre 0.061) open 0.107"
+  },
+  {
+   "t": 1627858.75,
+   "level": "info",
+   "msg": "item 2: LIFT"
+  },
+  {
+   "t": 1627864.92,
+   "level": "info",
+   "msg": "item 2: REACH"
+  },
+  {
+   "t": 1627865.91,
+   "level": "info",
+   "msg": "item 2: ALIGN"
+  },
+  {
+   "t": 1627865.95,
+   "level": "warn",
+   "msg": "ToF reach 0.109 disagrees with tag 0.161: using the tag"
+  },
+  {
+   "t": 1627865.95,
+   "level": "info",
+   "msg": "item 2: GRIP"
+  },
+  {
+   "t": 1627868.1,
+   "level": "info",
+   "msg": "item 2: VERIFY"
+  },
+  {
+   "t": 1627868.1,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap 0.0017), attempt 1/2"
+  },
+  {
+   "t": 1627870.27,
+   "level": "info",
+   "msg": "item 2: ALIGN"
+  },
+  {
+   "t": 1627870.29,
+   "level": "warn",
+   "msg": "ToF reach 0.130 disagrees with tag 0.161: using the tag"
+  },
+  {
+   "t": 1627870.29,
+   "level": "info",
+   "msg": "item 2: GRIP"
+  },
+  {
+   "t": 1627872.47,
+   "level": "info",
+   "msg": "item 2: VERIFY"
+  },
+  {
+   "t": 1627872.47,
+   "level": "warn",
+   "msg": "grip check failed (empty, gap 0.0005), attempt 2/2"
+  },
+  {
+   "t": 1627873.24,
+   "level": "warn",
+   "msg": "item 2 skipped: grip_failed empty (gap 0.0005 m) after 2 attempts"
+  },
+  {
+   "t": 1627875.22,
+   "level": "info",
+   "msg": "item 2 skipped grip_failed"
+  },
+  {
+   "t": 1627875.23,
+   "level": "info",
+   "msg": "state RETURNING"
+  },
+  {
+   "t": 1627875.23,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1627878.19,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1627896.52,
+   "level": "info",
+   "msg": "home reached"
+  },
+  {
+   "t": 1627896.52,
+   "level": "info",
+   "msg": "order order-1 completed: 0 picked, 3 skipped"
+  }
+ ],
+ "checks": {
+  "outcome_completed": true,
+  "picked_3": false,
+  "all_in_basket": false,
+  "home": true
+ },
+ "pass": false,
+ "wall_s": 230.8,
+ "video": "out/fil2/full_order/full_order.mp4",
+ "rtf": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ]
+}

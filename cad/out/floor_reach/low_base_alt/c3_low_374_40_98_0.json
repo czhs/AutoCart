@@ -1,0 +1,3100 @@
+[
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 21,
+"best": {
+"approach": "top-down",
+"sf": 5.0,
+"sf_dyn": 4.56,
+"sf_joint": "shoulder_lift",
+"score": 1.667,
+"link_zmax_over_shelf": 346.9,
+"clear_robot": 18.1,
+"clear_shelf": 11.6,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0959,
+1.8214,
+-0.3532,
+-0.239,
+-2.5704
+],
+"pan_deg": 5.5
+},
+"lowest_elbow_passing": {
+"approach": "tilt30@180",
+"sf": 3.79,
+"sf_dyn": 3.51,
+"sf_joint": "shoulder_lift",
+"score": 1.263,
+"link_zmax_over_shelf": 342.7,
+"clear_robot": 24.5,
+"clear_shelf": 16.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0,
+2.1533,
+-0.7713,
+0.3708,
+0.0
+],
+"pan_deg": -0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 21,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 20,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.23,
+"sf_dyn": 2.99,
+"sf_joint": "shoulder_lift",
+"score": 1.077,
+"link_zmax_over_shelf": 345.6,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.9023,
+-0.4764,
+-0.4585,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.23,
+"sf_dyn": 2.99,
+"sf_joint": "shoulder_lift",
+"score": 1.077,
+"link_zmax_over_shelf": 345.6,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.9023,
+-0.4764,
+-0.4585,
+-3.1416
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 20,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 150.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 20,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.8,
+"sf_dyn": 3.59,
+"sf_joint": "shoulder_lift",
+"score": 1.267,
+"link_zmax_over_shelf": 345.0,
+"clear_robot": 24.5,
+"clear_shelf": 5.1,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "gripper vs low board (plinth)",
+"q": [
+0.0,
+2.0748,
+-0.6409,
+-0.4664,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.24,
+"sf_dyn": 3.06,
+"sf_joint": "shoulder_lift",
+"score": 1.08,
+"link_zmax_over_shelf": 341.4,
+"clear_robot": 24.5,
+"clear_shelf": 11.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0399,
+2.1879,
+-0.9989,
+0.0401,
+-0.4772
+],
+"pan_deg": 2.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 150.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 20,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 26,
+"best": {
+"approach": "top-down",
+"sf": 3.26,
+"sf_dyn": 2.95,
+"sf_joint": "elbow_flex",
+"score": 1.087,
+"link_zmax_over_shelf": 313.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0001,
+1.1839,
+-0.5211,
+0.5665,
+3.141
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.03,
+"sf_dyn": 2.77,
+"sf_joint": "elbow_flex",
+"score": 1.01,
+"link_zmax_over_shelf": 304.6,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.157,
+1.0657,
+-0.4485,
+0.612,
+2.0592
+],
+"pan_deg": -9.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 26,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 19,
+"best": {
+"approach": "top-down",
+"sf": 3.23,
+"sf_dyn": 2.91,
+"sf_joint": "elbow_flex",
+"score": 1.077,
+"link_zmax_over_shelf": 332.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1155,
+1.4773,
+-0.7528,
+0.5047,
+-1.4287
+],
+"pan_deg": 6.6
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.04,
+"sf_dyn": 2.75,
+"sf_joint": "elbow_flex",
+"score": 1.013,
+"link_zmax_over_shelf": 332.0,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1135,
+1.4636,
+-0.7403,
+0.5058,
+1.3359
+],
+"pan_deg": -6.5
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 19,
+"best": {
+"approach": "tilt30@0",
+"sf": 2.07,
+"sf_dyn": 1.91,
+"sf_joint": "elbow_flex",
+"score": 0.69,
+"link_zmax_over_shelf": 265.0,
+"clear_robot": 20.8,
+"clear_shelf": 70.5,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "gripper vs low board (plinth)",
+"q": [
+0.0,
+0.4051,
+-0.0,
+0.3057,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 150.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 15,
+"best": {
+"approach": "tilt15@0",
+"sf": 4.24,
+"sf_dyn": 3.93,
+"sf_joint": "elbow_flex",
+"score": 1.413,
+"link_zmax_over_shelf": 330.2,
+"clear_robot": 24.5,
+"clear_shelf": 75.1,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "gripper vs low board (plinth)",
+"q": [
+0.0,
+1.5109,
+-0.7048,
+0.1612,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt30@0",
+"sf": 4.1,
+"sf_dyn": 3.78,
+"sf_joint": "elbow_flex",
+"score": 1.367,
+"link_zmax_over_shelf": 310.7,
+"clear_robot": 24.5,
+"clear_shelf": 69.9,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "gripper vs low board (plinth)",
+"q": [
+-0.0,
+1.3079,
+-0.3621,
+-0.2402,
+0.0
+],
+"pan_deg": -0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 150.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 15,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 24,
+"best": {
+"approach": "tilt15@180",
+"sf": 5.74,
+"sf_dyn": 4.69,
+"sf_joint": "elbow_flex",
+"score": 1.913,
+"link_zmax_over_shelf": 341.9,
+"clear_robot": 23.9,
+"clear_shelf": 13.7,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0,
+1.5828,
+-0.418,
+0.3262,
+0.0
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 4.9,
+"sf_dyn": 4.09,
+"sf_joint": "elbow_flex",
+"score": 1.633,
+"link_zmax_over_shelf": 321.4,
+"clear_robot": 10.1,
+"clear_shelf": 11.6,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1337,
+1.4721,
+-0.3192,
+0.0763,
+-2.2892
+],
+"pan_deg": 7.7
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 24,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 17,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.52,
+"sf_dyn": 3.24,
+"sf_joint": "shoulder_lift",
+"score": 1.173,
+"link_zmax_over_shelf": 346.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6329,
+-0.4717,
+-0.1939,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.52,
+"sf_dyn": 3.24,
+"sf_joint": "shoulder_lift",
+"score": 1.173,
+"link_zmax_over_shelf": 346.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6329,
+-0.4717,
+-0.1939,
+-3.1416
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 17,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 150.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 18,
+"best": {
+"approach": "tilt15@0",
+"sf": 4.14,
+"sf_dyn": 3.92,
+"sf_joint": "shoulder_lift",
+"score": 1.38,
+"link_zmax_over_shelf": 346.8,
+"clear_robot": 24.5,
+"clear_shelf": 5.1,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "gripper vs low board (plinth)",
+"q": [
+0.0,
+1.8368,
+-0.6191,
+-0.2503,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.1,
+"sf_dyn": 2.94,
+"sf_joint": "shoulder_lift",
+"score": 1.033,
+"link_zmax_over_shelf": 345.1,
+"clear_robot": 24.5,
+"clear_shelf": 11.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0791,
+2.0704,
+-1.0739,
+0.2327,
+1.1445
+],
+"pan_deg": -4.5
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 150.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 18,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 25,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+470.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 25,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 22,
+"best": {
+"approach": "tilt15@0",
+"sf": 2.57,
+"sf_dyn": 2.37,
+"sf_joint": "elbow_flex",
+"score": 0.857,
+"link_zmax_over_shelf": 325.0,
+"clear_robot": 24.5,
+"clear_shelf": 67.5,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+-0.0,
+1.2192,
+-0.7348,
+0.483,
+3.1416
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 22,
+"best": {
+"approach": "tilt30@0",
+"sf": 2.05,
+"sf_dyn": 1.91,
+"sf_joint": "elbow_flex",
+"score": 0.683,
+"link_zmax_over_shelf": 281.8,
+"clear_robot": 8.0,
+"clear_shelf": 67.5,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+0.0,
+0.3596,
+-0.1687,
+0.5147,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 150.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+150.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 14,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.89,
+"sf_dyn": 3.64,
+"sf_joint": "elbow_flex",
+"score": 1.297,
+"link_zmax_over_shelf": 333.2,
+"clear_robot": 24.5,
+"clear_shelf": 67.5,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+0.0,
+1.4065,
+-0.8142,
+0.3751,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt30@0",
+"sf": 3.6,
+"sf_dyn": 3.37,
+"sf_joint": "elbow_flex",
+"score": 1.2,
+"link_zmax_over_shelf": 307.9,
+"clear_robot": 24.5,
+"clear_shelf": 67.5,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+0.0,
+1.1343,
+-0.4625,
+0.0339,
+0.0
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 150.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.05,
+"tcp": [
+570.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 14,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 50.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 22,
+"best": {
+"approach": "top-down",
+"sf": 5.94,
+"sf_dyn": 5.36,
+"sf_joint": "shoulder_lift",
+"score": 1.98,
+"link_zmax_over_shelf": 347.4,
+"clear_robot": 7.3,
+"clear_shelf": 11.6,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1076,
+1.7673,
+-0.2676,
+-0.2705,
+-2.5673
+],
+"pan_deg": 6.2
+},
+"lowest_elbow_passing": {
+"approach": "tilt30@180",
+"sf": 4.27,
+"sf_dyn": 3.94,
+"sf_joint": "shoulder_lift",
+"score": 1.423,
+"link_zmax_over_shelf": 344.1,
+"clear_robot": 24.5,
+"clear_shelf": 16.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+2.1105,
+-0.6808,
+0.3231,
+0.0
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 50.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 22,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 21,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.59,
+"sf_dyn": 3.31,
+"sf_joint": "shoulder_lift",
+"score": 1.197,
+"link_zmax_over_shelf": 346.6,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.8518,
+-0.3903,
+-0.4941,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@180",
+"sf": 3.09,
+"sf_dyn": 2.87,
+"sf_joint": "shoulder_lift",
+"score": 1.03,
+"link_zmax_over_shelf": 345.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0,
+2.0727,
+-0.7795,
+0.1978,
+0.0
+],
+"pan_deg": -0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 21,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 120.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 24,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 120.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 24,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 23,
+"best": {
+"approach": "top-down",
+"sf": 3.35,
+"sf_dyn": 3.02,
+"sf_joint": "elbow_flex",
+"score": 1.117,
+"link_zmax_over_shelf": 343.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1029,
+1.4984,
+-0.7725,
+0.5033,
+-2.1773
+],
+"pan_deg": 5.9
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.23,
+"sf_dyn": 2.91,
+"sf_joint": "elbow_flex",
+"score": 1.077,
+"link_zmax_over_shelf": 331.3,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1253,
+1.4015,
+-0.6855,
+0.5132,
+-1.5385
+],
+"pan_deg": 7.2
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 46.1,
+"n_ik": 23,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 50.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 22,
+"best": {
+"approach": "tilt15@180",
+"sf": 5.72,
+"sf_dyn": 4.68,
+"sf_joint": "elbow_flex",
+"score": 1.907,
+"link_zmax_over_shelf": 341.7,
+"clear_robot": 13.9,
+"clear_shelf": 13.7,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0,
+1.4947,
+-0.3319,
+0.3283,
+0.0
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 4.87,
+"sf_dyn": 4.07,
+"sf_joint": "elbow_flex",
+"score": 1.623,
+"link_zmax_over_shelf": 320.7,
+"clear_robot": 11.6,
+"clear_shelf": 11.6,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1086,
+1.405,
+-0.2628,
+0.087,
+-2.5615
+],
+"pan_deg": 6.2
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 50.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 22,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 16,
+"best": {
+"approach": "top-down",
+"sf": 4.0,
+"sf_dyn": 3.53,
+"sf_joint": "shoulder_lift",
+"score": 1.333,
+"link_zmax_over_shelf": 346.4,
+"clear_robot": 24.5,
+"clear_shelf": 11.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0705,
+1.6067,
+-0.4508,
+0.0733,
+0.5985
+],
+"pan_deg": -4.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 4.0,
+"sf_dyn": 3.53,
+"sf_joint": "shoulder_lift",
+"score": 1.333,
+"link_zmax_over_shelf": 346.4,
+"clear_robot": 24.5,
+"clear_shelf": 11.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0705,
+1.6067,
+-0.4508,
+0.0733,
+0.5985
+],
+"pan_deg": -4.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 16,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 120.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 25,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 120.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+460.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 25,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 24,
+"best": {
+"approach": "tilt15@0",
+"sf": 2.55,
+"sf_dyn": 2.36,
+"sf_joint": "elbow_flex",
+"score": 0.85,
+"link_zmax_over_shelf": 323.0,
+"clear_robot": 24.5,
+"clear_shelf": 66.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+-0.0,
+1.1177,
+-0.6669,
+0.5167,
+3.1416
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 410.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+510.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 22.5,
+"n_ik": 24,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 50.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 22,
+"best": {
+"approach": "top-down",
+"sf": 4.67,
+"sf_dyn": 4.28,
+"sf_joint": "shoulder_lift",
+"score": 1.557,
+"link_zmax_over_shelf": 346.2,
+"clear_robot": 20.4,
+"clear_shelf": 11.6,
+"why_robot": "gripper vs helper base (lower 30 mm)",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0982,
+1.8447,
+-0.3914,
+-0.2241,
+-2.52
+],
+"pan_deg": 5.6
+},
+"lowest_elbow_passing": {
+"approach": "tilt30@180",
+"sf": 3.58,
+"sf_dyn": 3.33,
+"sf_joint": "shoulder_lift",
+"score": 1.193,
+"link_zmax_over_shelf": 341.9,
+"clear_robot": 24.5,
+"clear_shelf": 16.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.0,
+2.1754,
+-0.8174,
+0.3948,
+0.0
+],
+"pan_deg": -0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 50.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 22,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 19,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.08,
+"sf_dyn": 2.85,
+"sf_joint": "shoulder_lift",
+"score": 1.027,
+"link_zmax_over_shelf": 345.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.9274,
+-0.52,
+-0.44,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.08,
+"sf_dyn": 2.85,
+"sf_joint": "shoulder_lift",
+"score": 1.027,
+"link_zmax_over_shelf": 345.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.9274,
+-0.52,
+-0.44,
+-3.1416
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+55.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 19,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 120.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 26,
+"best": {
+"approach": "top-down",
+"sf": 3.3,
+"sf_dyn": 2.98,
+"sf_joint": "elbow_flex",
+"score": 1.1,
+"link_zmax_over_shelf": 311.4,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0655,
+1.2214,
+-0.5465,
+0.5543,
+-2.7422
+],
+"pan_deg": 3.8
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.16,
+"sf_dyn": 2.87,
+"sf_joint": "elbow_flex",
+"score": 1.053,
+"link_zmax_over_shelf": 304.9,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1615,
+1.0887,
+-0.4618,
+0.6023,
+-1.8705
+],
+"pan_deg": 9.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 120.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 26,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 20,
+"best": {
+"approach": "top-down",
+"sf": 3.17,
+"sf_dyn": 2.85,
+"sf_joint": "elbow_flex",
+"score": 1.057,
+"link_zmax_over_shelf": 332.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1021,
+1.4806,
+-0.7559,
+0.5045,
+-1.1315
+],
+"pan_deg": 5.8
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.15,
+"sf_dyn": 2.84,
+"sf_joint": "elbow_flex",
+"score": 1.05,
+"link_zmax_over_shelf": 332.0,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.097,
+1.4684,
+-0.7446,
+0.5054,
+-1.036
+],
+"pan_deg": 5.6
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+125.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 51.6,
+"n_ik": 20,
+"best": {
+"approach": "tilt30@0",
+"sf": 2.09,
+"sf_dyn": 1.93,
+"sf_joint": "elbow_flex",
+"score": 0.697,
+"link_zmax_over_shelf": 265.2,
+"clear_robot": 22.0,
+"clear_shelf": 69.9,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "gripper vs low board (plinth)",
+"q": [
+0.0,
+0.5238,
+-0.0189,
+0.2007,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 50.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 21,
+"best": {
+"approach": "tilt15@180",
+"sf": 5.26,
+"sf_dyn": 4.68,
+"sf_joint": "shoulder_lift",
+"score": 1.753,
+"link_zmax_over_shelf": 341.7,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6236,
+-0.4614,
+0.3288,
+0.0
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 4.62,
+"sf_dyn": 3.89,
+"sf_joint": "elbow_flex",
+"score": 1.54,
+"link_zmax_over_shelf": 321.6,
+"clear_robot": 24.5,
+"clear_shelf": 11.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1276,
+1.5185,
+-0.3618,
+0.0725,
+2.2845
+],
+"pan_deg": -7.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 50.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 21,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 17,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.32,
+"sf_dyn": 3.1,
+"sf_joint": "shoulder_lift",
+"score": 1.107,
+"link_zmax_over_shelf": 345.4,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6716,
+-0.5154,
+-0.1888,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.32,
+"sf_dyn": 3.1,
+"sf_joint": "shoulder_lift",
+"score": 1.107,
+"link_zmax_over_shelf": 345.4,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6716,
+-0.5154,
+-0.1888,
+-3.1416
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+80.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 17,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 120.0,
+"d": 50.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 26,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 120.0,
+"d": 50.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+475.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": false,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 26,
+"best": null,
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 21,
+"best": {
+"approach": "tilt15@0",
+"sf": 2.58,
+"sf_dyn": 2.37,
+"sf_joint": "elbow_flex",
+"score": 0.86,
+"link_zmax_over_shelf": 326.0,
+"clear_robot": 24.5,
+"clear_shelf": 68.4,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+-0.0,
+1.2681,
+-0.7705,
+0.4698,
+3.1416
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 425.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": 350.0,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+525.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 32.2,
+"n_ik": 21,
+"best": {
+"approach": "tilt30@0",
+"sf": 2.05,
+"sf_dyn": 1.9,
+"sf_joint": "elbow_flex",
+"score": 0.683,
+"link_zmax_over_shelf": 287.0,
+"clear_robot": 8.0,
+"clear_shelf": 68.4,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+-0.0,
+0.4564,
+-0.1896,
+0.4388,
+0.0
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": -40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+0.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 17,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.49,
+"sf_dyn": 3.21,
+"sf_joint": "shoulder_lift",
+"score": 1.163,
+"link_zmax_over_shelf": 345.7,
+"clear_robot": 23.6,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1453,
+1.8994,
+-0.3824,
+-0.5469,
+-1.5707
+],
+"pan_deg": -8.3
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.49,
+"sf_dyn": 3.21,
+"sf_joint": "shoulder_lift",
+"score": 1.163,
+"link_zmax_over_shelf": 345.7,
+"clear_robot": 23.6,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1453,
+1.8994,
+-0.3824,
+-0.5469,
+-1.5707
+],
+"pan_deg": -8.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": -40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+0.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 15,
+"best": {
+"approach": "top-down",
+"sf": 3.02,
+"sf_dyn": 2.73,
+"sf_joint": "elbow_flex",
+"score": 1.007,
+"link_zmax_over_shelf": 330.4,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.3692,
+1.4839,
+-0.7589,
+0.5042,
+1.1303
+],
+"pan_deg": -21.2
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.02,
+"sf_dyn": 2.73,
+"sf_joint": "elbow_flex",
+"score": 1.007,
+"link_zmax_over_shelf": 330.4,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.3692,
+1.4839,
+-0.7589,
+0.5042,
+1.1303
+],
+"pan_deg": -21.2
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": -40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+0.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 17,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.88,
+"sf_dyn": 3.31,
+"sf_joint": "elbow_flex",
+"score": 1.293,
+"link_zmax_over_shelf": 343.0,
+"clear_robot": 24.5,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1453,
+1.5835,
+-0.3658,
+-0.2476,
+-1.5708
+],
+"pan_deg": -8.3
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.88,
+"sf_dyn": 3.31,
+"sf_joint": "elbow_flex",
+"score": 1.293,
+"link_zmax_over_shelf": 343.0,
+"clear_robot": 24.5,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1453,
+1.5835,
+-0.3658,
+-0.2476,
+-1.5708
+],
+"pan_deg": -8.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": -40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+0.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 17,
+"best": {
+"approach": "tilt15@0",
+"sf": 2.51,
+"sf_dyn": 2.31,
+"sf_joint": "elbow_flex",
+"score": 0.837,
+"link_zmax_over_shelf": 319.8,
+"clear_robot": 24.5,
+"clear_shelf": 67.9,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+-0.1453,
+1.1079,
+-0.6283,
+0.4905,
+-1.5708
+],
+"pan_deg": -8.3
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+80.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 18,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.29,
+"sf_dyn": 3.05,
+"sf_joint": "shoulder_lift",
+"score": 1.097,
+"link_zmax_over_shelf": 345.7,
+"clear_robot": 24.5,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1453,
+1.8994,
+-0.3824,
+-0.5469,
+1.5708
+],
+"pan_deg": 8.3
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.29,
+"sf_dyn": 3.05,
+"sf_joint": "shoulder_lift",
+"score": 1.097,
+"link_zmax_over_shelf": 345.7,
+"clear_robot": 24.5,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1453,
+1.8994,
+-0.3824,
+-0.5469,
+1.5708
+],
+"pan_deg": 8.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+80.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 15,
+"best": {
+"approach": "top-down",
+"sf": 3.17,
+"sf_dyn": 2.85,
+"sf_joint": "elbow_flex",
+"score": 1.057,
+"link_zmax_over_shelf": 332.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.3693,
+1.4844,
+-0.7594,
+0.5042,
+-1.1339
+],
+"pan_deg": 21.2
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.17,
+"sf_dyn": 2.85,
+"sf_joint": "elbow_flex",
+"score": 1.057,
+"link_zmax_over_shelf": 332.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.3693,
+1.4844,
+-0.7594,
+0.5042,
+-1.1339
+],
+"pan_deg": 21.2
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+80.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 15,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.64,
+"sf_dyn": 3.13,
+"sf_joint": "elbow_flex",
+"score": 1.213,
+"link_zmax_over_shelf": 342.6,
+"clear_robot": 24.5,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1453,
+1.5835,
+-0.3658,
+-0.2476,
+1.5708
+],
+"pan_deg": 8.3
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.64,
+"sf_dyn": 3.13,
+"sf_joint": "elbow_flex",
+"score": 1.213,
+"link_zmax_over_shelf": 342.6,
+"clear_robot": 24.5,
+"clear_shelf": 12.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1453,
+1.5835,
+-0.3658,
+-0.2476,
+1.5708
+],
+"pan_deg": 8.3
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 40.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+80.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 16,
+"best": {
+"approach": "tilt15@0",
+"sf": 2.41,
+"sf_dyn": 2.23,
+"sf_joint": "elbow_flex",
+"score": 0.803,
+"link_zmax_over_shelf": 319.8,
+"clear_robot": 24.5,
+"clear_shelf": 67.2,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+0.1453,
+1.1079,
+-0.6283,
+0.4905,
+1.5708
+],
+"pan_deg": 8.3
+},
+"lowest_elbow_passing": null
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+55.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 20,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.23,
+"sf_dyn": 2.99,
+"sf_joint": "shoulder_lift",
+"score": 1.077,
+"link_zmax_over_shelf": 345.6,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.9023,
+-0.4764,
+-0.4585,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.23,
+"sf_dyn": 2.99,
+"sf_joint": "shoulder_lift",
+"score": 1.077,
+"link_zmax_over_shelf": 345.6,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.9023,
+-0.4764,
+-0.4585,
+-3.1416
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 25.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+125.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 49.3,
+"n_ik": 19,
+"best": {
+"approach": "top-down",
+"sf": 3.23,
+"sf_dyn": 2.91,
+"sf_joint": "elbow_flex",
+"score": 1.077,
+"link_zmax_over_shelf": 332.1,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.1155,
+1.4773,
+-0.7528,
+0.5047,
+-1.4287
+],
+"pan_deg": 6.6
+},
+"lowest_elbow_passing": {
+"approach": "top-down",
+"sf": 3.04,
+"sf_dyn": 2.75,
+"sf_joint": "elbow_flex",
+"score": 1.013,
+"link_zmax_over_shelf": 332.0,
+"clear_robot": 24.5,
+"clear_shelf": 81.6,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+-0.1135,
+1.4636,
+-0.7403,
+0.5058,
+1.3359
+],
+"pan_deg": -6.5
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 50.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+80.0
+],
+"ok": true,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 17,
+"best": {
+"approach": "tilt15@0",
+"sf": 3.52,
+"sf_dyn": 3.24,
+"sf_joint": "shoulder_lift",
+"score": 1.173,
+"link_zmax_over_shelf": 346.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6329,
+-0.4717,
+-0.1939,
+-3.1416
+],
+"pan_deg": 0.0
+},
+"lowest_elbow_passing": {
+"approach": "tilt15@0",
+"sf": 3.52,
+"sf_dyn": 3.24,
+"sf_joint": "shoulder_lift",
+"score": 1.173,
+"link_zmax_over_shelf": 346.1,
+"clear_robot": 24.5,
+"clear_shelf": 13.7,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "jaw vs low board (plinth)",
+"q": [
+0.0,
+1.6329,
+-0.4717,
+-0.1939,
+-3.1416
+],
+"pan_deg": 0.0
+}
+},
+{
+"cfg": {
+"xp": 374.0,
+"yp": 40.0,
+"zb": 98.0,
+"yaw": 0.0
+},
+"face": 420.0,
+"board": 50.0,
+"h": 120.0,
+"d": 100.0,
+"mid": null,
+"dy": 0.0,
+"kg": 0.25,
+"tcp": [
+520.0,
+40.0,
+150.0
+],
+"ok": false,
+"reach": true,
+"static_hw_vs_shelf": 28.4,
+"n_ik": 22,
+"best": {
+"approach": "tilt15@0",
+"sf": 2.57,
+"sf_dyn": 2.37,
+"sf_joint": "elbow_flex",
+"score": 0.857,
+"link_zmax_over_shelf": 325.0,
+"clear_robot": 24.5,
+"clear_shelf": 67.5,
+"why_robot": "shoulder vs helper beam 2020",
+"why_shelf": "shoulder vs low board (plinth)",
+"q": [
+-0.0,
+1.2192,
+-0.7348,
+0.483,
+3.1416
+],
+"pan_deg": -0.0
+},
+"lowest_elbow_passing": null
+}
+]

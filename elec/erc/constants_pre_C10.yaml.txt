@@ -1,0 +1,257 @@
+# AutoCart interface constants: the ONE source for joint limits, speeds, interlocks and recipe numbers.
+# Sources: cad/src/spec.py (decision blocks to FINAL FEATURE SET), plan/actuators.md rev 3, sim/reports/elevator.md rev B,
+# sim/reports/e2e.md change requests, elec/electrical_design.md section 17.
+#
+#   python3 sw/tools/gen_constants.py          regenerate every consumer
+#   python3 sw/tools/gen_constants.py --check  exit 1 if any consumer is stale (run by the autocart_hw_bridge tests)
+#
+# Consumers (never edit these values by hand there):
+#   fw/lib/core/src/params_gen.h                       (firmware soft limits, speed caps, interlocks, elbow)
+#   sw/ws/src/autocart_hw_bridge/config/bridge.yaml    (bridge limits / speeds / CONFIG defaults)
+#   sw/ws/src/autocart_mission/config/mission.yaml     (mission geometry, drop points, safety corridor, elevator recipe)
+#   sw/ws/src/autocart_description/urdf/autocart.urdf.xacro  (generated property block)
+#   sw/ws/src/autocart_description/urdf/autocart.urdf  (joint <limit>s + the elbow joint inserted into the CAD URDF)
+#   sw/ws/src/autocart_so100/config/so100.yaml          (SO-100 driver: speeds, torque limits, gates, gripper)
+#   sw/ws/src/autocart_description/urdf/autocart_so100.urdf  (CAD URDF with the SO-100 subtree instead of the elbow)
+#   sw/ws/src/autocart_description/config/end_effector.yaml  (the module switch for the launch files)
+# Units: m, rad, s, mV unless the key says otherwise. ROS frame: x forward, y left, z up.
+
+# ==== THE END-EFFECTOR MODULE SWITCH (spec.py ARM MODULE DECISION 2026-11-22) ====
+# so100 = SO-ARM100 (12 V STS3215) upright on the printed deck on the stage carrier (cad/so100/B_final, DEFAULT)
+# elbow = elbow + 130 mm forearm + SER0044 gripper (cad/src/arm.py REV5.1, FALLBACK). Both bolt to the same carrier
+# interface and share the stage, cables and connector. Switch with sw/tools/switch_module.sh so100|elbow (edits this line,
+# regenerates, checks, rebuilds); then restart bridge + driver + mission. No launch override exists. (Firmware: HELLO FEAT_ELBOW / grip features follow the fitted module, CR-FW1.)
+end_effector: so100
+
+# ==== THE LIFT SCREW SWITCH (spec.py LIFT SCREW -> TR8x8 decision 2026-11-23) ====
+# tr8x8 = TR8x8 (LEAD 8 mm, 4-start, NOT self-locking), bought out of pocket: 4x the speed at the same motor rpm (DEFAULT)
+# tr8x2 = TR8x2 (LEAD 2 mm, single start, self-locking), still on the frozen Build18 order: the FALLBACK
+# gen_constants.py copies lift_screws[lift_screw] into the lift: block below, so this ONE line switches steps/mm, speeds,
+# accel, homing speed and the firmware homed rule together. Change it, regenerate, rebuild + flash the firmware,
+# restart the bridge (it sends CONFIG 4 / 19). Swapping the screw without this line = every lift move 4x off.
+lift_screw: tr8x8
+lift_screws:
+  tr8x8:
+    lead_mm: 8.0
+    steps_per_m: 200000.0   # 200 full steps x 8 microsteps / 8 mm = 200 steps/mm
+    vmax: 0.048             # 360 rpm = the step rate (9.6 kHz) and rpm of the old 12 mm/s, up AND down (sim/reports/lift_tr8x8.md
+                            # s5: validated E2E run); ship speed only if bench T2 passes at it (pull-out SF ~1.3-1.7 at 0.6 A,
+                            # see decision_lift.md rev C) -- else 0.032 (240 rpm)
+    vmax_cap: 0.050         # 375 rpm, both directions: no faster on 12 V (sim/reports/lift_tr8x8.md: 80 mm/s rejected, back-EMF)
+    accel: 0.10             # m/s^2 = the validated sim run (lift_tr8x8.md s5, limits_lift8.yaml): 20 000 steps/s^2 (< the 40 000
+                            # the TR8x2 ran at 0.05), ramp 0.48 s / 11.5 mm; inertia torque < 2 % of the lift torque
+    home_fast: 0.024        # homing approach (180 rpm): ~30 s from the top (needed only after a power loss / driver
+                            # reset: the lift driver holds whenever the battery is in; elec rev C9: no hardware e-stop)
+    self_locking: false     # back-drives on a POWER LOSS (J1 out / F3 blown): it falls, braked by its driver's body diodes
+                            # into the VM TVS (~0.2 m/s, elec rev C8). Rev C9: only J1 out / a blown fuse unpowers it.
+  tr8x2:                    # FALLBACK (frozen Build18 order): self-locking, 0.012 m/s with its own 0.015 cap
+    lead_mm: 2.0
+    steps_per_m: 800000.0
+    vmax: 0.012
+    vmax_cap: 0.015
+    accel: 0.05
+    home_fast: 0.012
+    self_locking: true      # holds on a power loss too. Homed rule identical for both screws (rev C8/C9)
+
+# ==== STEPPER DRIVERS: TMC2209 in UART mode (elec rev C7; elec/BUILD_GUIDE.md) ====
+# The firmware writes these to both drivers at every boot and whenever a driver regains VM (a TMC2209 loses its registers
+# when VM goes away; rev C9: both drivers are on the always-on bus, so only after J1 out / a blown fuse / a reset),
+# reads them back and refuses ARM (detail 8) until both drivers verify. The Vref potentiometers do
+# NOTHING (GCONF I_scale_analog = 0): there is no pot to dial in. To change a current: edit here, run
+# sw/tools/gen_constants.py, rebuild + flash the firmware. gen_constants.py turns amps into IRUN/IHOLD + vsense.
+tmc:
+  rsense_ohm: 0.11        # sense resistors on the carrier (BTT / FYSETC / MKS TMC2209 carriers: 'R110' = 0.11 ohm). Day 0:
+                          # read the two resistors next to the chip; if they say R100 / R150, change this line
+  baud: 115200            # single-wire UART (GPIO19 TX via 1k, GPIO13 RX), both drivers on one bus
+  tpowerdown: 20          # x 2^18 clocks = ~0.44 s at standstill before the hold current applies
+  lift:
+    addr: 0               # straps: MS1 = GND, MS2 = GND
+    run_a_rms: 0.80       # rev C5.1 fixed lift current (Tr8x8 at 48 mm/s, sim SF 2.0-2.6); motor rating 1.68 A
+    hold_a_rms: 0.80      # = run: NO standstill reduction (REQUIRED: the Tr8x8 back-drives; hold SF 9.0 at 1 g)
+    hold_delay: 1
+    microsteps: 8         # 200 steps/mm on the Tr8x8 (lift_screws steps_per_m assume 8)
+    spreadcycle: true     # SpreadCycle: torque under load at speed
+  arm:
+    addr: 1               # straps: MS1 = 3V3, MS2 = GND
+    run_a_rms: 0.35       # was "Vref 0.49 V, set by spring scale": crash force 6-10 N at the belt clamp. Bring-up B8 still
+                          # checks it with the spring scale; if it is outside 6-10 N change THIS number (+-0.05 A steps)
+    hold_a_rms: 0.18      # standstill reduction to ~50 % (horizontal GT2 axis, no gravity load)
+    hold_delay: 6
+    microsteps: 8         # 40 steps/mm (GT2 20T); firmware ARM_STEPS_PER_M assumes 8
+    spreadcycle: false    # StealthChop: quiet
+
+lift:                     # lift_joint = arm-centreline (carriage) height above the floor
+  min: 0.300              # spec Z_ARM_MIN
+  max: 0.960              # spec SAFETY_INTERLOCKS.lift_soft_max_mm (top stop <= 971.6 mm, hard 975)
+  home_pos: 0.297         # spec Z_HOME_TRIP
+  # lead_mm, steps_per_m, vmax, vmax_cap, accel, home_fast, self_locking: from lift_screws[lift_screw] (never here)
+
+arm:                      # arm_joint = reach (robot's right, ROS -y)
+  max: 0.339              # spec REACH_MAX
+  home_pos: -0.003
+  vmax: 0.050             # actuators R-A2: 50 mm/s for every move (dynamic SF with the 6 N cap)
+  vmax_cap: 0.050
+  accel: 0.20             # actuators R-A2
+
+pan:                      # head_pan_joint, SER0044 #2
+  limit: 2.0420           # +-117 deg soft (head rev 3.3 URDF); mech yaw stop +-120 = M5 bolt + TPU sleeve (CR-MECH1/2)
+  vmax: 1.57              # actuators R-H2 ceiling
+  vmax_cap: 1.57
+  accel: 3.0
+
+elbow:                    # elbow_joint, SER0044 #3 (team-bought), vertical axis at the arm carrier tip
+  min: 0.0                # forearm along the reach (towards the shelf): picking
+  max: 3.14159            # forearm back over the basket: stowed / dropping (ELBOW_STOWED switch closes from ~175 deg)
+  vmax: 2.618             # 150 deg/s (actuators R-E4)
+  accel: 10.0             # rad/s^2 (actuators R-E4)
+  forearm: 0.130          # elbow axis -> TCP (spec ELBOW.forearm_len_mm; arm REV5.1 CAD)
+  tcp_drop: 0.045         # gripper TCP below the arm centreline = CAD arm REV5.1 (spec TCP_DROP); final close-out, was 0.060
+  axis_sign: -1           # ROS joint axis (0 0 axis_sign): mid-flip the forearm points ROS -x (CAD -Y, rear); R-E2 sweep
+  swing_lift_min: 0.45    # lift_joint at/above which the elbow may swing (gripper clear of the basket pile, e2e CR d)
+  stow_tol: 0.0873        # 5 deg: within this of max counts as "stowed" by command
+  settle_s: 0.30          # flip done = ramp finished + settle (no ELBOW_FB on the strapping-free pin map)
+  timeout_s: 2.5          # commanded stow without ELBOW_STOWED closing -> ELBOW fault (fuse open)
+  # Default pulses sit 3 deg INSIDE both hard stops (SER0044 7.41 us/deg: 833 + 22 / 2167 - 22), so an UNCALIBRATED
+  # robot never holds the servo at stall (~1.2 A) against a stop; ELBOW_STOWED closes from ~175 deg, so a 177 deg stow
+  # still confirms. Calibrate before the first ARM with the forearm on (CONFIG 24/25, feeler method R-E3).
+  us_at_min: 855.0        # default pulse at 0 rad; CONFIG 24
+  us_at_max: 2145.0       # default pulse at pi; CONFIG 25
+
+gripper:
+  gap_max: 0.107          # CAD hard range
+  item_max_kg: 0.35       # actuators R-G1 (demo item list)
+
+drive:
+  wheel_radius: 0.045
+  track: 0.380
+  max_lin: 0.35           # bridge cmd_vel clamp
+  max_ang: 1.5
+  wheel_clamp: 8.0        # rad/s, firmware
+
+interlocks:               # firmware hard interlocks (spec SAFETY_INTERLOCKS + actuators R-E5/R-D6)
+  raised_lift_min: 0.320  # lift above stow + 20 mm counts as raised
+  v_raised: 0.20          # m/s cap while raised
+  v_not_travel: 0.10      # m/s cap outside the travel pose
+  travel_lift_max: 0.700
+  travel_reach_max: 0.050
+  no_drive_lift_min: 0.450   # no base motion while lift > this AND reach > no_drive_reach_min
+  no_drive_reach_min: 0.050
+  tilt_deg: 2.0           # outside the travel pose, relative to the baseline zeroed at ARM (elevator CR-E6)
+  tilt_travel_deg: 8.0    # in the travel pose (elevator crossing tilts 3.2-6.1 deg)
+  brake_max_v: 0.10       # m/s: never brake (IN1 = IN2 = HIGH) above this; coast instead (R-D6)
+  drive_overload_s: 1.0   # R-D2 / CR-ACT3 (elevator CR-E3: verified OK in sim)
+  # elec rev C9 (2026-12-05): no battery voltage sense (the GPIO35 divider went with the hardware e-stop). The firmware
+  # caps the drive duty at 12.0 V / drive_v_assumed_mV (the highest robot-side pack voltage, charged off-robot) so the
+  # 12 V gear motors are never over-driven, and uses drive_v_nominal_mV for the no-load feed-forward.
+  drive_v_assumed_mV: 14000
+  drive_v_nominal_mV: 13200
+
+mission:
+  travel_lift: 0.35       # lift_joint for driving
+  travel_lift_max: 0.60
+  drop_tcp_z: 0.35        # TCP height for releasing into the basket (rim z 0.20 + hanging item)
+  drop_reaches: [0.05, 0.11, 0.17]    # arm_joint at elbow = pi: TCP CAD X = 130 + 1000*arm -> item centres ~145 / 205 / 265,
+                                      # centred in the printed storage_bin CAD X 82..328 (an 80 mm item clears both walls by ~23 mm)
+  drop_settle: 0.6
+
+safety:                   # lidar corridor = primary person SLOW / HOLD (e2e scenario 2c), YOLO is optional on top
+  front_x: 0.245          # base_footprint x of the front bumper (BASE_ENVELOPE y max)
+  corridor_half_width: 0.25
+  slow_dist: 1.5          # m ahead of the bumper
+  hold_dist: 0.6
+  shelf_slow_radius: 1.2  # within this of a shelf park pose (map) the corridor HOLD becomes SLOW: the shelf itself is in the
+                          # corridor on the approach turn (CR-MECH4); Nav2 collision_monitor still stops for contact
+  hold_clear_s: 2.0
+  slow_fraction: 0.4
+
+elevator:                 # sim/reports/elevator.md RECIPE (rev B), CR-E1
+  staging_dist: 0.85      # m out from the landing edge on the entry line
+  staging_side_offset: 0.10   # toward the former e-stop side (button deleted, rev C9)
+  lateral_tol: 0.05
+  skew_in_deg: -10.0      # nose toward the arm side
+  skew_out_deg: 10.0      # nose toward the former e-stop side
+  skew_tol_deg: 3.0
+  speed: 0.30             # never stop on the sill
+  turn_point: 0.56        # robot centre past the landing edge (enter), turn 180 deg there
+  exit_goal: 0.45         # robot centre past the landing edge (leave)
+  progress_dist: 0.03
+  progress_window_s: 1.4
+  backoff_dist: 0.55      # the ONE scripted reverse (CR-E8)
+  backoff_speed: 0.15
+  max_retries: 2
+  battery_min_mV: 12000   # refuse the leg below BATT_LOW (CR-E4)
+  hold_dist: 0.25         # inside the cab the lidar corridor HOLD shrinks to this (cab wall ahead); a person holds the door
+
+so100:                    # SO-100 module (cad/so100/B_final/so100_on_stage.md rev 3, loads.md rules R1-R9, spec.py SO-100 MODULE rev 2)
+  # stow = spec.SO100_STOW_Q_RAD (contact pose: upper-arm knuckle ON the deck rest pad; rev C8: no lever, seated = every
+  # arm joint within stow_tol of stow_q, read from the STS3215 encoders by the so100 driver) and
+  # spec.SO100_STOW_CMD_Q_RAD (the commanded stow presses 0.01 rad into the pad). gen_constants.py asserts both equal spec.py;
+  # the chains, the driver seated check, the mission and the calibration jig pose A all take them from here.
+  stow_q: [0.0, 0.10, 0.0, 0.96, 0.0, 0.0]      # rad, rest/stow CONTACT pose (= jig pose A); jaw closed
+  stow_cmd_q: [0.0, 0.09, 0.0, 0.96, 0.0, 0.0]  # rad, commanded stow (U3 target, preload into the pad)
+  stow_tol: 0.08          # rad per joint: seated (= "stowed": the so100 driver's flag, the bridge's base / R9 interlock)
+  vmax: {shoulder_pan: 1.2, shoulder_lift: 1.2, elbow_flex: 1.4, wrist_flex: 1.8, wrist_roll: 2.0, gripper: 2.0}
+  accel_reg: 20           # STS Acceleration register (x100 steps/s^2 = 3.1 rad/s^2), R4
+  torque_limit_pct: {shoulder_pan: 35.0, shoulder_lift: 100.0, elbow_flex: 100.0, wrist_flex: 100.0, wrist_roll: 50.0, gripper: 50.0}
+  empty_torque_pct: 50.0  # R3: shoulder_lift / elbow_flex / wrist_flex while no grasp is reported
+  seated_torque_pct: 30.0 # all joints while seated and idle (driving), elec_sw.md stow concept
+  grip_hold_torque_pct: 25.0  # gripper Torque_Limit once the close stalled on an item (loads check passes at 20 % with pads);
+                              # the next close starts at torque_limit_pct.gripper again. Independent of EEPROM regs 34-36.
+  v_enable: [10.5, 13.8]  # torque gate (V); above 13.8 = surface charge: wait (G3)
+  v_min_run: 10.0
+  v_ground_diff: 1.0      # |V_servo - V_battery| while moving -> relax + fault
+  stall_nm: 2.94          # STS3215 12 V stall (30 kg.cm) = 100 % Present_Load
+  # R3 load watchdog. STS3215 Present_Load is motor DRIVE DUTY, not torque: it rises with speed (back-EMF, friction), so it is
+  # only evaluated while the joint is nearly still (|speed| < load_speed_gate) and starts in WARN mode (log only). Day-1 bench:
+  # log /so100/status (load_pct, load_model_pct, load_over_max_pct, speed) over 10 empty + 10 loaded chains, set
+  # load_trip_pct from that data, then switch load_trip_action to freeze. Torque_Limit stays the hard protection.
+  load_trip_action: warn  # warn | freeze
+  load_trip_pct: 30.0     # Present_Load above the gravity model by this % of stall for load_trip_s
+  load_trip_s: 0.2
+  load_speed_gate: 0.2    # rad/s: watchdog evaluated only below this joint speed
+  grip_open: 1.2          # rad, URDF gripper joint (jaw ~85 mm)
+  grip_close: -0.15       # close target past the closed stop: the jaw always stalls (item or stop)
+  grip_stow: 0.0
+  grip_hold_min: 0.25     # rad: holding (driver torque policy; the mission calibrates the empty close at preflight)
+  hold_margin: 0.15       # rad above the empty close = holding (mission)
+  r1_max_mm: 230.0        # R1: horizontal shoulder-lift axis -> TCP
+  tcp_z_max_mm: 1050.0    # R1: TCP above the floor
+  lift_stale_s: 1.0       # R1 z check refuses a path when lift_joint is older than this
+  item:                   # R5 item rule rev 3 (front row <= 100 mm: 0.25 kg; 100-150 mm: 0.05 kg) + grasp / drop-line sizes
+    max_kg_front: 0.25    # spec SO100_ITEM_MAX_KG rev 3 (0.30 withdrawn: passed static SF 3 by 7 g only)
+    max_kg_deep: 0.05
+    front_depth_max: 0.100
+    deep_depth_max: 0.150
+    depth_min: 0.050
+    # close-out 2026-11-23 (CR-SO100-SIM1, sim/reports/so100.md s4): the jaws close along CAD Y = ALONG THE SHELF FACE, i.e. on
+    # the item WIDTH w (`across`), not on d. The key names below are kept (generated consumers); their meaning is:
+    along_jaw_max: 0.060  # item d (front-to-back, CAD X) = along the 16-18 mm PAD THICKNESS (legacy name); verified envelope 25..60
+    along_jaw_min: 0.025  # chain envelope lower bound for d
+    across_max: 0.060     # item w (along the shelf face, CAD Y) = the JAW AXIS: capture +-5 mm at 60 mm, +-10 mm at <= 50 (was 0.100)
+    height_min: 0.060
+    height_max: 0.120     # item height + R7 loaded sag (sag_loaded_mm) <= this: the lift-out over the nose and the drop
+                          # at the funnel lip run out of arm reach above it. With the 10 mm allowance: items up to 110 mm.
+  face_x_nominal: 0.420   # shelf face CAD x when docked (spec SHELF front_face_x)
+  dock_band: [-0.010, 0.005]   # R8 rev 3 (spec SO100_DOCK_BAND_MM): re-dock unless the measured face is at x 410..425 mm
+  require_lip_tag: true   # R8: an item tag on a shelf without lip tags (face not measured) is refused, not assumed nominal
+  # R7 arm sag (mm, TCP droop under gravity), per depth row [front <= 100 mm, deep]. MEASURE on the bench (TCP z error at
+  # 0 and 0.25 kg). empty: added to the commanded grasp z. loaded: added to the item clearance over the nose / funnel lip
+  # (the 20 mm design clearance + this). Until measured: loaded 10 mm (effective item clearance 30 mm).
+  sag_empty_mm: [0.0, 0.0]
+  sag_loaded_mm: [10.0, 10.0]
+  drop_x: [0.150, 0.210, 0.270]   # CAD x of the release points, cycled per item. Close-out: <= 271 keeps the drop legs at TCP 80 ahead of the pan (r_c <= 150) -> shoulder_lift static SF >= 3.09 at 0.25 kg x1.2 (x 290: 2.99)
+  stage_lift_max: 0.150   # the lift moves only with the stage at or below this (FW2 asks for the same in firmware)
+
+wrist_camera:             # 38 x 38 UVC board + M12 ~100 deg (spec.py SO-100 WRIST CAMERA 2026-11-23, elec rev C6 section 21)
+  # OPTIONAL in both modules. so100: printed cup on the fixed jaw (cad/src/arm_so100.py rev 3), USB via the user-owned hub
+  # port 2 -> J18. elbow: on the forearm (arm.py REV5.1), USB via J17 (hub port 1). Nothing in the mission waits for it:
+  # a missing camera = the head-camera tag + the R7 sag offsets above (today's behaviour). The launch files read it from
+  # the generated autocart_description/config/end_effector.yaml (wrist_camera:=false still drops the node).
+  enabled: {so100: true, elbow: true}
+  required: false         # never true: the demo must run without it (gen_constants.py asserts)
+  device: /dev/autocart_wristcam     # udev 99-autocart.rules (alias /dev/autocart_wrist_cam kept)
+  image_size: [640, 480]  # MJPEG on the camera; one UVC device per hub, so the 480M bus has room
+  fps: 15
+  so100_frame:            # wrist_camera_link in so100_gripper (x = optical axis); cad/out/arm_so100_joints.json sensors.wrist_camera
+    xyz: [-0.004, -0.0384, -0.044]   # m: entrance pupil ~6 mm in front of the cup face, gripper -z side
+    rpy: [3.1416, -0.4363, -1.5708]  # axis 25 deg off the fingers toward the jaw gap; TCP ~20 deg off-axis

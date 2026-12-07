@@ -19,7 +19,7 @@ class ArmGeometry:
     lift_max: float = 0.975        # spec 2026-11-21: Z_ARM_MAX 975 accepted
     arm_min: float = 0.0
     arm_max: float = 0.339         # spec 2026-11-21: uncut 500 mm spine, reach ~339 mm. min(config, hardware) at preflight
-    pan_min: float = -2.35         # SER0044 pan servo baseline (+-135 deg)
+    pan_min: float = -2.35         # mission.yaml sets +-pan.limit (2.042, +-117 deg; rev C10 STS3215 head)
     pan_max: float = 2.35
     grip_min: float = 0.0
     grip_max: float = 0.074

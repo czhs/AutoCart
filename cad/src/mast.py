@@ -4,6 +4,11 @@
 (spec.LIFT_SCREW_CHOICE: TR8x8 default = lead 8, 4-start, NOT self-locking; TR8x2 fallback = lead 2, single start,
 self-locking).
 
+2026-12-05 ELEC REV C9 (user decision: no hardware e-stop; TEXT ONLY, geometry and renders NOT regenerated): estop_mast,
+estop_harness and estop_bracket are NOT FITTED (marked in the BOM text, the print list and the assembly step; their
+geometry / masses / clearance checks still appear in the model until the next CAD regeneration). Stop = software STOP
+or unplug J1 on the tray.
+
 2026-11-23 ELEC REV C8 (user decision, demo: "just the thing working"; TEXT ONLY, geometry unchanged):
   * NO lift brake: the TR8x8 is held by its powered driver, whose VM is on the always-on bus (an e-stop no longer cuts it;
     the lift stays homed). On a power loss it back-drives; a TVS on the driver VM slows the drop to ~0.2 m/s (catch it).
@@ -1099,8 +1104,8 @@ SRC = {
     "ribbon_fixed_run": "arm umbilical: 10-way 1.27 mm ribbon (arm NEMA 4 + HOME + I2C/3V3/GND) + separate 22 AWG servo pair",
     "ribbon_moving_run": "same ribbon",
     "ribbon_bend": "same ribbon (rolling bend, backed by a 0.3-0.5 mm PETG strip / tape-measure blade)",
-    "estop_mast": "22 mm mushroom e-stop with NC block (the one bought), faces -Y",
-    "estop_harness": "22 AWG twisted pair ~1.4 m: NC block -> zip tie on the bracket -> +Y spine channel -> foot -> J7 (tray)",
+    "estop_mast": "NOT FITTED (rev C9, 2026-12-05: no hardware e-stop; stop = software STOP or unplug J1). Was: 22 mm mushroom e-stop with NC block, faces -Y",
+    "estop_harness": "NOT FITTED (rev C9: no e-stop, J7 deleted). Was: 22 AWG twisted pair ~1.4 m, NC block -> +Y spine channel -> foot -> J7 (tray)",
     "fasteners_fixed": "M5/M3 heads of the fixed hardware (modelled heads)",
 }
 OTHER_MASS = {"mast_2040x1000": 0.85, "brace_2020": 0.5 * BR_LEN / 1000, "v_wheels": 4 * 0.006, "wheel_hardware": 4 * 0.014,
@@ -1255,7 +1260,7 @@ PRINT_NOTES = {
     "nut_flag": "rev3d: on its +X end (tongue + arm end faces flat on the bed), tree supports under the anti-rotation lip ends; the -Y spacer piece prints beside it in the same job; 100 % infill (tiny part). PRINT 2 sets (one spare).",
     "lift_top_cap": "top face down; 3 walls, 20 %.",
     "stop_bottom": "mast-side face down", "foot_tie_mx": "y face down, 100 %", "foot_cheek_px": "y face down, 100 %",
-    "brace_foot": "-X face (x=-201) down; pocket opens at 45 deg (no supports)", "ribbon_bracket": "rev3f: AS INSTALLED, shelf + clip underside (z 690) on the bed: saddle post and teardrop drum print upward, no supports (~0.6 h)", "estop_bracket": "panel face (y=-191) down",
+    "brace_foot": "-X face (x=-201) down; pocket opens at 45 deg (no supports)", "ribbon_bracket": "rev3f: AS INSTALLED, shelf + clip underside (z 690) on the bed: saddle post and teardrop drum print upward, no supports (~0.6 h)", "estop_bracket": "NOT FITTED, do not print (rev C9: no hardware e-stop). Was: panel face (y=-191) down",
     "spine_clip": "z face down (print 3)",
 }
 
@@ -1743,11 +1748,11 @@ def assembly_sequence():
        ["sig strap: 2x M3 into the tab captive nuts; bracket wedge strap 2x M3", "pwr: 2 zip ties at the tab, tape-measure blade 13 mm (~520 mm, ends taped)"], "2.5 mm hex key, tape",
        "carriage at z_arm 600. sig: folded J5 ribbon + the USB-A extension (any normal 3.5-4.5 mm cable, female end at J17 on the stage-bracket panel) up the +X half of the spine channel, OVER THE PRINTED SADDLE (ribbon inside, USB outside: USB R >= 15) and down the sig slot, mark 420 + 43 mm (ribbon) of free length to the tab strap, USB taped to the ribbon's outer face; pwr: ONE layer on the 13 mm blade (2026-11-23: J16 / layer 2 is NOT built, the elbow is dropped) - J14 (4x 22) + J12 (2x 16) side by side, one lacing every 60 mm - from the -X face hooks over the bracket (R >= 18) down its slot, 420 + 101 mm to the tab; strap both.  The SO-100 leads stay in the loops for good: the module unplugs only at the stage-bracket panel (J12S / J17 / J18 / J15, elec rev C7)",
        ["jog 300 -> 960 -> 300 watching both bends: no tension at 960, bends stay >= 20 mm from both clamps, nothing touches the screw (>= 70 mm away)", "J14 / J12 / J16 never in the spine channel (>= 10 mm from the ribbon / USB everywhere)", "BEFORE printing ribbon_bracket: mock both loops on the BARE mast with the real blade and the real cables (bench, 20 min): one layer, bands roll without twisting"])
-    st("Fit the e-stop and its harness", ["estop_bracket", "estop_mast", "estop_harness", "spine_clip x3", "ribbon_bracket"],
-       ["estop: 2x M5x10 + T-nuts (-X face slot); spine clips + ribbon bracket: 1x M5x10 + T-nut each (+Y face x=-175 slot)"],
-       "4 mm hex key, 3 mm screwdriver (NC block screws)",
-       "e-stop (centre z 1082) through the 22.5 hole from -Y, ring nut from inside; twisted pair along the bracket top bar (zip tie in the slot), across to the +Y spine at z ~1070, down the clip channels, out at the foot to J7 on the tray",
-       ["NC contacts only; screw terminals at both ends; strain relief at the bracket and at the foot", "J7 unplugged = relay drops (fail-safe)"])
+    st("Fit the spine clips (rev C9, 2026-12-05: the e-stop, estop_bracket and estop_harness are NOT FITTED - no hardware e-stop)", ["spine_clip x3", "ribbon_bracket"],
+       ["spine clips + ribbon bracket: 1x M5x10 + T-nut each (+Y face x=-175 slot)"],
+       "4 mm hex key",
+       "spine clips on the +Y face slot; the -X half of the spine channel (the old e-stop pair) stays empty",
+       ["stop = software STOP on the order page, or unplug J1 on the tray (rev C9)"])
     st("Bench test T8 - THE carriage gate (2026-11-23: run it on the BARE mast right after 'Fit the carriage', before the screw, top block, head or cables; ~15 min)", ["carriage on the bare mast, resting on a wood block on the bottom stop", "700 mm 2020 dummy bar on the 40x120 M5 pattern", "1.75 kg weight (incl. bar share)", "luggage scale", "ruler + scribe"],
        ["4x M5 into the arm captive nuts"], "3 mm hex key",
        "2026-11-23 (elbow dropped): ONE load, 1.75 kg at 700 mm (12 N*m, SO-100 proof load, ~32 N per wheel): tip droop <= 4 mm, no growth over a 10 min hold; (b) at 1.75 kg pull the tip +-Y at 3 N: <= 3 mm each way, no clunk on reversal",

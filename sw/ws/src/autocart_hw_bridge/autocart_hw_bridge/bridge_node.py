@@ -1,5 +1,9 @@
 """autocart bridge node (CONTRACT 2): PROTO 1.1 serial link <-> ROS 2 Humble interface.
 
+Elec rev C10: with HELLO bit5 (FEAT_PAN_EXTERNAL) head_pan_joint is NOT the ESP32's: MoveJoints forwards the pan part to
+the head_driver (/head/pan_cmd Float64, feedback /head/status), never sets CMD joint_mask bit2, and /joint_states carries
+no head_pan_joint from STATE (the head_driver publishes it).
+
 The same node runs on the robot (port /dev/autocart_esp32) and in simulation (port /tmp/autocart_esp32_sim, the
 sim's ESP32 emulator or the firmware's native build). It never branches on "sim"; there is no sim parameter.
 
@@ -8,6 +12,7 @@ MultiThreadedExecutor with one ReentrantCallbackGroup for subscriptions, service
 """
 import array
 import collections
+import json
 import math
 import struct
 import threading
@@ -25,7 +30,7 @@ from builtin_interfaces.msg import Time as TimeMsg
 from geometry_msgs.msg import TransformStamped, Twist
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import BatteryState, Image, JointState, Range
-from std_msgs.msg import Bool, String
+from std_msgs.msg import Bool, Float64, String
 from std_srvs.srv import SetBool, Trigger
 from tf2_ros import TransformBroadcaster
 
@@ -35,6 +40,7 @@ from autocart_interfaces.msg import RobotStatus
 
 from . import protocol as P
 from .constants_gen import C
+from .head_link import HeadLink
 from .odometry import DiffOdometry
 from .so100_gate import So100Gate
 from .transport import SerialTransport
@@ -98,7 +104,7 @@ class Bridge(Node):
         # from arm_max_fallback (= the laptop's expected value) by more than this; <= 0 disables the gate.
         self.hello_limit_tol = dp('hello_limit_tol', 0.002).value
         self.pan_limit = dp('pan_limit', 2.967).value                 # NEMA 17 pan (HELLO bit2 = 0)
-        self.pan_servo_limit = dp('pan_servo_limit', C['pan']['limit']).value    # SER0044 pan (HELLO bit2 = 1)
+        self.pan_servo_limit = dp('pan_servo_limit', C['pan']['limit']).value    # servo pan (HELLO bit2 = 1)
         self.elbow_min = dp('elbow_min', C['elbow']['min']).value                    # elbow_joint (PROTO 1.2, HELLO bit0)
         self.elbow_max = dp('elbow_max', C['elbow']['max']).value
         defaults = {P.AX_LIFT: 0.012, P.AX_ARM: 0.050, P.AX_PAN: 1.57, P.AX_ELBOW: 2.618, P.AX_GRIP: 0.15}
@@ -116,6 +122,7 @@ class Bridge(Node):
                                     dp('so100_seated_interlock', True).value and
                                     int(self.cfg.get(26, P.EE_SO100)) == P.EE_SO100)
         self.so100_block_logged = False
+        self.head = HeadLink(dp('head_status_stale_s', 1.0).value, TOL[P.AX_PAN])   # rev C10 head_driver
         self.add_on_set_parameters_callback(self._on_params)
 
         self.cb = ReentrantCallbackGroup()
@@ -130,11 +137,14 @@ class Bridge(Node):
         self.pub_estop = self.create_publisher(Bool, '/estop', latched)
         self.pub_status = self.create_publisher(RobotStatus, '/autocart/status', 10)
         self.pub_fault = self.create_publisher(FaultMsg, '/autocart/fault', 10)
+        self.pub_pan = self.create_publisher(Float64, '/head/pan_cmd', 10)
         self.tf = TransformBroadcaster(self)
 
         self.create_subscription(Twist, '/cmd_vel', self._on_nav, 10, callback_group=self.cb)
         self.create_subscription(Twist, '/teleop/cmd_vel', self._on_teleop, 10, callback_group=self.cb)
         self.create_subscription(String, '/so100/status', self._on_so100_status, 10, callback_group=self.cb)
+        self.create_subscription(String, '/head/status', lambda m: self.head.on_status(m.data, time.monotonic()), 10,
+                                 callback_group=self.cb)
         self.create_service(SetBool, '/autocart/arm', self._srv_arm, callback_group=self.cb)
         self.create_service(Trigger, '/autocart/home', self._srv_home, callback_group=self.cb)
         self.create_service(Trigger, '/autocart/clear_fault', self._srv_clear_fault, callback_group=self.cb)
@@ -430,6 +440,11 @@ class Bridge(Node):
         # PROTO 1.2: HELLO bit0 = the elbow servo on axis 3 (1.1: head tilt, never fitted)
         return self.hello is not None and bool(self.hello.features & P.FEAT_ELBOW)
 
+    @property
+    def pan_external(self):
+        # elec rev C10: HELLO bit5 = head_pan_joint is the head_driver's STS3215 (CMD pan ignored, STATE pan_pos 0)
+        return self.hello is not None and bool(self.hello.features & P.FEAT_PAN_EXTERNAL)
+
     def pan_lim(self):
         if self.hello is not None and self.hello.features & P.FEAT_PAN_SERVO:
             return self.pan_servo_limit
@@ -467,7 +482,7 @@ class Bridge(Node):
                 self.rtt.append((now, (now - ts) * 1000.0))
         while self.rtt and now - self.rtt[0][0] > 1.0:
             self.rtt.popleft()
-        if s.vsw_mV > 0:
+        if s.vsw_mV >= 9000:   # elec rev C10: measured again; 0 / < 9 V = not sensed (rev C9 fw, J1 out): 0 = unknown
             self.vsw_hist.append((now, s.vsw_mV / 1000.0))
         while self.vsw_hist and now - self.vsw_hist[0][0] > 5.0:
             self.vsw_hist.popleft()
@@ -511,8 +526,11 @@ class Bridge(Node):
         js = JointState()
         js.header.stamp = stamp
         k = 2.0 * math.pi / self.odom.cpr
-        names = ['lift_joint', 'arm_joint', 'head_pan_joint']
-        pos = [s.lift_pos, s.arm_pos, s.pan_pos]
+        names = ['lift_joint', 'arm_joint']
+        pos = [s.lift_pos, s.arm_pos]
+        if self.hello is not None and not self.pan_external:    # rev C10 (or no HELLO yet): head_driver's joint
+            names.append('head_pan_joint')
+            pos.append(s.pan_pos)
         if self.elbow_fitted and math.isfinite(s.elbow_pos):    # NaN = angle unknown (not ARMed since boot/e-stop)
             names.append('elbow_joint')
             pos.append(s.elbow_pos)
@@ -527,7 +545,7 @@ class Bridge(Node):
 
         # (PROTO 1.2: no cliff sensor; /cliff/range is no longer published)
 
-        # ---- e-stop and status edges
+        # ---- e-stop and status edges (elec rev C9: no hardware e-stop, MODE_ESTOP never comes: /estop stays false)
         estop = s.mode == P.MODE_ESTOP
         if estop != self.prev_estop:
             self.prev_estop = estop
@@ -614,6 +632,9 @@ class Bridge(Node):
                 mask = 0
                 flags &= ~P.FLAG_DRIVE_ENABLE
                 wl = wr = 0.0
+            if self.pan_external:
+                mask &= ~(1 << P.AX_PAN)              # rev C10: pan is the head_driver's (fw ignores bit2 anyway)
+                tg[2] = 0.0                           # (never a NaN head position on the wire)
             payload = P.pack_payload(P.CMD, wl, wr, tg[0], tg[1], tg[2], tg[3], tg[4], vm[0], vm[1], vm[2],
                                      mask, flags)
             seq = self.transport.send(P.CMD, payload)
@@ -674,8 +695,14 @@ class Bridge(Node):
             m.tof_ok = False                                       # no gripper ToF (removed 2026-11-22)
             m.fault_bits = s.fault_bits
             m.active_faults = P.fault_names(s.fault_bits)
-            m.homed_joints = [P.JOINT_NAMES[i] for i in range(5) if s.homed_mask & (1 << i)]
-            m.moving_joints = [P.JOINT_NAMES[i] for i in range(5) if s.moving_mask & (1 << i)]
+            homed, moving = s.homed_mask, s.moving_mask
+            if self.pan_external:                                 # rev C10: pan state from the head_driver
+                now = time.monotonic()
+                bit = 1 << P.AX_PAN
+                homed = (homed & ~bit) | (bit if self.head.state(now)[0] else 0)
+                moving = (moving & ~bit) | (bit if self.head.moving(now) else 0)
+            m.homed_joints = [P.JOINT_NAMES[i] for i in range(5) if homed & (1 << i)]
+            m.moving_joints = [P.JOINT_NAMES[i] for i in range(5) if moving & (1 << i)]
             m.cliff_range = float('nan')
             m.reset_reason = s.reset_reason
             m.rx_crc_errors_esp = s.rx_crc_err
@@ -710,7 +737,7 @@ class Bridge(Node):
         b.current = b.charge = b.capacity = b.design_capacity = b.percentage = float('nan')
         b.power_supply_status = BatteryState.POWER_SUPPLY_STATUS_DISCHARGING
         b.power_supply_technology = BatteryState.POWER_SUPPLY_TECHNOLOGY_UNKNOWN
-        b.present = bool(s is not None and not estop and s.vsw_mV > 0)
+        b.present = bool(s is not None and not estop and s.vsw_mV >= 9000)   # not sensed: voltage NaN, present False
         self.pub_batt.publish(b)
 
     # ================================================================== services
@@ -782,7 +809,8 @@ class Bridge(Node):
         s = self.state
         mask = 0
         if s is not None:
-            mask = ((1 << P.AX_LIFT) | (1 << P.AX_ARM) | (1 << P.AX_PAN)) & ~s.homed_mask & 0xFF
+            pan = 0 if self.pan_external else 1 << P.AX_PAN
+            mask = ((1 << P.AX_LIFT) | (1 << P.AX_ARM) | pan) & ~s.homed_mask & 0xFF
         ack = self.action_req(P.OP_HOME, mask)    # the ESP decides (its mode is the truth, STATE may lag)
         res.success, res.message = self._ack_text(ack)
         if res.success:
@@ -825,9 +853,13 @@ class Bridge(Node):
     def _positions(self):
         s = self.state
         if s is None:
-            return [0.0] * 5
-        elbow = s.elbow_pos if math.isfinite(s.elbow_pos) else self.elbow_max
-        return [s.lift_pos, s.arm_pos, s.pan_pos, elbow, s.grip_gap]
+            pos = [0.0] * 5
+        else:
+            elbow = s.elbow_pos if math.isfinite(s.elbow_pos) else self.elbow_max
+            pos = [s.lift_pos, s.arm_pos, s.pan_pos, elbow, s.grip_gap]
+        if self.pan_external:
+            pos[P.AX_PAN] = self.head.q()                  # rev C10: measured by the head_driver (NaN = unknown)
+        return pos
 
     def _finish(self, gh, goal, code, msg, how):
         res = MoveJoints.Result()
@@ -841,12 +873,17 @@ class Bridge(Node):
         getattr(gh, how)()
         return res
 
+    def _hold_axis(self, a, pos):
+        self.mask &= ~(1 << a)
+        self.targets[a] = pos[a]
+        if a == P.AX_PAN and self.pan_external and math.isfinite(pos[a]):
+            self.pub_pan.publish(Float64(data=float(pos[a])))
+
     def _hold(self, goal):
         with self.lock:
             pos = self._positions()
             for a in goal.axes:
-                self.mask &= ~(1 << a)
-                self.targets[a] = pos[a]
+                self._hold_axis(a, pos)
 
     def _execute(self, gh):
         req = gh.request
@@ -868,15 +905,23 @@ class Bridge(Node):
             if not lo - 1e-6 <= p <= hi + 1e-6 or math.isnan(p):     # 1 um: HELLO arm_max is a float32 (0.33899998)
                 return self._finish(gh, None, R.OUT_OF_LIMITS, '%s target %.4f outside [%.4f, %.4f]'
                                     % (P.JOINT_NAMES[a], p, lo, hi), 'abort')
+        # rev C10: a head_pan_joint goal goes to the head_driver and does not depend on the ESP32 mode / homing
+        head_goal = self.pan_external and P.AX_PAN in axes
+        esp_axes = [a for a in axes if not (head_goal and a == P.AX_PAN)]
         s = self.state
         m = self.mode()
-        if s is not None and m == P.MODE_ESTOP:
-            return self._finish(gh, None, R.ESTOP, 'e-stopped', 'abort')
-        if m != P.MODE_ARMED:
-            return self._finish(gh, None, R.NOT_ARMED, 'mode %s' % P.MODE_NAMES.get(m, m), 'abort')
-        not_homed = [P.JOINT_NAMES[a] for a in axes if not s.homed_mask & (1 << a)]
-        if not_homed:
-            return self._finish(gh, None, R.NOT_HOMED, 'not homed: %s' % not_homed, 'abort')
+        if esp_axes:
+            if s is not None and m == P.MODE_ESTOP:
+                return self._finish(gh, None, R.ESTOP, 'e-stopped', 'abort')
+            if m != P.MODE_ARMED:
+                return self._finish(gh, None, R.NOT_ARMED, 'mode %s' % P.MODE_NAMES.get(m, m), 'abort')
+            not_homed = [P.JOINT_NAMES[a] for a in esp_axes if not s.homed_mask & (1 << a)]
+            if not_homed:
+                return self._finish(gh, None, R.NOT_HOMED, 'not homed: %s' % not_homed, 'abort')
+        if head_goal:
+            ok, why = self.head.state(time.monotonic())
+            if not ok:
+                return self._finish(gh, None, R.FAULT, why, 'abort')
 
         goal = _Goal(axes, gh)
         start = time.monotonic()
@@ -887,25 +932,29 @@ class Bridge(Node):
                     g.preempted = True
                     for a in g.axes:            # partial overlap: the old goal's other joints get no owner,
                         if a not in axes:       # so hold them where they are (as cancel would)
-                            self.mask &= ~(1 << a)
-                            self.targets[a] = pos[a]
+                            self._hold_axis(a, pos)
             self.goals.append(goal)
             move_t = 0.0
             for i, (a, p) in enumerate(zip(axes, req.positions)):
                 self.targets[a] = float(p)
-                self.mask |= 1 << a
+                if head_goal and a == P.AX_PAN:
+                    self.pub_pan.publish(Float64(data=float(p)))
+                else:
+                    self.mask |= 1 << a
                 req_v = req.max_velocities[i] if len(req.max_velocities) else 0.0
                 # max_velocities can only slow a joint down; bridge.yaml vmax_* is the default AND the ceiling
                 # (the firmware caps again, e.g. lift 0.020 m/s). CMD always carries the speed explicitly.
+                # (rev C10 head: the head_driver always runs at its own vmax)
                 v = min(req_v, self.vmax_default[a]) if req_v > 0 else self.vmax_default[a]
                 if a in (P.AX_LIFT, P.AX_ARM, P.AX_PAN):
                     self.vmax[a] = v
                 acc = self.cfg[ACCEL_CFG[a]] if a in ACCEL_CFG else 0.0
-                move_t = max(move_t, abs(p - pos[a]) / v + (v / acc if acc > 0 else 0.0))
+                d = abs(p - pos[a]) if math.isfinite(pos[a]) else 2.0 * self.pan_lim()
+                move_t = max(move_t, d / v + (v / acc if acc > 0 else 0.0))
             n0 = self.state_count
         timeout = req.timeout if req.timeout > 0 else move_t * 1.5 + 2.0
         fb = MoveJoints.Feedback()
-        last_fb = 0.0
+        last_fb = last_pan = 0.0
         while rclpy.ok():
             time.sleep(0.02)
             now = time.monotonic()
@@ -916,25 +965,35 @@ class Bridge(Node):
             if gh.is_cancel_requested:
                 self._hold(goal)
                 return self._finish(gh, goal, R.PREEMPTED, 'cancelled; joints held', 'canceled')
-            if m == P.MODE_ESTOP:
-                self._hold(goal)
-                return self._finish(gh, goal, R.ESTOP, 'e-stop', 'abort')
-            if m == P.MODE_FAULT:
-                self._hold(goal)
-                return self._finish(gh, goal, R.FAULT, 'fault: %s' % P.fault_names(s.fault_bits), 'abort')
-            if m != P.MODE_ARMED:
-                self._hold(goal)
-                return self._finish(gh, goal, R.NOT_ARMED, 'mode %s' % P.MODE_NAMES.get(m, m), 'abort')
-            lost = [P.JOINT_NAMES[a] for a in axes if not s.homed_mask & (1 << a)]
-            if lost:
-                self._hold(goal)
-                return self._finish(gh, goal, R.FAULT, 'axis un-homed (UNEXPECTED_SWITCH?): %s' % lost, 'abort')
+            if esp_axes:
+                if m == P.MODE_ESTOP:
+                    self._hold(goal)
+                    return self._finish(gh, goal, R.ESTOP, 'e-stop', 'abort')
+                if m == P.MODE_FAULT:
+                    self._hold(goal)
+                    return self._finish(gh, goal, R.FAULT, 'fault: %s' % P.fault_names(s.fault_bits), 'abort')
+                if m != P.MODE_ARMED:
+                    self._hold(goal)
+                    return self._finish(gh, goal, R.NOT_ARMED, 'mode %s' % P.MODE_NAMES.get(m, m), 'abort')
+                lost = [P.JOINT_NAMES[a] for a in esp_axes if not s.homed_mask & (1 << a)]
+                if lost:
+                    self._hold(goal)
+                    return self._finish(gh, goal, R.FAULT, 'axis un-homed (UNEXPECTED_SWITCH?): %s' % lost, 'abort')
+            if head_goal:
+                ok, why = self.head.state(now)
+                if not ok:                      # head bus lost mid-move: the head stays where it is
+                    self._hold(goal)
+                    return self._finish(gh, goal, R.FAULT, why, 'abort')
+                if now - last_pan >= 0.5:       # re-send: a head_driver (re)started mid-goal still gets it
+                    last_pan = now
+                    self.pub_pan.publish(Float64(data=self.targets[P.AX_PAN]))
             pos = self._positions()
-            if self.state_count - n0 >= 3:
+            if not esp_axes or self.state_count - n0 >= 3:
                 if P.AX_GRIP in axes and s.grip_flags & 0x01 and \
                         self.targets[P.AX_GRIP] < pos[P.AX_GRIP] - TOL[P.AX_GRIP]:
                     return self._finish(gh, goal, R.GRIP_CONTACT, 'gripper stopped on an object', 'succeed')
-                done = all(abs(pos[a] - self.targets[a]) <= TOL[a] + 1e-6 and not s.moving_mask & (1 << a)
+                done = all(self.head.reached(self.targets[a], now) if head_goal and a == P.AX_PAN else
+                           abs(pos[a] - self.targets[a]) <= TOL[a] + 1e-6 and not s.moving_mask & (1 << a)
                            for a in axes)
                 if done:
                     return self._finish(gh, goal, R.SUCCESS, 'reached', 'succeed')

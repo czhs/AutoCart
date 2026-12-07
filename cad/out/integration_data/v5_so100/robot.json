@@ -1,0 +1,390 @@
+{
+ "robot": {
+  "module": "so100",
+  "link_mass": {
+   "base_link": 7.3437,
+   "right_wheel_link": 0.031,
+   "left_wheel_link": 0.031,
+   "mast_link": 2.4145,
+   "lift_link": 1.0719,
+   "arm_link": 0.5897,
+   "head_pan_link": 0.1338,
+   "so100_base": 0.15,
+   "so100_shoulder": 0.1192,
+   "so100_upper_arm": 0.1624,
+   "so100_lower_arm": 0.178,
+   "so100_wrist": 0.0661,
+   "so100_gripper": 0.093,
+   "so100_jaw": 0.0202
+  },
+  "total": 12.4045,
+  "total_items": 12.4046,
+  "cg_ref": [
+   -11.8,
+   -41.1,
+   327.9
+  ],
+  "so100_vendor_mass": 0.789,
+  "mount": [
+   [
+    0.0,
+    0.2642,
+    0.132
+   ],
+   [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  ],
+  "meshes": {
+   "arm_link": [
+    [
+     "arm_link__alu.stl",
+     "alu",
+     472
+    ],
+    [
+     "arm_link__owned.stl",
+     "owned",
+     5736
+    ],
+    [
+     "arm_link__printed.stl",
+     "printed",
+     6704
+    ]
+   ],
+   "base_link": [
+    [
+     "base_link__alu.stl",
+     "alu",
+     6052
+    ],
+    [
+     "base_link__bought.stl",
+     "bought",
+     1384
+    ],
+    [
+     "base_link__dark.stl",
+     "dark",
+     58730
+    ],
+    [
+     "base_link__lidar.stl",
+     "lidar",
+     132
+    ],
+    [
+     "base_link__owned.stl",
+     "owned",
+     1476
+    ],
+    [
+     "base_link__printed.stl",
+     "printed",
+     32476
+    ]
+   ],
+   "caster_F": [
+    [
+     "caster_F__bought.stl",
+     "bought",
+     716
+    ]
+   ],
+   "caster_RL": [
+    [
+     "caster_RL__bought.stl",
+     "bought",
+     716
+    ]
+   ],
+   "caster_RR": [
+    [
+     "caster_RR__bought.stl",
+     "bought",
+     716
+    ]
+   ],
+   "head_pan_link": [
+    [
+     "head_pan_link__bought.stl",
+     "bought",
+     848
+    ],
+    [
+     "head_pan_link__printed.stl",
+     "printed",
+     1992
+    ]
+   ],
+   "left_wheel_link": [
+    [
+     "left_wheel_link__dark.stl",
+     "dark",
+     16444
+    ]
+   ],
+   "lift_link": [
+    [
+     "lift_link__alu.stl",
+     "alu",
+     184
+    ],
+    [
+     "lift_link__bought.stl",
+     "bought",
+     768
+    ],
+    [
+     "lift_link__dark.stl",
+     "dark",
+     15774
+    ],
+    [
+     "lift_link__owned.stl",
+     "owned",
+     20876
+    ],
+    [
+     "lift_link__printed.stl",
+     "printed",
+     10814
+    ]
+   ],
+   "mast_link": [
+    [
+     "mast_link__alu.stl",
+     "alu",
+     508
+    ],
+    [
+     "mast_link__bought.stl",
+     "bought",
+     7420
+    ],
+    [
+     "mast_link__dark.stl",
+     "dark",
+     15802
+    ],
+    [
+     "mast_link__owned.stl",
+     "owned",
+     5982
+    ],
+    [
+     "mast_link__printed.stl",
+     "printed",
+     12226
+    ]
+   ],
+   "right_wheel_link": [
+    [
+     "right_wheel_link__dark.stl",
+     "dark",
+     16444
+    ]
+   ]
+  },
+  "vendor_meshes_urdf": {
+   "Base.stl": "identical",
+   "Base_Motor.stl": "identical",
+   "Fixed_Jaw.stl": "identical",
+   "Fixed_Jaw_Motor.stl": "identical",
+   "Lower_Arm.stl": "identical",
+   "Lower_Arm_Motor.stl": "identical",
+   "Moving_Jaw.stl": "identical",
+   "Rotation_Pitch.stl": "identical",
+   "Rotation_Pitch_Motor.stl": "identical",
+   "Upper_Arm.stl": "identical",
+   "Upper_Arm_Motor.stl": "identical",
+   "Wrist_Pitch_Roll.stl": "identical",
+   "Wrist_Pitch_Roll_Motor.stl": "identical"
+  },
+  "licence_copied": [
+   "LICENSE.txt",
+   "LICENSE_SO-ARM100.txt"
+  ],
+  "limits": {
+   "wheel_effort": 1.75,
+   "wheel_vel": 8.7,
+   "lift_effort": 170.0,
+   "lift_vel": 0.012,
+   "lift_vel_cap": 0.02,
+   "lift_hold_N_rated": 377.0,
+   "arm_effort": 6.0,
+   "arm_effort_full": 62.8,
+   "arm_vel": 0.05,
+   "arm_drag_N": 2.6,
+   "pan_effort": 0.9,
+   "pan_vel": 1.57,
+   "elbow_effort": 0.9,
+   "elbow_vel": 2.62,
+   "grip_effort": 16.0,
+   "grip_vel": 0.1
+  },
+  "so100_limits": {
+   "stall_Nm": 2.94,
+   "capability_Nm": 2.29,
+   "torque_pct": {
+    "shoulder_pan": 35.0,
+    "shoulder_lift": 100.0,
+    "elbow_flex": 100.0,
+    "wrist_flex": 100.0,
+    "wrist_roll": 50.0,
+    "gripper": 50.0
+   },
+   "vmax": {
+    "shoulder_pan": 1.2,
+    "shoulder_lift": 1.2,
+    "elbow_flex": 1.4,
+    "wrist_flex": 1.8,
+    "wrist_roll": 2.0,
+    "gripper": 2.0
+   },
+   "w0": 4.72,
+   "accel": 3.1,
+   "servo": {
+    "kp": 40.0,
+    "kd": 1.0,
+    "damping": 0.05,
+    "armature": 0.012,
+    "frictionloss": 0.05,
+    "kp_grip": 10.0,
+    "kd_grip": 0.2,
+    "armature_grip": 0.012
+   },
+   "constants": {
+    "source": "sw/constants.yaml so100",
+    "stall_nm": 2.94
+   }
+  },
+  "lift_static_N": 26.5,
+  "tcp_check": {
+   "stow": {
+    "lift_joint": 0.3,
+    "arm_joint": 0.0,
+    "so100": [
+     0.0,
+     0.1,
+     0.0,
+     0.96,
+     0.0,
+     0.0
+    ],
+    "tcp_ros": [
+     -0.11000010755551323,
+     -0.1311639194959314,
+     0.4436797918845513
+    ],
+    "tcp_cad": [
+     131.16,
+     -110.0,
+     443.68
+    ]
+   },
+   "pick_low": {
+    "lift_joint": 0.3,
+    "arm_joint": 0.339,
+    "so100": [
+     0.0,
+     1.6581,
+     -0.4594,
+     0.0305,
+     0.0,
+     0.0
+    ],
+    "tcp_ros": [
+     -0.11000010755551323,
+     -0.5200037225436303,
+     0.41000307156868904
+    ],
+    "tcp_cad": [
+     520.0,
+     -110.0,
+     410.0
+    ]
+   },
+   "pick_high": {
+    "lift_joint": 0.8,
+    "arm_joint": 0.339,
+    "so100": [
+     0.0,
+     1.6581,
+     -0.4594,
+     0.0305,
+     0.0,
+     0.0
+    ],
+    "tcp_ros": [
+     -0.11000010755551323,
+     -0.5200037225436303,
+     0.9100030715686891
+    ],
+    "tcp_cad": [
+     520.0,
+     -110.0,
+     910.0
+    ]
+   },
+   "place_basket": {
+    "lift_joint": 0.3,
+    "arm_joint": 0.05,
+    "so100": [
+     -0.5511,
+     2.4685,
+     -0.6715,
+     -0.5678,
+     2.1222,
+     0.0
+    ],
+    "tcp_ros": [
+     -0.15999884560558042,
+     -0.20000425302630842,
+     0.33900173771722986
+    ],
+    "tcp_cad": [
+     200.0,
+     -160.0,
+     339.0
+    ]
+   }
+  },
+  "collision": {
+   "base_link": [
+    "chassis",
+    "motor_l",
+    "motor_r",
+    "battery_cradle",
+    "laptop_box",
+    "storage_bin",
+    "lidar_stand",
+    "caster_block_f",
+    "caster_block_rr",
+    "caster_block_rl"
+   ],
+   "mast_link": [
+    "mast",
+    "lift_foot",
+    "brace",
+    "estop",
+    "head_base"
+   ],
+   "head_pan_link": [
+    "camera"
+   ],
+   "lift_link": [
+    "carriage",
+    "arm_root",
+    "arm_spine"
+   ],
+   "arm_link": [
+    "carrier",
+    "so100_deck"
+   ]
+  }
+ }
+}

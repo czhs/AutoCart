@@ -8,7 +8,8 @@ Publishes  /joint_states (so100_* joints, 50 Hz), /so100/powered (std_msgs/Bool,
            elec rev C8: no stow switch; the bridge's base + R9 interlock reads it), holding)
 Serves     /so100/follow_path (autocart_interfaces/FollowJointPath), /so100/enable (std_srvs/SetBool: torque on at the
            present position / off), /so100/stop (std_srvs/Trigger: freeze in place, abort the path)
-Subscribes /autocart/status (gate: ARMED or HOMING, no e-stop; battery voltage for the ground-fault guard),
+Subscribes /autocart/status (gate: ARMED or HOMING; battery voltage for the ground-fault guard: 0 = unknown, guard
+skipped; elec rev C10 measures it again),
            /joint_states (lift_joint for the R1 TCP-height check)
 fake:=true runs the same driver on an in-process simulated bus (sts.FakeBus), calibration not required.
 """

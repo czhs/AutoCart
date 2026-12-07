@@ -1,0 +1,395 @@
+{
+ "job": "person",
+ "mode": "emulator",
+ "started": "2026-11-22 01:34:19",
+ "seed": 11,
+ "robot": "rev3",
+ "person_mode": "ideal",
+ "aim_dx": 0.028499999999999998,
+ "ready_wall_s": 10.9,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "B",
+   "tag_id": 14,
+   "name": "snack_box",
+   "width": 0.05
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 1
+  }
+ ],
+ "person_placed": {
+  "t": 25.702,
+  "x": 2.109502146595048,
+  "y": -0.1917686231908784,
+  "robot_x": 1.020341585434611,
+  "v_before": 0.291
+ },
+ "grasps": [
+  {
+   "t": 109.492,
+   "item": "item14",
+   "lat_tcp": 0.0301,
+   "depth_tcp": 0.0618,
+   "lat_err": 0.0016,
+   "dz": 0.0202,
+   "gap": 0.107,
+   "arm": 0.1189,
+   "lift": 0.9349
+  }
+ ],
+ "order_sim_s": 156.2,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "completed",
+  "note": "",
+  "picked": 1,
+  "skipped": 0,
+  "not_attempted": 0,
+  "items": [
+   {
+    "index": 0,
+    "name": "snack_box",
+    "shelf_id": "B",
+    "tag_id": 14,
+    "status": "picked",
+    "reason": "ok",
+    "detail": "",
+    "grip_attempts": 1,
+    "interruptions": 0,
+    "holds": 1,
+    "started": 1629987.939529712,
+    "finished": 1630110.479212961
+   }
+  ],
+  "finished": 1630132.90712807,
+  "wall_time": 1795340226.803612
+ },
+ "outcome": "completed",
+ "picked": 1,
+ "items": [
+  {
+   "name": "snack_box",
+   "tag_id": 14,
+   "status": "picked",
+   "reason": "ok",
+   "detail": "",
+   "grip_attempts": 1,
+   "interruptions": 0,
+   "holds": 1,
+   "started": 1629987.939529712,
+   "finished": 1630110.479212961,
+   "duration_s": 122.5
+  }
+ ],
+ "in_basket": {
+  "item10": false,
+  "item11": false,
+  "item12": false,
+  "item13": false,
+  "item14": true
+ },
+ "home_err_m": 0.119,
+ "loc_err_max_m": 0.043,
+ "loc_err_mean_m": 0.02,
+ "home_err_yaw": 0.095,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1629987.94,
+   "dur": 48.6
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1630036.54,
+   "dur": 5.0
+  },
+  {
+   "item": 0,
+   "phase": "LIFT",
+   "t": 1630041.52,
+   "dur": 32.2
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1630073.76,
+   "dur": 0.7
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1630074.49,
+   "dur": 0.0
+  },
+  {
+   "item": 0,
+   "phase": "GRIP",
+   "t": 1630074.53,
+   "dur": 1.7
+  },
+  {
+   "item": 0,
+   "phase": "VERIFY",
+   "t": 1630076.24,
+   "dur": 1.3
+  },
+  {
+   "item": 0,
+   "phase": "RETRACT",
+   "t": 1630077.55,
+   "dur": 1.6
+  },
+  {
+   "item": 0,
+   "phase": "LOWER",
+   "t": 1630079.17,
+   "dur": 30.2
+  },
+  {
+   "item": 0,
+   "phase": "DROP",
+   "t": 1630109.41,
+   "dur": 1.1
+  }
+ ],
+ "events": [
+  {
+   "t": 1629978.78,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1629978.82,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1629985.43,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1629986.36,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.975 arm_max 0.339 vmax lift 0.0200 arm 0.100 (hardware: none reported)"
+  },
+  {
+   "t": 1629987.93,
+   "level": "info",
+   "msg": "gripper calibration: empty gap 0.0000 -> hold threshold 0.0030 m; ToF finger zones 0"
+  },
+  {
+   "t": 1629987.93,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1629987.94,
+   "level": "info",
+   "msg": "item 0 (snack_box) start: shelf B tag 14"
+  },
+  {
+   "t": 1629987.94,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1629992.15,
+   "level": "info",
+   "msg": "safety SLOW person_near"
+  },
+  {
+   "t": 1629997.05,
+   "level": "warn",
+   "msg": "safety HOLD person_close"
+  },
+  {
+   "t": 1629997.11,
+   "level": "warn",
+   "msg": "HOLD in place (person_close) during approach B"
+  },
+  {
+   "t": 1630007.04,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1630007.04,
+   "level": "info",
+   "msg": "HOLD cleared: continuing approach B"
+  },
+  {
+   "t": 1630012.95,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1630026.65,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1630026.85,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1630026.95,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1630027.65,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1630036.54,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1630036.54,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1630039.13,
+   "level": "info",
+   "msg": "nudge base 0.050 m"
+  },
+  {
+   "t": 1630041.52,
+   "level": "info",
+   "msg": "plan lift 0.935 reach 0.132 (pre 0.032) open 0.107"
+  },
+  {
+   "t": 1630041.52,
+   "level": "info",
+   "msg": "item 0: LIFT"
+  },
+  {
+   "t": 1630073.76,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1630074.49,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1630074.53,
+   "level": "info",
+   "msg": "item 0: GRIP"
+  },
+  {
+   "t": 1630076.24,
+   "level": "info",
+   "msg": "item 0: VERIFY"
+  },
+  {
+   "t": 1630077.55,
+   "level": "info",
+   "msg": "grip verified, gap 0.0487 m"
+  },
+  {
+   "t": 1630077.55,
+   "level": "info",
+   "msg": "item 0: RETRACT"
+  },
+  {
+   "t": 1630079.17,
+   "level": "info",
+   "msg": "item 0: LOWER"
+  },
+  {
+   "t": 1630109.41,
+   "level": "info",
+   "msg": "item 0: DROP"
+  },
+  {
+   "t": 1630110.48,
+   "level": "info",
+   "msg": "item 0 picked ok"
+  },
+  {
+   "t": 1630110.48,
+   "level": "info",
+   "msg": "state RETURNING"
+  },
+  {
+   "t": 1630110.48,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1630113.35,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1630132.91,
+   "level": "info",
+   "msg": "home reached"
+  },
+  {
+   "t": 1630132.91,
+   "level": "info",
+   "msg": "order order-1 completed: 1 picked, 0 skipped"
+  }
+ ],
+ "person": {
+  "min_dist": 0.583,
+  "v_before": 0.291,
+  "slow_reaction_s": 0.64,
+  "stop_reaction_s": 0.53,
+  "max_v_slow_zone": 0.123,
+  "max_v_hold_zone_after_1_5s": 0.0,
+  "safety_seen": [
+   "CLEAR",
+   "HOLD",
+   "SLOW"
+  ],
+  "resumed_v": 0.291
+ },
+ "checks": {
+  "placed": true,
+  "slowed": true,
+  "stopped": true,
+  "no_contact": true,
+  "resumed_and_picked": true,
+  "outcome_completed": true,
+  "home": true
+ },
+ "pass": true,
+ "wall_s": 156.2,
+ "video": "",
+ "rtf": [
+  0.97,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ]
+}

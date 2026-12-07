@@ -1,0 +1,161 @@
+* AutoCart rev C - CHECK 1: e-stop relay drop-out, coil flyback clamp, BUS_SW decay, 87a -> TMC EN
+* Values from elec/electrical_design.md rev C section 2 (relay coil ~85 ohm, 1N4007 across 86/85,
+* F5 2 A, BUS_SW loads: 2x220uF DRV VM + 220uF DFR1015 input, 100k/15k+100nF GPIO35 divider,
+* 2.2k ARMED LED, 87a -> 33k -> EN net (10k to GND)).
+* Two independent timelines in one deck:
+*   (a) coil circuit: e-stop NC opens at t = 1 ms -> coil current decay for 3 clamp variants
+*   (b) contact circuit: relay contact 87 opens at t = 1 ms -> BUS_SW decay for 3 bleed variants
+*BEGIN_PARAMS
+.param VAO=14.6 LCOIL=0.5 PBUCK=0.06 TMECH87A=3m C14=10n
+*END_PARAMS
+
+.model D4007 D(IS=7.0e-9 RS=0.034 N=1.8 BV=1000 IBV=5u CJO=15p TT=4u)
+.model DZ24 D(IS=1e-12 RS=2 N=1.2 BV=24 IBV=10m CJO=100p)
+.model DLED D(IS=1e-20 N=2 RS=10)
+.model SWES SW(VT=0.5 VH=0.1 RON=0.02 ROFF=1e7)
+
+* e-stop NC contact opens at 1 ms
+Vctl ctl 0 PWL(0 1 1m 1 1.0001m 0)
+
+* ---- (a) coil circuit, variant A: no clamp ----
+VAa aoA 0 {VAO}
+RF5a aoA j7a 0.15
+Sesa j7a c86a ctl 0 SWES
+Cpa c86a 0 200p
+Rca c86a cma 85
+Lca cma cmb {LCOIL} IC={VAO/85.15}
+Vima cmb 0 0
+* ---- variant B: 1N4007 (baseline rev C) ----
+VAb aoB 0 {VAO}
+RF5b aoB j7b 0.15
+Sesb j7b c86b ctl 0 SWES
+Cpb c86b 0 200p
+D1b 0 c86b D4007
+Rcb c86b cmc 85
+Lcb cmc cmd {LCOIL} IC={VAO/85.15}
+Vimb cmd 0 0
+* ---- variant C: 1N4007 + 24 V zener in series (fast release option) ----
+VAc aoC 0 {VAO}
+RF5c aoC j7c 0.15
+Sesc j7c c86c ctl 0 SWES
+Cpc c86c 0 200p
+D1c 0 xz D4007
+DZc c86c xz DZ24
+Rcc c86c cme 85
+Lcc cme cmf {LCOIL} IC={VAO/85.15}
+Vimc cmf 0 0
+
+* ---- (b) contact circuit: BUS_SW after 87 opens (t = 1 ms) ----
+* relay contact modelled as a switch driven by Vrel (1 = closed on 87)
+Vrel rel 0 PWL(0 1 1m 1 1.0001m 0)
+.model SWREL SW(VT=0.5 VH=0.1 RON=0.01 ROFF=1e8)
+.subckt BUSSW ao rel a35 vsw PARAMS: RBLEED=1e9 PB=0.15
+Srel ao vsw rel 0 SWREL
+* DRV8871 VM bulk x2 (220uF/35V, ESR 0.15) + DFR1015 input 220uF
+C1 vsw e1 220u IC={VAO}
+Re1 e1 0 0.15
+C2 vsw e2 220u IC={VAO}
+Re2 e2 0 0.15
+C3 vsw e3 220u IC={VAO}
+Re3 e3 0 0.15
+* DRV8871 sleep current (inputs LOW) 2 x 1 uA -> negligible, model 2 uA
+Idrv vsw 0 2u
+* DFR1015 + 2 idle SER0044 (PWM holding, ~8 mA each) as constant input power, UVLO 6.5 V
+Bbuck vsw 0 I = {PB}/max(V(vsw),1)*0.5*(1+tanh((V(vsw)-6.5)/0.1))
+* ARMED LED 2.2k + green LED
+Rled vsw led 2.2k
+Dled led 0 DLED
+* GPIO35 sense 100k / 15k + 100 nF
+Rs1 vsw a35 100k
+Rs2 a35 0 15k
+Cs a35 0 100n IC={VAO*15/115}
+* optional bleed resistor
+Rbl vsw 0 {RBLEED}
+.ends
+VAs aoS 0 {VAO}
+X0 aoS rel a35_0 vsw0 BUSSW RBLEED=1e9 PB={PBUCK}
+X1 aoS rel a35_1 vsw1 BUSSW RBLEED=1k PB={PBUCK}
+X2 aoS rel a35_2 vsw2 BUSSW RBLEED=680 PB={PBUCK}
+X3 aoS rel a35_3 vsw3 BUSSW RBLEED=470 PB={PBUCK}
+
+* ---- 87a -> EN net: 87a makes TMECH87A after 87 breaks ----
+V87a n87a 0 PWL(0 0 {1m+TMECH87A} 0 {1m+TMECH87A+10u} {VAO})
+R33 n87a en 33k
+Ren en 0 10k
+Cen en 0 30p
+* GPIO14 ESTOP_SENSE (adopted): EN net -> 100k -> GPIO14, C14 (4.7-10 nF) to GND at the pin + 5 pF pin
+R14 en g14 100k
+C14 g14 0 {C14+5p}
+
+.tran 10u 1.2 0 50u uic
+.control
+run
+* --- coil: release when |i| falls below typ (3 V/85 = 35 mA) or worst (1.2 V/85 = 14 mA) drop-out ---
+meas tran trelA_typ when i(Vima)=35m fall=1
+meas tran trelA_w   when i(Vima)=14m fall=1
+meas tran trelB_typ when i(Vimb)=35m fall=1
+meas tran trelB_w   when i(Vimb)=14m fall=1
+meas tran trelC_typ when i(Vimc)=35m fall=1
+meas tran trelC_w   when i(Vimc)=14m fall=1
+meas tran i0 find i(Vimb) at=0.9m
+meas tran vminA min v(c86a) from=1m to=30m
+meas tran vminB min v(c86b) from=1m to=30m
+meas tran vminC min v(c86c) from=1m to=30m
+let vswitchA = v(aoA)-v(c86a)
+let vswitchB = v(aoB)-v(c86b)
+let vswitchC = v(aoC)-v(c86c)
+meas tran vswA max vswitchA from=1m to=30m
+meas tran vswB max vswitchB from=1m to=30m
+meas tran vswC max vswitchC from=1m to=30m
+* --- BUS_SW decay (time measured from t=1 ms contact break) ---
+meas tran t10_0 when v(vsw0)=10.0 fall=1
+meas tran t10_1 when v(vsw1)=10.0 fall=1
+meas tran t10_2 when v(vsw2)=10.0 fall=1
+meas tran t10_3 when v(vsw3)=10.0 fall=1
+meas tran tpin_0 when v(a35_0)=1.3043 fall=1
+meas tran tpin_1 when v(a35_1)=1.3043 fall=1
+meas tran tpin_2 when v(a35_2)=1.3043 fall=1
+meas tran t5_0 when v(vsw0)=5.0 fall=1
+meas tran t5_1 when v(vsw1)=5.0 fall=1
+meas tran t5_2 when v(vsw2)=5.0 fall=1
+meas tran v100_0 find v(vsw0) at=0.101
+meas tran v100_1 find v(vsw1) at=0.101
+meas tran v100_2 find v(vsw2) at=0.101
+meas tran en_final find v(en) at=0.05
+meas tran t_en_hi when v(en)=2.345 rise=1
+meas tran t_g14_hi when v(g14)=2.475 rise=1
+meas tran g14_final find v(g14) at=0.05
+echo RESULT trelA_typ $&trelA_typ
+echo RESULT trelA_w $&trelA_w
+echo RESULT trelB_typ $&trelB_typ
+echo RESULT trelB_w $&trelB_w
+echo RESULT trelC_typ $&trelC_typ
+echo RESULT trelC_w $&trelC_w
+echo RESULT i_coil0 $&i0
+echo RESULT vminA $&vminA
+echo RESULT vminB $&vminB
+echo RESULT vminC $&vminC
+echo RESULT vswitchA_max $&vswA
+echo RESULT vswitchB_max $&vswB
+echo RESULT vswitchC_max $&vswC
+echo RESULT t10_nobleed $&t10_0
+echo RESULT t10_1k $&t10_1
+echo RESULT t10_680 $&t10_2
+echo RESULT t10_470 $&t10_3
+echo RESULT tpin_nobleed $&tpin_0
+echo RESULT tpin_1k $&tpin_1
+echo RESULT tpin_680 $&tpin_2
+echo RESULT t5_nobleed $&t5_0
+echo RESULT t5_1k $&t5_1
+echo RESULT t5_680 $&t5_2
+echo RESULT v100ms_nobleed $&v100_0
+echo RESULT v100ms_1k $&v100_1
+echo RESULT v100ms_680 $&v100_2
+echo RESULT en_estopped $&en_final
+echo RESULT t_en_valid $&t_en_hi
+echo RESULT t_gpio14_high $&t_g14_hi
+echo RESULT g14_final $&g14_final
+wrdata ~/autocart/runs/elec_spice/rev2/c1_lowload_L05_coil.dat i(Vima) i(Vimb) i(Vimc) v(c86b) v(c86c)
+wrdata ~/autocart/runs/elec_spice/rev2/c1_lowload_L05_bussw.dat v(vsw0) v(vsw1) v(vsw2) v(a35_0) v(vsw3)
+.endc
+.end

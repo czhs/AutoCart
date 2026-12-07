@@ -1,11 +1,14 @@
 // ESP32-DevKitC V4 (WROOM-32) platform layer: the Hal implementation and the FreeRTOS tasks.
-// Pins: elec/pinmap.json rev C8 (no signal on the strapping pins GPIO0 / 2 / 12). Protocol: PROTO 1.3 (include/autocart_protocol.h; sw/CONTRACT.md 1.2 + the 1.3 change request).
+// Pins: elec/pinmap.json rev C10 (no signal on the strapping pins GPIO0 / 2 / 12). Protocol: PROTO 1.3 (include/autocart_protocol.h; sw/CONTRACT.md 1.2 + the 1.3 change request).
 // Rev C7: the SO-100 is the only end effector (elbow module dropped): GPIO13 / GPIO19 (were gripper / elbow servo PWM)
 // are the TMC2209 single-wire UART (RX / TX via 1k), GPIO36 (was gripper feedback) is a spare input with nothing on it.
 // Rev C8: ladder B is deleted (no LIFT_NUT_SEATED / SO100_STOWED switches): GPIO14 is a spare with nothing on it.
+// Rev C9: the hardware e-stop is deleted (relay, button, GPIO35 sense divider).
+// Rev C10: the head pan is an STS3215 bus servo on the laptop: GPIO16 (pan PWM) and GPIO34 (pan feedback) are spare,
+// never configured. GPIO35 reads the battery again (100k from the always-on bus / 15k + 100 nF, ADC_VBAT).
 //
 // Tasks
-//   core 1  control   1 kHz  Robot::tick(): link RX/TX, safety (VSW, home ladder), 200 Hz control, IMU parse [task WDT]
+//   core 1  control   1 kHz  Robot::tick(): link RX/TX, safety (home ladder), 200 Hz control + battery, IMU parse [task WDT]
 //   core 0  guard     200 ms supervisor: if the control task stops ticking, drive every output LOW and restart
 // No I2C: the VL53L4CD cliff and VL53L5CX gripper ToF were removed (team 2026-11-22).
 // UART0 carries only COBS frames: no Serial.print anywhere, CORE_DEBUG_LEVEL=0.
@@ -32,19 +35,18 @@
 namespace pin {
 constexpr uint8_t STEP_LIFT = 18, DIR_LIFT = 5, STEP_ARM = 4, DIR_ARM = 22;
 constexpr uint8_t DRV_L_IN1 = 25, DRV_L_IN2 = 26, DRV_R_IN1 = 27, DRV_R_IN2 = 21;
-constexpr uint8_t PWM_PAN = 16;
 constexpr uint8_t TMC_RX = 13, TMC_TX = 19;  // UART1: TX -> 1k -> PDN_UART bus <- RX (both drivers, addr 0 lift / 1 arm)
 constexpr uint8_t ENC_L_A = 32, ENC_L_B = 33, ENC_R_A = 23, ENC_R_B = 17;
 constexpr uint8_t IMU_RX = 15;
-constexpr uint8_t ADC_PAN_FB = 34, ADC_VSW = 35, ADC_HOME = 39;  // GPIO36: spare (input only), nothing fitted
-// GPIO14: spare since rev C8 (ladder B deleted); nothing fitted, never configured.
+constexpr uint8_t ADC_VBAT = 35, ADC_HOME = 39;  // GPIO36: spare (input only), nothing fitted
+// Spare, nothing fitted, never configured: GPIO14 (rev C8, ladder B deleted), GPIO16 / GPIO34 (rev C10, pan moved).
 }  // namespace pin
 
-// LEDC channels: ch0/1 timer0, ch2/3 timer1 (20 kHz 11-bit, drive); ch5 timer2 (50 Hz 16-bit, pan servo)
-constexpr uint8_t CH_L1 = 0, CH_L2 = 1, CH_R1 = 2, CH_R2 = 3, CH_PAN = 5;
+// LEDC channels: ch0/1 timer0, ch2/3 timer1 (20 kHz 11-bit, drive)
+constexpr uint8_t CH_L1 = 0, CH_L2 = 1, CH_R1 = 2, CH_R2 = 3;
 constexpr uint32_t DRV_FULL = 1u << 11;
 constexpr uint8_t OUTPUT_PINS[] = {pin::DRV_L_IN1, pin::DRV_L_IN2, pin::DRV_R_IN1, pin::DRV_R_IN2,
-                                   pin::PWM_PAN,   pin::STEP_LIFT, pin::STEP_ARM};
+                                   pin::STEP_LIFT, pin::STEP_ARM};
 
 // Lift direction: true = DIR high moves the carriage up (+ counts). Flip once at bring-up if the lift runs backwards.
 constexpr bool LIFT_DIR_HIGH_UP = true;
@@ -167,11 +169,8 @@ class Esp32Hal : public Hal {
   }
   bool stepperRunning(Stepper a) override { return st[a] ? st[a]->isRunning() : false; }
 
-  void servoWrite(Servo s, float us) override {
-    if (s != SV_PAN) return;  // rev C7: no gripper / elbow servo on this robot (SO-100 only); their pins are the TMC UART
-    uint32_t duty = us <= 0 ? 0 : (uint32_t)(us * (65536.0f / 20000.0f) + 0.5f);
-    ledcWrite(CH_PAN, duty);
-  }
+  // No hobby servo on this robot: gripper / elbow pins are the TMC UART (rev C7), the pan is on the laptop (rev C10)
+  void servoWrite(Servo, float) override {}
 
   void tmcUartWrite(const uint8_t* buf, int n) override { Serial1.write(buf, n); }
   int tmcUartRead(uint8_t* buf, int max) override {
@@ -183,10 +182,9 @@ class Esp32Hal : public Hal {
 
   uint16_t adcMilliVolts(AdcCh ch) override {
     switch (ch) {
-      case ADC_VSW: return (uint16_t)analogReadMilliVolts(pin::ADC_VSW);
+      case ADC_VBAT: return (uint16_t)analogReadMilliVolts(pin::ADC_VBAT);
       case ADC_LADDER: return (uint16_t)analogReadMilliVolts(pin::ADC_HOME);
       case ADC_GRIP_FB: return 0;  // rev C7: nothing on GPIO36 = "no SER0044 gripper" = SO-100 module (ARM check 7)
-      case ADC_PAN_FB: return (uint16_t)analogReadMilliVolts(pin::ADC_PAN_FB);
       case ADC_LADDER_B: return 0;  // rev C8: not wired (only the legacy elbow-module path asks, never on this build)
     }
     return 0;
@@ -282,13 +280,11 @@ void setup() {
   ledcSetup(CH_L2, 20000, 11);
   ledcSetup(CH_R1, 20000, 11);
   ledcSetup(CH_R2, 20000, 11);
-  ledcSetup(CH_PAN, 50, 16);
-  for (uint8_t c : {CH_L1, CH_L2, CH_R1, CH_R2, CH_PAN}) ledcWrite(c, 0);
+  for (uint8_t c : {CH_L1, CH_L2, CH_R1, CH_R2}) ledcWrite(c, 0);
   ledcAttachPin(pin::DRV_L_IN1, CH_L1);
   ledcAttachPin(pin::DRV_L_IN2, CH_L2);
   ledcAttachPin(pin::DRV_R_IN1, CH_R1);
   ledcAttachPin(pin::DRV_R_IN2, CH_R2);
-  ledcAttachPin(pin::PWM_PAN, CH_PAN);
 
   // 4) encoders
   pcnt_isr_service_install(0);
@@ -306,9 +302,8 @@ void setup() {
   if (g_hal.st[ST_ARM]) g_hal.st[ST_ARM]->setDirectionPin(pin::DIR_ARM, ARM_DIR_HIGH_OUT);
 
   // 6) ADC
-  analogSetPinAttenuation(pin::ADC_VSW, ADC_11db);
   analogSetPinAttenuation(pin::ADC_HOME, ADC_11db);
-  analogSetPinAttenuation(pin::ADC_PAN_FB, ADC_6db);
+  analogSetPinAttenuation(pin::ADC_VBAT, ADC_11db);  // pack / 7.67 at the pin (well under 2.5 V)
 
   // 7) IMU (BNO085 UART-RVC, RX only)
   Serial2.setRxBufferSize(512);

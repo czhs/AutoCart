@@ -1,0 +1,5216 @@
+[
+ {
+  "name": "psh_step_raised090_180",
+  "scenario": "psh_step_raised090_180",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.77,
+  "min_static_margin_m": 0.0733,
+  "min_dynamic_margin_m": 0.0594,
+  "min_contact_static_margin_m": 0.0319,
+  "min_contact_dynamic_margin_m": 0.0106,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.54,
+  "drive_wheel_airborne_s": 0.54,
+  "drive_wheel_airborne_max_episode_s": 0.06,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.24,
+   "lowtrac_total_s": 0.55,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.77,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 67.9,
+   "tilt_under_push_deg": 0.77,
+   "rocked": false,
+   "final_tilt_deg": 0.27,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "180",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.254,
+   "right_wheel_joint": 0.951,
+   "lift_joint": 37.959,
+   "arm_joint": 1.89,
+   "head_pan_joint": 0.005,
+   "gripper_joint": 0.034
+  },
+  "battery_peak_A": 0.574,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.196,
+   "peak_long_dec": 0.834,
+   "peak_lat_acc": 0.049,
+   "peak_yaw_rate": 0.491,
+   "left": {
+    "peak_Nm": 0.254,
+    "rms_Nm": 0.082,
+    "peak_A": 0.36,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.215,
+    "peak_frac_stall": 0.058
+   },
+   "right": {
+    "peak_Nm": 0.951,
+    "rms_Nm": 0.257,
+    "peak_A": 1.413,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.806,
+    "peak_frac_stall": 0.216
+   },
+   "battery_peak_A": 0.574,
+   "max_tilt_deg": 0.77
+  }
+ },
+ {
+  "name": "psh_step_raised090_210",
+  "scenario": "psh_step_raised090_210",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.72,
+  "min_static_margin_m": 0.0758,
+  "min_dynamic_margin_m": 0.0648,
+  "min_contact_static_margin_m": 0.032,
+  "min_contact_dynamic_margin_m": 0.0135,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.0,
+  "drive_wheel_airborne_s": 0.0,
+  "drive_wheel_airborne_max_episode_s": 0.0,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.12,
+   "lowtrac_total_s": 0.12,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.72,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 8.0,
+   "tilt_under_push_deg": 0.72,
+   "rocked": false,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "210",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.309,
+   "right_wheel_joint": 0.349,
+   "lift_joint": 37.959,
+   "arm_joint": 6.421,
+   "head_pan_joint": 0.006,
+   "gripper_joint": 0.029
+  },
+  "battery_peak_A": 0.353,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.9,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.093,
+   "peak_long_dec": 0.096,
+   "peak_lat_acc": 0.0,
+   "peak_yaw_rate": 0.02,
+   "left": {
+    "peak_Nm": 0.308,
+    "rms_Nm": 0.104,
+    "peak_A": 0.434,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.261,
+    "peak_frac_stall": 0.07
+   },
+   "right": {
+    "peak_Nm": 0.349,
+    "rms_Nm": 0.163,
+    "peak_A": 0.496,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.296,
+    "peak_frac_stall": 0.079
+   },
+   "battery_peak_A": 0.353,
+   "max_tilt_deg": 0.72
+  }
+ },
+ {
+  "name": "psh_step_raised090_120",
+  "scenario": "psh_step_raised090_120",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.7,
+  "min_static_margin_m": 0.0729,
+  "min_dynamic_margin_m": 0.0357,
+  "min_contact_static_margin_m": 0.0321,
+  "min_contact_dynamic_margin_m": 0.0126,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 1.4,
+  "drive_wheel_airborne_s": 1.4,
+  "drive_wheel_airborne_max_episode_s": 0.088,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.42,
+   "lowtrac_total_s": 1.5,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.7,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 528.2,
+   "tilt_under_push_deg": 0.7,
+   "rocked": false,
+   "final_tilt_deg": 0.27,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "120",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.27,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 10.671,
+   "head_pan_joint": 0.009,
+   "gripper_joint": 0.042
+  },
+  "battery_peak_A": 0.737,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.006,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.111,
+   "peak_long_dec": 0.815,
+   "peak_lat_acc": 0.803,
+   "peak_yaw_rate": 2.021,
+   "left": {
+    "peak_Nm": 0.27,
+    "rms_Nm": 0.105,
+    "peak_A": 0.413,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.229,
+    "peak_frac_stall": 0.061
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.253,
+    "peak_A": 1.744,
+    "ilim_time_s": 0.05,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.735,
+   "max_tilt_deg": 0.7
+  }
+ },
+ {
+  "name": "psh_step_raised090_240",
+  "scenario": "psh_step_raised090_240",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.57,
+  "min_static_margin_m": 0.0766,
+  "min_dynamic_margin_m": 0.0679,
+  "min_contact_static_margin_m": 0.0325,
+  "min_contact_dynamic_margin_m": 0.0213,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.0,
+  "drive_wheel_airborne_s": 0.0,
+  "drive_wheel_airborne_max_episode_s": 0.0,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.04,
+   "lowtrac_total_s": 0.04,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.57,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 6.3,
+   "tilt_under_push_deg": 0.57,
+   "rocked": false,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "240",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.309,
+   "right_wheel_joint": 0.131,
+   "lift_joint": 37.959,
+   "arm_joint": 10.96,
+   "head_pan_joint": 0.006,
+   "gripper_joint": 0.021
+  },
+  "battery_peak_A": 0.389,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.053,
+   "peak_long_dec": 0.063,
+   "peak_lat_acc": 0.0,
+   "peak_yaw_rate": 0.013,
+   "left": {
+    "peak_Nm": 0.309,
+    "rms_Nm": 0.111,
+    "peak_A": 0.431,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.262,
+    "peak_frac_stall": 0.07
+   },
+   "right": {
+    "peak_Nm": 0.13,
+    "rms_Nm": 0.045,
+    "peak_A": 0.18,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.11,
+    "peak_frac_stall": 0.029
+   },
+   "battery_peak_A": 0.377,
+   "max_tilt_deg": 0.57
+  }
+ },
+ {
+  "name": "psh_step_raised090_150",
+  "scenario": "psh_step_raised090_150",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.75,
+  "min_static_margin_m": 0.0731,
+  "min_dynamic_margin_m": 0.0514,
+  "min_contact_static_margin_m": 0.032,
+  "min_contact_dynamic_margin_m": 0.0099,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 1.034,
+  "drive_wheel_airborne_s": 1.034,
+  "drive_wheel_airborne_max_episode_s": 0.12,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.88,
+   "lowtrac_total_s": 1.1,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.73,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 342.4,
+   "tilt_under_push_deg": 0.75,
+   "rocked": false,
+   "final_tilt_deg": 0.27,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "150",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.261,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 6.141,
+   "head_pan_joint": 0.006,
+   "gripper_joint": 0.03
+  },
+  "battery_peak_A": 0.687,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.6,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.82,
+   "peak_long_dec": 1.307,
+   "peak_lat_acc": 0.362,
+   "peak_yaw_rate": 1.357,
+   "left": {
+    "peak_Nm": 0.261,
+    "rms_Nm": 0.099,
+    "peak_A": 0.381,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.221,
+    "peak_frac_stall": 0.059
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.24,
+    "peak_A": 1.726,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.687,
+   "max_tilt_deg": 0.75
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_0",
+  "scenario": "psh_ramp_raised090_0",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 48.09,
+  "min_static_margin_m": -0.0754,
+  "min_dynamic_margin_m": -0.1394,
+  "min_contact_static_margin_m": -0.0134,
+  "min_contact_dynamic_margin_m": -0.0241,
+  "rocking_s": 12.814,
+  "contact_support_lost_s": 3.774,
+  "drive_wheel_airborne_s": 3.086,
+  "drive_wheel_airborne_max_episode_s": 1.562,
+  "contact_counts": {
+   "scrape": 3
+  },
+  "marks": {
+   "lowtrac_max_s": 1.56,
+   "lowtrac_total_s": 3.25,
+   "nod_max_deg": 27.59,
+   "pitch_up_max_deg": 0.35,
+   "pitch_gt1_s": 16.21,
+   "lidar_floor_hit_m": 0.35,
+   "F_rock_N": 4.4,
+   "F_footprint_N": 20.45,
+   "F_tip_N": 20.46,
+   "final_tilt_deg": 47.69,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "0",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.511,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 12.616,
+   "head_pan_joint": 0.021,
+   "gripper_joint": 0.175
+  },
+  "battery_peak_A": 0.601,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 8.0,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.014,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 0.743,
+   "peak_long_dec": 1.518,
+   "peak_lat_acc": 0.517,
+   "peak_yaw_rate": 1.647,
+   "left": {
+    "peak_Nm": 0.504,
+    "rms_Nm": 0.133,
+    "peak_A": 0.741,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.427,
+    "peak_frac_stall": 0.115
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.408,
+    "peak_A": 1.562,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.601,
+   "max_tilt_deg": 48.09
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_90",
+  "scenario": "psh_ramp_raised090_90",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 69.05,
+  "min_static_margin_m": -0.1901,
+  "min_dynamic_margin_m": -0.1685,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0097,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 2.33,
+  "drive_wheel_airborne_s": 2.33,
+  "drive_wheel_airborne_max_episode_s": 1.632,
+  "contact_counts": {
+   "scrape": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 1.21,
+   "lowtrac_total_s": 3.51,
+   "nod_max_deg": 11.02,
+   "pitch_up_max_deg": 8.27,
+   "pitch_gt1_s": 1.35,
+   "lidar_floor_hit_m": 0.95,
+   "F_rock_N": 14.12,
+   "F_footprint_N": 16.0,
+   "F_tip_N": 16.08,
+   "final_tilt_deg": 68.09,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "90",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.213,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 21.152,
+   "head_pan_joint": 0.071,
+   "gripper_joint": 0.17
+  },
+  "battery_peak_A": 0.656,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 5.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.048,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 8.19,
+   "peak_long_dec": 1.619,
+   "peak_lat_acc": 4.071,
+   "peak_yaw_rate": 5.372,
+   "left": {
+    "peak_Nm": 0.211,
+    "rms_Nm": 0.113,
+    "peak_A": 0.32,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.179,
+    "peak_frac_stall": 0.048
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.183,
+    "peak_A": 1.578,
+    "ilim_time_s": 0.04,
+    "ilim_longest_s": 0.04,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.584,
+   "max_tilt_deg": 69.05
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_60",
+  "scenario": "psh_ramp_raised090_60",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 46.98,
+  "min_static_margin_m": -0.0708,
+  "min_dynamic_margin_m": -0.1353,
+  "min_contact_static_margin_m": -0.0133,
+  "min_contact_dynamic_margin_m": -0.041,
+  "rocking_s": 7.734,
+  "contact_support_lost_s": 4.362,
+  "drive_wheel_airborne_s": 3.526,
+  "drive_wheel_airborne_max_episode_s": 1.636,
+  "contact_counts": {
+   "scrape": 3
+  },
+  "marks": {
+   "lowtrac_max_s": 1.64,
+   "lowtrac_total_s": 5.9,
+   "nod_max_deg": 27.66,
+   "pitch_up_max_deg": 0.35,
+   "pitch_gt1_s": 11.59,
+   "lidar_floor_hit_m": 0.35,
+   "F_rock_N": 8.66,
+   "F_footprint_N": 20.22,
+   "F_tip_N": 20.23,
+   "final_tilt_deg": 46.63,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "60",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.511,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 12.617,
+   "head_pan_joint": 0.017,
+   "gripper_joint": 0.143
+  },
+  "battery_peak_A": 0.781,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 8.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.012,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 0.794,
+   "peak_long_dec": 1.557,
+   "peak_lat_acc": 0.765,
+   "peak_yaw_rate": 1.969,
+   "left": {
+    "peak_Nm": 0.511,
+    "rms_Nm": 0.125,
+    "peak_A": 0.745,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.433,
+    "peak_frac_stall": 0.116
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.322,
+    "peak_A": 1.788,
+    "ilim_time_s": 0.12,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.78,
+   "max_tilt_deg": 46.63
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_30",
+  "scenario": "psh_ramp_raised090_30",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 48.97,
+  "min_static_margin_m": -0.0775,
+  "min_dynamic_margin_m": -0.1399,
+  "min_contact_static_margin_m": -0.0133,
+  "min_contact_dynamic_margin_m": -0.0235,
+  "rocking_s": 11.488,
+  "contact_support_lost_s": 4.618,
+  "drive_wheel_airborne_s": 3.896,
+  "drive_wheel_airborne_max_episode_s": 1.494,
+  "contact_counts": {
+   "scrape": 3
+  },
+  "marks": {
+   "lowtrac_max_s": 1.52,
+   "lowtrac_total_s": 4.61,
+   "nod_max_deg": 27.5,
+   "pitch_up_max_deg": 0.35,
+   "pitch_gt1_s": 15.71,
+   "lidar_floor_hit_m": 0.36,
+   "F_rock_N": 5.05,
+   "F_footprint_N": 20.62,
+   "F_tip_N": 20.63,
+   "final_tilt_deg": 48.54,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "30",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.452,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 12.686,
+   "head_pan_joint": 0.021,
+   "gripper_joint": 0.174
+  },
+  "battery_peak_A": 0.625,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 9.0,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.014,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 0.856,
+   "peak_long_dec": 1.599,
+   "peak_lat_acc": 0.536,
+   "peak_yaw_rate": 1.704,
+   "left": {
+    "peak_Nm": 0.443,
+    "rms_Nm": 0.153,
+    "peak_A": 0.597,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.375,
+    "peak_frac_stall": 0.101
+   },
+   "right": {
+    "peak_Nm": 1.033,
+    "rms_Nm": 0.4,
+    "peak_A": 1.461,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.876,
+    "peak_frac_stall": 0.235
+   },
+   "battery_peak_A": 0.624,
+   "max_tilt_deg": 48.54
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_150",
+  "scenario": "psh_ramp_raised090_150",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 90.33,
+  "min_static_margin_m": -0.2893,
+  "min_dynamic_margin_m": -0.4344,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0189,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 4.2,
+  "drive_wheel_airborne_s": 4.2,
+  "drive_wheel_airborne_max_episode_s": 2.238,
+  "contact_counts": {
+   "antitip_touch": 5,
+   "scrape": 13
+  },
+  "marks": {
+   "lowtrac_max_s": 1.46,
+   "lowtrac_total_s": 4.99,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 89.66,
+   "pitch_gt1_s": 1.9,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 8.67,
+   "F_footprint_N": 16.96,
+   "F_tip_N": 17.07,
+   "final_tilt_deg": 89.59,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "150",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 50.867,
+   "arm_joint": 29.054,
+   "head_pan_joint": 0.192,
+   "gripper_joint": 1.642
+  },
+  "battery_peak_A": 1.273,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 6.6,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.13,
+   "gripper_joint": 0.022
+  },
+  "extras": {
+   "peak_long_acc": 2.732,
+   "peak_long_dec": 5.318,
+   "peak_lat_acc": 2.128,
+   "peak_yaw_rate": 5.097,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.102,
+    "peak_A": 1.438,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.317,
+    "peak_A": 1.808,
+    "ilim_time_s": 0.07,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.786,
+   "max_tilt_deg": 90.32
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_180",
+  "scenario": "psh_ramp_raised090_180",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 90.27,
+  "min_static_margin_m": -0.2893,
+  "min_dynamic_margin_m": -0.4315,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0183,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 4.0,
+  "drive_wheel_airborne_s": 4.0,
+  "drive_wheel_airborne_max_episode_s": 2.206,
+  "contact_counts": {
+   "antitip_touch": 7,
+   "scrape": 12
+  },
+  "marks": {
+   "lowtrac_max_s": 1.44,
+   "lowtrac_total_s": 5.27,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 89.7,
+   "pitch_gt1_s": 1.64,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 10.26,
+   "F_footprint_N": 17.08,
+   "F_tip_N": 17.19,
+   "final_tilt_deg": 89.57,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "180",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 51.301,
+   "arm_joint": 29.985,
+   "head_pan_joint": 0.237,
+   "gripper_joint": 1.696
+  },
+  "battery_peak_A": 1.317,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 6.6,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.161,
+   "gripper_joint": 0.023
+  },
+  "extras": {
+   "peak_long_acc": 3.312,
+   "peak_long_dec": 5.151,
+   "peak_lat_acc": 1.873,
+   "peak_yaw_rate": 4.801,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.099,
+    "peak_A": 1.48,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.318,
+    "peak_A": 1.791,
+    "ilim_time_s": 0.06,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.03,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.763,
+   "max_tilt_deg": 90.27
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_120",
+  "scenario": "psh_ramp_raised090_120",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 91.08,
+  "min_static_margin_m": -0.2893,
+  "min_dynamic_margin_m": -0.4352,
+  "min_contact_static_margin_m": -0.0586,
+  "min_contact_dynamic_margin_m": -0.0893,
+  "rocking_s": 0.002,
+  "contact_support_lost_s": 4.422,
+  "drive_wheel_airborne_s": 4.426,
+  "drive_wheel_airborne_max_episode_s": 2.138,
+  "contact_counts": {
+   "antitip_touch": 7,
+   "scrape": 15
+  },
+  "marks": {
+   "lowtrac_max_s": 1.52,
+   "lowtrac_total_s": 6.22,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 89.4,
+   "pitch_gt1_s": 1.21,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 9.31,
+   "F_footprint_N": 16.62,
+   "F_tip_N": 16.73,
+   "final_tilt_deg": 90.86,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "120",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.97,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 46.527,
+   "arm_joint": 25.174,
+   "head_pan_joint": 0.259,
+   "gripper_joint": 2.044
+  },
+  "battery_peak_A": 1.098,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 6.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.177,
+   "gripper_joint": 0.028
+  },
+  "extras": {
+   "peak_long_acc": 2.426,
+   "peak_long_dec": 4.559,
+   "peak_lat_acc": 1.628,
+   "peak_yaw_rate": 3.936,
+   "left": {
+    "peak_Nm": 0.97,
+    "rms_Nm": 0.122,
+    "peak_A": 1.415,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.822,
+    "peak_frac_stall": 0.22
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.286,
+    "peak_A": 1.787,
+    "ilim_time_s": 0.18,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 1.098,
+   "max_tilt_deg": 91.07
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_210",
+  "scenario": "psh_ramp_raised090_210",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 90.31,
+  "min_static_margin_m": -0.2893,
+  "min_dynamic_margin_m": -0.4094,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0104,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 3.046,
+  "drive_wheel_airborne_s": 3.046,
+  "drive_wheel_airborne_max_episode_s": 1.914,
+  "contact_counts": {
+   "antitip_touch": 13,
+   "scrape": 12
+  },
+  "marks": {
+   "lowtrac_max_s": 1.77,
+   "lowtrac_total_s": 4.61,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 89.7,
+   "pitch_gt1_s": 1.32,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 13.49,
+   "F_footprint_N": 16.07,
+   "F_tip_N": 16.15,
+   "final_tilt_deg": 89.46,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "210",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.666,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 55.108,
+   "arm_joint": 23.889,
+   "head_pan_joint": 0.443,
+   "gripper_joint": 2.569
+  },
+  "battery_peak_A": 1.622,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 6.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.301,
+   "gripper_joint": 0.035
+  },
+  "extras": {
+   "peak_long_acc": 2.503,
+   "peak_long_dec": 3.753,
+   "peak_lat_acc": 0.653,
+   "peak_yaw_rate": 3.192,
+   "left": {
+    "peak_Nm": 0.666,
+    "rms_Nm": 0.116,
+    "peak_A": 1.008,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.565,
+    "peak_frac_stall": 0.151
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.256,
+    "peak_A": 1.768,
+    "ilim_time_s": 0.08,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.03,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 1.622,
+   "max_tilt_deg": 90.31
+  }
+ },
+ {
+  "name": "psh_step_high_reach_150",
+  "scenario": "psh_step_high_reach_150",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.84,
+  "min_static_margin_m": 0.0845,
+  "min_dynamic_margin_m": 0.0497,
+  "min_contact_static_margin_m": 0.0322,
+  "min_contact_dynamic_margin_m": -0.0304,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 1.406,
+  "drive_wheel_airborne_s": 1.434,
+  "drive_wheel_airborne_max_episode_s": 0.402,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.43,
+   "lowtrac_total_s": 1.36,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.82,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 747.1,
+   "tilt_under_push_deg": 0.84,
+   "rocked": false,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "150",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 7.85,
+   "head_pan_joint": 0.013,
+   "gripper_joint": 0.124
+  },
+  "battery_peak_A": 0.873,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.009,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 1.179,
+   "peak_long_dec": 1.163,
+   "peak_lat_acc": 0.366,
+   "peak_yaw_rate": 1.364,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.183,
+    "peak_A": 1.592,
+    "ilim_time_s": 0.03,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.391,
+    "peak_A": 1.873,
+    "ilim_time_s": 0.06,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.873,
+   "max_tilt_deg": 0.84
+  }
+ },
+ {
+  "name": "psh_step_high_reach_120",
+  "scenario": "psh_step_high_reach_120",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 5.3,
+  "min_static_margin_m": 0.0844,
+  "min_dynamic_margin_m": 0.0418,
+  "min_contact_static_margin_m": 0.0304,
+  "min_contact_dynamic_margin_m": 0.0065,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 2.868,
+  "drive_wheel_airborne_s": 2.604,
+  "drive_wheel_airborne_max_episode_s": 1.336,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 1.41,
+   "lowtrac_total_s": 2.62,
+   "nod_max_deg": 0.85,
+   "pitch_up_max_deg": 3.74,
+   "pitch_gt1_s": 1.12,
+   "lidar_floor_hit_m": 12.44,
+   "tcp_disp_mm": 1157.0,
+   "tilt_under_push_deg": 5.3,
+   "rocked": true,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "120",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.622,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 11.832,
+   "head_pan_joint": 0.041,
+   "gripper_joint": 0.103
+  },
+  "battery_peak_A": 0.845,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.4,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.028,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.622,
+   "peak_long_dec": 0.538,
+   "peak_lat_acc": 0.65,
+   "peak_yaw_rate": 1.923,
+   "left": {
+    "peak_Nm": 0.622,
+    "rms_Nm": 0.147,
+    "peak_A": 0.871,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.527,
+    "peak_frac_stall": 0.141
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.39,
+    "peak_A": 1.844,
+    "ilim_time_s": 0.22,
+    "ilim_longest_s": 0.04,
+    "stall_watchdog_proxy_s": 0.04,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.845,
+   "max_tilt_deg": 5.3
+  }
+ },
+ {
+  "name": "psh_step_high_reach_180",
+  "scenario": "psh_step_high_reach_180",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.79,
+  "min_static_margin_m": 0.0847,
+  "min_dynamic_margin_m": 0.0709,
+  "min_contact_static_margin_m": 0.0317,
+  "min_contact_dynamic_margin_m": 0.0048,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.516,
+  "drive_wheel_airborne_s": 0.516,
+  "drive_wheel_airborne_max_episode_s": 0.032,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.1,
+   "lowtrac_total_s": 0.62,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.79,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 187.5,
+   "tilt_under_push_deg": 0.79,
+   "rocked": false,
+   "final_tilt_deg": 0.27,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "180",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.536,
+   "right_wheel_joint": 1.134,
+   "lift_joint": 38.318,
+   "arm_joint": 2.912,
+   "head_pan_joint": 0.005,
+   "gripper_joint": 0.056
+  },
+  "battery_peak_A": 0.861,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.2,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 0.272,
+   "peak_long_dec": 0.77,
+   "peak_lat_acc": 0.049,
+   "peak_yaw_rate": 0.562,
+   "left": {
+    "peak_Nm": 0.516,
+    "rms_Nm": 0.179,
+    "peak_A": 0.716,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.437,
+    "peak_frac_stall": 0.117
+   },
+   "right": {
+    "peak_Nm": 1.134,
+    "rms_Nm": 0.485,
+    "peak_A": 1.827,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.961,
+    "peak_frac_stall": 0.258
+   },
+   "battery_peak_A": 0.861,
+   "max_tilt_deg": 0.79
+  }
+ },
+ {
+  "name": "psh_step_high_reach_210",
+  "scenario": "psh_step_high_reach_210",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 6.06,
+  "min_static_margin_m": 0.0845,
+  "min_dynamic_margin_m": 0.0354,
+  "min_contact_static_margin_m": 0.0307,
+  "min_contact_dynamic_margin_m": 0.0117,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 2.142,
+  "drive_wheel_airborne_s": 1.784,
+  "drive_wheel_airborne_max_episode_s": 1.64,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 1.67,
+   "lowtrac_total_s": 1.88,
+   "nod_max_deg": 1.47,
+   "pitch_up_max_deg": 4.26,
+   "pitch_gt1_s": 1.75,
+   "lidar_floor_hit_m": 7.21,
+   "tcp_disp_mm": 346.7,
+   "tilt_under_push_deg": 6.06,
+   "rocked": true,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "210",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 0.709,
+   "lift_joint": 38.318,
+   "arm_joint": 11.713,
+   "head_pan_joint": 0.043,
+   "gripper_joint": 0.101
+  },
+  "battery_peak_A": 0.58,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.4,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.029,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 0.756,
+   "peak_long_dec": 0.586,
+   "peak_lat_acc": 0.218,
+   "peak_yaw_rate": 1.052,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.096,
+    "peak_A": 1.538,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 0.709,
+    "rms_Nm": 0.197,
+    "peak_A": 1.016,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.601,
+    "peak_frac_stall": 0.161
+   },
+   "battery_peak_A": 0.544,
+   "max_tilt_deg": 6.06
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_240",
+  "scenario": "psh_ramp_raised090_240",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 43.92,
+  "min_static_margin_m": -0.1483,
+  "min_dynamic_margin_m": -0.6241,
+  "min_contact_static_margin_m": -0.0586,
+  "min_contact_dynamic_margin_m": -0.0881,
+  "rocking_s": 0.004,
+  "contact_support_lost_s": 3.236,
+  "drive_wheel_airborne_s": 3.242,
+  "drive_wheel_airborne_max_episode_s": 2.274,
+  "contact_counts": {
+   "antitip_touch": 7,
+   "wall": 28
+  },
+  "marks": {
+   "lowtrac_max_s": 1.54,
+   "lowtrac_total_s": 4.65,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 36.84,
+   "pitch_gt1_s": 1.36,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 13.73,
+   "F_footprint_N": 16.45,
+   "F_tip_N": 16.61,
+   "final_tilt_deg": 43.59,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "240",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {
+   "lift_joint": {
+    "t": 17.37,
+    "q": 0.8988,
+    "setpoint": 0.9,
+    "lost_m": 0.0012,
+    "target_was": 0.9
+   }
+  },
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.12,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 55.951,
+   "arm_joint": 27.788,
+   "head_pan_joint": 1.47,
+   "gripper_joint": 0.609
+  },
+  "battery_peak_A": 1.599,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 7.2,
+  "servo_max_load_frac": {
+   "head_pan_joint": 1.0,
+   "gripper_joint": 0.008
+  },
+  "extras": {
+   "peak_long_acc": 4.667,
+   "peak_long_dec": 1.977,
+   "peak_lat_acc": 1.677,
+   "peak_yaw_rate": 2.383,
+   "left": {
+    "peak_Nm": 1.094,
+    "rms_Nm": 0.14,
+    "peak_A": 1.611,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.927,
+    "peak_frac_stall": 0.249
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.17,
+    "peak_A": 1.769,
+    "ilim_time_s": 0.07,
+    "ilim_longest_s": 0.04,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.856,
+   "max_tilt_deg": 43.89
+  }
+ },
+ {
+  "name": "psh_step_high_reach_240",
+  "scenario": "psh_step_high_reach_240",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.69,
+  "min_static_margin_m": 0.0884,
+  "min_dynamic_margin_m": 0.0793,
+  "min_contact_static_margin_m": 0.0324,
+  "min_contact_dynamic_margin_m": 0.0199,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.236,
+  "drive_wheel_airborne_s": 0.26,
+  "drive_wheel_airborne_max_episode_s": 0.26,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 2.55,
+   "lowtrac_total_s": 2.84,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.65,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 10.2,
+   "tilt_under_push_deg": 0.69,
+   "rocked": false,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "240",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.2,
+   "right_wheel_joint": 0.365,
+   "lift_joint": 38.318,
+   "arm_joint": 10.723,
+   "head_pan_joint": 0.006,
+   "gripper_joint": 0.024
+  },
+  "battery_peak_A": 0.394,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.05,
+   "peak_long_dec": 0.06,
+   "peak_lat_acc": 0.0,
+   "peak_yaw_rate": 0.026,
+   "left": {
+    "peak_Nm": 0.2,
+    "rms_Nm": 0.039,
+    "peak_A": 0.273,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.17,
+    "peak_frac_stall": 0.046
+   },
+   "right": {
+    "peak_Nm": 0.365,
+    "rms_Nm": 0.171,
+    "peak_A": 0.516,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.31,
+    "peak_frac_stall": 0.083
+   },
+   "battery_peak_A": 0.378,
+   "max_tilt_deg": 0.69
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_300",
+  "scenario": "psh_ramp_raised090_300",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 53.07,
+  "min_static_margin_m": -0.0991,
+  "min_dynamic_margin_m": -0.1358,
+  "min_contact_static_margin_m": -0.0132,
+  "min_contact_dynamic_margin_m": -0.0223,
+  "rocking_s": 9.898,
+  "contact_support_lost_s": 3.378,
+  "drive_wheel_airborne_s": 2.516,
+  "drive_wheel_airborne_max_episode_s": 2.098,
+  "contact_counts": {
+   "scrape": 3
+  },
+  "marks": {
+   "lowtrac_max_s": 5.12,
+   "lowtrac_total_s": 5.2,
+   "nod_max_deg": 27.29,
+   "pitch_up_max_deg": 0.35,
+   "pitch_gt1_s": 12.77,
+   "lidar_floor_hit_m": 0.36,
+   "F_rock_N": 8.72,
+   "F_footprint_N": 21.46,
+   "F_tip_N": 21.47,
+   "final_tilt_deg": 52.5,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "300",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.773,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 20.776,
+   "head_pan_joint": 0.026,
+   "gripper_joint": 0.124
+  },
+  "battery_peak_A": 0.547,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 10.0,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.018,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 0.602,
+   "peak_long_dec": 1.318,
+   "peak_lat_acc": 0.485,
+   "peak_yaw_rate": 1.621,
+   "left": {
+    "peak_Nm": 0.773,
+    "rms_Nm": 0.049,
+    "peak_A": 1.095,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.655,
+    "peak_frac_stall": 0.176
+   },
+   "right": {
+    "peak_Nm": 0.999,
+    "rms_Nm": 0.291,
+    "peak_A": 1.357,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.847,
+    "peak_frac_stall": 0.227
+   },
+   "battery_peak_A": 0.511,
+   "max_tilt_deg": 52.5
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_270",
+  "scenario": "psh_ramp_raised090_270",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 44.38,
+  "min_static_margin_m": -0.1344,
+  "min_dynamic_margin_m": -1.2491,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0127,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 2.074,
+  "drive_wheel_airborne_s": 2.074,
+  "drive_wheel_airborne_max_episode_s": 1.306,
+  "contact_counts": {
+   "antitip_touch": 12,
+   "wall": 19
+  },
+  "marks": {
+   "lowtrac_max_s": 1.55,
+   "lowtrac_total_s": 3.41,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 44.35,
+   "pitch_gt1_s": 1.14,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 18.99,
+   "F_footprint_N": 20.63,
+   "F_tip_N": 20.71,
+   "final_tilt_deg": 43.97,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "270",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.793,
+   "right_wheel_joint": 0.648,
+   "lift_joint": 37.959,
+   "arm_joint": 19.593,
+   "head_pan_joint": 1.47,
+   "gripper_joint": 1.177
+  },
+  "battery_peak_A": 0.867,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 10.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 1.0,
+   "gripper_joint": 0.016
+  },
+  "extras": {
+   "peak_long_acc": 3.166,
+   "peak_long_dec": 1.589,
+   "peak_lat_acc": 0.539,
+   "peak_yaw_rate": 1.647,
+   "left": {
+    "peak_Nm": 0.793,
+    "rms_Nm": 0.147,
+    "peak_A": 1.165,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.672,
+    "peak_frac_stall": 0.18
+   },
+   "right": {
+    "peak_Nm": 0.645,
+    "rms_Nm": 0.151,
+    "peak_A": 0.943,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.547,
+    "peak_frac_stall": 0.147
+   },
+   "battery_peak_A": 0.822,
+   "max_tilt_deg": 44.06
+  }
+ },
+ {
+  "name": "psh_ramp_raised090_330",
+  "scenario": "psh_ramp_raised090_330",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 45.87,
+  "min_static_margin_m": -0.065,
+  "min_dynamic_margin_m": -0.1317,
+  "min_contact_static_margin_m": -0.0133,
+  "min_contact_dynamic_margin_m": -0.025,
+  "rocking_s": 12.346,
+  "contact_support_lost_s": 2.72,
+  "drive_wheel_airborne_s": 1.998,
+  "drive_wheel_airborne_max_episode_s": 1.978,
+  "contact_counts": {
+   "scrape": 3
+  },
+  "marks": {
+   "lowtrac_max_s": 3.92,
+   "lowtrac_total_s": 3.97,
+   "nod_max_deg": 27.36,
+   "pitch_up_max_deg": 0.35,
+   "pitch_gt1_s": 14.67,
+   "lidar_floor_hit_m": 0.36,
+   "F_rock_N": 5.06,
+   "F_footprint_N": 19.59,
+   "F_tip_N": 19.6,
+   "final_tilt_deg": 45.56,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "330",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.65,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 13.715,
+   "head_pan_joint": 0.018,
+   "gripper_joint": 0.137
+  },
+  "battery_peak_A": 0.592,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 10.2,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.012,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 0.657,
+   "peak_long_dec": 1.323,
+   "peak_lat_acc": 0.397,
+   "peak_yaw_rate": 1.486,
+   "left": {
+    "peak_Nm": 0.557,
+    "rms_Nm": 0.054,
+    "peak_A": 0.794,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.472,
+    "peak_frac_stall": 0.127
+   },
+   "right": {
+    "peak_Nm": 1.165,
+    "rms_Nm": 0.375,
+    "peak_A": 1.525,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.987,
+    "peak_frac_stall": 0.265
+   },
+   "battery_peak_A": 0.533,
+   "max_tilt_deg": 45.87
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_0",
+  "scenario": "psh_ramp_high_reach_0",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 62.69,
+  "min_static_margin_m": -0.2228,
+  "min_dynamic_margin_m": -0.6966,
+  "min_contact_static_margin_m": -0.0464,
+  "min_contact_dynamic_margin_m": -0.1192,
+  "rocking_s": 10.602,
+  "contact_support_lost_s": 3.314,
+  "drive_wheel_airborne_s": 2.626,
+  "drive_wheel_airborne_max_episode_s": 1.138,
+  "contact_counts": {
+   "antitip_touch": 1,
+   "scrape": 5,
+   "wall": 2
+  },
+  "marks": {
+   "lowtrac_max_s": 1.13,
+   "lowtrac_total_s": 2.66,
+   "nod_max_deg": 4.72,
+   "pitch_up_max_deg": 56.43,
+   "pitch_gt1_s": 13.5,
+   "lidar_floor_hit_m": 2.24,
+   "F_rock_N": 4.07,
+   "F_footprint_N": 17.3,
+   "F_tip_N": 17.46,
+   "final_tilt_deg": 58.76,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "0",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 10.322,
+   "head_pan_joint": 0.309,
+   "gripper_joint": 1.323
+  },
+  "battery_peak_A": 0.823,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 9.4,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.21,
+   "gripper_joint": 0.018
+  },
+  "extras": {
+   "peak_long_acc": 3.114,
+   "peak_long_dec": 1.928,
+   "peak_lat_acc": 1.193,
+   "peak_yaw_rate": 2.458,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.239,
+    "peak_A": 1.568,
+    "ilim_time_s": 0.06,
+    "ilim_longest_s": 0.06,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.665,
+    "peak_A": 1.799,
+    "ilim_time_s": 0.8,
+    "ilim_longest_s": 0.28,
+    "stall_watchdog_proxy_s": 0.17,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.803,
+   "max_tilt_deg": 62.62
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_30",
+  "scenario": "psh_ramp_high_reach_30",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 87.58,
+  "min_static_margin_m": -0.3006,
+  "min_dynamic_margin_m": -0.364,
+  "min_contact_static_margin_m": -0.0464,
+  "min_contact_dynamic_margin_m": -0.1101,
+  "rocking_s": 9.312,
+  "contact_support_lost_s": 4.032,
+  "drive_wheel_airborne_s": 3.314,
+  "drive_wheel_airborne_max_episode_s": 1.172,
+  "contact_counts": {
+   "antitip_touch": 2,
+   "scrape": 10
+  },
+  "marks": {
+   "lowtrac_max_s": 1.19,
+   "lowtrac_total_s": 3.54,
+   "nod_max_deg": 4.71,
+   "pitch_up_max_deg": 85.1,
+   "pitch_gt1_s": 12.9,
+   "lidar_floor_hit_m": 2.25,
+   "F_rock_N": 4.66,
+   "F_footprint_N": 17.31,
+   "F_tip_N": 17.48,
+   "final_tilt_deg": 85.3,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "30",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 10.186,
+   "head_pan_joint": 0.05,
+   "gripper_joint": 0.439
+  },
+  "battery_peak_A": 0.939,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 9.7,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.034,
+   "gripper_joint": 0.006
+  },
+  "extras": {
+   "peak_long_acc": 9.413,
+   "peak_long_dec": 2.138,
+   "peak_lat_acc": 1.386,
+   "peak_yaw_rate": 3.485,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.217,
+    "peak_A": 1.646,
+    "ilim_time_s": 0.07,
+    "ilim_longest_s": 0.07,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.64,
+    "peak_A": 1.914,
+    "ilim_time_s": 0.95,
+    "ilim_longest_s": 0.4,
+    "stall_watchdog_proxy_s": 0.12,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.939,
+   "max_tilt_deg": 87.58
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_60",
+  "scenario": "psh_ramp_high_reach_60",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 64.17,
+  "min_static_margin_m": -0.2369,
+  "min_dynamic_margin_m": -0.3744,
+  "min_contact_static_margin_m": -0.0126,
+  "min_contact_dynamic_margin_m": -0.054,
+  "rocking_s": 5.176,
+  "contact_support_lost_s": 4.57,
+  "drive_wheel_airborne_s": 3.726,
+  "drive_wheel_airborne_max_episode_s": 2.508,
+  "contact_counts": {
+   "shelf": 47,
+   "antitip_touch": 10,
+   "scrape": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 2.5,
+   "lowtrac_total_s": 3.73,
+   "nod_max_deg": 12.9,
+   "pitch_up_max_deg": 60.65,
+   "pitch_gt1_s": 9.16,
+   "lidar_floor_hit_m": 0.81,
+   "F_rock_N": 7.91,
+   "F_footprint_N": 16.84,
+   "F_tip_N": 17.13,
+   "final_tilt_deg": 62.98,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "60",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.438,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 55.66,
+   "arm_joint": 49.505,
+   "head_pan_joint": 0.057,
+   "gripper_joint": 1.055
+  },
+  "battery_peak_A": 5.289,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 9.4,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.039,
+   "gripper_joint": 0.014
+  },
+  "extras": {
+   "peak_long_acc": 6.313,
+   "peak_long_dec": 2.832,
+   "peak_lat_acc": 1.409,
+   "peak_yaw_rate": 2.71,
+   "left": {
+    "peak_Nm": 0.438,
+    "rms_Nm": 0.097,
+    "peak_A": 0.706,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.371,
+    "peak_frac_stall": 0.1
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.376,
+    "peak_A": 1.864,
+    "ilim_time_s": 0.39,
+    "ilim_longest_s": 0.18,
+    "stall_watchdog_proxy_s": 0.04,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 1.45,
+   "max_tilt_deg": 62.98
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_120",
+  "scenario": "psh_ramp_high_reach_120",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 56.12,
+  "min_static_margin_m": -0.1442,
+  "min_dynamic_margin_m": -0.1644,
+  "min_contact_static_margin_m": -0.0592,
+  "min_contact_dynamic_margin_m": -0.086,
+  "rocking_s": 0.002,
+  "contact_support_lost_s": 2.886,
+  "drive_wheel_airborne_s": 2.888,
+  "drive_wheel_airborne_max_episode_s": 1.816,
+  "contact_counts": {
+   "antitip_touch": 3,
+   "scrape": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 1.81,
+   "lowtrac_total_s": 2.87,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 13.1,
+   "pitch_gt1_s": 1.6,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 9.6,
+   "F_footprint_N": 12.08,
+   "F_tip_N": 12.23,
+   "final_tilt_deg": 55.59,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "120",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.399,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 39.755,
+   "arm_joint": 10.998,
+   "head_pan_joint": 0.07,
+   "gripper_joint": 0.163
+  },
+  "battery_peak_A": 0.842,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 7.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.048,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 2.681,
+   "peak_long_dec": 1.136,
+   "peak_lat_acc": 1.109,
+   "peak_yaw_rate": 2.691,
+   "left": {
+    "peak_Nm": 0.399,
+    "rms_Nm": 0.163,
+    "peak_A": 0.605,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.338,
+    "peak_frac_stall": 0.091
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.372,
+    "peak_A": 1.824,
+    "ilim_time_s": 0.19,
+    "ilim_longest_s": 0.08,
+    "stall_watchdog_proxy_s": 0.03,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.842,
+   "max_tilt_deg": 56.12
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_90",
+  "scenario": "psh_ramp_high_reach_90",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 87.54,
+  "min_static_margin_m": -0.2941,
+  "min_dynamic_margin_m": -0.9379,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": -0.0326,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 2.006,
+  "drive_wheel_airborne_s": 2.006,
+  "drive_wheel_airborne_max_episode_s": 1.032,
+  "contact_counts": {
+   "antitip_touch": 2,
+   "scrape": 30,
+   "shelf": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 1.13,
+   "lowtrac_total_s": 3.19,
+   "nod_max_deg": 41.42,
+   "pitch_up_max_deg": 11.97,
+   "pitch_gt1_s": 0.96,
+   "lidar_floor_hit_m": 0.21,
+   "F_rock_N": 16.25,
+   "F_footprint_N": 17.85,
+   "F_tip_N": 17.94,
+   "final_tilt_deg": 87.18,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "90",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {
+   "lift_joint": {
+    "t": 19.38,
+    "q": 0.9756,
+    "setpoint": 0.975,
+    "lost_m": -0.0006,
+    "target_was": 0.975
+   }
+  },
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.651,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 55.643,
+   "arm_joint": 131.744,
+   "head_pan_joint": 0.132,
+   "gripper_joint": 0.502
+  },
+  "battery_peak_A": 13.007,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 10.9,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.089,
+   "gripper_joint": 0.007
+  },
+  "extras": {
+   "peak_long_acc": 11.374,
+   "peak_long_dec": 6.009,
+   "peak_lat_acc": 5.013,
+   "peak_yaw_rate": 7.017,
+   "left": {
+    "peak_Nm": 0.651,
+    "rms_Nm": 0.146,
+    "peak_A": 0.962,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.552,
+    "peak_frac_stall": 0.148
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.21,
+    "peak_A": 1.7,
+    "ilim_time_s": 0.14,
+    "ilim_longest_s": 0.1,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 13.007,
+   "max_tilt_deg": 87.54
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_150",
+  "scenario": "psh_ramp_high_reach_150",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 63.56,
+  "min_static_margin_m": -0.2259,
+  "min_dynamic_margin_m": -0.1869,
+  "min_contact_static_margin_m": -0.0467,
+  "min_contact_dynamic_margin_m": -0.0745,
+  "rocking_s": 0.178,
+  "contact_support_lost_s": 4.956,
+  "drive_wheel_airborne_s": 4.362,
+  "drive_wheel_airborne_max_episode_s": 1.582,
+  "contact_counts": {
+   "antitip_touch": 1,
+   "scrape": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 1.94,
+   "lowtrac_total_s": 5.37,
+   "nod_max_deg": 3.65,
+   "pitch_up_max_deg": 47.34,
+   "pitch_gt1_s": 2.45,
+   "lidar_floor_hit_m": 2.9,
+   "F_rock_N": 8.39,
+   "F_footprint_N": 14.51,
+   "F_tip_N": 14.75,
+   "final_tilt_deg": 62.8,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "150",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 10.41,
+   "head_pan_joint": 0.055,
+   "gripper_joint": 0.218
+  },
+  "battery_peak_A": 0.898,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 8.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.037,
+   "gripper_joint": 0.003
+  },
+  "extras": {
+   "peak_long_acc": 0.662,
+   "peak_long_dec": 2.074,
+   "peak_lat_acc": 0.453,
+   "peak_yaw_rate": 1.515,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.19,
+    "peak_A": 1.483,
+    "ilim_time_s": 0.04,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.437,
+    "peak_A": 1.856,
+    "ilim_time_s": 0.06,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.852,
+   "max_tilt_deg": 62.8
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_210",
+  "scenario": "psh_ramp_high_reach_210",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 62.44,
+  "min_static_margin_m": -0.1713,
+  "min_dynamic_margin_m": -0.1594,
+  "min_contact_static_margin_m": -0.0593,
+  "min_contact_dynamic_margin_m": -0.0859,
+  "rocking_s": 0.024,
+  "contact_support_lost_s": 3.462,
+  "drive_wheel_airborne_s": 3.506,
+  "drive_wheel_airborne_max_episode_s": 2.604,
+  "contact_counts": {
+   "antitip_touch": 11,
+   "scrape": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 3.28,
+   "lowtrac_total_s": 5.28,
+   "nod_max_deg": 10.18,
+   "pitch_up_max_deg": 10.57,
+   "pitch_gt1_s": 2.12,
+   "lidar_floor_hit_m": 1.03,
+   "F_rock_N": 10.09,
+   "F_footprint_N": 14.08,
+   "F_tip_N": 14.21,
+   "final_tilt_deg": 61.59,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "210",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 0.838,
+   "lift_joint": 38.318,
+   "arm_joint": 13.425,
+   "head_pan_joint": 0.068,
+   "gripper_joint": 0.109
+  },
+  "battery_peak_A": 0.613,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 8.3,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.046,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.343,
+   "peak_long_dec": 1.265,
+   "peak_lat_acc": 0.557,
+   "peak_yaw_rate": 1.57,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.143,
+    "peak_A": 1.483,
+    "ilim_time_s": 0.03,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 0.838,
+    "rms_Nm": 0.345,
+    "peak_A": 1.226,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.71,
+    "peak_frac_stall": 0.19
+   },
+   "battery_peak_A": 0.607,
+   "max_tilt_deg": 62.44
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_180",
+  "scenario": "psh_ramp_high_reach_180",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 64.19,
+  "min_static_margin_m": -0.2283,
+  "min_dynamic_margin_m": -0.1888,
+  "min_contact_static_margin_m": -0.0463,
+  "min_contact_dynamic_margin_m": -0.0865,
+  "rocking_s": 0.242,
+  "contact_support_lost_s": 4.22,
+  "drive_wheel_airborne_s": 3.738,
+  "drive_wheel_airborne_max_episode_s": 1.466,
+  "contact_counts": {
+   "antitip_touch": 1,
+   "scrape": 1
+  },
+  "marks": {
+   "lowtrac_max_s": 1.46,
+   "lowtrac_total_s": 3.94,
+   "nod_max_deg": 3.8,
+   "pitch_up_max_deg": 47.95,
+   "pitch_gt1_s": 2.17,
+   "lidar_floor_hit_m": 2.79,
+   "F_rock_N": 9.76,
+   "F_footprint_N": 14.66,
+   "F_tip_N": 14.89,
+   "final_tilt_deg": 63.39,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "180",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.136,
+   "lift_joint": 38.318,
+   "arm_joint": 10.012,
+   "head_pan_joint": 0.06,
+   "gripper_joint": 0.236
+  },
+  "battery_peak_A": 0.772,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 9.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.041,
+   "gripper_joint": 0.003
+  },
+  "extras": {
+   "peak_long_acc": 0.635,
+   "peak_long_dec": 2.313,
+   "peak_lat_acc": 0.517,
+   "peak_yaw_rate": 1.62,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.195,
+    "peak_A": 1.688,
+    "ilim_time_s": 0.05,
+    "ilim_longest_s": 0.04,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.136,
+    "rms_Nm": 0.46,
+    "peak_A": 1.743,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.963,
+    "peak_frac_stall": 0.258
+   },
+   "battery_peak_A": 0.772,
+   "max_tilt_deg": 63.39
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_240",
+  "scenario": "psh_ramp_high_reach_240",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 64.74,
+  "min_static_margin_m": -0.2231,
+  "min_dynamic_margin_m": -0.1998,
+  "min_contact_static_margin_m": -0.0508,
+  "min_contact_dynamic_margin_m": -0.0853,
+  "rocking_s": 0.012,
+  "contact_support_lost_s": 3.314,
+  "drive_wheel_airborne_s": 3.326,
+  "drive_wheel_airborne_max_episode_s": 2.304,
+  "contact_counts": {
+   "antitip_touch": 1,
+   "scrape": 2
+  },
+  "marks": {
+   "lowtrac_max_s": 2.97,
+   "lowtrac_total_s": 5.58,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 55.52,
+   "pitch_gt1_s": 1.65,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 11.19,
+   "F_footprint_N": 14.32,
+   "F_tip_N": 14.55,
+   "final_tilt_deg": 63.86,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "240",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.308,
+   "right_wheel_joint": 0.31,
+   "lift_joint": 38.318,
+   "arm_joint": 9.849,
+   "head_pan_joint": 0.044,
+   "gripper_joint": 0.157
+  },
+  "battery_peak_A": 0.379,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 8.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.03,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 0.459,
+   "peak_long_dec": 1.781,
+   "peak_lat_acc": 0.62,
+   "peak_yaw_rate": 1.832,
+   "left": {
+    "peak_Nm": 0.308,
+    "rms_Nm": 0.029,
+    "peak_A": 0.408,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.261,
+    "peak_frac_stall": 0.07
+   },
+   "right": {
+    "peak_Nm": 0.309,
+    "rms_Nm": 0.172,
+    "peak_A": 0.451,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.262,
+    "peak_frac_stall": 0.07
+   },
+   "battery_peak_A": 0.363,
+   "max_tilt_deg": 64.74
+  }
+ },
+ {
+  "name": "brk_stow_v0.39_locked_fwd",
+  "scenario": "brk_stow_v0.39_locked_fwd",
+  "error": null,
+  "passed": true,
+  "tier": "marginal",
+  "tipped": false,
+  "max_tilt_deg": 4.56,
+  "min_static_margin_m": 0.0775,
+  "min_dynamic_margin_m": 0.0243,
+  "min_contact_static_margin_m": -0.0193,
+  "min_contact_dynamic_margin_m": -0.0823,
+  "rocking_s": 0.15,
+  "contact_support_lost_s": 0.34,
+  "drive_wheel_airborne_s": 0.092,
+  "drive_wheel_airborne_max_episode_s": 0.07,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.07,
+   "lowtrac_total_s": 0.1,
+   "nod_max_deg": 4.56,
+   "pitch_up_max_deg": 0.71,
+   "pitch_gt1_s": 0.37,
+   "lidar_floor_hit_m": 2.32,
+   "v_at_stop": 0.3928,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0004,
+   "final_tilt_deg": 0.19,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "locked",
+   "decel": null,
+   "dir": 1,
+   "pose": "stow"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 99.0
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.537,
+   "right_wheel_joint": 0.525,
+   "lift_joint": 31.283,
+   "arm_joint": 0.196,
+   "head_pan_joint": 0.036,
+   "gripper_joint": 0.101
+  },
+  "battery_peak_A": 2.714,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 4.4,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.024,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 0.783,
+   "peak_long_dec": 3.921,
+   "peak_lat_acc": 0.021,
+   "peak_yaw_rate": 0.315,
+   "left": {
+    "peak_Nm": 0.535,
+    "rms_Nm": 0.161,
+    "peak_A": 1.161,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.454,
+    "peak_frac_stall": 0.122
+   },
+   "right": {
+    "peak_Nm": 0.519,
+    "rms_Nm": 0.152,
+    "peak_A": 1.136,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.44,
+    "peak_frac_stall": 0.118
+   },
+   "battery_peak_A": 2.674,
+   "max_tilt_deg": 4.55
+  }
+ },
+ {
+  "name": "brk_raised090_v0.39_locked_fwd",
+  "scenario": "brk_raised090_v0.39_locked_fwd",
+  "error": null,
+  "passed": false,
+  "tier": "fail",
+  "tipped": false,
+  "max_tilt_deg": 4.62,
+  "min_static_margin_m": 0.0766,
+  "min_dynamic_margin_m": -0.0191,
+  "min_contact_static_margin_m": -0.0136,
+  "min_contact_dynamic_margin_m": -0.137,
+  "rocking_s": 0.2,
+  "contact_support_lost_s": 0.45,
+  "drive_wheel_airborne_s": 0.088,
+  "drive_wheel_airborne_max_episode_s": 0.074,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.09,
+   "lowtrac_total_s": 0.1,
+   "nod_max_deg": 4.62,
+   "pitch_up_max_deg": 0.76,
+   "pitch_gt1_s": 0.5,
+   "lidar_floor_hit_m": 2.29,
+   "v_at_stop": 0.3928,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0029,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "locked",
+   "decel": null,
+   "dir": 1,
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 99.0
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.541,
+   "right_wheel_joint": 0.513,
+   "lift_joint": 37.958,
+   "arm_joint": 0.532,
+   "head_pan_joint": 0.019,
+   "gripper_joint": 0.086
+  },
+  "battery_peak_A": 2.695,
+  "drive_ilim_time_s": 0.0,
+  "checks": [
+   {
+    "check": "min_dynamic_margin",
+    "ok": false,
+    "value": -0.0191,
+    "level": "gate"
+   }
+  ],
+  "wall_s": 4.3,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.013,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.032,
+   "peak_long_dec": 3.921,
+   "peak_lat_acc": 0.03,
+   "peak_yaw_rate": 0.368,
+   "left": {
+    "peak_Nm": 0.541,
+    "rms_Nm": 0.162,
+    "peak_A": 1.17,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.459,
+    "peak_frac_stall": 0.123
+   },
+   "right": {
+    "peak_Nm": 0.51,
+    "rms_Nm": 0.153,
+    "peak_A": 1.123,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.432,
+    "peak_frac_stall": 0.116
+   },
+   "battery_peak_A": 2.669,
+   "max_tilt_deg": 4.62
+  }
+ },
+ {
+  "name": "brk_stow_v0.39_active_fwd",
+  "scenario": "brk_stow_v0.39_active_fwd",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 3.16,
+  "min_static_margin_m": 0.0775,
+  "min_dynamic_margin_m": 0.0584,
+  "min_contact_static_margin_m": 0.0312,
+  "min_contact_dynamic_margin_m": -0.0086,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.596,
+  "drive_wheel_airborne_s": 0.028,
+  "drive_wheel_airborne_max_episode_s": 0.028,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.05,
+   "lowtrac_total_s": 0.05,
+   "nod_max_deg": 3.16,
+   "pitch_up_max_deg": 0.6,
+   "pitch_gt1_s": 0.46,
+   "lidar_floor_hit_m": 3.35,
+   "v_at_stop": 0.3928,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0382,
+   "final_tilt_deg": 0.19,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "active",
+   "decel": null,
+   "dir": 1,
+   "pose": "stow"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 37.7
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.283,
+   "arm_joint": 0.196,
+   "head_pan_joint": 0.028,
+   "gripper_joint": 0.038
+  },
+  "battery_peak_A": 2.714,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 4.7,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.019,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 0.538,
+   "peak_long_dec": 1.972,
+   "peak_lat_acc": 0.004,
+   "peak_yaw_rate": 0.073,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.254,
+    "peak_A": 1.438,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.09,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.235,
+    "peak_A": 1.438,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.09,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 2.674,
+   "max_tilt_deg": 3.16
+  }
+ },
+ {
+  "name": "brk_stow_v0.39_locked_rev",
+  "scenario": "brk_stow_v0.39_locked_rev",
+  "error": null,
+  "passed": false,
+  "tier": "fail",
+  "tipped": false,
+  "max_tilt_deg": 1.14,
+  "min_static_margin_m": 0.0748,
+  "min_dynamic_margin_m": -0.0065,
+  "min_contact_static_margin_m": 0.0319,
+  "min_contact_dynamic_margin_m": 0.0047,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.124,
+  "drive_wheel_airborne_s": 0.124,
+  "drive_wheel_airborne_max_episode_s": 0.124,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.12,
+   "lowtrac_total_s": 0.12,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 1.13,
+   "pitch_gt1_s": 0.06,
+   "lidar_floor_hit_m": null,
+   "v_at_stop": -0.393,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0255,
+   "final_tilt_deg": 0.27,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "locked",
+   "decel": null,
+   "dir": -1,
+   "pose": "stow"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 99.0
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.539,
+   "right_wheel_joint": 0.493,
+   "lift_joint": 31.282,
+   "arm_joint": 0.19,
+   "head_pan_joint": 0.037,
+   "gripper_joint": 0.118
+  },
+  "battery_peak_A": 2.661,
+  "drive_ilim_time_s": 0.0,
+  "checks": [
+   {
+    "check": "min_dynamic_margin",
+    "ok": false,
+    "value": -0.0065,
+    "level": "gate"
+   }
+  ],
+  "wall_s": 5.0,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.025,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 2.538,
+   "peak_long_dec": 0.534,
+   "peak_lat_acc": 0.123,
+   "peak_yaw_rate": 0.779,
+   "left": {
+    "peak_Nm": 0.536,
+    "rms_Nm": 0.159,
+    "peak_A": 1.162,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.454,
+    "peak_frac_stall": 0.122
+   },
+   "right": {
+    "peak_Nm": 0.49,
+    "rms_Nm": 0.148,
+    "peak_A": 1.092,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.415,
+    "peak_frac_stall": 0.111
+   },
+   "battery_peak_A": 2.622,
+   "max_tilt_deg": 1.14
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_270",
+  "scenario": "psh_ramp_high_reach_270",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 47.13,
+  "min_static_margin_m": -0.1444,
+  "min_dynamic_margin_m": -0.6764,
+  "min_contact_static_margin_m": -0.0464,
+  "min_contact_dynamic_margin_m": -0.0761,
+  "rocking_s": 0.01,
+  "contact_support_lost_s": 2.096,
+  "drive_wheel_airborne_s": 2.106,
+  "drive_wheel_airborne_max_episode_s": 1.54,
+  "contact_counts": {
+   "antitip_touch": 4,
+   "wall": 3
+  },
+  "marks": {
+   "lowtrac_max_s": 1.53,
+   "lowtrac_total_s": 3.53,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 46.13,
+   "pitch_gt1_s": 1.25,
+   "lidar_floor_hit_m": null,
+   "F_rock_N": 14.76,
+   "F_footprint_N": 16.3,
+   "F_tip_N": 16.49,
+   "final_tilt_deg": 46.24,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "270",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {
+   "lift_joint": {
+    "t": 17.66,
+    "q": 0.9729,
+    "setpoint": 0.975,
+    "lost_m": 0.0021,
+    "target_was": 0.975
+   }
+  },
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.385,
+   "right_wheel_joint": 0.228,
+   "lift_joint": 52.373,
+   "arm_joint": 66.45,
+   "head_pan_joint": 0.104,
+   "gripper_joint": 0.691
+  },
+  "battery_peak_A": 3.746,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 9.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.071,
+   "gripper_joint": 0.009
+  },
+  "extras": {
+   "peak_long_acc": 4.289,
+   "peak_long_dec": 2.155,
+   "peak_lat_acc": 0.638,
+   "peak_yaw_rate": 2.306,
+   "left": {
+    "peak_Nm": 0.385,
+    "rms_Nm": 0.109,
+    "peak_A": 0.571,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.326,
+    "peak_frac_stall": 0.087
+   },
+   "right": {
+    "peak_Nm": 0.228,
+    "rms_Nm": 0.113,
+    "peak_A": 0.338,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.193,
+    "peak_frac_stall": 0.052
+   },
+   "battery_peak_A": 3.746,
+   "max_tilt_deg": 46.24
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_330",
+  "scenario": "psh_ramp_high_reach_330",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": true,
+  "max_tilt_deg": 47.74,
+  "min_static_margin_m": -0.1606,
+  "min_dynamic_margin_m": -1.4876,
+  "min_contact_static_margin_m": -0.0466,
+  "min_contact_dynamic_margin_m": -0.1082,
+  "rocking_s": 8.264,
+  "contact_support_lost_s": 3.852,
+  "drive_wheel_airborne_s": 3.026,
+  "drive_wheel_airborne_max_episode_s": 1.686,
+  "contact_counts": {
+   "antitip_touch": 2,
+   "scrape": 1,
+   "wall": 2
+  },
+  "marks": {
+   "lowtrac_max_s": 1.69,
+   "lowtrac_total_s": 3.25,
+   "nod_max_deg": 4.71,
+   "pitch_up_max_deg": 36.07,
+   "pitch_gt1_s": 11.66,
+   "lidar_floor_hit_m": 2.25,
+   "F_rock_N": 4.69,
+   "F_footprint_N": 16.15,
+   "F_tip_N": 16.31,
+   "final_tilt_deg": 44.72,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "330",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 23.139,
+   "head_pan_joint": 1.47,
+   "gripper_joint": 1.139
+  },
+  "battery_peak_A": 1.367,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 10.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 1.0,
+   "gripper_joint": 0.015
+  },
+  "extras": {
+   "peak_long_acc": 2.2,
+   "peak_long_dec": 1.828,
+   "peak_lat_acc": 0.443,
+   "peak_yaw_rate": 1.502,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.255,
+    "peak_A": 1.552,
+    "ilim_time_s": 0.12,
+    "ilim_longest_s": 0.05,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.519,
+    "peak_A": 1.723,
+    "ilim_time_s": 0.02,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.02,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 1.367,
+   "max_tilt_deg": 47.74
+  }
+ },
+ {
+  "name": "brk_raised090_v0.39_locked_rev",
+  "scenario": "brk_raised090_v0.39_locked_rev",
+  "error": null,
+  "passed": false,
+  "tier": "fail",
+  "tipped": false,
+  "max_tilt_deg": 1.09,
+  "min_static_margin_m": 0.074,
+  "min_dynamic_margin_m": -0.0446,
+  "min_contact_static_margin_m": 0.0318,
+  "min_contact_dynamic_margin_m": -0.0292,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.148,
+  "drive_wheel_airborne_s": 0.148,
+  "drive_wheel_airborne_max_episode_s": 0.126,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.12,
+   "lowtrac_total_s": 0.14,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 1.09,
+   "pitch_gt1_s": 0.04,
+   "lidar_floor_hit_m": null,
+   "v_at_stop": -0.393,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0289,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "locked",
+   "decel": null,
+   "dir": -1,
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 99.0
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.547,
+   "right_wheel_joint": 0.497,
+   "lift_joint": 37.961,
+   "arm_joint": 0.545,
+   "head_pan_joint": 0.018,
+   "gripper_joint": 0.09
+  },
+  "battery_peak_A": 2.664,
+  "drive_ilim_time_s": 0.0,
+  "checks": [
+   {
+    "check": "min_dynamic_margin",
+    "ok": false,
+    "value": -0.0446,
+    "level": "gate"
+   }
+  ],
+  "wall_s": 4.3,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.012,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 2.693,
+   "peak_long_dec": 0.528,
+   "peak_lat_acc": 0.115,
+   "peak_yaw_rate": 0.708,
+   "left": {
+    "peak_Nm": 0.547,
+    "rms_Nm": 0.159,
+    "peak_A": 1.179,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.464,
+    "peak_frac_stall": 0.124
+   },
+   "right": {
+    "peak_Nm": 0.497,
+    "rms_Nm": 0.147,
+    "peak_A": 1.103,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.421,
+    "peak_frac_stall": 0.113
+   },
+   "battery_peak_A": 2.657,
+   "max_tilt_deg": 1.09
+  }
+ },
+ {
+  "name": "psh_ramp_high_reach_300",
+  "scenario": "psh_ramp_high_reach_300",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 43.8,
+  "min_static_margin_m": -0.1268,
+  "min_dynamic_margin_m": -1.6552,
+  "min_contact_static_margin_m": -0.0467,
+  "min_contact_dynamic_margin_m": -0.0871,
+  "rocking_s": 5.526,
+  "contact_support_lost_s": 4.518,
+  "drive_wheel_airborne_s": 2.928,
+  "drive_wheel_airborne_max_episode_s": 1.288,
+  "contact_counts": {
+   "antitip_touch": 3,
+   "wall": 27
+  },
+  "marks": {
+   "lowtrac_max_s": 1.62,
+   "lowtrac_total_s": 3.68,
+   "nod_max_deg": 4.65,
+   "pitch_up_max_deg": 43.42,
+   "pitch_gt1_s": 8.34,
+   "lidar_floor_hit_m": 2.27,
+   "F_rock_N": 8.13,
+   "F_footprint_N": 20.59,
+   "F_tip_N": 20.73,
+   "final_tilt_deg": 41.9,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "ramp",
+   "F": 10.0,
+   "dir": "300",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {
+   "lift_joint": {
+    "t": 21.9,
+    "q": 0.9733,
+    "setpoint": 0.975,
+    "lost_m": 0.0017,
+    "target_was": 0.975
+   }
+  },
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 0.89,
+   "lift_joint": 53.656,
+   "arm_joint": 76.683,
+   "head_pan_joint": 1.47,
+   "gripper_joint": 1.368
+  },
+  "battery_peak_A": 5.72,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 12.3,
+  "servo_max_load_frac": {
+   "head_pan_joint": 1.0,
+   "gripper_joint": 0.019
+  },
+  "extras": {
+   "peak_long_acc": 4.929,
+   "peak_long_dec": 3.012,
+   "peak_lat_acc": 0.898,
+   "peak_yaw_rate": 2.632,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.23,
+    "peak_A": 1.444,
+    "ilim_time_s": 0.02,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 0.89,
+    "rms_Nm": 0.388,
+    "peak_A": 1.282,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.754,
+    "peak_frac_stall": 0.202
+   },
+   "battery_peak_A": 3.948,
+   "max_tilt_deg": 43.74
+  }
+ },
+ {
+  "name": "brk_raised090_v0.39_active_fwd",
+  "scenario": "brk_raised090_v0.39_active_fwd",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.12,
+  "min_static_margin_m": 0.0766,
+  "min_dynamic_margin_m": 0.039,
+  "min_contact_static_margin_m": -0.0136,
+  "min_contact_dynamic_margin_m": -0.0217,
+  "rocking_s": 0.258,
+  "contact_support_lost_s": 0.638,
+  "drive_wheel_airborne_s": 0.05,
+  "drive_wheel_airborne_max_episode_s": 0.05,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.07,
+   "lowtrac_total_s": 0.07,
+   "nod_max_deg": 4.12,
+   "pitch_up_max_deg": 0.69,
+   "pitch_gt1_s": 0.73,
+   "lidar_floor_hit_m": 2.57,
+   "v_at_stop": 0.3928,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0344,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "active",
+   "decel": null,
+   "dir": 1,
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 7.52
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.958,
+   "arm_joint": 0.798,
+   "head_pan_joint": 0.017,
+   "gripper_joint": 0.083
+  },
+  "battery_peak_A": 2.695,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 4.9,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.012,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.034,
+   "peak_long_dec": 2.015,
+   "peak_lat_acc": 0.02,
+   "peak_yaw_rate": 0.247,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.254,
+    "peak_A": 1.475,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.09,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.238,
+    "peak_A": 1.446,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.09,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 2.669,
+   "max_tilt_deg": 4.12
+  }
+ },
+ {
+  "name": "brk_high_reach_v0.39_locked_rev",
+  "scenario": "brk_high_reach_v0.39_locked_rev",
+  "error": null,
+  "passed": false,
+  "tier": "fail",
+  "tipped": false,
+  "max_tilt_deg": 1.12,
+  "min_static_margin_m": 0.086,
+  "min_dynamic_margin_m": -0.0457,
+  "min_contact_static_margin_m": 0.0315,
+  "min_contact_dynamic_margin_m": -0.0431,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.134,
+  "drive_wheel_airborne_s": 0.134,
+  "drive_wheel_airborne_max_episode_s": 0.128,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.11,
+   "lowtrac_total_s": 0.16,
+   "nod_max_deg": 0.04,
+   "pitch_up_max_deg": 1.12,
+   "pitch_gt1_s": 0.05,
+   "lidar_floor_hit_m": null,
+   "v_at_stop": -0.393,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0276,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "locked",
+   "decel": null,
+   "dir": -1,
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 96.06
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.539,
+   "right_wheel_joint": 0.511,
+   "lift_joint": 38.319,
+   "arm_joint": 0.734,
+   "head_pan_joint": 0.018,
+   "gripper_joint": 0.187
+  },
+  "battery_peak_A": 2.696,
+  "drive_ilim_time_s": 0.0,
+  "checks": [
+   {
+    "check": "min_dynamic_margin",
+    "ok": false,
+    "value": -0.0457,
+    "level": "gate"
+   }
+  ],
+  "wall_s": 4.4,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.012,
+   "gripper_joint": 0.003
+  },
+  "extras": {
+   "peak_long_acc": 2.751,
+   "peak_long_dec": 0.59,
+   "peak_lat_acc": 0.055,
+   "peak_yaw_rate": 0.221,
+   "left": {
+    "peak_Nm": 0.538,
+    "rms_Nm": 0.156,
+    "peak_A": 1.165,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.456,
+    "peak_frac_stall": 0.122
+   },
+   "right": {
+    "peak_Nm": 0.51,
+    "rms_Nm": 0.15,
+    "peak_A": 1.123,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.432,
+    "peak_frac_stall": 0.116
+   },
+   "battery_peak_A": 2.663,
+   "max_tilt_deg": 1.12
+  }
+ },
+ {
+  "name": "brk_high_reach_v0.39_locked_fwd",
+  "scenario": "brk_high_reach_v0.39_locked_fwd",
+  "error": null,
+  "passed": false,
+  "tier": "fail",
+  "tipped": false,
+  "max_tilt_deg": 4.62,
+  "min_static_margin_m": 0.0862,
+  "min_dynamic_margin_m": -0.0116,
+  "min_contact_static_margin_m": -0.0128,
+  "min_contact_dynamic_margin_m": -0.1432,
+  "rocking_s": 0.208,
+  "contact_support_lost_s": 0.454,
+  "drive_wheel_airborne_s": 0.072,
+  "drive_wheel_airborne_max_episode_s": 0.058,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.08,
+   "lowtrac_total_s": 0.11,
+   "nod_max_deg": 4.62,
+   "pitch_up_max_deg": 0.75,
+   "pitch_gt1_s": 0.52,
+   "lidar_floor_hit_m": 2.29,
+   "v_at_stop": 0.393,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0022,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "locked",
+   "decel": null,
+   "dir": 1,
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 99.0
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.543,
+   "right_wheel_joint": 0.51,
+   "lift_joint": 38.319,
+   "arm_joint": 0.733,
+   "head_pan_joint": 0.014,
+   "gripper_joint": 0.155
+  },
+  "battery_peak_A": 2.699,
+  "drive_ilim_time_s": 0.0,
+  "checks": [
+   {
+    "check": "min_dynamic_margin",
+    "ok": false,
+    "value": -0.0116,
+    "level": "gate"
+   }
+  ],
+  "wall_s": 5.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.009,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 1.144,
+   "peak_long_dec": 3.924,
+   "peak_lat_acc": 0.018,
+   "peak_yaw_rate": 0.167,
+   "left": {
+    "peak_Nm": 0.54,
+    "rms_Nm": 0.16,
+    "peak_A": 1.169,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.458,
+    "peak_frac_stall": 0.123
+   },
+   "right": {
+    "peak_Nm": 0.507,
+    "rms_Nm": 0.152,
+    "peak_A": 1.119,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.43,
+    "peak_frac_stall": 0.115
+   },
+   "battery_peak_A": 2.661,
+   "max_tilt_deg": 4.62
+  }
+ },
+ {
+  "name": "brk_high_reach_v0.39_active_fwd",
+  "scenario": "brk_high_reach_v0.39_active_fwd",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.22,
+  "min_static_margin_m": 0.0862,
+  "min_dynamic_margin_m": 0.05,
+  "min_contact_static_margin_m": -0.0128,
+  "min_contact_dynamic_margin_m": -0.0233,
+  "rocking_s": 0.266,
+  "contact_support_lost_s": 0.628,
+  "drive_wheel_airborne_s": 0.046,
+  "drive_wheel_airborne_max_episode_s": 0.046,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.06,
+   "lowtrac_total_s": 0.06,
+   "nod_max_deg": 4.22,
+   "pitch_up_max_deg": 0.7,
+   "pitch_gt1_s": 0.73,
+   "lidar_floor_hit_m": 2.51,
+   "v_at_stop": 0.393,
+   "t_stop": 2.69,
+   "stop_distance_m": 0.0344,
+   "final_tilt_deg": 0.2,
+   "goal_reached": true
+  },
+  "params": {
+   "v": 0.39,
+   "mode": "active",
+   "decel": null,
+   "dir": 1,
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 5.59
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.319,
+   "arm_joint": 1.071,
+   "head_pan_joint": 0.014,
+   "gripper_joint": 0.13
+  },
+  "battery_peak_A": 2.699,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 5.2,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.009,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 1.003,
+   "peak_long_dec": 2.012,
+   "peak_lat_acc": 0.013,
+   "peak_yaw_rate": 0.137,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.247,
+    "peak_A": 1.438,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.09,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.239,
+    "peak_A": 1.449,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.09,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 2.661,
+   "max_tilt_deg": 4.22
+  }
+ },
+ {
+  "name": "ter_threshold13_yaw0_v0.25",
+  "scenario": "ter_threshold13_yaw0_v0.25",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.67,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0441,
+  "min_contact_static_margin_m": -0.0222,
+  "min_contact_dynamic_margin_m": -0.0499,
+  "rocking_s": 0.28,
+  "contact_support_lost_s": 0.83,
+  "drive_wheel_airborne_s": 0.298,
+  "drive_wheel_airborne_max_episode_s": 0.11,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.11,
+   "lowtrac_total_s": 0.36,
+   "nod_max_deg": 4.61,
+   "pitch_up_max_deg": 4.67,
+   "pitch_gt1_s": 1.26,
+   "lidar_floor_hit_m": 2.3,
+   "goal_reached": true,
+   "t_cross": 6.43,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.25,
+   "x_goal": 5.55,
+   "sgn": 1,
+   "feat": "threshold13",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 1.65
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.285,
+   "arm_joint": 3.583,
+   "head_pan_joint": 0.051,
+   "gripper_joint": 0.075
+  },
+  "battery_peak_A": 3.802,
+  "drive_ilim_time_s": 0.23,
+  "checks": [],
+  "wall_s": 6.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.035,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.558,
+   "peak_long_dec": 2.36,
+   "peak_lat_acc": 0.069,
+   "peak_yaw_rate": 0.427,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.23,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.12,
+    "ilim_longest_s": 0.07,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.186,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.04,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 3.794,
+   "max_tilt_deg": 4.67
+  }
+ },
+ {
+  "name": "ter_threshold13_yaw0_v0.20",
+  "scenario": "ter_threshold13_yaw0_v0.20",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.66,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0433,
+  "min_contact_static_margin_m": -0.0874,
+  "min_contact_dynamic_margin_m": -0.1171,
+  "rocking_s": 0.29,
+  "contact_support_lost_s": 0.89,
+  "drive_wheel_airborne_s": 0.228,
+  "drive_wheel_airborne_max_episode_s": 0.098,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.11,
+   "lowtrac_total_s": 0.32,
+   "nod_max_deg": 4.66,
+   "pitch_up_max_deg": 4.63,
+   "pitch_gt1_s": 1.5,
+   "lidar_floor_hit_m": 2.27,
+   "goal_reached": true,
+   "t_cross": 7.77,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.2,
+   "x_goal": 5.55,
+   "sgn": 1,
+   "feat": "threshold13",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 3.58
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.285,
+   "arm_joint": 1.678,
+   "head_pan_joint": 0.04,
+   "gripper_joint": 0.077
+  },
+  "battery_peak_A": 3.308,
+  "drive_ilim_time_s": 0.23,
+  "checks": [],
+  "wall_s": 6.6,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.027,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.232,
+   "peak_long_dec": 1.518,
+   "peak_lat_acc": 0.051,
+   "peak_yaw_rate": 0.477,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.243,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.11,
+    "ilim_longest_s": 0.07,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.196,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.06,
+    "ilim_longest_s": 0.05,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 3.308,
+   "max_tilt_deg": 4.66
+  }
+ },
+ {
+  "name": "ter_threshold13_yaw30_v0.25",
+  "scenario": "ter_threshold13_yaw30_v0.25",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 5.21,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.048,
+  "min_contact_static_margin_m": -0.0914,
+  "min_contact_dynamic_margin_m": -0.0791,
+  "rocking_s": 0.062,
+  "contact_support_lost_s": 0.836,
+  "drive_wheel_airborne_s": 0.342,
+  "drive_wheel_airborne_max_episode_s": 0.144,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.15,
+   "lowtrac_total_s": 0.4,
+   "nod_max_deg": 5.15,
+   "pitch_up_max_deg": 2.39,
+   "pitch_gt1_s": 1.35,
+   "lidar_floor_hit_m": 2.05,
+   "goal_reached": true,
+   "t_cross": 6.68,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.25,
+   "x_goal": 5.55,
+   "sgn": 1,
+   "feat": "threshold13",
+   "yaw": 30
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 1.46
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.284,
+   "arm_joint": 3.986,
+   "head_pan_joint": 0.044,
+   "gripper_joint": 0.09
+  },
+  "battery_peak_A": 3.566,
+  "drive_ilim_time_s": 0.3,
+  "checks": [],
+  "wall_s": 7.0,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.03,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.149,
+   "peak_long_dec": 1.091,
+   "peak_lat_acc": 0.14,
+   "peak_yaw_rate": 0.398,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.24,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.14,
+    "ilim_longest_s": 0.08,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.173,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.02,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 3.464,
+   "max_tilt_deg": 5.21
+  }
+ },
+ {
+  "name": "ter_threshold13_yaw30_v0.20",
+  "scenario": "ter_threshold13_yaw30_v0.20",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 5.15,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0526,
+  "min_contact_static_margin_m": -0.0182,
+  "min_contact_dynamic_margin_m": -0.014,
+  "rocking_s": 0.046,
+  "contact_support_lost_s": 0.598,
+  "drive_wheel_airborne_s": 0.22,
+  "drive_wheel_airborne_max_episode_s": 0.14,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.14,
+   "lowtrac_total_s": 0.26,
+   "nod_max_deg": 5.11,
+   "pitch_up_max_deg": 2.24,
+   "pitch_gt1_s": 1.42,
+   "lidar_floor_hit_m": 2.07,
+   "goal_reached": true,
+   "t_cross": 8.07,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.2,
+   "x_goal": 5.55,
+   "sgn": 1,
+   "feat": "threshold13",
+   "yaw": 30
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 1.46
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.284,
+   "arm_joint": 3.982,
+   "head_pan_joint": 0.041,
+   "gripper_joint": 0.086
+  },
+  "battery_peak_A": 2.559,
+  "drive_ilim_time_s": 0.19,
+  "checks": [],
+  "wall_s": 6.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.028,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 0.853,
+   "peak_long_dec": 1.03,
+   "peak_lat_acc": 0.123,
+   "peak_yaw_rate": 0.414,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.24,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.11,
+    "ilim_longest_s": 0.07,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.164,
+    "peak_A": 1.953,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 2.559,
+   "max_tilt_deg": 5.15
+  }
+ },
+ {
+  "name": "ter_lip6_yaw0_v0.25",
+  "scenario": "ter_lip6_yaw0_v0.25",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 3.47,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0564,
+  "min_contact_static_margin_m": -0.0967,
+  "min_contact_dynamic_margin_m": -0.0729,
+  "rocking_s": 0.004,
+  "contact_support_lost_s": 0.776,
+  "drive_wheel_airborne_s": 0.072,
+  "drive_wheel_airborne_max_episode_s": 0.044,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.07,
+   "lowtrac_total_s": 0.18,
+   "nod_max_deg": 3.47,
+   "pitch_up_max_deg": 2.32,
+   "pitch_gt1_s": 1.06,
+   "lidar_floor_hit_m": 3.05,
+   "goal_reached": true,
+   "t_cross": 6.28,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.25,
+   "x_goal": 7.55,
+   "sgn": 1,
+   "feat": "lip6",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 3.84
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.037,
+   "lift_joint": 31.285,
+   "arm_joint": 1.552,
+   "head_pan_joint": 0.028,
+   "gripper_joint": 0.039
+  },
+  "battery_peak_A": 3.68,
+  "drive_ilim_time_s": 0.01,
+  "checks": [],
+  "wall_s": 7.3,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.019,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 0.63,
+   "peak_long_dec": 0.66,
+   "peak_lat_acc": 0.025,
+   "peak_yaw_rate": 0.107,
+   "left": {
+    "peak_Nm": 1.174,
+    "rms_Nm": 0.164,
+    "peak_A": 2.13,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.995,
+    "peak_frac_stall": 0.267
+   },
+   "right": {
+    "peak_Nm": 1.001,
+    "rms_Nm": 0.132,
+    "peak_A": 1.867,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.849,
+    "peak_frac_stall": 0.228
+   },
+   "battery_peak_A": 3.569,
+   "max_tilt_deg": 3.47
+  }
+ },
+ {
+  "name": "ter_lip6_yaw0_v0.20",
+  "scenario": "ter_lip6_yaw0_v0.20",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 3.72,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0518,
+  "min_contact_static_margin_m": -0.0192,
+  "min_contact_dynamic_margin_m": -0.0112,
+  "rocking_s": 0.08,
+  "contact_support_lost_s": 0.762,
+  "drive_wheel_airborne_s": 0.066,
+  "drive_wheel_airborne_max_episode_s": 0.036,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.06,
+   "lowtrac_total_s": 0.14,
+   "nod_max_deg": 3.72,
+   "pitch_up_max_deg": 2.36,
+   "pitch_gt1_s": 1.34,
+   "lidar_floor_hit_m": 2.85,
+   "goal_reached": true,
+   "t_cross": 7.67,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.2,
+   "x_goal": 7.55,
+   "sgn": 1,
+   "feat": "lip6",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 9.15
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.285,
+   "arm_joint": 0.655,
+   "head_pan_joint": 0.032,
+   "gripper_joint": 0.057
+  },
+  "battery_peak_A": 3.216,
+  "drive_ilim_time_s": 0.07,
+  "checks": [],
+  "wall_s": 6.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.022,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.746,
+   "peak_long_dec": 1.682,
+   "peak_lat_acc": 0.026,
+   "peak_yaw_rate": 0.171,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.175,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.04,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.141,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 3.166,
+   "max_tilt_deg": 3.72
+  }
+ },
+ {
+  "name": "ter_elev_enter_yaw0_v0.25",
+  "scenario": "ter_elev_enter_yaw0_v0.25",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 3.66,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0475,
+  "min_contact_static_margin_m": 0.0298,
+  "min_contact_dynamic_margin_m": 0.0143,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.502,
+  "drive_wheel_airborne_s": 0.144,
+  "drive_wheel_airborne_max_episode_s": 0.086,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.09,
+   "lowtrac_total_s": 0.16,
+   "nod_max_deg": 0.88,
+   "pitch_up_max_deg": 3.66,
+   "pitch_gt1_s": 0.9,
+   "lidar_floor_hit_m": 12.07,
+   "goal_reached": true,
+   "t_cross": 7.19,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.25,
+   "x_goal": 9.75,
+   "sgn": 1,
+   "feat": "elev_enter",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 5.4
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.284,
+   "arm_joint": 1.11,
+   "head_pan_joint": 0.042,
+   "gripper_joint": 0.08
+  },
+  "battery_peak_A": 3.894,
+  "drive_ilim_time_s": 0.24,
+  "checks": [],
+  "wall_s": 6.9,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.029,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 2.127,
+   "peak_long_dec": 2.322,
+   "peak_lat_acc": 0.052,
+   "peak_yaw_rate": 0.292,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.216,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.14,
+    "ilim_longest_s": 0.08,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.18,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.05,
+    "ilim_longest_s": 0.03,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 3.767,
+   "max_tilt_deg": 3.66
+  }
+ },
+ {
+  "name": "ter_elev_enter_yaw0_v0.20",
+  "scenario": "ter_elev_enter_yaw0_v0.20",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 3.71,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0437,
+  "min_contact_static_margin_m": 0.03,
+  "min_contact_dynamic_margin_m": 0.0184,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.488,
+  "drive_wheel_airborne_s": 0.158,
+  "drive_wheel_airborne_max_episode_s": 0.092,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.1,
+   "lowtrac_total_s": 0.17,
+   "nod_max_deg": 0.77,
+   "pitch_up_max_deg": 3.71,
+   "pitch_gt1_s": 1.17,
+   "lidar_floor_hit_m": 13.68,
+   "goal_reached": true,
+   "t_cross": 8.78,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.2,
+   "x_goal": 9.75,
+   "sgn": 1,
+   "feat": "elev_enter",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 7.36
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 31.284,
+   "arm_joint": 0.817,
+   "head_pan_joint": 0.041,
+   "gripper_joint": 0.069
+  },
+  "battery_peak_A": 3.468,
+  "drive_ilim_time_s": 0.29,
+  "checks": [],
+  "wall_s": 7.1,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.028,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.727,
+   "peak_long_dec": 2.219,
+   "peak_lat_acc": 0.037,
+   "peak_yaw_rate": 0.376,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.216,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.14,
+    "ilim_longest_s": 0.07,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.193,
+    "peak_A": 2.138,
+    "ilim_time_s": 0.09,
+    "ilim_longest_s": 0.05,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 3.44,
+   "max_tilt_deg": 3.71
+  }
+ },
+ {
+  "name": "psh_step_high_reach_0_F4",
+  "scenario": "psh_step_high_reach_0_F4",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.63,
+  "min_static_margin_m": 0.0866,
+  "min_dynamic_margin_m": 0.0217,
+  "min_contact_static_margin_m": -0.0126,
+  "min_contact_dynamic_margin_m": -0.022,
+  "rocking_s": 2.284,
+  "contact_support_lost_s": 1.016,
+  "drive_wheel_airborne_s": 0.054,
+  "drive_wheel_airborne_max_episode_s": 0.054,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.08,
+   "lowtrac_total_s": 0.12,
+   "nod_max_deg": 4.63,
+   "pitch_up_max_deg": 0.92,
+   "pitch_gt1_s": 3.03,
+   "lidar_floor_hit_m": 2.28,
+   "tcp_disp_mm": 87.0,
+   "tilt_under_push_deg": 4.63,
+   "rocked": true,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 4.0,
+   "dir": "0",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.047,
+   "right_wheel_joint": 0.932,
+   "lift_joint": 38.318,
+   "arm_joint": 0.733,
+   "head_pan_joint": 0.012,
+   "gripper_joint": 0.102
+  },
+  "battery_peak_A": 0.706,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.9,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.008,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.185,
+   "peak_long_dec": 1.121,
+   "peak_lat_acc": 0.007,
+   "peak_yaw_rate": 0.066,
+   "left": {
+    "peak_Nm": 1.047,
+    "rms_Nm": 0.12,
+    "peak_A": 1.426,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.887,
+    "peak_frac_stall": 0.238
+   },
+   "right": {
+    "peak_Nm": 0.932,
+    "rms_Nm": 0.213,
+    "peak_A": 1.296,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.79,
+    "peak_frac_stall": 0.212
+   },
+   "battery_peak_A": 0.706,
+   "max_tilt_deg": 4.63
+  }
+ },
+ {
+  "name": "psh_step_high_reach_0_F7",
+  "scenario": "psh_step_high_reach_0_F7",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 5.09,
+  "min_static_margin_m": 0.0866,
+  "min_dynamic_margin_m": 0.0208,
+  "min_contact_static_margin_m": -0.0132,
+  "min_contact_dynamic_margin_m": -0.0311,
+  "rocking_s": 2.692,
+  "contact_support_lost_s": 0.646,
+  "drive_wheel_airborne_s": 0.186,
+  "drive_wheel_airborne_max_episode_s": 0.13,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.11,
+   "lowtrac_total_s": 0.21,
+   "nod_max_deg": 5.09,
+   "pitch_up_max_deg": 0.93,
+   "pitch_gt1_s": 3.17,
+   "lidar_floor_hit_m": 2.08,
+   "tcp_disp_mm": 159.0,
+   "tilt_under_push_deg": 5.09,
+   "rocked": true,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 7.0,
+   "dir": "0",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.097,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 2.286,
+   "head_pan_joint": 0.018,
+   "gripper_joint": 0.189
+  },
+  "battery_peak_A": 0.73,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.2,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.013,
+   "gripper_joint": 0.003
+  },
+  "extras": {
+   "peak_long_acc": 2.257,
+   "peak_long_dec": 2.058,
+   "peak_lat_acc": 0.258,
+   "peak_yaw_rate": 1.096,
+   "left": {
+    "peak_Nm": 1.097,
+    "rms_Nm": 0.168,
+    "peak_A": 1.507,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.929,
+    "peak_frac_stall": 0.249
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.366,
+    "peak_A": 1.515,
+    "ilim_time_s": 0.05,
+    "ilim_longest_s": 0.05,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.73,
+   "max_tilt_deg": 5.08
+  }
+ },
+ {
+  "name": "psh_step_high_reach_0",
+  "scenario": "psh_step_high_reach_0",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 5.73,
+  "min_static_margin_m": 0.0866,
+  "min_dynamic_margin_m": 0.009,
+  "min_contact_static_margin_m": -0.0156,
+  "min_contact_dynamic_margin_m": -0.0593,
+  "rocking_s": 2.044,
+  "contact_support_lost_s": 1.266,
+  "drive_wheel_airborne_s": 0.686,
+  "drive_wheel_airborne_max_episode_s": 0.33,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.33,
+   "lowtrac_total_s": 0.72,
+   "nod_max_deg": 5.72,
+   "pitch_up_max_deg": 0.91,
+   "pitch_gt1_s": 3.17,
+   "lidar_floor_hit_m": 1.85,
+   "tcp_disp_mm": 413.4,
+   "tilt_under_push_deg": 5.73,
+   "rocked": true,
+   "final_tilt_deg": 0.28,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "0",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 38.318,
+   "arm_joint": 7.373,
+   "head_pan_joint": 0.027,
+   "gripper_joint": 0.312
+  },
+  "battery_peak_A": 0.766,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.8,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.018,
+   "gripper_joint": 0.004
+  },
+  "extras": {
+   "peak_long_acc": 3.086,
+   "peak_long_dec": 4.307,
+   "peak_lat_acc": 1.139,
+   "peak_yaw_rate": 2.43,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.24,
+    "peak_A": 1.568,
+    "ilim_time_s": 0.02,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.51,
+    "peak_A": 1.672,
+    "ilim_time_s": 0.21,
+    "ilim_longest_s": 0.2,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.724,
+   "max_tilt_deg": 5.72
+  }
+ },
+ {
+  "name": "ter_elev_exit_yaw0_v0.25",
+  "scenario": "ter_elev_exit_yaw0_v0.25",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.89,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0459,
+  "min_contact_static_margin_m": -0.0194,
+  "min_contact_dynamic_margin_m": -0.0327,
+  "rocking_s": 0.136,
+  "contact_support_lost_s": 0.372,
+  "drive_wheel_airborne_s": 0.098,
+  "drive_wheel_airborne_max_episode_s": 0.042,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.06,
+   "lowtrac_total_s": 0.2,
+   "nod_max_deg": 4.89,
+   "pitch_up_max_deg": 0.57,
+   "pitch_gt1_s": 0.91,
+   "lidar_floor_hit_m": 2.16,
+   "goal_reached": true,
+   "t_cross": 6.24,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.25,
+   "x_goal": 8.45,
+   "sgn": -1,
+   "feat": "elev_exit",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 6.0
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.101,
+   "lift_joint": 31.282,
+   "arm_joint": 1.008,
+   "head_pan_joint": 0.032,
+   "gripper_joint": 0.064
+  },
+  "battery_peak_A": 2.482,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 6.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.022,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.945,
+   "peak_long_dec": 1.38,
+   "peak_lat_acc": 0.073,
+   "peak_yaw_rate": 0.176,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.154,
+    "peak_A": 1.704,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 0.834,
+    "rms_Nm": 0.123,
+    "peak_A": 1.448,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.707,
+    "peak_frac_stall": 0.19
+   },
+   "battery_peak_A": 2.456,
+   "max_tilt_deg": 4.87
+  }
+ },
+ {
+  "name": "ter_elev_exit_yaw0_v0.20",
+  "scenario": "ter_elev_exit_yaw0_v0.20",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.81,
+  "min_static_margin_m": 0.0774,
+  "min_dynamic_margin_m": 0.0531,
+  "min_contact_static_margin_m": -0.0194,
+  "min_contact_dynamic_margin_m": -0.0241,
+  "rocking_s": 0.14,
+  "contact_support_lost_s": 0.306,
+  "drive_wheel_airborne_s": 0.058,
+  "drive_wheel_airborne_max_episode_s": 0.036,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.05,
+   "lowtrac_total_s": 0.12,
+   "nod_max_deg": 4.81,
+   "pitch_up_max_deg": 0.57,
+   "pitch_gt1_s": 1.08,
+   "lidar_floor_hit_m": 2.2,
+   "goal_reached": true,
+   "t_cross": 7.59,
+   "final_tilt_deg": 0.19
+  },
+  "params": {
+   "v": 0.2,
+   "x_goal": 8.45,
+   "sgn": -1,
+   "feat": "elev_exit",
+   "yaw": 0
+  },
+  "mods": {},
+  "stepper_min_sf": {
+   "arm_joint": 15.17
+  },
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 0.877,
+   "lift_joint": 31.282,
+   "arm_joint": 0.399,
+   "head_pan_joint": 0.031,
+   "gripper_joint": 0.063
+  },
+  "battery_peak_A": 2.048,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 6.2,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.021,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.215,
+   "peak_long_dec": 1.067,
+   "peak_lat_acc": 0.033,
+   "peak_yaw_rate": 0.104,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.138,
+    "peak_A": 1.746,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 0.877,
+    "rms_Nm": 0.111,
+    "peak_A": 1.244,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.743,
+    "peak_frac_stall": 0.199
+   },
+   "battery_peak_A": 2.048,
+   "max_tilt_deg": 4.8
+  }
+ },
+ {
+  "name": "psh_step_raised090_0",
+  "scenario": "psh_step_raised090_0",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 5.5,
+  "min_static_margin_m": 0.0747,
+  "min_dynamic_margin_m": 0.0247,
+  "min_contact_static_margin_m": -0.0142,
+  "min_contact_dynamic_margin_m": -0.0398,
+  "rocking_s": 2.616,
+  "contact_support_lost_s": 0.732,
+  "drive_wheel_airborne_s": 0.346,
+  "drive_wheel_airborne_max_episode_s": 0.238,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.24,
+   "lowtrac_total_s": 0.41,
+   "nod_max_deg": 5.5,
+   "pitch_up_max_deg": 0.94,
+   "pitch_gt1_s": 3.18,
+   "lidar_floor_hit_m": 1.92,
+   "tcp_disp_mm": 176.6,
+   "tilt_under_push_deg": 5.5,
+   "rocked": true,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "0",
+   "pose": "raised090"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.18,
+   "lift_joint": 37.959,
+   "arm_joint": 5.889,
+   "head_pan_joint": 0.021,
+   "gripper_joint": 0.122
+  },
+  "battery_peak_A": 0.607,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.5,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.015,
+   "gripper_joint": 0.002
+  },
+  "extras": {
+   "peak_long_acc": 2.95,
+   "peak_long_dec": 3.068,
+   "peak_lat_acc": 0.68,
+   "peak_yaw_rate": 1.861,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.163,
+    "peak_A": 1.589,
+    "ilim_time_s": 0.03,
+    "ilim_longest_s": 0.02,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.291,
+    "peak_A": 1.6,
+    "ilim_time_s": 0.07,
+    "ilim_longest_s": 0.06,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "battery_peak_A": 0.607,
+   "max_tilt_deg": 5.5
+  }
+ },
+ {
+  "name": "psh_step_travel045_0",
+  "scenario": "psh_step_travel045_0",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 4.64,
+  "min_static_margin_m": 0.0757,
+  "min_dynamic_margin_m": 0.0297,
+  "min_contact_static_margin_m": -0.0177,
+  "min_contact_dynamic_margin_m": -0.0261,
+  "rocking_s": 2.66,
+  "contact_support_lost_s": 0.576,
+  "drive_wheel_airborne_s": 0.088,
+  "drive_wheel_airborne_max_episode_s": 0.062,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.09,
+   "lowtrac_total_s": 0.12,
+   "nod_max_deg": 4.64,
+   "pitch_up_max_deg": 0.91,
+   "pitch_gt1_s": 3.05,
+   "lidar_floor_hit_m": 2.28,
+   "tcp_disp_mm": 43.1,
+   "tilt_under_push_deg": 4.64,
+   "rocked": true,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "0",
+   "pose": "travel045"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 1.18,
+   "right_wheel_joint": 1.172,
+   "lift_joint": 37.814,
+   "arm_joint": 0.961,
+   "head_pan_joint": 0.024,
+   "gripper_joint": 0.052
+  },
+  "battery_peak_A": 0.669,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 3.0,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.017,
+   "gripper_joint": 0.001
+  },
+  "extras": {
+   "peak_long_acc": 1.164,
+   "peak_long_dec": 1.096,
+   "peak_lat_acc": 0.021,
+   "peak_yaw_rate": 0.289,
+   "left": {
+    "peak_Nm": 1.18,
+    "rms_Nm": 0.125,
+    "peak_A": 1.537,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 1.0,
+    "peak_frac_stall": 0.268
+   },
+   "right": {
+    "peak_Nm": 1.172,
+    "rms_Nm": 0.26,
+    "peak_A": 1.631,
+    "ilim_time_s": 0.01,
+    "ilim_longest_s": 0.01,
+    "stall_watchdog_proxy_s": 0.01,
+    "peak_frac_ilim": 0.993,
+    "peak_frac_stall": 0.266
+   },
+   "battery_peak_A": 0.669,
+   "max_tilt_deg": 4.64
+  }
+ },
+ {
+  "name": "psh_step_high_reach_270",
+  "scenario": "psh_step_high_reach_270",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.44,
+  "min_static_margin_m": 0.089,
+  "min_dynamic_margin_m": 0.0817,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0255,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.0,
+  "drive_wheel_airborne_s": 0.0,
+  "drive_wheel_airborne_max_episode_s": 0.0,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.0,
+   "lowtrac_total_s": 0.0,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.36,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 5.8,
+   "tilt_under_push_deg": 0.36,
+   "rocked": false,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "270",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.179,
+   "right_wheel_joint": 0.216,
+   "lift_joint": 38.318,
+   "arm_joint": 12.005,
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.019
+  },
+  "battery_peak_A": 0.411,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.7,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.003,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.05,
+   "peak_long_dec": 0.06,
+   "peak_lat_acc": 0.0,
+   "peak_yaw_rate": 0.023,
+   "left": {
+    "peak_Nm": 0.176,
+    "rms_Nm": 0.092,
+    "peak_A": 0.245,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.149,
+    "peak_frac_stall": 0.04
+   },
+   "right": {
+    "peak_Nm": 0.213,
+    "rms_Nm": 0.093,
+    "peak_A": 0.296,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.181,
+    "peak_frac_stall": 0.048
+   },
+   "battery_peak_A": 0.399,
+   "max_tilt_deg": 0.44
+  }
+ },
+ {
+  "name": "psh_step_high_reach_90",
+  "scenario": "psh_step_high_reach_90",
+  "error": null,
+  "passed": true,
+  "tier": "pass",
+  "tipped": false,
+  "max_tilt_deg": 0.44,
+  "min_static_margin_m": 0.0883,
+  "min_dynamic_margin_m": 0.0792,
+  "min_contact_static_margin_m": 0.0326,
+  "min_contact_dynamic_margin_m": 0.0255,
+  "rocking_s": 0.0,
+  "contact_support_lost_s": 0.0,
+  "drive_wheel_airborne_s": 0.0,
+  "drive_wheel_airborne_max_episode_s": 0.0,
+  "contact_counts": {},
+  "marks": {
+   "lowtrac_max_s": 0.0,
+   "lowtrac_total_s": 0.0,
+   "nod_max_deg": 0.0,
+   "pitch_up_max_deg": 0.36,
+   "pitch_gt1_s": 0.0,
+   "lidar_floor_hit_m": null,
+   "tcp_disp_mm": 6.5,
+   "tilt_under_push_deg": 0.34,
+   "rocked": false,
+   "final_tilt_deg": 0.29,
+   "goal_reached": true
+  },
+  "params": {
+   "kind": "step",
+   "F": 10.0,
+   "dir": "90",
+   "pose": "high_reach"
+  },
+  "mods": {},
+  "stepper_min_sf": {},
+  "stepper_stalls": {},
+  "actuator_max_abs_force": {
+   "left_wheel_joint": 0.212,
+   "right_wheel_joint": 0.18,
+   "lift_joint": 38.318,
+   "arm_joint": 12.505,
+   "head_pan_joint": 0.004,
+   "gripper_joint": 0.019
+  },
+  "battery_peak_A": 0.413,
+  "drive_ilim_time_s": 0.0,
+  "checks": [],
+  "wall_s": 2.7,
+  "servo_max_load_frac": {
+   "head_pan_joint": 0.003,
+   "gripper_joint": 0.0
+  },
+  "extras": {
+   "peak_long_acc": 0.05,
+   "peak_long_dec": 0.06,
+   "peak_lat_acc": 0.0,
+   "peak_yaw_rate": 0.024,
+   "left": {
+    "peak_Nm": 0.208,
+    "rms_Nm": 0.094,
+    "peak_A": 0.292,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.176,
+    "peak_frac_stall": 0.047
+   },
+   "right": {
+    "peak_Nm": 0.178,
+    "rms_Nm": 0.094,
+    "peak_A": 0.247,
+    "ilim_time_s": 0.0,
+    "ilim_longest_s": 0.0,
+    "stall_watchdog_proxy_s": 0.0,
+    "peak_frac_ilim": 0.15,
+    "peak_frac_stall": 0.04
+   },
+   "battery_peak_A": 0.4,
+   "max_tilt_deg": 0.44
+  }
+ }
+]

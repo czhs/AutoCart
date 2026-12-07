@@ -1,0 +1,743 @@
+[
+ {
+  "name": "flip_swingmin_0.35kg",
+  "peak_demand": {
+   "elbow": 0.15,
+   "pan": 0.0,
+   "lift": 26.352,
+   "arm": 0.231,
+   "wheel": 0.074
+  },
+  "sf": {
+   "elbow": 5.13,
+   "pan": 2526.01,
+   "lift": 4.06,
+   "arm": 25.11,
+   "wheel": 23.59
+  },
+  "track_err": {
+   "elbow": 3.47,
+   "pan": 0.0,
+   "lift": 0.13,
+   "arm": 0.08
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 11.51,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.12,
+  "case": "elbow flip 0->180->0 lift 0.42 arm 0.0 item 0.35 kg grip 16.0 N mu 0.64 150 deg/s 10.0 rad/s2 DEMAND",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "flip_swingmin_0.5kg",
+  "peak_demand": {
+   "elbow": 0.202,
+   "pan": 0.001,
+   "lift": 27.823,
+   "arm": 0.141,
+   "wheel": 0.111
+  },
+  "sf": {
+   "elbow": 3.82,
+   "pan": 1375.64,
+   "lift": 3.85,
+   "arm": 41.12,
+   "wheel": 15.79
+  },
+  "track_err": {
+   "elbow": 3.56,
+   "pan": 0.0,
+   "lift": 0.14,
+   "arm": 0.05
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 11.54,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.12,
+  "case": "elbow flip 0->180->0 lift 0.42 arm 0.0 item 0.5 kg grip 16.0 N mu 0.64 150 deg/s 10.0 rad/s2 DEMAND",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "flip_top_armout_0.5kg",
+  "peak_demand": {
+   "elbow": 0.191,
+   "pan": 0.001,
+   "lift": 27.824,
+   "arm": 0.146,
+   "wheel": 0.17
+  },
+  "sf": {
+   "elbow": 4.03,
+   "pan": 1108.19,
+   "lift": 3.85,
+   "arm": 39.73,
+   "wheel": 10.29
+  },
+  "track_err": {
+   "elbow": 3.56,
+   "pan": 0.0,
+   "lift": 0.14,
+   "arm": 0.05
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 11.54,
+  "item_dropped": false,
+  "base_x": 0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.13,
+  "case": "elbow flip 0->180->0 lift 0.96 arm 0.339 item 0.5 kg grip 16.0 N mu 0.64 150 deg/s 10.0 rad/s2 DEMAND",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "flip_empty",
+  "peak_demand": {
+   "elbow": 0.055,
+   "pan": 0.0,
+   "lift": 22.859,
+   "arm": 0.325,
+   "wheel": 0.013
+  },
+  "sf": {
+   "elbow": 13.95,
+   "pan": 15235.12,
+   "lift": 4.68,
+   "arm": 17.82,
+   "wheel": 130.75
+  },
+  "track_err": {
+   "elbow": 3.33,
+   "pan": 0.0,
+   "lift": 0.11,
+   "arm": 0.11
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.09,
+  "tilt_max_deg": 0.1,
+  "case": "elbow flip 0->180->0 lift 0.6 arm 0.209 item 0.0 kg grip 16.0 N mu 0.64 150 deg/s 10.0 rad/s2 DEMAND",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "flip_0.35kg_CAPPED",
+  "peak_demand": {
+   "elbow": 0.148,
+   "pan": 0.0,
+   "lift": 26.352,
+   "arm": 0.228,
+   "wheel": 0.1
+  },
+  "sf": {
+   "elbow": 5.22,
+   "pan": 2104.49,
+   "lift": 4.06,
+   "arm": 25.49,
+   "wheel": 17.53
+  },
+  "track_err": {
+   "elbow": 3.48,
+   "pan": 0.0,
+   "lift": 0.13,
+   "arm": 0.07
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 11.5,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.12,
+  "case": "elbow flip 0->180->0 lift 0.6 arm 0.209 item 0.35 kg grip 16.0 N mu 0.64 150 deg/s 10.0 rad/s2 CAPPED (0.90 N*m)",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "flip_0.5kg_CAPPED",
+  "peak_demand": {
+   "elbow": 0.197,
+   "pan": 0.001,
+   "lift": 27.824,
+   "arm": 0.144,
+   "wheel": 0.148
+  },
+  "sf": {
+   "elbow": 3.91,
+   "pan": 1164.25,
+   "lift": 3.85,
+   "arm": 40.15,
+   "wheel": 11.8
+  },
+  "track_err": {
+   "elbow": 3.56,
+   "pan": 0.0,
+   "lift": 0.14,
+   "arm": 0.05
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 11.54,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.13,
+  "case": "elbow flip 0->180->0 lift 0.6 arm 0.209 item 0.5 kg grip 16.0 N mu 0.64 150 deg/s 10.0 rad/s2 CAPPED (0.90 N*m)",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "flip_0.35kg_grip_mu0.40",
+  "peak_demand": {
+   "elbow": 0.15,
+   "pan": 0.0,
+   "lift": 26.352,
+   "arm": 0.234,
+   "wheel": 0.099
+  },
+  "sf": {
+   "elbow": 5.13,
+   "pan": 2098.7,
+   "lift": 4.06,
+   "arm": 24.74,
+   "wheel": 17.71
+  },
+  "track_err": {
+   "elbow": 3.47,
+   "pan": 0.0,
+   "lift": 0.13,
+   "arm": 0.08
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 11.66,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.12,
+  "case": "elbow flip 0->180->0 lift 0.6 arm 0.209 item 0.35 kg grip 16.0 N mu 0.4 150 deg/s 10.0 rad/s2 DEMAND",
+  "elbow_reached_deg": 180.0
+ },
+ {
+  "name": "lift_arm_0.5kg_DEMAND",
+  "peak_demand": {
+   "elbow": 0.008,
+   "pan": 0.0,
+   "lift": 31.42,
+   "arm": 4.173,
+   "wheel": 0.013
+  },
+  "sf": {
+   "elbow": 91.75,
+   "pan": 4153.52,
+   "lift": 3.41,
+   "arm": 1.39,
+   "wheel": 136.99
+  },
+  "track_err": {
+   "elbow": 0.02,
+   "pan": 0.0,
+   "lift": 0.48,
+   "arm": 1.71
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 0.13,
+  "item_dropped": false,
+  "base_x": 0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.1,
+  "case": "lift 0.30->0.96 @12 mm/s (50 mm/s2), arm 0->0.209->0 @50 mm/s 0.2 m/s2 at the top, lift ->0.45, elbow 0, item 0.5 kg, arm drag 2.6 N DEMAND"
+ },
+ {
+  "name": "lift_arm_0.5kg_CAPPED",
+  "peak_demand": {
+   "elbow": 0.008,
+   "pan": 0.0,
+   "lift": 31.42,
+   "arm": 4.173,
+   "wheel": 0.013
+  },
+  "sf": {
+   "elbow": 91.75,
+   "pan": 4153.52,
+   "lift": 3.41,
+   "arm": 1.39,
+   "wheel": 136.99
+  },
+  "track_err": {
+   "elbow": 0.02,
+   "pan": 0.0,
+   "lift": 0.48,
+   "arm": 1.71
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 0.13,
+  "item_dropped": false,
+  "base_x": 0.0,
+  "tilt_end_deg": 0.1,
+  "tilt_max_deg": 0.1,
+  "case": "lift 0.30->0.96 @12 mm/s (50 mm/s2), arm 0->0.209->0 @50 mm/s 0.2 m/s2 at the top, lift ->0.45, elbow 0, item 0.5 kg, arm drag 2.6 N CAPPED"
+ },
+ {
+  "name": "arm_full_elbow180_DEMAND",
+  "peak_demand": {
+   "elbow": 0.004,
+   "pan": 0.0,
+   "lift": 22.863,
+   "arm": 3.878,
+   "wheel": 0.009
+  },
+  "sf": {
+   "elbow": 218.01,
+   "pan": 7569.33,
+   "lift": 4.68,
+   "arm": 1.5,
+   "wheel": 192.6
+  },
+  "track_err": {
+   "elbow": 0.01,
+   "pan": 0.0,
+   "lift": 0.11,
+   "arm": 1.59
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.09,
+  "tilt_max_deg": 0.09,
+  "case": "arm 0->0.339->0 @50 mm/s with the elbow at 180 (drop positions), DEMAND"
+ },
+ {
+  "name": "pan_DEMAND",
+  "peak_demand": {
+   "elbow": 0.0,
+   "pan": 0.32,
+   "lift": 22.868,
+   "arm": 0.008,
+   "wheel": 0.003
+  },
+  "sf": {
+   "elbow": 3056.36,
+   "pan": 2.41,
+   "lift": 4.68,
+   "arm": 697.49,
+   "wheel": 530.93
+  },
+  "track_err": {
+   "elbow": 0.0,
+   "pan": 5.22,
+   "lift": 0.11,
+   "arm": 0.0
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.09,
+  "tilt_max_deg": 0.09,
+  "case": "pan 0->+117->-117->0 at 90 deg/s 3 rad/s2 (contract defaults), DEMAND"
+ },
+ {
+  "name": "pan_CAPPED",
+  "peak_demand": {
+   "elbow": 0.0,
+   "pan": 0.32,
+   "lift": 22.868,
+   "arm": 0.008,
+   "wheel": 0.003
+  },
+  "sf": {
+   "elbow": 3056.36,
+   "pan": 2.41,
+   "lift": 4.68,
+   "arm": 697.49,
+   "wheel": 530.93
+  },
+  "track_err": {
+   "elbow": 0.0,
+   "pan": 5.22,
+   "lift": 0.11,
+   "arm": 0.0
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": -0.0,
+  "tilt_end_deg": 0.09,
+  "tilt_max_deg": 0.09,
+  "case": "pan 0->+117->-117->0 at 90 deg/s 3 rad/s2 (contract defaults), CAPPED"
+ },
+ {
+  "name": "flat_0.35_ramp_brake",
+  "peak_demand": {
+   "elbow": 0.007,
+   "pan": 0.001,
+   "lift": 22.854,
+   "arm": 0.002,
+   "wheel": 0.486
+  },
+  "sf": {
+   "elbow": 104.94,
+   "pan": 871.74,
+   "lift": 4.68,
+   "arm": 2727.22,
+   "wheel": 3.6
+  },
+  "track_err": {
+   "elbow": 0.02,
+   "pan": 0.0,
+   "lift": 0.11,
+   "arm": 0.0
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.656,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 0.12,
+  "case": "drive flat mu 1.0 v 0.35 yaw 0 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.5,
+  "reached": true
+ },
+ {
+  "name": "flat_0.35_coast",
+  "peak_demand": {
+   "elbow": 0.007,
+   "pan": 0.001,
+   "lift": 22.854,
+   "arm": 0.002,
+   "wheel": 0.486
+  },
+  "sf": {
+   "elbow": 104.94,
+   "pan": 872.62,
+   "lift": 4.68,
+   "arm": 2658.29,
+   "wheel": 3.6
+  },
+  "track_err": {
+   "elbow": 0.02,
+   "pan": 0.0,
+   "lift": 0.11,
+   "arm": 0.0
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.894,
+  "tilt_end_deg": 0.05,
+  "tilt_max_deg": 0.12,
+  "case": "drive flat mu 1.0 v 0.35 yaw 0 lift 0.35 elbow 180 item 0.0 brake coast",
+  "travelled_m": 1.5,
+  "reached": true
+ },
+ {
+  "name": "sill13_v0.20",
+  "peak_demand": {
+   "elbow": 0.161,
+   "pan": 0.077,
+   "lift": 37.68,
+   "arm": 3.241,
+   "wheel": 1.75
+  },
+  "sf": {
+   "elbow": 4.79,
+   "pan": 10.0,
+   "lift": 2.84,
+   "arm": 1.79,
+   "wheel": 1.0
+  },
+  "track_err": {
+   "elbow": 0.18,
+   "pan": 0.08,
+   "lift": 0.15,
+   "arm": 0.96
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.21,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.652,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 4.08,
+  "case": "drive sill mu 1.0 v 0.2 yaw 0 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.6,
+  "reached": true
+ },
+ {
+  "name": "sill13_v0.30",
+  "peak_demand": {
+   "elbow": 0.126,
+   "pan": 0.041,
+   "lift": 47.53,
+   "arm": 2.91,
+   "wheel": 1.506
+  },
+  "sf": {
+   "elbow": 6.13,
+   "pan": 18.61,
+   "lift": 2.25,
+   "arm": 1.99,
+   "wheel": 1.16
+  },
+  "track_err": {
+   "elbow": 0.15,
+   "pan": 0.05,
+   "lift": 0.15,
+   "arm": 0.42
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.715,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 4.54,
+  "case": "drive sill mu 1.0 v 0.3 yaw 0 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.6,
+  "reached": true
+ },
+ {
+  "name": "lip6_v0.20",
+  "peak_demand": {
+   "elbow": 0.076,
+   "pan": 0.027,
+   "lift": 33.819,
+   "arm": 0.139,
+   "wheel": 1.221
+  },
+  "sf": {
+   "elbow": 10.16,
+   "pan": 28.11,
+   "lift": 3.16,
+   "arm": 41.58,
+   "wheel": 1.43
+  },
+  "track_err": {
+   "elbow": 0.1,
+   "pan": 0.03,
+   "lift": 0.13,
+   "arm": 0.04
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.652,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 1.99,
+  "case": "drive lip mu 1.0 v 0.2 yaw 0 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.2,
+  "reached": true
+ },
+ {
+  "name": "elev_mu0.5_v0.25_straight",
+  "peak_demand": {
+   "elbow": 0.091,
+   "pan": 0.031,
+   "lift": 41.77,
+   "arm": 0.233,
+   "wheel": 1.75
+  },
+  "sf": {
+   "elbow": 8.43,
+   "pan": 24.81,
+   "lift": 2.56,
+   "arm": 24.88,
+   "wheel": 1.0
+  },
+  "track_err": {
+   "elbow": 0.1,
+   "pan": 0.04,
+   "lift": 0.15,
+   "arm": 0.06
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.01,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.83,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 3.26,
+  "case": "drive elev mu 0.5 v 0.25 yaw 0 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.2,
+  "reached": true
+ },
+ {
+  "name": "elev_mu0.5_v0.25_15deg",
+  "peak_demand": {
+   "elbow": 0.184,
+   "pan": 0.041,
+   "lift": 34.837,
+   "arm": 4.068,
+   "wheel": 1.607
+  },
+  "sf": {
+   "elbow": 4.19,
+   "pan": 18.66,
+   "lift": 3.07,
+   "arm": 1.43,
+   "wheel": 1.09
+  },
+  "track_err": {
+   "elbow": 0.12,
+   "pan": 0.06,
+   "lift": 0.13,
+   "arm": 1.11
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.804,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 3.16,
+  "case": "drive elev mu 0.5 v 0.25 yaw 15 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.2,
+  "reached": true
+ },
+ {
+  "name": "elev_mu0.5_v0.25_-15deg",
+  "peak_demand": {
+   "elbow": 0.078,
+   "pan": 0.042,
+   "lift": 33.911,
+   "arm": 3.854,
+   "wheel": 1.683
+  },
+  "sf": {
+   "elbow": 9.81,
+   "pan": 18.16,
+   "lift": 3.16,
+   "arm": 1.5,
+   "wheel": 1.04
+  },
+  "track_err": {
+   "elbow": 0.11,
+   "pan": 0.05,
+   "lift": 0.13,
+   "arm": 1.08
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.803,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 3.15,
+  "case": "drive elev mu 0.5 v 0.25 yaw -15 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.2,
+  "reached": true
+ },
+ {
+  "name": "elev_mu0.5_v0.30_15deg",
+  "peak_demand": {
+   "elbow": 0.171,
+   "pan": 0.046,
+   "lift": 38.442,
+   "arm": 4.642,
+   "wheel": 1.69
+  },
+  "sf": {
+   "elbow": 4.49,
+   "pan": 16.79,
+   "lift": 2.78,
+   "arm": 1.25,
+   "wheel": 1.04
+  },
+  "track_err": {
+   "elbow": 0.11,
+   "pan": 0.07,
+   "lift": 0.14,
+   "arm": 1.33
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.838,
+  "tilt_end_deg": 0.06,
+  "tilt_max_deg": 3.18,
+  "case": "drive elev mu 0.5 v 0.3 yaw 15 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.201,
+  "reached": true
+ },
+ {
+  "name": "ramp_1in12_v0.20",
+  "peak_demand": {
+   "elbow": 0.044,
+   "pan": 0.006,
+   "lift": 22.913,
+   "arm": 0.013,
+   "wheel": 0.397
+  },
+  "sf": {
+   "elbow": 17.39,
+   "pan": 131.34,
+   "lift": 4.67,
+   "arm": 439.65,
+   "wheel": 4.41
+  },
+  "track_err": {
+   "elbow": 0.04,
+   "pan": 0.01,
+   "lift": 0.11,
+   "arm": 0.0
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": null,
+  "item_dropped": false,
+  "base_x": 1.551,
+  "tilt_end_deg": 4.86,
+  "tilt_max_deg": 4.88,
+  "case": "drive ramp mu 1.0 v 0.2 yaw 0 lift 0.35 elbow 180 item 0.0 brake ramp",
+  "travelled_m": 1.5,
+  "reached": true
+ },
+ {
+  "name": "estop_top_0.5kg",
+  "peak_demand": {
+   "elbow": 0.0,
+   "pan": 0.0,
+   "lift": 0.0,
+   "arm": 0.0,
+   "wheel": 0.0
+  },
+  "sf": {
+   "elbow": null,
+   "pan": null,
+   "lift": null,
+   "arm": null,
+   "wheel": null
+  },
+  "track_err": {
+   "elbow": 92.68,
+   "pan": 0.09,
+   "lift": 0.14,
+   "arm": 0.03
+  },
+  "track_units": "deg (elbow, pan) / mm (lift, arm)",
+  "t_at_ilim_s": 0.0,
+  "item_slip_mm": 0.26,
+  "item_dropped": false,
+  "base_x": -0.033,
+  "tilt_end_deg": 0.11,
+  "tilt_max_deg": 0.12,
+  "case": "e-stop power cut at lift 0.96 / arm 0.209 / elbow 0 with 0.5 kg: screw self-lock frictionloss 30 N, actuators limp, wheels coast",
+  "lift_drift_mm": -0.0
+ }
+]

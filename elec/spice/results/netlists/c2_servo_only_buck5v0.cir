@@ -1,0 +1,190 @@
+* AutoCart rev C - CHECK 2: motor-start / reversal inrush on the 12.8 V system, relay-close (ARM) inrush,
+* DRV8871 current regulation, DFR1015 + both SER0044 servos, GPIO35 false-ESTOP margin, logic ground shift.
+* Values: electrical_design.md rev C sections 2, 3, 7, 9, 10 (F1 15 A, F2 7.5 A, F3 5 A, F4 3 A, F6 5 A,
+* 14/18/20/22 AWG runs, 220 uF per DRV VM, 470 uF TMC VM, 220 uF buck in, 470 uF buck out,
+* 470 uF gripper board, 1000 uF head header, 0.125 ohm servo loop (rev C1), DRV8871 ILIM 30k -> 2.13 A).
+* FIT0185 electrical model from vendor data: 12 V, stall 7 A -> R = 1.71 ohm, no-load 0.35 A, 83 rpm x 131.
+*   Ke = Kt = 0.0100 V.s/rad (motor shaft); J_total(motor shaft) ~ 2e-6 kg.m2 (rotor + half of 12.3 kg reflected)
+*   -> back-EMF capacitor C_eq = J/Ke^2 = 0.02 F, friction R_eq = 11.4 V / 0.35 A = 32.6 ohm.
+* DRV8871 model: averaged H-bridge (out = s*VM, s = dir*pwm*en), Rds(HS+LS) 0.565 ohm,
+* current regulation = brake (slow decay) when |I| > ITRIP, re-enable at 0.96*ITRIP (~25 us at stall = tOFF).
+*BEGIN_PARAMS
+.param VOC=12.4 RBAT=0.1 ITRIP=2.32 DIR0=0 DIRL=0 DIRR=0 VEMF0=0 TSTART=5m DUTY=0.97 TREL=5m RELAY_INIT=1 SERVO_STALL=1 LM=1.5m TSTOP=60m VBUCK=5.0
+*END_PARAMS
+
+.model SCHOP SW(VT={ITRIP*0.98} VH={ITRIP*0.02} RON=1m ROFF=1e6)
+.model SREL SW(VT=0.5 VH=0.1 RON=1m ROFF=1e8)
+.model SSRV SW(VT=0.5 VH=0.1 RON=1m ROFF=1e8)
+.model DLED D(IS=1e-20 N=2 RS=10)
+
+* ---------------- battery, F1, J1, 14 AWG -> BUS_AO ----------------
+Vbat bp 0 {VOC}
+Rbat bp b1 {RBAT}
+Lbat b1 b2 0.3u
+* F1 15 A ATC (~5 mohm) + W002/W003 14 AWG pair 2x0.35 m (5.8 mohm) + XT60 (1 mohm)
+Rf1 b2 ao 12m
+Lw1 ao ao2 0.3u
+Rdamp ao ao2 10
+* BUS_AO node = ao2
+* relay coil (F5 + coil)
+Rcoil ao2 0 85.15
+* POWER LED
+Rledp ao2 ledp 2.2k
+Dledp ledp 0 DLED
+* steppers: F3 5 A (~15 mohm) + 18 AWG to the VM bus; 470 uF/35 V; 2x TMC2209 drawing 0.8 A peak (constant)
+Rf3 ao2 vm 25m
+Cvm vm vme 470u IC={VOC}
+Rvme vme perf 0.12
+Itmc vm perf 0.8
+
+* ---------------- relay contact 30 -> 87 -> BUS_SW ----------------
+Vrelc relc 0 PWL(0 {RELAY_INIT} {TREL} {RELAY_INIT} {TREL+1u} 1)
+Srel ao2 sw relc 0 SREL
+Rrel sw sw2 10m
+Lrel sw2 bsw 0.2u
+* ARMED LED + GPIO35 sense (100k/15k/100nF at the pin, referenced to the perfboard GND)
+Rleda bsw leda 2.2k
+Dleda leda perf DLED
+Rs1 bsw a35 100k
+Rs2 a35 perf 15k
+Cs a35 perf 100n IC={RELAY_INIT*VOC*15/115}
+
+* ---------------- F2 7.5 A drive branch ----------------
+Rf2 bsw f2 14m
+* left DRV: 18 AWG feed 0.15 m + return; 220 uF/35 V ESR 0.15
+RfdL f2 vmLx 4m
+LfdL vmLx vmL 0.15u
+CdL vmL cdLe 220u IC={RELAY_INIT*VOC}
+RdLe cdLe gL 0.15
+* right DRV
+RfdR f2 vmRx 4m
+LfdR vmRx vmR 0.15u
+CdR vmR cdRe 220u IC={RELAY_INIT*VOC}
+RdRe cdRe gR 0.15
+* DRV grounds: W016/W017 18 AWG to star (3.2 mohm) || W150/W151 to perfboard GND bus; W020 perf -> star
+Rw016 gL 0 3.2m
+Rw150 gL perf 12m
+Rw017 gR 0 3.2m
+Rw151 gR perf 12m
+Rw020 perf 0 3.2m
+
+* PWM 20 kHz (duty cap min(1, 12/VSW) is applied through DUTY)
+Vpwm pwm 0 PULSE(0 1 0 50n 50n {DUTY*50u-100n} 50u)
+Vdir1 dirL 0 PWL(0 {DIR0} {TSTART} {DIR0} {TSTART+1u} {DIRL})
+Vdir2 dirR 0 PWL(0 {DIR0} {TSTART} {DIR0} {TSTART+1u} {DIRR})
+Vone one 0 1
+
+.subckt DRVMOT vm g dir pwm one PARAMS: VE0=0
+* chopper enable node: 1 = drive, 0 = brake
+Ren one en 1k
+Cen en 0 1n
+Babs absi 0 V = abs(I(Vims))
+Schop en 0 absi 0 SCHOP
+Bbr br g V = V(dir)*V(en)*V(pwm)*V(vm,g)
+Rds br m1 0.565
+Lm m1 m2 {LM}
+Rm m2 m3 1.71
+Vims m3 emf 0
+Ceq emf g 0.02 IC={VE0}
+Rfr emf g 32.6
+* VM supply current drawn by the bridge (returns to the DRV ground)
+Bvm vm g I = V(dir)*V(en)*V(pwm)*I(Vims)
+* DRV8871 quiescent 3 mA
+Iq vm g 3m
+* 100 nF across the motor
+Cmot br g 100n
+.ends
+XL vmL gL dirL pwm one DRVMOT VE0={VEMF0}
+XR vmR gR dirR pwm one DRVMOT VE0={VEMF0}
+
+* ---------------- F4 3 A -> DFR1015 (5 V) -> F6 5 A -> two SER0044 ----------------
+Rf4 bsw bi 35m
+Cbin bi bie 220u IC={RELAY_INIT*VOC}
+Rbie bie 0 0.15
+* buck input = output power / 0.88, with UVLO ~6.5 V (smooth)
+Bbin bi 0 I = (V(o5)*I(Vo5)/0.88 + 0.05)/max(V(bi),1)*0.5*(1+tanh((V(bi)-6.5)/0.1))
+* buck output: regulated 5.10 V (DFR1015 pads 5.0-5.2 V) when Vin > ~6.2 V, loop modelled by 5 uH + 10 mohm
+Bbo o5r 0 V = min({VBUCK}, max(V(bi)-1.0,0))
+Rbo o5r o5a 10m
+Lbo o5a o5b 5u
+Vo5 o5b o5 0
+Co5 o5 co5e 470u IC={RELAY_INIT*VBUCK}
+Rco5 co5e 0 0.10
+* F6 5 A (~16 mohm) + W038 20 AWG 0.2 m (6.7 mohm); return W025 20 AWG (6.7 mohm)
+Rf6 o5 s5 23m
+Rgs gs5 0 7m
+* ERC rev C1: each servo fed ONLY by a 20 AWG pair (~1.8 m, 0.06 ohm/leg); return 20 AWG || 2x28 AWG GND_SERVO
+* ribbon conductors (0.045 ohm); + ~10 mohm terminals per leg -> loop 0.125 ohm
+* servo 1 (gripper): 470 uF at the board
+Rp1 s5 sv1 0.070
+Rn1 sg1 gs5 0.055
+Csv1 sv1 csv1e 470u IC={RELAY_INIT*VBUCK}
+Rsv1 csv1e sg1 0.15
+* servo 2 (head pan): same loop, 1000 uF at the header
+Rp2 s5 sv2 0.070
+Rn2 sg2 gs5 0.055
+Csv2 sv2 csv2e 1000u IC={RELAY_INIT*VBUCK}
+Rsv2 csv2e sg2 0.08
+* servo loads: idle 10 mA; stall = SER0044 motor 4.0 ohm + 0.2 mH switched in at TSTART (both together)
+Vsc srv 0 PWL(0 0 {TSTART} 0 {TSTART+1u} {SERVO_STALL})
+Iid1 sv1 sg1 10m
+Ss1 sv1 sm1 srv 0 SSRV
+Rsm1 sm1 sl1 4.0
+Lsm1 sl1 sg1 0.2m
+Iid2 sv2 sg2 10m
+Ss2 sv2 sm2 srv 0 SSRV
+Rsm2 sm2 sl2 4.0
+Lsm2 sl2 sg2 0.2m
+
+.tran 0.5u {TSTOP} 0 0.5u uic
+.control
+run
+let ibat = -i(Vbat)
+let vservo1 = v(sv1)-v(sg1)
+let vservo2 = v(sv2)-v(sg2)
+let vsw_fw = v(a35,perf)*115/15
+let imL = i(v.xl.vims)
+let imR = i(v.xr.vims)
+meas tran ibat_pk max ibat from=4.5m to=60m
+meas tran ibat_avg avg ibat from=40m to=60m
+meas tran irel_pk max i(Vbat) from=0 to=60m
+meas tran vao_min min v(ao2) from=4.5m to=60m
+meas tran vvm_min min v(vm) from=4.5m to=60m
+meas tran vsw_min min v(bsw) from=4.9m to=60m
+meas tran vsw_max max v(bsw) from=4.5m to=60m
+meas tran vmL_max max v(vmL) from=4.5m to=60m
+
+meas tran vfw_min min vsw_fw from=4.9m to=60m
+meas tran vbi_min min v(bi) from=4.9m to=60m
+meas tran v5_min min v(o5) from=4.9m to=60m
+meas tran vs1_min min vservo1 from=4.9m to=60m
+meas tran vs2_min min vservo2 from=4.9m to=60m
+meas tran vs1_end find vservo1 at=59m
+meas tran imL_max max imL from=4.5m to=60m
+meas tran imL_min min imL from=4.5m to=60m
+meas tran imL_end find imL at=59m
+meas tran gshift_max max v(perf) from=4.5m to=60m
+meas tran gshift_min min v(perf) from=4.5m to=60m
+meas tran t_trip when imL=2.2504 cross=1
+echo RESULT ibat_pk $&ibat_pk
+echo RESULT ibat_avg_window $&ibat_avg
+echo RESULT vbusao_min $&vao_min
+echo RESULT vtmcvm_min $&vvm_min
+echo RESULT vbussw_min $&vsw_min
+echo RESULT vbussw_max $&vsw_max
+echo RESULT vdrvL_vm_max $&vmL_max
+echo RESULT vsw_as_seen_by_gpio35_min $&vfw_min
+echo RESULT vbuck_in_min $&vbi_min
+echo RESULT v5_buckout_min $&v5_min
+echo RESULT vservo_grip_min $&vs1_min
+echo RESULT vservo_pan_min $&vs2_min
+echo RESULT vservo_grip_end $&vs1_end
+echo RESULT imotorL_max $&imL_max
+echo RESULT imotorL_min $&imL_min
+echo RESULT imotorL_end $&imL_end
+echo RESULT gnd_shift_perf_max $&gshift_max
+echo RESULT gnd_shift_perf_min $&gshift_min
+echo RESULT t_reach_itrip $&t_trip
+wrdata ~/autocart/runs/spice/final_c2/c2_servo_only_buck5v0.dat ibat v(bsw) v(ao2) imL v(o5) vservo1 vservo2 vsw_fw v(perf)
+.endc
+.end

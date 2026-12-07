@@ -1,0 +1,464 @@
+{
+ "dock_assist_on": true,
+ "overlay": "~/autocart/so100/overlay_gap12",
+ "job": "so100_order",
+ "mode": "emulator",
+ "started": "2026-11-22 22:46:42",
+ "seed": 4,
+ "robot": "so100",
+ "person_mode": "ideal",
+ "aim_dx": 0.0,
+ "ready_wall_s": 10.9,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "A",
+   "tag_id": 0,
+   "name": "soup_can (slot 10)",
+   "width": 0.05,
+   "grasp_offset": [
+    -0.12,
+    0.0,
+    0.0
+   ],
+   "tag_on": "lip",
+   "depth": 0.06,
+   "size": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "mass": 0.25,
+   "slot": 10
+  },
+  {
+   "shelf_id": "A",
+   "tag_id": 1,
+   "name": "juice_can (slot 13)",
+   "width": 0.05,
+   "grasp_offset": [
+    0.05,
+    0.0,
+    0.0
+   ],
+   "tag_on": "lip",
+   "depth": 0.06,
+   "size": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "mass": 0.25,
+   "slot": 13
+  },
+  {
+   "shelf_id": "B",
+   "tag_id": 3,
+   "name": "snack_box_deep (slot 14)",
+   "width": 0.05,
+   "grasp_offset": [
+    -0.05,
+    0.0,
+    0.0
+   ],
+   "tag_on": "lip",
+   "depth": 0.13,
+   "size": [
+    0.05,
+    0.06,
+    0.09
+   ],
+   "mass": 0.05,
+   "slot": 14
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 3
+  }
+ ],
+ "dock_assist": [
+  {
+   "t": 54.028,
+   "standoff": 0.4927,
+   "moved": true,
+   "to": 0.4217,
+   "yaw": -0.0759
+  }
+ ],
+ "grasps": [
+  {
+   "t": 78.372,
+   "item": "item10",
+   "x_item_minus_tcp": 0.0012,
+   "y_item_minus_tcp": -0.0044,
+   "so100": [
+    -0.317,
+    1.302,
+    -0.372,
+    0.308,
+    1.889,
+    0.547
+   ]
+  }
+ ],
+ "order_sim_s": 87.8,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "aborted",
+  "note": "could not stow the arm after skipping item 0: so100_motion_failed: joint move to stow: timeout 6 not settled: {'shoulder_pan': 0.0, 'shoulder_lift': 0.01, 'elbow_flex': 0.0, 'wrist_flex': 0.0, 'wrist_roll': 0.156}; SO-100 left off its rest",
+  "picked": 0,
+  "skipped": 1,
+  "not_attempted": 2,
+  "items": [
+   {
+    "index": 0,
+    "name": "soup_can (slot 10)",
+    "shelf_id": "A",
+    "tag_id": 0,
+    "status": "skipped",
+    "reason": "so100_motion_failed",
+    "detail": "release: timeout 6 not settled: {'gripper': -0.069}",
+    "grip_attempts": 1,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1706333.134853957,
+    "finished": 1706420.058086608
+   },
+   {
+    "index": 1,
+    "name": "juice_can (slot 13)",
+    "shelf_id": "A",
+    "tag_id": 1,
+    "status": "pending",
+    "reason": "",
+    "detail": "",
+    "grip_attempts": 0,
+    "interruptions": 0,
+    "holds": 0,
+    "started": null,
+    "finished": null
+   },
+   {
+    "index": 2,
+    "name": "snack_box_deep (slot 14)",
+    "shelf_id": "B",
+    "tag_id": 3,
+    "status": "pending",
+    "reason": "",
+    "detail": "",
+    "grip_attempts": 0,
+    "interruptions": 0,
+    "holds": 0,
+    "started": null,
+    "finished": null
+   }
+  ],
+  "finished": 1706420.058823573,
+  "wall_time": 1795416513.9553075
+ },
+ "outcome": "aborted",
+ "picked": 0,
+ "items": [
+  {
+   "name": "soup_can (slot 10)",
+   "tag_id": 0,
+   "status": "skipped",
+   "reason": "so100_motion_failed",
+   "detail": "release: timeout 6 not settled: {'gripper': -0.069}",
+   "grip_attempts": 1,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1706333.134853957,
+   "finished": 1706420.058086608,
+   "duration_s": 86.9
+  },
+  {
+   "name": "juice_can (slot 13)",
+   "tag_id": 1,
+   "status": "pending",
+   "reason": "",
+   "detail": "",
+   "grip_attempts": 0,
+   "interruptions": 0,
+   "holds": 0,
+   "started": null,
+   "finished": null
+  },
+  {
+   "name": "snack_box_deep (slot 14)",
+   "tag_id": 3,
+   "status": "pending",
+   "reason": "",
+   "detail": "",
+   "grip_attempts": 0,
+   "interruptions": 0,
+   "holds": 0,
+   "started": null,
+   "finished": null
+  }
+ ],
+ "in_basket": {
+  "item10": true,
+  "item11": false,
+  "item12": false,
+  "item13": false,
+  "item14": false
+ },
+ "home_err_m": 1.711,
+ "loc_err_max_m": 0.072,
+ "loc_err_mean_m": 0.042,
+ "home_err_yaw": 0.006,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1706333.14,
+   "dur": 30.7
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1706363.84,
+   "dur": 12.1
+  },
+  {
+   "item": 0,
+   "phase": "LIFT",
+   "t": 1706375.93,
+   "dur": 3.3
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1706379.25,
+   "dur": 6.9
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1706386.17,
+   "dur": 0.0
+  },
+  {
+   "item": 0,
+   "phase": "GRIP",
+   "t": 1706386.17,
+   "dur": 2.4
+  },
+  {
+   "item": 0,
+   "phase": "VERIFY",
+   "t": 1706388.56,
+   "dur": 0.6
+  },
+  {
+   "item": 0,
+   "phase": "RETRACT",
+   "t": 1706389.16,
+   "dur": 13.1
+  },
+  {
+   "item": 0,
+   "phase": "LOWER",
+   "t": 1706402.22,
+   "dur": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 1706317.66,
+   "level": "warn",
+   "msg": "safety STOP link_lost"
+  },
+  {
+   "t": 1706317.76,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1706322.43,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1706322.47,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1706329.49,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1706330.5,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.960 arm_max 0.339 vmax lift 0.0120 arm 0.050 (hardware: none reported)"
+  },
+  {
+   "t": 1706333.13,
+   "level": "info",
+   "msg": "SO-100 gripper: empty close -0.150 rad -> holding above -0.000"
+  },
+  {
+   "t": 1706333.13,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1706333.13,
+   "level": "info",
+   "msg": "item 0 (soup_can (slot 10)) start: shelf A tag 0"
+  },
+  {
+   "t": 1706333.14,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1706335.07,
+   "level": "info",
+   "msg": "safety SLOW lidar_corridor_near"
+  },
+  {
+   "t": 1706353.56,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1706354.37,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1706363.84,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1706363.84,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1706366.7,
+   "level": "info",
+   "msg": "nudge base 0.135 m"
+  },
+  {
+   "t": 1706371.08,
+   "level": "info",
+   "msg": "plan lift 0.300 reach 0.339 (pre 0.150) open 1.200"
+  },
+  {
+   "t": 1706375.93,
+   "level": "info",
+   "msg": "SO-100 chain: board 0.350 depth 60 mm lateral -5 shift +3 drop x 150 -> 34 steps, r_g 339 r_c 0"
+  },
+  {
+   "t": 1706375.93,
+   "level": "info",
+   "msg": "item 0: LIFT"
+  },
+  {
+   "t": 1706379.25,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1706386.17,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1706386.17,
+   "level": "info",
+   "msg": "item 0: GRIP"
+  },
+  {
+   "t": 1706388.56,
+   "level": "info",
+   "msg": "item 0: VERIFY"
+  },
+  {
+   "t": 1706389.16,
+   "level": "info",
+   "msg": "grip verified, gripper 0.546 rad"
+  },
+  {
+   "t": 1706389.16,
+   "level": "info",
+   "msg": "item 0: RETRACT"
+  },
+  {
+   "t": 1706402.22,
+   "level": "info",
+   "msg": "item 0: LOWER"
+  },
+  {
+   "t": 1706402.22,
+   "level": "info",
+   "msg": "item 0: DROP"
+  },
+  {
+   "t": 1706409.69,
+   "level": "warn",
+   "msg": "item 0 skipped: so100_motion_failed release: timeout 6 not settled: {'gripper': -0.069}"
+  },
+  {
+   "t": 1706409.69,
+   "level": "info",
+   "msg": "SO-100: finishing the chain from step 29 (into the basket)"
+  },
+  {
+   "t": 1706420.06,
+   "level": "info",
+   "msg": "item 0 skipped so100_motion_failed"
+  },
+  {
+   "t": 1706420.06,
+   "level": "info",
+   "msg": "SO-100: finishing the chain from step 33 (into the basket)"
+  },
+  {
+   "t": 1706420.06,
+   "level": "info",
+   "msg": "order order-1 aborted: 0 picked, 1 skipped"
+  },
+  {
+   "t": 1706420.08,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  }
+ ],
+ "checks": {
+  "outcome_completed": false,
+  "picked_3": false,
+  "all_in_basket": false,
+  "home": false
+ },
+ "basket_losses": 0,
+ "items_not_in_basket": [
+  "item13",
+  "item14"
+ ],
+ "pass": false,
+ "wall_s": 99.7,
+ "video": "",
+ "rtf": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.95,
+  0.92,
+  0.7,
+  0.38
+ ]
+}

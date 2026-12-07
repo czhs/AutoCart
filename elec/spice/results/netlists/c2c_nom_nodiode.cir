@@ -1,0 +1,63 @@
+* AutoCart rev C - CHECK 2c: ESP32 logic supply (laptop USB -> micro-USB cable -> DevKitC VBUS -> AMS1117-class LDO
+* -> 3V3) under the rev C 3V3 budget (section 3: ~335 mA peak) with VL53L5CX ranging pulses at the end of the
+* 1.6 m arm ribbon (28 AWG, 3V3 on conductor 13, GND_SENS on conductor 11), and the encoder 5 V draw.
+* Question asked: does anything on the logic side brown out when motors/servos start? The ESP32 domain is fed
+* only by USB, so the only coupling is the perfboard ground shift (from check 2, <= 10 mV), added here as VGND.
+*BEGIN_PARAMS
+.param VUSB=5.0 RCABLE=0.25 RBYP=1m VDO0=0.95 VDOK=0.4 VGND=0.01
+*END_PARAMS
+Vusb usb 0 {VUSB}
+* cable VBUS + GND loop (micro-USB to USB-C, <= 0.5 m) + connectors
+Rcab usb vb1 {RCABLE}
+Lcab vb1 vb2 0.4u
+* DevKitC: VBUS -> reverse-polarity/back-feed diode (if fitted) -> 5V pin
+* Schottky (SS14-class, ~0.32 V at 0.4 A); RBYP = 1 mohm models a board without the diode
+.model DSCH D(IS=1e-5 N=1.1 RS=0.05)
+Ddio vb2 v5p DSCH
+Rbyp vb2 v5p {RBYP}
+C5v v5p 0 10u
+* 5 V pin loads: encoders (2 x 20 mA if they need 5 V)
+Ienc5 v5p 0 40m
+* AMS1117 behavioural: Vout = min(3.3, Vin - (VDO0 + VDOK*Iout)) with a 20 us loop lag
+Bldo l1 0 V = min(3.30, V(v5p) - ({VDO0} + {VDOK}*abs(I(Vout3))))
+Rldo l1 l2 0.05
+Lldo l2 l3 1u
+Vout3 l3 v33 0
+* LDO input current = output current + 5 mA ground current
+Bldoin v5p 0 I = abs(I(Vout3)) + 5m
+C33 v33 0 22u
+C33b v33 0 100n
+* tray 3V3 loads: ESP32 (80 mA avg, 250 mA 1 ms bursts every 20 ms at boot/radio-off worst), CP210x 20 mA,
+* VL53L4CD 40 mA, BNO085 15 mA, TMC VIO 4 mA, ladder/pull-ups/dividers 6 mA (encoders on 3V3 variant: +20 mA)
+Iesp v33 g0 PULSE(80m 250m 2m 10u 10u 1m 20m)
+Ifix v33 g0 105m
+* perfboard ground offset vs the USB ground (motor return currents, from check 2)
+Vgs g0 0 {VGND}
+* arm ribbon: 1.6 m 28 AWG, 0.213 ohm/m per conductor, 3V3 on one conductor, GND_SENS on one conductor
+Rr3 v33 t1 0.34
+Lr3 t1 gripv 0.8u
+Rrg gripg g0 0.34
+* VL53L5CX (SparkFun SEN-18642): 10 uF + 100 nF at the sensor; ~50 mA idle, ~150 mA peak while ranging (15 Hz)
+Cs1 gripv gripg 10u
+Cs2 gripv gripg 100n
+Itof gripv gripg PULSE(50m 150m 5m 20u 20u 30m 66.7m)
+.tran 2u 150m 0 5u
+.control
+run
+let v3_esp = v(v33)-v(g0)
+let v3_tof = v(gripv)-v(gripg)
+meas tran v5pin_min min v(v5p) from=1m to=150m
+meas tran v33_min min v3_esp from=1m to=150m
+meas tran v33tof_min min v3_tof from=1m to=150m
+meas tran iusb_max max i(Vusb)
+let iu = -i(Vusb)
+meas tran iusb_pk max iu from=1m to=150m
+meas tran iusb_avg avg iu from=1m to=150m
+echo RESULT v5pin_min $&v5pin_min
+echo RESULT v33_esp_min $&v33_min
+echo RESULT v33_tof_min $&v33tof_min
+echo RESULT iusb_pk $&iusb_pk
+echo RESULT iusb_avg $&iusb_avg
+wrdata ~/autocart/runs/spice/final/c2c_nom_nodiode.dat v(v5p) v3_esp v3_tof iu
+.endc
+.end

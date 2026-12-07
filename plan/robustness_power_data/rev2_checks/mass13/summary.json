@@ -1,0 +1,244 @@
+{
+ "robot": "~/autocart/proj/sim/model/autocart.xml",
+ "out": "~/autocart/runs/robustness_power/rev2/mass13",
+ "mods": {
+  "mass_scale": 1.17
+ },
+ "params": {},
+ "all_ok": false,
+ "tiers": {
+  "pass": [
+   "lip_6mm",
+   "lip_6mm_fast",
+   "elevator_enter",
+   "elevator_enter_fast",
+   "elevator_enter_yaw15",
+   "lip_6mm_yaw15",
+   "drive_estop_raised"
+  ],
+  "marginal": [],
+  "fail": [
+   "threshold_13mm",
+   "threshold_13mm_fast",
+   "reach_high_shelf"
+  ]
+ },
+ "results": [
+  {
+   "name": "threshold_13mm",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0825,
+   "min_dynamic_margin_m": 0.0457,
+   "max_tilt_deg": 4.45,
+   "drive_wheel_airborne_s": 1.096,
+   "drive_wheel_airborne_max_episode_s": 0.312,
+   "contact_support_lost_s": 1.772,
+   "battery_peak_A": 3.951,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.4343123131676352e-05
+   },
+   "wall_s": 3.0,
+   "error": null
+  },
+  {
+   "name": "threshold_13mm_fast",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0839,
+   "min_dynamic_margin_m": 0.0118,
+   "max_tilt_deg": 4.28,
+   "drive_wheel_airborne_s": 0.828,
+   "drive_wheel_airborne_max_episode_s": 0.214,
+   "contact_support_lost_s": 1.402,
+   "battery_peak_A": 5.217,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.6373588264337332e-05
+   },
+   "wall_s": 3.1,
+   "error": null
+  },
+  {
+   "name": "lip_6mm",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.053,
+   "max_tilt_deg": 4.09,
+   "drive_wheel_airborne_s": 0.288,
+   "drive_wheel_airborne_max_episode_s": 0.076,
+   "contact_support_lost_s": 1.052,
+   "battery_peak_A": 3.948,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.5876047432727988e-05
+   },
+   "wall_s": 5.2,
+   "error": null
+  },
+  {
+   "name": "lip_6mm_fast",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0542,
+   "max_tilt_deg": 4.02,
+   "drive_wheel_airborne_s": 0.312,
+   "drive_wheel_airborne_max_episode_s": 0.17,
+   "contact_support_lost_s": 0.86,
+   "battery_peak_A": 5.285,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.8730421434276083e-05
+   },
+   "wall_s": 3.4,
+   "error": null
+  },
+  {
+   "name": "elevator_enter",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0864,
+   "min_dynamic_margin_m": 0.0532,
+   "max_tilt_deg": 3.27,
+   "drive_wheel_airborne_s": 0.238,
+   "drive_wheel_airborne_max_episode_s": 0.12,
+   "contact_support_lost_s": 0.696,
+   "battery_peak_A": 3.888,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": 0.009990279052638017
+   },
+   "wall_s": 3.8,
+   "error": null
+  },
+  {
+   "name": "elevator_enter_fast",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0865,
+   "min_dynamic_margin_m": 0.0508,
+   "max_tilt_deg": 3.24,
+   "drive_wheel_airborne_s": 0.274,
+   "drive_wheel_airborne_max_episode_s": 0.11,
+   "contact_support_lost_s": 0.712,
+   "battery_peak_A": 5.364,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": 0.009990714781328104
+   },
+   "wall_s": 3.5,
+   "error": null
+  },
+  {
+   "name": "elevator_enter_yaw15",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0866,
+   "min_dynamic_margin_m": 0.0519,
+   "max_tilt_deg": 3.01,
+   "drive_wheel_airborne_s": 0.448,
+   "drive_wheel_airborne_max_episode_s": 0.112,
+   "contact_support_lost_s": 0.668,
+   "battery_peak_A": 3.397,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": 0.00999058454523707
+   },
+   "wall_s": 3.9,
+   "error": null
+  },
+  {
+   "name": "lip_6mm_yaw15",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0602,
+   "max_tilt_deg": 2.05,
+   "drive_wheel_airborne_s": 0.484,
+   "drive_wheel_airborne_max_episode_s": 0.074,
+   "contact_support_lost_s": 1.224,
+   "battery_peak_A": 3.784,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.4624862157916427e-05
+   },
+   "wall_s": 4.9,
+   "error": null
+  },
+  {
+   "name": "drive_estop_raised",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0372,
+   "max_tilt_deg": 3.33,
+   "drive_wheel_airborne_s": 0.084,
+   "drive_wheel_airborne_max_episode_s": 0.08,
+   "contact_support_lost_s": 0.97,
+   "battery_peak_A": 3.013,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.4678348084399304,
+    "v_at_stop": 0.38999158079500784,
+    "stop_distance_m": 0.0335,
+    "goal_reached": true
+   },
+   "wall_s": 2.7,
+   "error": null
+  },
+  {
+   "name": "reach_high_shelf",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0677,
+   "max_tilt_deg": 0.04,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.04,
+   "battery_peak_A": 0.467,
+   "contact_counts": {
+    "item": 248
+   },
+   "marks": {
+    "reach_needed_m": 0.225,
+    "reach_available_m": 0.339,
+    "grasp_err_m": 0.0037,
+    "goal_reached": true
+   },
+   "wall_s": 4.0,
+   "error": null
+  }
+ ]
+}

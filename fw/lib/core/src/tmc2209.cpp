@@ -281,12 +281,11 @@ void Bus::pollResult(int i, bool ok, uint32_t v, uint32_t now) {
   otpw_[i] = w;
 }
 
-void Bus::tick(Hal& hal, uint32_t now, bool vm_lift, bool vm_arm, bool vm_surely_off) {
+void Bus::tick(Hal& hal, uint32_t now, bool vm_lift, bool vm_arm) {
 #ifdef AUTOCART_TMC_STANDALONE
   // LAST RESORT build (env esp32_tmc_standalone): drivers on Vref pots + straps, no UART. Ready whenever VM is on.
   (void)hal;
   (void)now;
-  (void)vm_surely_off;
   st_[0] = vm_lift ? S_OK : S_OFF;
   st_[1] = vm_arm ? S_OK : S_OFF;
   return;
@@ -316,12 +315,6 @@ void Bus::tick(Hal& hal, uint32_t now, bool vm_lift, bool vm_arm, bool vm_surely
         case P_POLL_DRV:
           if (st_[i] == S_OK) pollResult(i, ok, v, now);
           break;
-        case P_PROBE:
-          if (ok && !weld_ && vm_off_since_) {
-            weld_ = true;
-            push(EV_WELD, WELD_AXIS, E_VM_WHILE_ESTOP, v);
-          }
-          break;
         default: break;
       }
     }
@@ -342,21 +335,6 @@ void Bus::tick(Hal& hal, uint32_t now, bool vm_lift, bool vm_arm, bool vm_surely
       if (st_[i] == S_OFF && now - vm_on_since_[i] >= SETTLE_MS) {
         st_[i] = S_CONFIG;
         pc_[i] = attempt_[i] = 0;
-      }
-    }
-    // ---- welded main contact (rev C8: the stage driver only, it is the one on BUS_SW): it must be silent > 3 s into
-    // an e-stop. The lift driver is on BUS_AO and keeps answering through every e-stop (it holds the carriage).
-    if (vm[WELD_AXIS]) {
-      vm_off_since_ = 0;
-      weld_ = false;
-    } else if (!vm_surely_off) {
-      vm_off_since_ = 0;
-    } else {
-      if (!vm_off_since_) vm_off_since_ = now ? now : 1;
-      if (!weld_ && now - vm_off_since_ >= WELD_AFTER_MS && after(now, next_probe_)) {
-        next_probe_ = now + WELD_PROBE_MS;
-        start(hal, WELD_AXIS, true, IOIN, 0, P_PROBE, now);
-        continue;
       }
     }
     // ---- configure (lift first), then retry errored drivers, then poll

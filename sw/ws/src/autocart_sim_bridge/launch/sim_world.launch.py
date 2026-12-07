@@ -15,7 +15,7 @@ def _sim(context):
         'world': g('world'), 'mode': g('mode'), 'port': g('port'),
         'camera': g('camera').lower() == 'true', 'depth': g('depth').lower() == 'true',
         'stereo': g('stereo').lower() == 'true', 'tilt_fitted': g('tilt').lower() == 'true',
-        'pan_servo': g('pan_servo').lower() == 'true', 'use_sim_time': False}]
+        'pan_servo': g('pan_servo').lower() == 'true', 'c10': g('c10').lower() == 'true', 'use_sim_time': False}]
     if g('firmware_cmd'):
         params[1]['firmware_cmd'] = g('firmware_cmd')
     env = {}
@@ -39,7 +39,9 @@ def generate_launch_description():
         DeclareLaunchArgument('depth', default_value='false'),
         DeclareLaunchArgument('stereo', default_value='false'),
         DeclareLaunchArgument('tilt', default_value='false', description='head tilt axis fitted (spec: no)'),
-        DeclareLaunchArgument('pan_servo', default_value='true', description='SER0044 pan (spec baseline)'),
+        DeclareLaunchArgument('pan_servo', default_value='true', description='servo pan (spec baseline)'),
+        DeclareLaunchArgument('c10', default_value='true',
+                              description='elec rev C10: pan on the head_driver (start it fake:=true), not the ESP32'),
         DeclareLaunchArgument('gl_libdir', default_value='/usr/lib/x86_64-linux-gnu'),
         OpaqueFunction(function=_sim),
     ])

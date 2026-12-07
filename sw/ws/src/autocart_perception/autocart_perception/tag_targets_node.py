@@ -73,7 +73,7 @@ class TagTargets(Node):
                 self.get_logger().warn('targets.yaml: item tag %d is %.0f mm (< 50 mm): unreliable at ~1 m'
                                        % (e['id'], e['size'] * 1e3))
         self.tf_buffer = Buffer()
-        # E2E fix 2026-11-22: the head-pan TF (bridge /joint_states -> robot_state_publisher) arrives ~70 ms AFTER the
+        # E2E fix 2026-11-22: the head-pan TF (/joint_states -> robot_state_publisher; rev C10: from the head_driver) arrives ~70 ms AFTER the
         # image with the same stamp. With the listener on this single-threaded node the stamped lookup could never
         # wait for it (TF is not processed while on_image blocks) -> every frame was dropped, no tag was ever seen.
         # The listener now lives on its own helper node with its own spin thread, and on_image really waits

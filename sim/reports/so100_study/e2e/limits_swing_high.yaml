@@ -1,0 +1,26 @@
+# A/B variant of limits.yaml: the elbow swings out only once the lift is >= 0.42 m (gripper above the basket pile)
+# ONE source for every interface constant the digital twin passes to the stack (sim/e2e only).
+# e2e.launch.py pushes these into: the sim (SimWorld.gap_max, emulator gap_max/arm_max, rev3 robot model),
+# the bridge (gripper_gap_max, arm_max_fallback, lift_min/max, vmax_lift) and the mission (geometry.*, vmax.lift,
+# mission.insert). The FIL job builds a scratch copy of fw/ with the same numbers in params.h (e2e_fil_build.sh).
+# Proposed upstream as the single generated source (change request): spec.py -> limits.yaml -> params.h, bridge.yaml,
+# mission.yaml, URDF limits.
+lift_min: 0.300          # m, TCP height (lift_joint)
+lift_max: 0.975          # spec Z_ARM_MAX 975 accepted
+lift_vmax: 0.020         # m/s, spec LIFT_DRIVE (TR8x2 at 600 rpm; needs the top-end bearing, see e2e.md)
+arm_max: 0.339           # m, uncut 500 mm spine (fw params.h still says 0.304: change request)
+grip_gap_max: 0.107      # m, arm REV4 CAD hard range of gripper_joint (fw 0.110, bridge/mission/URDF 0.074)
+# --- gripper geometry, arm REV4 CAD (sim/model/autocart.xml): ONE FIXED jaw + one driven jaw
+grip_fixed_face_x: -0.025    # m, fixed jaw inner face along base +x from the TCP
+grasp_centre_beyond_tcp: 0.035  # m, item centre this far BEYOND the TCP (outward, -y). CAD: fingers reach 0.080
+                             # beyond the TCP, but the palm face is at +0.002, so an item of depth d needs its centre
+                             # >= 0.002 + d/2 + 5 mm out: 0.032 (50 mm can) .. 0.042 (70 mm box). The CAD site
+                             # grasp_centre (0.020) only fits items <= 26 mm deep. rev2 convention was the opposite
+                             # (TCP = fingertips, mission.insert +0.02 pushes the TCP PAST the item centre).
+# --- how the twin aims the grasp (mission params derived from the above, see e2e.launch.py)
+#   lateral: item centre on the centre of the OPEN gap = fixed face + gap_max/2 -> +-(gap_max - w)/2 capture margin
+#   depth:   mission.insert = -grasp_centre_beyond_tcp (the TCP stops SHORT of the item centre)
+aim: gap_centre          # gap_centre | fixed_clear (item 10 mm off the fixed jaw)
+# --- ELBOW (spec ELBOW, team 2026-11-22): forearm length and how far it hangs under the carriage (elbow_sweep.py),
+#     servo speed. The mission gets tcp_y0 = -0.260 - L and tag_correction z = +drop (elbow-out geometry).
+elbow: {L: 0.130, drop: 0.060, vmax: 5.0, min_lift: 0.42}      # MG90S ~0.1 s/60 deg unloaded -> 5 rad/s loaded

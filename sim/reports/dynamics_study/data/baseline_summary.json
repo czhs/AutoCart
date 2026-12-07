@@ -1,0 +1,717 @@
+{
+ "robot": "~/autocart/proj/sim/model/autocart.xml",
+ "out": "~/autocart/runs/dynamics/baseline",
+ "mods": {},
+ "params": {},
+ "all_ok": false,
+ "tiers": {
+  "pass": [
+   "settle_idle",
+   "drive_estop_stowed",
+   "drive_estop_raised",
+   "estop_power_cut_raised",
+   "turn_high_reach",
+   "crash_lift_top",
+   "crash_lift_bottom",
+   "crash_arm_out",
+   "crash_arm_in",
+   "lip_6mm",
+   "elevator_enter",
+   "lip_6mm_fast",
+   "elevator_enter_fast",
+   "lip_6mm_yaw15",
+   "elevator_enter_yaw15",
+   "elevator_exit",
+   "people_aisle_lidar_stop"
+  ],
+  "marginal": [
+   "estop_locked_stowed"
+  ],
+  "fail": [
+   "estop_locked_raised",
+   "reach_high_shelf",
+   "reach_low_shelf",
+   "shelf_push",
+   "shelf_push_worst",
+   "threshold_13mm",
+   "threshold_13mm_fast",
+   "threshold_13mm_yaw15",
+   "threshold_13mm_yaw30",
+   "lip_6mm_yaw30",
+   "elevator_enter_yaw30",
+   "people_aisle_blind"
+  ]
+ },
+ "results": [
+  {
+   "name": "settle_idle",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0878,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 0.334,
+   "contact_counts": {},
+   "marks": {},
+   "wall_s": 1.8,
+   "error": null
+  },
+  {
+   "name": "drive_estop_stowed",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0624,
+   "max_tilt_deg": 2.41,
+   "drive_wheel_airborne_s": 0.08,
+   "drive_wheel_airborne_max_episode_s": 0.064,
+   "contact_support_lost_s": 0.646,
+   "battery_peak_A": 2.919,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.4678619002685516,
+    "v_at_stop": 0.3899909653422697,
+    "stop_distance_m": 0.0356,
+    "goal_reached": true
+   },
+   "wall_s": 6.0,
+   "error": null
+  },
+  {
+   "name": "drive_estop_raised",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0326,
+   "max_tilt_deg": 3.39,
+   "drive_wheel_airborne_s": 0.088,
+   "drive_wheel_airborne_max_episode_s": 0.082,
+   "contact_support_lost_s": 0.97,
+   "battery_peak_A": 2.904,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.4678330802787292,
+    "v_at_stop": 0.3899902894403381,
+    "stop_distance_m": 0.0313,
+    "goal_reached": true
+   },
+   "wall_s": 6.1,
+   "error": null
+  },
+  {
+   "name": "estop_power_cut_raised",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0737,
+   "max_tilt_deg": 0.05,
+   "drive_wheel_airborne_s": 0.006,
+   "drive_wheel_airborne_max_episode_s": 0.002,
+   "contact_support_lost_s": 0.006,
+   "battery_peak_A": 2.904,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.4678330802787292,
+    "v_at_stop": 0.3899902894403381,
+    "stop_distance_m": 0.1271,
+    "goal_reached": true
+   },
+   "wall_s": 5.6,
+   "error": null
+  },
+  {
+   "name": "estop_locked_raised",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": -0.0201,
+   "max_tilt_deg": 4.16,
+   "drive_wheel_airborne_s": 0.166,
+   "drive_wheel_airborne_max_episode_s": 0.092,
+   "contact_support_lost_s": 0.718,
+   "battery_peak_A": 2.904,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.4678330802787292,
+    "v_at_stop": 0.3899902894403381,
+    "stop_distance_m": 0.0023,
+    "goal_reached": true
+   },
+   "wall_s": 6.0,
+   "error": null
+  },
+  {
+   "name": "estop_locked_stowed",
+   "ok": true,
+   "passed": true,
+   "tier": "marginal",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0293,
+   "max_tilt_deg": 4.14,
+   "drive_wheel_airborne_s": 0.18,
+   "drive_wheel_airborne_max_episode_s": 0.078,
+   "contact_support_lost_s": 0.608,
+   "battery_peak_A": 2.919,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.4678619002685516,
+    "v_at_stop": 0.3899909653422697,
+    "stop_distance_m": 0.0039,
+    "goal_reached": true
+   },
+   "wall_s": 6.2,
+   "error": null
+  },
+  {
+   "name": "turn_high_reach",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0886,
+   "min_dynamic_margin_m": 0.0885,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 1.344,
+   "contact_counts": {},
+   "marks": {
+    "arm_reach_m": 0.336
+   },
+   "wall_s": 6.6,
+   "error": null
+  },
+  {
+   "name": "reach_high_shelf",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0699,
+   "max_tilt_deg": 0.04,
+   "drive_wheel_airborne_s": 0.002,
+   "drive_wheel_airborne_max_episode_s": 0.002,
+   "contact_support_lost_s": 0.014,
+   "battery_peak_A": 0.464,
+   "contact_counts": {
+    "item": 249
+   },
+   "marks": {
+    "reach_needed_m": 0.225,
+    "reach_available_m": 0.339,
+    "grasp_err_m": 0.0038,
+    "goal_reached": true
+   },
+   "wall_s": 9.2,
+   "error": null
+  },
+  {
+   "name": "reach_low_shelf",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0721,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.008,
+   "drive_wheel_airborne_max_episode_s": 0.008,
+   "contact_support_lost_s": 0.008,
+   "battery_peak_A": 0.519,
+   "contact_counts": {
+    "item": 274
+   },
+   "marks": {
+    "reach_needed_m": 0.225,
+    "reach_available_m": 0.339,
+    "grasp_err_m": 0.0037,
+    "goal_reached": true
+   },
+   "wall_s": 8.4,
+   "error": null
+  },
+  {
+   "name": "shelf_push",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0885,
+   "min_dynamic_margin_m": 0.0885,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.004,
+   "drive_wheel_airborne_max_episode_s": 0.002,
+   "contact_support_lost_s": 0.004,
+   "battery_peak_A": 0.439,
+   "contact_counts": {},
+   "marks": {
+    "push_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "rock_force_N": 14.62,
+    "recovered_after_release": true,
+    "roller_touched": false,
+    "arm_cap_N": 8.0,
+    "push_sf": 1.83
+   },
+   "wall_s": 8.3,
+   "error": null
+  },
+  {
+   "name": "shelf_push_worst",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0885,
+   "min_dynamic_margin_m": 0.0885,
+   "max_tilt_deg": 0.05,
+   "drive_wheel_airborne_s": 0.01,
+   "drive_wheel_airborne_max_episode_s": 0.002,
+   "contact_support_lost_s": 0.01,
+   "battery_peak_A": 0.45,
+   "contact_counts": {},
+   "marks": {
+    "push_dir": [
+     -0.726,
+     0.688,
+     0.0
+    ],
+    "rock_force_N": 7.48,
+    "recovered_after_release": true,
+    "roller_touched": false,
+    "arm_cap_N": 8.0,
+    "push_sf": 0.93
+   },
+   "wall_s": 8.3,
+   "error": null
+  },
+  {
+   "name": "crash_lift_top",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0862,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 0.651,
+   "contact_counts": {},
+   "marks": {
+    "stop_peak_N": 174.6,
+    "stop_rating_N": null,
+    "stop_rating_needed_N": 523.8
+   },
+   "wall_s": 2.8,
+   "error": null
+  },
+  {
+   "name": "crash_lift_bottom",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0878,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 0.539,
+   "contact_counts": {},
+   "marks": {
+    "stop_peak_N": 206.4,
+    "stop_rating_N": null,
+    "stop_rating_needed_N": 619.2
+   },
+   "wall_s": 2.8,
+   "error": null
+  },
+  {
+   "name": "crash_arm_out",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0954,
+   "min_dynamic_margin_m": 0.0949,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 0.334,
+   "contact_counts": {},
+   "marks": {
+    "stop_peak_N": 10.3,
+    "stop_rating_N": 210.0,
+    "stop_rating_needed_N": 30.8
+   },
+   "wall_s": 2.8,
+   "error": null
+  },
+  {
+   "name": "crash_arm_in",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0853,
+   "max_tilt_deg": 0.03,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 0.334,
+   "contact_counts": {},
+   "marks": {
+    "stop_peak_N": 10.3,
+    "stop_rating_N": 210.0,
+    "stop_rating_needed_N": 30.8
+   },
+   "wall_s": 2.5,
+   "error": null
+  },
+  {
+   "name": "threshold_13mm",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0821,
+   "min_dynamic_margin_m": 0.0472,
+   "max_tilt_deg": 4.46,
+   "drive_wheel_airborne_s": 1.076,
+   "drive_wheel_airborne_max_episode_s": 0.312,
+   "contact_support_lost_s": 1.776,
+   "battery_peak_A": 3.866,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.4337955497382411e-05
+   },
+   "wall_s": 5.5,
+   "error": null
+  },
+  {
+   "name": "lip_6mm",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0505,
+   "max_tilt_deg": 4.09,
+   "drive_wheel_airborne_s": 0.288,
+   "drive_wheel_airborne_max_episode_s": 0.072,
+   "contact_support_lost_s": 1.046,
+   "battery_peak_A": 3.759,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.5872801714102952e-05
+   },
+   "wall_s": 5.4,
+   "error": null
+  },
+  {
+   "name": "elevator_enter",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0864,
+   "min_dynamic_margin_m": 0.0525,
+   "max_tilt_deg": 3.25,
+   "drive_wheel_airborne_s": 0.27,
+   "drive_wheel_airborne_max_episode_s": 0.116,
+   "contact_support_lost_s": 0.758,
+   "battery_peak_A": 3.759,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": 0.009990326939530926
+   },
+   "wall_s": 5.5,
+   "error": null
+  },
+  {
+   "name": "threshold_13mm_fast",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0839,
+   "min_dynamic_margin_m": 0.0089,
+   "max_tilt_deg": 4.27,
+   "drive_wheel_airborne_s": 0.822,
+   "drive_wheel_airborne_max_episode_s": 0.214,
+   "contact_support_lost_s": 1.406,
+   "battery_peak_A": 5.385,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.63673562643041e-05
+   },
+   "wall_s": 5.6,
+   "error": null
+  },
+  {
+   "name": "lip_6mm_fast",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0542,
+   "max_tilt_deg": 4.02,
+   "drive_wheel_airborne_s": 0.296,
+   "drive_wheel_airborne_max_episode_s": 0.176,
+   "contact_support_lost_s": 0.848,
+   "battery_peak_A": 5.287,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.872784885255154e-05
+   },
+   "wall_s": 5.6,
+   "error": null
+  },
+  {
+   "name": "elevator_enter_fast",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0865,
+   "min_dynamic_margin_m": 0.0475,
+   "max_tilt_deg": 3.2,
+   "drive_wheel_airborne_s": 0.268,
+   "drive_wheel_airborne_max_episode_s": 0.108,
+   "contact_support_lost_s": 0.716,
+   "battery_peak_A": 5.29,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": 0.009990934826833227
+   },
+   "wall_s": 5.9,
+   "error": null
+  },
+  {
+   "name": "threshold_13mm_yaw15",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.085,
+   "min_dynamic_margin_m": 0.0535,
+   "max_tilt_deg": 4.12,
+   "drive_wheel_airborne_s": 1.178,
+   "drive_wheel_airborne_max_episode_s": 0.366,
+   "contact_support_lost_s": 1.566,
+   "battery_peak_A": 3.692,
+   "contact_counts": {
+    "wall": 16
+   },
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.633598868626099e-05
+   },
+   "wall_s": 5.8,
+   "error": null
+  },
+  {
+   "name": "threshold_13mm_yaw30",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0826,
+   "min_dynamic_margin_m": 0.0281,
+   "max_tilt_deg": 3.82,
+   "drive_wheel_airborne_s": 11.232,
+   "drive_wheel_airborne_max_episode_s": 3.464,
+   "contact_support_lost_s": 8.028,
+   "battery_peak_A": 3.718,
+   "contact_counts": {
+    "wall": 431
+   },
+   "marks": {
+    "goal_reached": false,
+    "base_z_end": 0.0015607887564002615
+   },
+   "wall_s": 5.3,
+   "error": null
+  },
+  {
+   "name": "lip_6mm_yaw15",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0612,
+   "max_tilt_deg": 2.1,
+   "drive_wheel_airborne_s": 0.486,
+   "drive_wheel_airborne_max_episode_s": 0.066,
+   "contact_support_lost_s": 1.262,
+   "battery_peak_A": 3.731,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": -1.4615872271346458e-05
+   },
+   "wall_s": 5.5,
+   "error": null
+  },
+  {
+   "name": "lip_6mm_yaw30",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0855,
+   "min_dynamic_margin_m": 0.056,
+   "max_tilt_deg": 1.86,
+   "drive_wheel_airborne_s": 2.3,
+   "drive_wheel_airborne_max_episode_s": 0.14,
+   "contact_support_lost_s": 2.356,
+   "battery_peak_A": 2.578,
+   "contact_counts": {
+    "wall": 641
+   },
+   "marks": {
+    "goal_reached": false,
+    "base_z_end": 0.001530215051947656
+   },
+   "wall_s": 5.5,
+   "error": null
+  },
+  {
+   "name": "elevator_enter_yaw15",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0865,
+   "min_dynamic_margin_m": 0.055,
+   "max_tilt_deg": 3.08,
+   "drive_wheel_airborne_s": 0.474,
+   "drive_wheel_airborne_max_episode_s": 0.098,
+   "contact_support_lost_s": 0.766,
+   "battery_peak_A": 3.753,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "base_z_end": 0.009990558779320004
+   },
+   "wall_s": 5.4,
+   "error": null
+  },
+  {
+   "name": "elevator_enter_yaw30",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0839,
+   "min_dynamic_margin_m": 0.0672,
+   "max_tilt_deg": 2.97,
+   "drive_wheel_airborne_s": 2.202,
+   "drive_wheel_airborne_max_episode_s": 0.352,
+   "contact_support_lost_s": 2.17,
+   "battery_peak_A": 2.435,
+   "contact_counts": {
+    "wall": 780
+   },
+   "marks": {
+    "goal_reached": false,
+    "base_z_end": 0.010050825969438328
+   },
+   "wall_s": 5.2,
+   "error": null
+  },
+  {
+   "name": "elevator_exit",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0342,
+   "max_tilt_deg": 4.58,
+   "drive_wheel_airborne_s": 0.254,
+   "drive_wheel_airborne_max_episode_s": 0.084,
+   "contact_support_lost_s": 0.682,
+   "battery_peak_A": 2.661,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true
+   },
+   "wall_s": 5.4,
+   "error": null
+  },
+  {
+   "name": "people_aisle_lidar_stop",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0788,
+   "max_tilt_deg": 0.04,
+   "drive_wheel_airborne_s": 0.0,
+   "drive_wheel_airborne_max_episode_s": 0.0,
+   "contact_support_lost_s": 0.0,
+   "battery_peak_A": 2.227,
+   "contact_counts": {},
+   "marks": {
+    "goal_reached": true,
+    "time_stopped_for_people_s": 7.0
+   },
+   "wall_s": 14.6,
+   "error": null
+  },
+  {
+   "name": "people_aisle_blind",
+   "ok": true,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": true,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": -0.0007,
+   "max_tilt_deg": 0.55,
+   "drive_wheel_airborne_s": 0.02,
+   "drive_wheel_airborne_max_episode_s": 0.02,
+   "contact_support_lost_s": 0.018,
+   "battery_peak_A": 2.227,
+   "contact_counts": {
+    "person": 2
+   },
+   "marks": {},
+   "wall_s": 3.2,
+   "error": null
+  }
+ ]
+}

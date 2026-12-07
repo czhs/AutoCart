@@ -1,0 +1,99 @@
+* AutoCart rev C1 - CHECK 2d: relay-close (ARM) inrush into the discharged BUS_SW capacitors.
+* Slim deck (replaces the c2_arm_hi scenario of 02_inrush_12v.cir, whose rev C1 re-run aborted on a
+* timestep at the ideal relay switch). Purpose: compare the BMS-trip fallbacks in order:
+*   (1) drop the external 220 uF at the DFR1015 input (module keeps its own input cap),
+*   (2) DRV VM caps 220 uF -> 100 uF,
+*   (3) 0.1 ohm 3-5 W in series with relay pin 30.
+* Values from electrical_design.md rev C1 / 02_inrush_12v.cir: F1 12 mohm incl. 14 AWG + XT60, 0.3 uH
+* battery + 0.3 uH bus wiring, relay 10 mohm + 0.2 uH, F2 14 mohm, DRV feeds 4 mohm + 0.15 uH,
+* F4 35 mohm, TMC bus 470 uF / ESR 0.12 (charged, on BUS_AO) + 0.8 A, coil 85 ohm.
+* Assumptions: DFR1015 on-board input cap 22 uF / ESR 30 mohm (CMOD); 100 uF electrolytic ESR 0.30 ohm;
+* relay contact makes over ~2 us (smooth conductance ramp, no bounce); DFR1015 output 470 uF + servo
+* caps 470 + 1000 uF charged through the buck with soft-start time TSS (TSS = 0: no soft-start, the
+* pessimistic case used in rev C).
+*BEGIN_PARAMS
+.param VOC=14.4 RBAT=0.04 CDRV=100u ESRDRV=0.3 CBIN=1p ESRBIN=1.0 CMOD=22u ESRMOD=0.03 RSER=1m TSS=1m VBUCK=5.10
+*END_PARAMS
+
+* ---------------- battery, F1, J1, 14 AWG -> BUS_AO ----------------
+Vbat bp 0 {VOC}
+Rbat bp b1 {RBAT}
+Lbat b1 b2 0.3u
+Rf1 b2 ao 12m
+Lw1 ao ao2 0.3u
+Rdamp ao ao2 10
+Rcoil ao2 0 85.15
+Rf3 ao2 vm 25m
+Cvm vm vme 470u IC={VOC}
+Rvme vme 0 0.12
+Itmc vm 0 0.8
+
+* ---------------- relay 30 -> 87 (optional series R on pin 30) ----------------
+Rser ao2 p30 {RSER}
+* contact conductance ramps 0 -> 100 S between 0.5 ms and 0.502 ms
+Brel p30 sw I = V(p30,sw) * 100 * 0.5*(1+tanh((time-0.501m)/0.3u))
+Rleak p30 sw 1e8
+Lrel sw bsw 0.2u
+Rrel2 sw bsw 1k
+
+* ---------------- BUS_SW loads ----------------
+Rf2 bsw f2 14m
+RfdL f2 vmLx 4m
+LfdL vmLx vmL 0.15u
+CdL vmL cdLe {CDRV}
+RdLe cdLe 0 {ESRDRV}
+RfdR f2 vmRx 4m
+LfdR vmRx vmR 0.15u
+CdR vmR cdRe {CDRV}
+RdRe cdRe 0 {ESRDRV}
+* ARMED LED + GPIO35 divider (negligible, kept for completeness)
+Rleda bsw 0 2.2k
+Rs bsw 0 115k
+* DFR1015 input: F4, external cap (CBIN) + module cap (CMOD)
+Rf4 bsw bi 35m
+Cbin bi bie {CBIN}
+Rbie bie 0 {ESRBIN}
+Cmod bi bme {CMOD}
+Rbme bme 0 {ESRMOD}
+* buck: output set-point ramps over TSS after the input passes 6.5 V; input current = Pout/0.88/Vin
+Bbin bi 0 I = (V(o5)*I(Vo5)/0.88 + 0.05)/max(V(bi),1)*0.5*(1+tanh((V(bi)-6.5)/0.1))
+Bbo o5r 0 V = min({VBUCK}*min(1,max(0,(time-0.5m)/{TSS})), max(V(bi)-1.0,0))
+Rbo o5r o5a 10m
+Lbo o5a o5b 5u
+Vo5 o5b o5 0
+* 470 uF buck out + 470 uF gripper + 1000 uF pan header (lumped, ESR ~0.05) + servo idle 20 mA
+Co5 o5 co5e 1940u
+Rco5 co5e 0 0.05
+Iid o5 0 20m
+
+.options method=gear reltol=1e-3
+.tran 0.1u 6m 0 0.1u uic
+.control
+run
+let ibat = -i(Vbat)
+let ib30 = ibat - 30
+let ib15 = ibat - 15
+let i2 = ibat*ibat
+meas tran ibat_pk max ibat from=0.45m to=6m
+meas tran t30_up when ibat=30 rise=1
+meas tran t30_dn when ibat=30 fall=last
+meas tran t15_up when ibat=15 rise=1
+meas tran t15_dn when ibat=15 fall=last
+meas tran i2t integ i2 from=0.5m to=6m
+meas tran vao_min min v(ao2) from=0.45m to=6m
+meas tran vvm_min min v(vm) from=0.45m to=6m
+meas tran vsw_end find v(bsw) at=5.9m
+meas tran v5_end find v(o5) at=5.9m
+echo RESULT ibat_pk $&ibat_pk
+echo RESULT t30_up $&t30_up
+echo RESULT t30_dn $&t30_dn
+echo RESULT t15_up $&t15_up
+echo RESULT t15_dn $&t15_dn
+echo RESULT i2t_A2s $&i2t
+echo RESULT vbusao_min $&vao_min
+echo RESULT vtmcvm_min $&vvm_min
+echo RESULT vbussw_end $&vsw_end
+echo RESULT v5_end $&v5_end
+wrdata ~/autocart/runs/elec_spice/rev2/c2d_f2_nobin_100u.dat ibat v(ao2) v(bsw) v(o5)
+.endc
+.end

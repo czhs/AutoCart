@@ -1,0 +1,391 @@
+# AutoCart ERC device database (rev C wiring).  Values come from the part datasheets / vendor pages
+# named in `src`.  Where a datasheet is silent the value is a stated conservative ASSUMPTION
+# (flagged `verify: true`) and the ERC reports it as such.  Units: V, A, mA, ohm, kHz.
+# The checker (erc.py) reads ONLY this file plus elec/wiring_table.csv and elec/pinmap.json.
+
+rules:
+  esp32_pin_max_V: 3.3          # team rule: no ESP32 pin ever above 3.3 V (datasheet abs max is VDD+0.3 = 3.6 V)
+  rail_referenced_ok: true      # a node pulled/driven only from the ESP32's own 3V3 rail is <= VDD by construction
+  resistor_tol: 0.05            # rev C2: lab-stock 5 % parts (guide review). Ladder + GPIO35 divider are metered to 1 % (day-0 sheet)
+  fault_injection_max_mA: 2.0   # ASSUMPTION: Espressif publishes no injection limit; 2 mA through the ESD clamp
+  fuse_vs_continuous: 1.25      # fuse rating >= 1.25 x continuous load (no nuisance blow)
+  fuse_vs_peak: 1.0             # fuse rating >= transient peak that lasts <= 2 s (stall watchdogs)
+  source_derate: 0.8            # a regulator/port may be loaded to 80 % of its rating
+  # Max fuse that may protect a copper conductor (short tray/mast runs, PVC 80-105 C or silicone,
+  # in a bundle).  Conservative, roughly SAE J1128 / ABYC E-11 bundled values.
+  wire_max_fuse_A: {14: 20, 16: 15, 18: 10, 20: 7.5, 22: 5, 24: 3, 26: 2, 28: 1.0}
+  wire_ohm_per_m: {14: 0.00828, 16: 0.0132, 18: 0.0210, 20: 0.0333, 22: 0.0530, 24: 0.0842, 26: 0.134, 28: 0.213}
+  idc_contact_max_A: 1.0        # 2.54 mm IDC / box-header contact rating (typ 1 A)
+  # unfused tap rule (like the NEC/ABYC short-tap rule): a lead upstream of its branch fuse is OK if
+  # it is <= max_len_cm long and its gauge rating >= fraction x the upstream fuse.
+  tap_rule: {max_len_cm: 10, min_fraction: 0.33}
+  current_limited_tap_ohm: 1000 # a wire with >= 1 kOhm in series AT ITS SOURCE END needs no fuse
+
+battery:
+  part: ExpertPower EP1210 (4S LiFePO4, 10 Ah)
+  src: expertpower.us EP1210 spec sheet; parts.json
+  V_min_operating: 12.0         # firmware battery_stop (pinmap safety_thresholds)
+  V_estop_check_min: 11.0       # lowest pack voltage at which the e-stop path must still be verified
+  V_nom: 12.8
+  V_max: 14.6                   # full charge (charger 14.4-14.6 V)
+  V_max_robot: 14.0             # rev C4: charged only with J1 disconnected; surface charge 13.6-14.0 V for minutes after (rev C3 rule)
+  source_ohm: 0.06              # rev C4: pack + BMS + F1 + J1 under load (elec_sw.md 2.2)
+  bms_continuous_A: 10
+  bms_5s_A: 15
+  bms_trip_A: 30
+  hotplug_loop_L_uH: 1.0        # ASSUMPTION: ~0.5 m battery loop
+  bulk_esr_min_ohm: 0.05        # ASSUMPTION: general-purpose 470 uF/35 V electrolytic (NOT low-ESR polymer)
+
+usb:
+  src: USB Type-C spec (vSafe5V 4.75-5.5 V); Lenovo PSREF ThinkPad P1 Gen 7
+  vbus_min: 4.75
+  vbus_max: 5.5
+  ports:   # ThinkPad P1 Gen 7, worst-case per-port 5 V budget
+    TB4_1:   {limit_A: 3.0, src: "PSREF: TB4 ports 5V/3A (15 W) without PD"}
+    TB4_2:   {limit_A: 3.0, src: "PSREF"}
+    USBC_10G: {limit_A: 1.5, src: "PSREF: USB-C 10 Gbps; Type-C current 1.5 A assumed", verify: true}
+    USBA_5G: {limit_A: 0.9, src: "USB 3.x port 900 mA"}
+
+devices:
+  ESP32:
+    part: Espressif ESP32-DevKitC V4, ESP32-WROOM-32/32E (no PSRAM)
+    src: ESP32 datasheet v4.x §5 (DC characteristics), ESP32 TRM IO_MUX, DevKitC V4 schematic
+    vdd: 3.3
+    vih_frac: 0.75
+    vil_frac: 0.25
+    abs_max_io: 3.6
+    gpio_valid: [0,1,2,3,4,5,12,13,14,15,16,17,18,19,21,22,23,25,26,27,32,33,34,35,36,39]
+    gpio_reserved: {1: "UART0 TX (USB link)", 3: "UART0 RX (USB link)"}
+    gpio_flash: [6,7,8,9,10,11]
+    input_only: [34,35,36,39]
+    adc1: [32,33,34,35,36,37,38,39]
+    adc2: [0,2,4,12,13,14,15,25,26,27]
+    psram_conflict: [16,17]
+    straps:            # level required at reset for SPI-flash boot at 3.3 V VDD_SDIO
+      0: high
+      2: low_or_float
+      5: any
+      12: low
+      15: any
+    devkit_pullups: {0: 10000}          # DevKitC V4 R on IO0 (auto-program circuit)
+    current_3v3_mA: 80                  # CPU 160-240 MHz, Wi-Fi/BT off (datasheet Table 'modem-sleep' 20-68 mA, +margin)
+    usb_bridge_mA: 20                   # CP2102N / CH340 active
+    vbus_diode_drop_V: [0.20, 0.35]     # Schottky between USB VBUS and the 5V/LDO node (min, max)
+    ldo:
+      part: AMS1117-3.3 (DevKitC V4; SGM2212/AP2112 variants are similar or better)
+      src: AMS1117 datasheet
+      i_max_A: 1.0
+      dropout_V: 1.1                    # at 800 mA; ~1.0 V at 0.3-0.4 A
+      dropout_at_400mA_V: 1.05
+      theta_ja_C_per_W: 90              # SOT-223 on small copper, free air
+      tj_max_C: 125
+      t_amb_C: 40
+    pins:
+      3V3: {type: power_out, rail: +3V3}
+      5V: {type: power_in, rail: VBUS}
+      GND: {type: ground}
+
+  TMC2209:
+    part: "Trinamic/ADI TMC2209 on a StepStick carrier (rev C7 = UART mode, single-wire bus)"
+    src: TMC2209 datasheet rev 1.09 (§2 pinning, §13 absolute max, §14 electrical)
+    vm_min: 4.75
+    vm_max: 28
+    vm_abs_max: 29
+    vio_range: [3.0, 5.25]
+    vih_frac: 0.7
+    vil_frac: 0.3
+    logic_in_abs_max_over_vio: 0.5     # logic inputs -0.5 ... VIO+0.5 V
+    vio_mA: 5                           # ASSUMPTION per carrier (IO + pull-downs), datasheet lists < 1 mA typ
+    verify: true
+    phase_A_rms_ceiling: {lift: 0.8, arm: 0.5}   # design ceilings (pinmap actuators)
+    supply_A_per_driver_max: 0.8        # VM supply current <= phase RMS at these speeds (chopper)
+    dir_internal_pulldown_ohm_min: 50000  # ASSUMPTION for the GPIO0 strap check (TMC22xx inputs are high-Z or weak pull-down)
+    # rev C7: UART mode (datasheet §4 UART single-wire interface)
+    uart_baud: 115200
+    uart_tx_series_ohm: [470, 2200]     # TX -> R -> PDN_UART <- RX; datasheet example 1k
+    uart_addr_expected: [0, 1]          # TMC1 lift, TMC2 arm (sw/constants.yaml tmc.lift.addr / tmc.arm.addr)
+    uart_poll_ms: 50                    # fw tmc::Bus::POLL_MS (one driver per poll)
+    vm_needed_for_uart: true            # the digital core runs from the internal 5 V regulator (VS): no VM = no reply
+    pins:
+      STEP: {type: in}
+      DIR: {type: in}
+      EN: {type: in, active: low, note: "ENN: high = driver disabled (outputs off)"}
+      PDN_UART: {type: io, note: "rev C7: single-wire UART (pdn_disable = 1)"}
+      MS1: {type: in, note: "rev C7: UART address bit 0"}
+      MS2: {type: in, note: "rev C7: UART address bit 1"}
+      VIO: {type: power_in}
+      VM: {type: power_in}
+      1A: {type: out_power}
+      1B: {type: out_power}
+      2A: {type: out_power}
+      2B: {type: out_power}
+
+  DRV8871:
+    part: TI DRV8871 (Adafruit #3190), ILIM 30 kOhm
+    src: TI DRV8871 datasheet SLVSCY9 (§6.5, §7.3.3)
+    vm_range: [6.5, 45]
+    vm_abs_max: 50
+    in_vih: 1.5
+    in_vil: 0.5
+    in_abs_max: 7.0
+    in_pulldown_ohm: 100000
+    ilim_kV: 64                         # I_TRIP = 64 / R_ILIM(kOhm)
+    rilim_kohm: {stock: 30.0, fallback: 21.4}
+    ilim_tol: 0.088                     # +-8.8 % (design: 1.95-2.32 A at 30k)
+    pins:
+      IN1: {type: in}
+      IN2: {type: in}
+      VM+: {type: power_in}
+      OUT1: {type: out_power}
+      OUT2: {type: out_power}
+      GND: {type: ground}
+
+  DFR1015:
+    part: DFRobot DFR1015 multi-output buck, 5 V output used
+    src: DFRobot DFR1015 wiki / parts.json ("3.3V/5V 5A, 9V/12V 3.5A, 30V in")
+    vin_max: 30
+    vout: 5.0
+    vout_tol_max: 5.2                   # design: measure 5.0-5.2 V unloaded
+    i_max_A: 5.0
+    efficiency: 0.9
+    pins:
+      VIN+: {type: power_in}
+      VOUT+: {type: power_out, rail: +5V_SERVO}
+
+  SER0044:
+    part: DFRobot DSS-M15S 270 deg servo with analog feedback
+    src: DFRobot SER0044 wiki (4.8-7.2 V; stall 1.4 A at 6 V); design day-0 measurement plan
+    v_min: 4.8
+    v_max: 7.2
+    stall_A_5V: 1.2
+    stall_A_max: 1.4                    # use the 6 V figure as the worst case
+    hold_A_max: 0.9                     # gripper hold at <= 50 % of hot stall (actuators section 6/7); rev C3
+    idle_A: 0.1
+    fb_max_over_supply: 0.0             # ASSUMPTION: feedback pot is powered from servo V+, so FB <= V+ (design says 0-3.3 V)
+    verify: true
+    signal_input_pullup_ohm_min: 10000  # ASSUMPTION: some servos pull their signal input up to V+; >= 10k
+    pins:
+      signal: {type: in}
+      feedback: {type: out_analog}
+      V+: {type: power_in}
+
+  FIT0185:
+    part: DFRobot FIT0185 12 V 131:1 gearmotor, Hall encoder
+    src: DFRobot FIT0185 page / RobotShop listing
+    stall_A_12V: 7.0
+    encoder_vcc: [3.3, 5.0]
+    encoder_mA: 10
+    encoder_output: unknown              # push-pull or open collector: bench test §6
+    pins:
+      A: {type: out}
+      B: {type: out}
+
+  BNO085:
+    part: Adafruit #4754 BNO085 breakout, UART-RVC
+    src: Adafruit #4754 guide; CEVA BNO08x datasheet
+    vin_range: [3.3, 5.0]
+    i_mA: 15
+    rvc_tx_level: vin_regulated          # TX driven from the board's 3.3 V LDO (<= VIN)
+    pins:
+      SDA: {type: out, note: "UART-RVC TX in RVC mode (P0 = high)"}
+      VIN: {type: power_in}
+
+  VL53L4CD:
+    part: Adafruit #5396 VL53L4CD breakout
+    src: ST VL53L4CD datasheet (I2C 0x29 default, 1 MHz max); Adafruit guide (10k pull-ups to VIN)
+    i2c_addr: 0x29
+    i2c_max_khz: 1000
+    board_pullup_ohm: 10000
+    i_peak_mA: 40
+    pins:
+      SDA: {type: od}
+      SCL: {type: od}
+
+  VL53L5CX:
+    part: SparkFun SEN-18642 VL53L5CX Qwiic
+    src: ST VL53L5CX datasheet (I2C 0x29 default, 1 MHz); SparkFun hookup guide (2.2k pull-ups)
+    i2c_addr: 0x29
+    i2c_max_khz: 1000
+    board_pullup_ohm: 2200
+    i_peak_mA: 150
+    pins:
+      SDA: {type: od}
+      SCL: {type: od}
+
+  RPLIDAR_C1:
+    part: Slamtec RPLIDAR C1 (USB adapter)
+    src: Slamtec C1 datasheet
+    i_run_A: 0.26
+    i_start_A: 0.8
+    v_min: 4.8
+
+  C270:
+    part: Logitech C270 webcam
+    i_A: 0.2
+
+  RELAY:
+    part: 12 V 40 A ISO-mini relay, 5-pin (30/87/87a/85/86)
+    src: vendor listing; typical ISO-mini coil 85-90 ohm
+    coil_ohm: 85
+    contact_A: 40
+    must_release_V: 1.2
+    pins:
+      "30": {type: switch_common}
+      "87": {type: switch_no}
+      87a: {type: switch_nc}
+      "86": {type: coil}
+      "85": {type: coil}
+
+  # rev C5 (2026-11-23): lift lead screw Tr8x2 -> Tr8x8 (user decision, bought out of pocket; Tr8x2 stays on the frozen
+  # Build18 order as the fallback). Not self-locking. Rev C8: NO brake (the lift driver stays powered through an e-stop);
+  # a power loss with the lift up is clamped by TVS_LIFT. Model: ../../sim/lift8/tvs_clamp.py
+  LIFT_SCREW:
+    part: Tr8x8 (4-start, P2, lead 8 mm), brass/POM nut, cut to 780 mm (z 288-1068)
+    src: cad/src/spec.py LIFT_DRIVE (Tr8x2 entry superseded by the 2026-11-23 decision); DIN 103 Tr8 d2 = 7.0 mm
+    lead_mm: 8.0
+    d2_mm: 7.0
+    flank_half_angle_deg: 15
+    mu_range: [0.05, 0.20]      # 0.05 = greased worst case (brass/steel or POM/steel); 0.12 nominal
+    moving_mass_kg: {elbow: 2.5, so100: 3.0, payload_max: 0.35}
+    drag_N: 5                   # V-wheel drag, opposes motion (taken as 0 in the worst case)
+    stroke_mm: 780
+    v_down_max_mm_s: 48         # design rule (CR-C5-FW1): descent capped at 48 mm/s = 360 rpm, whatever T5 allows
+    v_up_max_mm_s: 48           # rev C5.1: 48 mm/s both ways (firmware cap 50); NO 80 mm/s stretch (not reachable on 12 V, SF 0.5-0.7)
+    v_hypothetical_mm_s: 80     # only for the C12 INFO 'why descent is capped' (an 80 mm/s descent would not be captured)
+    verify: true
+  MT1704HS168A:
+    part: Motech MT-1704HS168A NEMA17 (lift + stage)
+    src: "ESTIMATES, no datasheet: 0.40 N m hold at 1.68 A (Ke = 0.40 / (sqrt2 x 1.68)), ~1.65 ohm, ~3 mH, rotor ~57 g cm2"
+    Ke: 0.168                   # V s/rad = N m/A per phase (design doc used 0.18)
+    L_H: 3.0e-3
+    R_ohm: 1.65
+    R_hot_factor: 1.16          # winding at 60 C
+    rated_A: 1.68
+    J_rotor_kgm2: 5.7e-6
+    Nr: 50
+    detent_Nm: [0.010, 0.020]
+    verify: true
+  # rev C8 (2026-11-23): the coil-short brake (BRK1/BRK2) is deleted. The ONE protection kept: a TVS across the lift
+  # driver VM/GND at the socket, for a power loss (J1 out, F1/F3 blown) with the lift raised: the Tr8x8 back-drives, the
+  # motor becomes a generator and pumps VM through the TMC2209 body diodes (64-137 V unclamped, sim/reports/lift_tr8x8.md).
+  TVS_LIFT:
+    part: 1.5KE22A (unidirectional, DO-201 axial, 1500 W 10/1000 us), cathode band to VM; alt P6KE22A / SMBJ18A
+    src: Littelfuse / Vishay 1.5KE series datasheet (A = 5 % V_BR)
+    v_rwm: 18.8                 # stand-off: no leakage at the 14.6 V full pack
+    v_br: [20.9, 23.1]          # at 1 mA
+    v_c_at_ipp: [30.6, 49.0]    # V at A (10/1000 us)
+    p_steady_W: 6.5             # P_M(AV) at T_lead 75 C (long pulses / DC)
+    p_curve_1s_W: 50            # peak-pulse power vs width curve, read off at ~1 s (1500 W at 1 ms, ~ t^-0.5)
+    sim: ../../sim/lift8/out/tvs_clamp.json   # power loss from the top (z 0.96, 3.35 kg, mu 0.10-0.20)
+    sim_i_pk_A: 0.20
+    sim_E_J: 10.8               # of the 22 J released by the carriage; the rest goes into friction + the windings
+    sim_P_avg_W: 4.1            # worst 1 s average (V_BR at its max)
+    sim_v_bus_pk: 23.1
+    sim_impact_m_s: 0.24        # vs 0.9-1.2 m/s with no clamp (the clamp is also a dynamic brake)
+    relay_pack_qty: 5           # the e-stop relay 5-pack: 1 used (RLY), 4 spares
+    verify: true
+  ESTOP:
+    part: uxcell 22 mm latching mushroom, 1NO + 1NC
+    src: parts.json note ("button contacts only 3 A")
+    contact_A: 3.0
+
+  LED:
+    vf: 2.0
+    i_max_mA: 20
+  RESISTOR:
+    p_rating_W: 0.25
+
+
+# ----------------------------------------------------------------------------- rev C4 (2026-11-22): swappable arm module
+# SO-ARM100 follower (team-owned, 12 V STS3215) on the J12 ARM-12V branch (F7 10 A; rev C8: on BUS_AO). Sources: cad/so100/B_final/
+# elec_sw.md section 2 (Waveshare ST3215 wiki, servodatabase, DFRobot), loads.md (hold currents), TEAM_INPUT.md (12 V version).
+  STS3215:
+    part: Feetech STS3215 12 V version (C018/C047, 30 kg.cm), x6 on one TTL bus (IDs 1-6)
+    src: elec_sw.md 2.1 (Waveshare ST3215 wiki 6-12.6 V / 2.7 A locked; servodatabase 4-14 V; DFRobot 4-14 V)
+    stall_A_12V: 2.7
+    stall_A_13V2: 3.0
+    idle_A: 0.06
+    moving_A: 0.2
+    hold_A_design: 3.5          # 0.30-0.35 kg grasp hold: shoulder_lift + elbow_flex near 55 % of stall, rest moving (elec_sw 2.2)
+    jam_A: 9.6                  # 3 joints stalled (3 x 3.0) + 3 x 0.2, <= 2 s (servo overload protection + driver 2 A / 2 s relax)
+    seated_jam_A: 2.7           # arm seated on the deck rest at Torque_Limit 30 %, bumped hard: 3 x 0.3 x 3.0
+    other_loads_manip_A: 0.65   # while manipulating (base still): steppers 0.35 + head pan 0.1 + logic/LEDs 0.02 + drive idle 0.02 + margin
+    design_v_min: 11.0          # loads_b.py designs the torque SF at 11.0 V
+    driver_gate_V: 13.8         # so100_driver enables torque only below this (surface charge)
+    v_max_rating: {waveshare_wiki: 12.6, servodatabase: 14.0, dfrobot: 14.0}
+    chain_lead_awg: 24          # stock 3-pin leads (verify on day 0)
+    # rev C4.1 (review H1): the register read is done BEFORE build week (G0) with the kit adapter on any 12 V supply.
+    # Fill v_limit_read_V with the LOWEST Max_Voltage_Limit of the six (register x 0.1 V); null = not read yet (ERC WARN).
+    v_limit_read_V: null
+    # supply option fitted between J12S and the adapter: direct (default) | diode2 (2 x 10 A silicon rectifier in series,
+    # lab-stock bridge only) | buck (Pololu D42V110F12, team purchase). erc.py reports all three; the fitted one is checked.
+    supply: direct
+    supply_options:
+      direct: {drop_idle_V: 0.0, drop_hold_V: 0.0, drop_jam_V: 0.0, v_out_max: null}
+      diode2: {drop_idle_V: 1.44, drop_hold_V: 1.70, drop_jam_V: 1.95, v_out_max: null}   # 2 x 10A10-class: 0.72 V @ 0.36 A, 0.85 V @ 3.5 A, ~0.98 V @ 9.6 A (SPICE diode2_*)
+      buck: {drop_idle_V: 0.0, drop_hold_V: 0.6, drop_jam_V: 1.0, v_out_max: 12.0}         # D42V110F12: 12 V regulated; dropout ~0.6 V @ 3.5 A (Pololu curve, verify)
+    torque_derated_v_min: 10.5  # lowest adapter voltage at a hold that mechanics may accept for a bridge option (loads_b re-check, CR)
+    verify: true
+
+  ADUM3160_ISO:
+    part: ADuM3160 in-line USB isolator dongle (full speed 12 Mbps, isolated 5 V DC-DC), team purchase ~$15
+    usb_A: 0.10                 # isolator DC-DC + both ADuM sides, typ 60-100 mA incl. the downstream CH343 (0.03 A)
+    full_speed_only: true
+    vbus1_min_V: 4.5            # ADuM3160 datasheet VBUS1 range 4.5-5.5 V (upstream side)
+
+  USB_GND_PATH:
+    # if the SO-100 servo return opens WITHOUT the isolator: adapter USB GND -> lead 0.6 m -> J17 -> 3 m extension -> laptop
+    # -> ESP32 micro-USB 0.5 m -> tray. 28 AWG-class grounds + 6 USB contacts (~30 mOhm each).
+    ohm_est: 1.0
+
+  WAVESHARE_BSA:
+    part: Waveshare Bus Servo Adapter (A), USB mode (jumpers on B), CH343 USB-UART, on the deck
+    src: https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)
+    usb_A: 0.03
+    passes_supply_to_servo_ports: true
+
+  # rev C6 (2026-11-23): user-owned USB hub (model UNKNOWN: treated as a generic bus-powered USB 3.x hub) on laptop TB4 #2
+  USB_HUB:
+    part: user-owned USB 3.x hub, model unknown (ASSUMED bus-powered, single TT, no per-port switch), on the tray
+    owned_by: user ($0, not on the Build18 sheet)
+    self_A: 0.10                 # hub controller (USB 3.x hubs 50-150 mA)
+    upstream_budget_A: 0.9       # USB 3.x configured unit loads (6 x 150 mA): what a bus-powered hub may promise downstream in total
+    internal_drop_V: 0.05        # traces + no switch (a hub with per-port polyfuses / switches adds ~0.1 V)
+    upstream_lead_m: 0.3
+    upstream_lead_awg: 28
+    verify: true
+  UVC_WRIST:
+    part: 38 x 38 mm USB UVC board camera + M12 ~100 deg lens (Build18 line, $35), wrist camera of both modules
+    i_A: 0.20                    # streaming 640x480 MJPEG, typ 0.15-0.25 A
+    v_min: 4.4                   # USB 2.0 low-power device minimum at the device; MEAS at bring-up
+    verify: true
+  USB_CABLE:
+    ohm_per_m: {28: 0.213, 24: 0.084}   # per conductor
+    contact_ohm: 0.03                   # per contact (VBUS or GND) of a mated USB joint
+    hs_max_m: 5.0                       # USB 2.0 high-speed passive length limit (end to end, per hub tier)
+
+  XT30:
+    part: Amass XT30 (J12, J12S, J16, J16S)
+    src: Amass XT30 datasheet (15 A continuous, 30 A burst)
+    continuous_A: 15
+    contact_mohm: 1.0
+
+# I2C buses: the ESP32 pull-ups are design data and are parsed from the wiring table (W393-W396).
+i2c:
+  max_sink_mA: 3.0       # I2C spec VOL 0.4 V at 3 mA (Sm/Fm)
+  max_rise_ns: {100: 1000, 400: 300}
+
+# Hard-coded pass-through relations used to trace power from the battery to each load.
+# (They describe what the part does internally, not design choices.)
+pass_through:
+  - {from: "RLY:30", to: "RLY:87", kind: relay_no}
+  - {from: "RLY:30", to: "RLY:87a", kind: relay_nc}
+  - {from: "BUCK:VIN+", to: "BUCK:VOUT+", kind: converter, limit_A: 5.0}
+  - {from: "DRV_L:VM+", to: "DRV_L:OUT1", kind: driver, limit: drv}
+  - {from: "DRV_L:VM+", to: "DRV_L:OUT2", kind: driver, limit: drv}
+  - {from: "DRV_R:VM+", to: "DRV_R:OUT1", kind: driver, limit: drv}
+  - {from: "DRV_R:VM+", to: "DRV_R:OUT2", kind: driver, limit: drv}
+  - {from: "PERF:VM_LIFT", to: "TMC1:*", kind: driver, limit: tmc}     # rev C8: lift VM on BUS_AO (F3)
+  - {from: "PERF:VM_STAGE", to: "TMC2:*", kind: driver, limit: tmc}    # rev C8: stage VM on BUS_SW (F4)
+  - {from: "ESTOP_MAST:NC-a", to: "ESTOP_MAST:NC-b", kind: switch}
+  - {from: "RLY:86", to: "RLY:85", kind: coil}

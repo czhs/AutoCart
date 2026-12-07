@@ -23,7 +23,7 @@ The rules are short:
 | **Base** (frame, drive, casters, drawer) | Base/electronics lead | Mast foot bolts; tray studs | Drives on blocks under teleop; T0 / T2 |
 | **Mast + lift** | Mast lead | Mast foot onto the base rail; lift plugs at the tray | T8 on the bare mast; lift runs 300 to 960 mm; home switch trips |
 | **Stage + SO-100** | Arm lead | **4× M5 on the carriage face (40 × 120 pattern)**; module panel plugs | Stage homes and reaches r 339; the SO-100 runs one verified chain on the bench |
-| **Head** | Software/head lead | 2× M5 + J6 | Camera sees the tag; the yaw stop holds |
+| **Head** | Software/head lead | 2× M5 + J6 (3-wire 7 V head bus) | STS3215 ID 7 centred (`head_calibrate`, 7.0 V bench supply); camera sees the tag; the yaw stop holds |
 | **Electronics tray** | Base/electronics lead | 4 tray studs + the plugs | `elec/BUILD_GUIDE.md` steps 1-8 |
 
 On the bench, test the stage and SO-100 on an offcut of 2020 extrusion, not on the robot. They go onto the carriage on Day 3 as one unit.
@@ -95,12 +95,12 @@ If a coupon fails, change the number in the CAD (`mast.WH_FACE_OFF`, `arm_so100.
 5. **Align (the hard step).** Drive the lift to 960 and tighten the top-block bolts. Drive it to 300 and tighten the 4 motor screws and the 2 `lift_foot` bolts. Last, loosen the screw-side coupler grip, check for a 1-3 mm gap to the motor shaft, and re-tighten. Turn the screw by hand at 300 and at 960: there should be no tight spots. If there is one, loosen the motor screws, drive to 300 and tighten them again.
 6. Fit the cap and paint-mark everything. Check the home switch: jog down at 2 mm/s and it trips with at least 5 mm to spare (no adjustment; the holes are fixed).
 
-### 4.6 Umbilical and e-stop
+### 4.6 Umbilical
 - Lay the power band in **one layer** on the 13 mm tape-measure blade: J14 + J12 side by side, laced every 60 mm. The old second layer (J16) is not built. The signal loop carries the J5 ribbon and the USB lead(s) from `elec/wiring_table.csv`.
 - **Before printing `ribbon_bracket`**, mock the loops on the mast with the real cables and the blade (20 min). Jog the lift from 300 to 960 and back: no tension at 960, the bands roll without twisting, and nothing comes within 70 mm of the screw.
-- E-stop: NC contacts only, screw terminals at both ends, strain relief at both ends.
+- Rev C9: **no e-stop** on the mast (no button, no `estop_bracket`, no harness pair in the spine channel). The stop is the software STOP or pulling J1 on the tray.
 
-**Check:** lift bench tests T2-T5 and the e-stop hold check (`build_plan.md` section 5) with the electronics tray.
+**Check:** lift bench tests T2-T5 and the stop hold check (`build_plan.md` section 5) with the electronics tray.
 
 ---
 
@@ -133,7 +133,7 @@ If a coupon fails, change the number in the CAD (`mast.WH_FACE_OFF`, `arm_so100.
 
 1. Mast onto the base (base step 15).
 2. Stage + SO-100 unit onto the carriage: **4× M5 ISO 7380 + fender washers**, bolted from the arm side into the side-slot nuts (take the tape off first).
-3. Head: 2× M5 + J6.
+3. Head: 2× M5 + J6 (the 3-wire 7 V head bus; "7.4 V HEAD ONLY - never on the 12 V arm bus").
 4. Plug in the module panel and the lift plugs (`elec/BUILD_GUIDE.md`).
 5. Run the full checks in `build_plan.md` section 5 (push, coast, cable loop).
 
@@ -143,13 +143,14 @@ If a coupon fails, change the number in the CAD (`mast.WH_FACE_OFF`, `arm_so100.
 
 | Part | Swap | Time | Check after |
 |---|---|---|---|
-| **STS3215 servo** (owned spares) | E-stop pressed. Put paint marks on the horn and the case. Unbolt the servo and unplug its 2 bus leads. Plug the spare **alone** onto the bus adapter and set its ID to the old servo's number (1-6) with `lerobot-setup-motors` or the Feetech tool. Bolt it in with the horn on the marks and re-plug the chain. | 20 min | `so100_calibrate scan` (6 IDs), then redo the jig (`record A` / `B`, `solve`, about 10 min), then `so100_calibrate check` (5 mm ruler) |
+| **STS3215 servo** (owned spares) | Arm seated, J1 out. Put paint marks on the horn and the case. Unbolt the servo and unplug its 2 bus leads. Plug the spare **alone** onto the bus adapter and set its ID to the old servo's number (1-6) with `lerobot-setup-motors` or the Feetech tool. Bolt it in with the horn on the marks and re-plug the chain. | 20 min | `so100_calibrate scan` (6 IDs), then redo the jig (`record A` / `B`, `solve`, about 10 min), then `so100_calibrate check` (5 mm ruler) |
+| **Head pan STS3215** (7.4 V version only) | Bracket off (4× M3 from above), servo out (4× M2 from below the cradle). Set the spare to **ID 7** alone on the adapter at 7.0 V, fit it, bracket back on. | 20 min | `head_calibrate` (rim notch on the 0 groove), G-PAN |
 | **Whole SO-100** (owned backup arm) | Unplug J1, then J12S, J17 and J18 at the panel, take out the 4 base bolts, lift the arm off and fit the backup arm on the same deck. | 15 min | Calibrate the backup arm on Day 1 and keep its own `so100_calib.json` |
 | **Waveshare bus adapter** | VHB + 1 tie, 2 plugs | 5 min | `so100_calibrate scan` |
 | **Stage V-wheel** | The wheel nylocs stay reachable with the deck fitted. Swap the wheel, then reset that eccentric only. | 10 min | BT-2b drag |
 | **Lift carriage** (spare printed) | Head off, cap and top block off, screw out, carriage off the top, then rebuild from 4.4. | about 1.5 h | T8 again, home trip |
 | **TR8x8 lead screw to Tr8x2** (Build18 spare, self-locking) | Same as the carriage swap, plus `lift_screw: tr8x2` in `sw/constants.yaml`, regenerate and flash | about 1.5 h | Lift T2 at 12 mm/s |
-| **ESP32 / TMC2209 / relays / fuses** | `elec/BUILD_GUIDE.md` section 6 | 2-5 min | as given there |
+| **ESP32 / TMC2209 / DRV8871 / fuses** | `elec/BUILD_GUIDE.md` section 6 | 2-5 min | as given there |
 | **Drive motor** (if the team spare is ordered) | Wheel off, 6× M3 (the MOTOR FACE ONLY bag), 2 tab + 2 ear bolts | 30 min | Wheel direction, encoder counts |
 
 ---

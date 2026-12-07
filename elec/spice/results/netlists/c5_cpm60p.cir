@@ -1,0 +1,93 @@
+* AutoCart rev C - CHECK 5: I2C rise time / low level on the two buses (section 5).
+*  Bus A (I2C0, GPIO21/22, 100 kHz): VL53L4CD cliff ToF, 4.7k at ESP32 || 10k on the Adafruit board, ~0.3 m STEMMA QT
+*  Bus B (I2C1, GPIO18/19, 400 kHz): VL53L5CX, 3.3k at ESP32 || 2.2k on the SparkFun board (far end),
+*         J5 16-way 1.27 mm ribbon (~1.1 m incl. moving loop) + 10-way arm rolling ribbon (>= 0.33 m) + Qwiic 0.15 m
+*         = ~1.6 m. Ribbon C per metre for a conductor between GND and 3V3 neighbours: 60-110 pF/m (CPM sweep).
+* Transmission line: 1.6 m (~8 ns one way) << 300 ns rise -> distributed RC/RL ladder (8 sections) is adequate.
+* Open-drain drivers: ESP32 (near end) Ron 40 ohm; sensor (far end) Ron 60 ohm. Pin/board capacitance: ESP32 pin
+* 10 pF + perfboard/box header 8 pF; sensor board 15 pF (incl. pull-up layout); Qwiic 0.15 m included.
+* Pass: Standard mode tr(30-70 %) <= 1000 ns; Fast mode <= 300 ns; VOL <= 0.4 V; sink current <= 3 mA.
+*BEGIN_PARAMS
+.param CPM=60p LEN_B=1.6 LEN_A=0.3 CPM_A=100p V33=3.3 V33F=3.15
+*END_PARAMS
+.model SOD SW(VT=0.5 VH=0.05 RON=40 ROFF=1e9)
+.model SODF SW(VT=0.5 VH=0.05 RON=60 ROFF=1e9)
+V33 v33 0 {V33}
+V33f v33f 0 {V33F}
+.subckt LINE in out PARAMS: CT=100p RT=0.3 LT=1u
+R1 in a1 {RT/8}
+L1 a1 b1 {LT/8}
+C1 b1 0 {CT/8}
+R2 b1 a2 {RT/8}
+L2 a2 b2 {LT/8}
+C2 b2 0 {CT/8}
+R3 b2 a3 {RT/8}
+L3 a3 b3 {LT/8}
+C3 b3 0 {CT/8}
+R4 b3 a4 {RT/8}
+L4 a4 b4 {LT/8}
+C4 b4 0 {CT/8}
+R5 b4 a5 {RT/8}
+L5 a5 b5 {LT/8}
+C5 b5 0 {CT/8}
+R6 b5 a6 {RT/8}
+L6 a6 b6 {LT/8}
+C6 b6 0 {CT/8}
+R7 b6 a7 {RT/8}
+L7 a7 b7 {LT/8}
+C7 b7 0 {CT/8}
+R8 b7 out {RT/8}
+C8 out 0 {CT/8}
+.ends
+* SCL-like square from the ESP32 (near end), bus B at 400 kHz
+VclkB ckB 0 PULSE(0 1 1u 5n 5n 1.25u 2.5u)
+SnB nB 0 ckB 0 SOD
+CnB nB 0 18p
+RpuB nB v33 3.3k
+XlB nB fB LINE CT={CPM*LEN_B} RT={0.213*LEN_B} LT={0.6u*LEN_B}
+CfB fB 0 15p
+RpfB fB v33f 2.2k
+* far-end (sensor) driving SDA low for VOL, bus B (separate copy, static low)
+Vlo lo 0 PWL(0 0 1u 0 1.01u 1)
+SnB2 nB2 0 0 0 SOD
+CnB2 nB2 0 18p
+RpuB2 nB2 v33 3.3k
+XlB2 nB2 fB2 LINE CT={CPM*LEN_B} RT={0.213*LEN_B} LT={0.6u*LEN_B}
+CfB2 fB2 0 15p
+RpfB2 fB2 v33f 2.2k
+SfB2 fB2 0 lo 0 SODF
+* bus A at 100 kHz (and checked at 400 kHz by the runner)
+VclkA ckA 0 PULSE(0 1 1u 5n 5n 5u 10u)
+SnA nA 0 ckA 0 SOD
+CnA nA 0 18p
+RpuA nA v33 4.7k
+XlA nA fA LINE CT={CPM_A*LEN_A} RT={0.213*LEN_A} LT={0.6u*LEN_A}
+CfA fA 0 15p
+RpfA fA v33 10k
+.tran 1n 30u 0 2n
+.control
+run
+* rise 30-70 % at the far end and near end, 3rd rising edge (bus released when ckB falls)
+meas tran trB_far trig v(fB) val=0.99 rise=3 targ v(fB) val=2.31 rise=3
+meas tran trB_near trig v(nB) val=0.99 rise=3 targ v(nB) val=2.31 rise=3
+meas tran tfB_far trig v(fB) val=2.31 fall=3 targ v(fB) val=0.99 fall=3
+meas tran trA_far trig v(fA) val=0.99 rise=2 targ v(fA) val=2.31 rise=2
+meas tran trA_near trig v(nA) val=0.99 rise=2 targ v(nA) val=2.31 rise=2
+meas tran volB_far max v(fB) from=8.7u to=9.7u
+meas tran volB2_near find v(nB2) at=20u
+meas tran volB2_far find v(fB2) at=20u
+meas tran vhB_far max v(fB) from=10u to=30u
+meas tran vhighB_end find v(fB) at=8.4u
+echo RESULT trise_B_far $&trB_far
+echo RESULT trise_B_near $&trB_near
+echo RESULT tfall_B_far $&tfB_far
+echo RESULT trise_A_far $&trA_far
+echo RESULT trise_A_near $&trA_near
+echo RESULT vol_B_esp_driving_far $&volB_far
+echo RESULT vol_B_sensor_driving_near $&volB2_near
+echo RESULT vol_B_sensor_driving_far $&volB2_far
+echo RESULT vhigh_B_far $&vhB_far
+echo RESULT vhigh_B_far_before_next_edge $&vhighB_end
+wrdata ~/autocart/runs/spice/final/c5_cpm60p.dat v(nB) v(fB) v(nA) v(fA)
+.endc
+.end

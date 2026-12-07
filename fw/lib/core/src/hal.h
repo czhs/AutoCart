@@ -4,9 +4,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
-enum AdcCh : uint8_t { ADC_VSW = 0, ADC_LADDER = 1, ADC_GRIP_FB = 2, ADC_PAN_FB = 3, ADC_LADDER_B = 4 };
+// ADC_VBAT: GPIO35 battery sense (elec rev C10, 100k / 15k divider; the pin voltage, the robot scales it).
+// Channel 3 was ADC_PAN_FB (GPIO34) and servo 1 SV_PAN (GPIO16): the head pan left the ESP32 in rev C10 (both spare).
+enum AdcCh : uint8_t { ADC_VBAT = 0, ADC_LADDER = 1, ADC_GRIP_FB = 2, ADC_LADDER_B = 4 };
 enum Stepper : uint8_t { ST_LIFT = 0, ST_ARM = 1, ST_COUNT = 2 };
-enum Servo : uint8_t { SV_GRIP = 0, SV_PAN = 1, SV_ELBOW = 2, SV_COUNT = 3 };
+enum Servo : uint8_t { SV_GRIP = 0, SV_ELBOW = 2, SV_COUNT = 3 };
 enum Side : uint8_t { SIDE_L = 0, SIDE_R = 1 };
 
 // Lift position retained across warm resets (RTC_NOINIT on the ESP32). CONTRACT 1.4.
@@ -55,8 +57,6 @@ class Hal {
   virtual int tmcUartRead(uint8_t* buf, int max) = 0;  // bytes available now, up to max
   // --- ADC (calibrated, at the pin, mV) ---
   virtual uint16_t adcMilliVolts(AdcCh ch) = 0;  // one conversion, no averaging (the robot filters)
-  // --- optional digital e-stop sense (TMC EN net via 10k to GPIO14): -1 = not fitted, 1 = e-stopped, 0 = run ---
-  virtual int estopSense() { return -1; }
   // --- sensors (filled by other tasks; return true once per new sample) ---
   virtual int imuRead(uint8_t* buf, int max) = 0;  // raw BNO085 UART-RVC bytes
   virtual bool cliffSample(uint16_t* mm, bool* valid) = 0;

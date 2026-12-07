@@ -14,6 +14,16 @@ switch_bits bits 2/3 stay 0, detail 6 is never sent, F_NUT_SEPARATED never set, 
 from the so100 driver (joint encoders); the bridge sets TCP_CLEAR while it is seated (R9: the firmware moves the lift UP
 only with it) and holds the wheels while it is not (so100_gate.py). The lift stays homed through an e-stop.
 
+Elec rev C9 (2026-12-05, no wire change): the hardware e-stop (button, relay, GPIO35 sense) is deleted. MODE_ESTOP,
+F_ESTOP, F_BATTERY_WARN / F_BATTERY_LOW and ARM details 1 / 3 are never sent; STATE vsw_mV = 0 (no battery sense).
+F_DRIVER code 9 (welded relay) is gone. Battery J1 unplugged = both TMC2209 silent = F_DRIVER code 1 (ARM detail 8).
+Stop = software DISARM / STOP, heartbeat timeout, or unplug the battery.
+
+Elec rev C10 (2026-12-05, no wire change): HELLO bit5 FEAT_PAN_EXTERNAL = head_pan_joint is an STS3215 on the laptop's
+head bus (autocart_so100 head_driver): the ESP32 ignores CMD pan_pos / pan_vmax / joint_mask bit2, STATE pan_pos = 0,
+CONFIG pan keys accepted and ignored. STATE vsw_mV is the measured battery again (GPIO35 divider; 0 or < 9000 = not
+sensed / J1 out) and F_BATTERY_WARN / F_BATTERY_LOW are sent again.
+
 Pure Python, no ROS imports: shared by the bridge, the ESP32 emulator, the sim and the tests.
 Frame on the wire: COBS(raw) + 0x00, raw = type:u8 | seq:u8 | payload | crc16:u16le,
 CRC-16/CCITT-FALSE over type, seq, payload.
@@ -91,8 +101,8 @@ LATCHING_FAULTS = (F_DRIVE_STALL, F_HOMING_TIMEOUT, F_LADDER_FAULT, F_BATTERY_LO
 # elec rev C7: TMC2209 over UART. FAULT DRIVER data = code, axis = lift / arm (0 = bus-wide)
 DRIVER_FAULT_DETAIL = {1: 'no reply (carrier unseated, UART wire, address strap)', 2: 'wrong chip or straps (MS1/MS2/SPREAD/EN)',
                        3: 'UART write lost', 4: 'register read-back mismatch', 5: 'driver reset (VM dip): re-configured',
-                       6: 'over-temperature', 7: 'short to GND / VS (motor wiring)', 8: 'charge-pump undervoltage',
-                       9: 'stage driver still powered 3 s into an e-stop: main relay contact WELDED'}
+                       6: 'over-temperature', 7: 'short to GND / VS (motor wiring)', 8: 'charge-pump undervoltage'}
+# (code 9, the welded e-stop relay, was deleted with the relay in elec rev C9; code 1 on both drivers = battery out)
 ELBOW_FAULT_DETAIL = {1: 'stow not confirmed by ELBOW_STOWED (fuse sheared?)', 2: 'ELBOW_STOWED opened while stowed'}
 
 # axis indices: joint_mask / homed_mask bit order
@@ -119,19 +129,20 @@ SW_LADDER_B_BAD, SW_LADDER_A_BAD = 0x40, 0x80
 
 FEAT_ELBOW, FEAT_GRIP_FB, FEAT_PAN_SERVO, FEAT_ARM_TWO_STAGE, FEAT_THERMAL = (1 << i for i in range(5))
 FEAT_TILT = FEAT_ELBOW                                     # PROTO 1.1 name of bit 0
+FEAT_PAN_EXTERNAL = 1 << 5   # elec rev C10: pan is the laptop head_driver's STS3215 (CMD pan ignored, STATE pan_pos 0)
 
 OP_ARM, OP_DISARM, OP_HOME, OP_CLEAR_FAULT, OP_THERMAL, OP_REBOOT, OP_HELLO_REQ, OP_OVERRIDE = range(1, 9)
 OVERRIDE_NUT_SEATED = 1
 REBOOT_MAGIC = 0xA5
 ACK_OK, ACK_BAD_ARG, ACK_REFUSED_STATE, ACK_BUSY, ACK_UNKNOWN_KEY = range(5)
 ACK_RESULT_NAMES = ('OK', 'BAD_ARG', 'REFUSED_STATE', 'BUSY', 'UNKNOWN_KEY')
-ARM_REFUSE_DETAIL = {1: 'VSW low (e-stop pressed or battery off)', 2: 'CONFIG incomplete', 3: 'BATTERY_LOW',
+ARM_REFUSE_DETAIL = {1: 'VSW low (pre-rev-C9 firmware only)', 2: 'CONFIG incomplete', 3: 'BATTERY_LOW (pre-rev-C9 only)',
                      4: 'not DISARMED', 5: 'latched fault',
                      6: 'elbow position unknown and ELBOW_STOWED open: swing the forearm to the stow by hand '
                         '(legacy elbow module only; never sent with the SO-100 since elec rev C8)',
                      7: 'CONFIG 26 end_effector disagrees with the module on the carrier (END_EFFECTOR switch)',
-                     8: 'stepper drivers not configured over UART yet (wait 0.1 s after e-stop release) or a '
-                        'DRIVER fault (see its detail)'}
+                     8: 'stepper drivers not configured over UART yet (battery J1 unplugged? they re-configure '
+                        'within ~2 s of plugging it in) or a DRIVER fault (see its detail)'}
 
 LOG_DEBUG, LOG_INFO, LOG_WARN, LOG_ERROR = 10, 20, 30, 40
 

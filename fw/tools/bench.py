@@ -16,11 +16,11 @@ while `watch on`. Commands (type `help`):
   hang                             BENCH ONLY (esp32_hangtest build): hang the control task (bring-up B11)
   home [lift|arm|all]
   jog lift|arm <pos_m> [vmax]      track a joint target (needs homed)
-  pan <rad> | grip <gap_m> | elbow <rad>   (elbow: 0 = out along the reach, 3.1416 = stowed; needs lift >= 0.45)
+  pan <rad> | grip <gap_m> | elbow <rad>   (pan: ignored since elec rev C10, the head servo is on the laptop; elbow: 0 = out along the reach, 3.1416 = stowed; needs lift >= 0.45)
   drive <wl> <wr> [override]       rad/s; `drive 0 0` keeps DRIVE_ENABLE set with zero speed
   stop                             joint_mask 0, DRIVE_ENABLE clear
   hb on|off | watch on|off | logs [n] | faults | quit
-Order of bring-up (README): bare board -> perfboard passives (ladder 4 states, VSW) -> one axis at a time.
+Order of bring-up (README): bare board -> perfboard passives (ladder 4 states) -> one axis at a time.
 """
 import argparse
 import os
@@ -159,7 +159,7 @@ class Board:
         faults = ",".join(FAULTS[b] for b in range(16) if s["fault_bits"] >> b & 1 and b != 0) or "-"
         mode = MODES[s["mode"]] if s["mode"] < 6 else s["mode"]
         return (f"{mode:8s} hb={s['health'] & 1} homed={s['homed_mask']:#04x} sw={s['switch_bits']:#04x} "
-                f"lad={s['ladder_mV']}mV vsw={s['vsw_mV']}mV lift={s['lift_pos']:.4f} arm={s['arm_pos']:.4f} "
+                f"lad={s['ladder_mV']}mV bat={s['vsw_mV']}mV lift={s['lift_pos']:.4f} arm={s['arm_pos']:.4f} "
                 f"pan={s['pan_pos']:+.3f} elbow={s['elbow_pos']:.3f} grip={s['grip_gap'] * 1000:.1f}mm({s['grip_fb_mV']}mV,"
                 f"f{s['grip_flags']}) ladB={s['ladder_b_mV']}mV enc={s['enc_l']}/{s['enc_r']} ovr={s['overruns']} "
                 f"crc={s['rx_crc_err']} "

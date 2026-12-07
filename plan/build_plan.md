@@ -20,6 +20,8 @@
 
 **Rev C8 (2026-11-23, user decision: demo, "just the thing working").** No lift brake relays (TR8x8 kept), no SO100_STOWED lever (stowed = SO-100 joint encoders), no lift nut-separation switch. The lift stepper and the SO-100 12 V bus are on the always-on battery bus: an e-stop cuts the wheels, the head servo and the stage stepper; the lift holds and stays homed, the arm holds its pose and the item. One TVS (1.5KE22A, team purchase) protects the lift driver on a power loss. Details: `elec/electrical_design.md` rev C8.
 
+**Rev C9 (2026-12-05, user decision: no hardware e-stop, "lets just unplug battery").** No e-stop button, no bracket, no relay, no J7 harness. **Stop = the software STOP on the order page (DISARM: wheels coast, steppers and SO-100 hold), or unplug the battery connector J1** (XT60 on the open tray top behind the laptop, red PULL tag; everything with a motor goes limp, a raised lift settles at ~0.2 m/s on its TVS, the SO-100 folds). Wherever this plan says "e-stop" below, read **software STOP** (or J1 for an emergency). Details: `elec/electrical_design.md` rev C9.
+
 ### The decision
 
 **The SO-ARM100 is THE end effector** (user, 2026-11-23: "fully committed to the SO-arm"). The elbow fallback module is
@@ -51,7 +53,7 @@ same deck (section 10).
 |---|---|---|---|
 | R0 | **SO-100 docking (F1).** Nav2 parks 64-77 mm wide of the 420 mm standoff; R8 needs −10..+5 mm. The head-tag face reading scatters −7..+9 mm. Leaving a 420 mm park made RPP abort in 3/10 orders | **DOCK:** after PARK, LOOK the face, average ≥ 3 tag reads, then sidestep the error with two opposite arcs (heading restored) and re-LOOK; ≤ 2 tries. **UNDOCK:** back straight out to ≥ 0.49 m before NavigateToPose. Needs a `RobotInterface` arc / sidestep call, the ROS adapter and mission states. **Base/electronics lead** (base motion) + **Software/head lead** (mission), Days 3-4; sim e2e by the sim owner as soon as it builds | Day-5 gate: hand-placed robot at the shelf (debug only), then fewer shelves |
 | R1 | **Print time** (section 3) | Queue in section 3. Measurement-independent parts start on Day −7. **Software/head lead** | Borrow a second printer for the base set |
-| R2 | **SO-100 e-stop: the arm folds when the bus is cut (F3).** Gripper up to 3.5 m/s into the deck from the high hover; the limp gripper releases the item; an item over the stage can fall off the robot | Day-0 back-drive measurement. TPU strike pad on the deck front edge. Spotter rule: the e-stop is for emergencies, and stop the arm seated when possible. **Arm lead** | If back-drive is < 0.3 N·m: TPU pad + spotter rule mandatory; a damaged servo is swapped from the spares |
+| R2 | **SO-100 on a J1 pull (rev C9: the only power cut): the arm folds (F3).** Gripper up to 3.5 m/s into the deck from the high hover; the limp gripper releases the item; an item over the stage can fall off the robot | Day-0 back-drive measurement. TPU strike pad on the deck front edge. Spotter rule: pulling J1 is for emergencies (use the software STOP first), and stop the arm seated when possible. **Arm lead** | If back-drive is < 0.3 N·m: TPU pad + spotter rule mandatory; a damaged servo is swapped from the spares |
 | R3 | **Lift carriage / V-wheel creep** | Wheel-offset coupon before the print; **two carriages printed on Day −7**; T8 at **12 N·m** on the **bare mast** right after the carriage goes on (mast C1 rev3f); firmware auto-retracts. **Mast lead** | Spare carriage; mast rev3d plan B (extra wheel pair) |
 | R4 | **Stage drag above 2.6 N** | Axle strips drilled through the printed template (exact 120 mm pitch); BT-2b with the SO-100 on the carrier; eccentrics set once and paint-marked. **Arm lead** | Waiver W-A1 up to 3.5 N |
 | R5 | **SO-100 grasp misses** (capture ±10 mm at w ≤ 50, ±5 mm at 60; a round can squirts out at > 10 mm depth error) | Venue rule (section 8). The chain aims the open-gap centre (12 mm). G-P: 10 open-loop grasps per shelf. **Software/head lead** | Wrist camera on the SO-100 gripper (owned board, + $10 hub) |
@@ -75,7 +77,7 @@ same deck (section 10).
 | 3 | **Gripper (G2).** Read registers 34 / 35 / 36. Squeeze a luggage scale and read it after the 2 s protection trip | 20 min | ≥ 8 N sustained | `Protective_Torque` 30 % on the gripper only, re-test; < 8 N → NO-GO |
 | 4 | **`Present_Load` (G4).** At 12 V, arm clamped to a bench plate, holding 0.25 kg in (a) the 100 mm-deep pick pose and (b) the **release pose at drop x 220** (the drop legs governed before this pass) | 30 min | Within 20 % of the model (MuJoCo battery, 0.25 kg: shoulder_lift ≈ 0.76 N·m at lift-off, ≈ 0.56 N·m at the release) | > 20 % high → front-row cap = 0.25 × model / measured |
 | 5 | **Direct capability (G6).** 11.0 V, ≥ 10 A supply, pose (a). Hold **0.75 kg for 10 s** (3× the cap), then lift **0.50 kg** (2×) through an 80 mm lift-out. Shipped protection registers; foam under the load | 40 min | No overload trip, TCP drop ≤ 10 mm, no servo above 70 °C | Trip → cap = largest 10 s hold ÷ 3 |
-| 6 | **Back-drive (e-stop, F3).** Torque off. Spring scale on the jaw tip, then on the wrist and the forearm: torque to start moving shoulder_lift, elbow_flex and wrist_flex | 15 min | Recorded. ≥ 0.3 N·m: the arm sags and stops (F3 → waived). < 0.3 N·m: it folds; the TPU pad and the spotter rule are mandatory | — |
+| 6 | **Back-drive (J1 pull, F3).** Torque off. Spring scale on the jaw tip, then on the wrist and the forearm: torque to start moving shoulder_lift, elbow_flex and wrist_flex | 15 min | Recorded. ≥ 0.3 N·m: the arm sags and stops (F3 → waived). < 0.3 N·m: it folds; the TPU pad and the spotter rule are mandatory | — |
 | 7 | **SHELF + venue.** Real demo shelf: board-top heights, free height above the high board, face straightness, neighbour spacing | 20 min | **≥ 360 mm free above the high board**; no top panel below z ≈ 1210; ≥ 60 mm free gap beside every demo item | Headroom short → **NO-GO** |
 | 8 | **MEAS** (sets the deck print). Base flange holes (an M5 flat head drops through freely → `SO100_BASE_BOLT = "M5"`, else M4), base rear and −Y edges (datum faces), clamp lip, bus adapter outline (32 × 32 × 14 assumed), jaw opening (~85 mm), cable exit side. Then hand-push wobble on a scrap plate. Enter the numbers, run `arm_so100.py` and `jigs.py`, **print `jigs__so100_deck_coupon` (20 min) and drop the 4 base bolts through it with the real arm base** | 45 min | Numbers entered in `spec.py`; `python3 cad/src/arm_so100.py` rc 0; **all 4 bolts drop through the coupon freely**; deck + rest STLs exported | A hole is off: fix `SO_HOLES` / `SO100_BASE_BOLT`, re-run, re-print the coupon (never the 11.5 h deck first) |
 
@@ -90,11 +92,11 @@ Total about 3 h 30 min.
 
 - **ESP32 board.** 38-pin DevKitC V4 WROOM-32(E) only (rev C7 uses 20 of 21 pins; GPIO36 is the only spare and is input-only, so a 30-pin DOIT does not fit). Flash the spare from the team 2-pack the same day.
 - **TMC2209 carriers (rev C7, UART).** Chip says TMC2209; sense resistors read R110 (else change `tmc.rsense_ohm`); find the PDN_UART header pin (PDN / UART / RX+TX) with the meter. Do not touch the Vref pots.
-- **Servos.** SER0044 (head pan) spline-to-tab height and horn hole circle. C270 shell and clip, USB-A overmould.
+- **Head servo (2026-12-05).** STS3215 **7.4 V** (head pan; check the label, never on the 12 V arm bus): on the bench with the 7.0 V supply set **ID 7** and centre it with `head_calibrate` (autocart_so100). Calipers: case bottom to horn top 34.6 mm, the 4 bottom-face corner holes free for the M2 screws, horn holes tapped M3. C270 shell and clip, USB-A overmould.
 - **Mast.** (rev C8: no nut switch, nothing to measure here.)
 - **Lift screw.** Mark the TR8x8 nut and turn the screw one turn by hand: the nut moves **8 mm** (4 thread starts visible at the end). Calipers on the nut flange: Ø22, 4× Ø3.5 on a 16 PCD, body Ø10.2 (same as the Tr8x2 nut; the CAD wing fits). Label the Tr8x2 "FALLBACK, 2 mm lead".
 - **Base.** Caster height, plate and hole pitch; battery thickness (≤ 67 mm); bin height; FIT0185 face-thread depth (pin gauge: ≥ 3.5 mm for the M3×8, MECH guide section 3).
-- **Rail.** DFR1015 at 4.9-5.2 V before any servo. ILIM 21.4 kΩ metered on both DRV8871s.
+- **Rail.** ILIM 21.4 kΩ metered on both DRV8871s. (No 5 V servo rail any more: the head bus is the 7.0 V buck, `elec/`.)
 
 ---
 
@@ -106,7 +108,7 @@ Total about 3 h 30 min.
 |---|---|
 | Base | 36.7 |
 | Mast rev3f (incl. the **spare carriage**, 2 × 8.7) | 35.0 |
-| Head rev3.5 (incl. spares) | 19.6 |
+| Head rev3.6 (incl. spares) | 19.2 |
 | Shared stage (incl. 1 spare stage bracket) | 16.4 |
 | SO-100 module (incl. `carrier_u` 7.3) | 26.0 |
 | TPU strike pad | 0.3 |
@@ -122,12 +124,12 @@ Total about 3 h 30 min.
 | A0 | −7 | **jigs__mast_wheel_coupon 0.3**; 40×120 carriage gauge 0.3; **jigs__stage_strip_template_top / _bottom 0.7** | team-stock V-wheels + hardware, the mast | Carriage print; strip drilling |
 | A1 | −7 | **carriage_adapter ×2 17.3** (the second is the spare; arm nuts now side-entry); **carrier_u 7.3** (support under the boss and the C-pocket ledge) | **wheel coupon PASS**; coupler OD ≤ 25 (rev C8: no V-15 nut lever) (`mast.py` step 1) | T8 on the bare mast; SO-100 module |
 | A2 | −6 | lift_foot 2.5, lift_top_block 2.0, lift_top_cap 0.8, stop_bottom 0.9, spine_clip ×3 0.9; stage_bracket 5.9, motor_plate 1.0, end_cap 2.0, belt_clamp ×2 0.8, switch_block ×2 0.8 | nothing | **Lift bench T2-T5 (TR8x8); stage bench (stall 600 g, BT-2b)** |
-| A3 | −5 | Base, independent: motor brackets L/R 3.2, electronics_tray 3.5, lidar_stand 2.0, laptop clips ×4 4.4, root plates; mast rest: foot_tie, foot_cheek, brace_foot / top 5.0, estop_bracket | nothing | Tray dry-fit, mast on its own foot |
+| A3 | −5 | Base, independent: motor brackets L/R 3.2, electronics_tray 3.5, lidar_stand 2.0, laptop clips ×4 4.4, root plates; mast rest: foot_tie, foot_cheek, brace_foot / top 5.0 (rev C9: no estop_bracket) | nothing | Tray dry-fit, mast on its own foot |
 | A3b | −5 or later | ribbon_bracket | **umbilical mock on the mast with the real cables PASS** (MECH guide 4.6) | Lift umbilical |
 | A4 | −5 | **TPU batch 1** (one filament change): bumper_nose_5 1.8, deck strike pad 0.3 (3 mm, 40 × 25, VHB), head stop sleeves; PETG: loop_anchor 0.5, bin_funnel_clip ×3 2.4 | nothing | SO-100 stage kit |
 | M1 | −4 | **so100_deck 11.5** (upside down, no supports) + **so100_rest 2.5** | day-0 MEAS (step 8) + **deck coupon PASS** + GO | SO-100 on the stage (Day 1) |
 | M2 | −3 | Base, measured: corner caster blocks 5.0, caster_block_F 2.0, battery_cradle 5.0, drawer_sled 4.5 (25 mm key coupon first), drawer_stop_tab (rev C8: no nut_flag) | base / V-15 identification | Base T0 / T2 |
-| M3 | −2 | head_cradle 7.3, cam_bracket ×2 5.4 (rev3.5 yaw stop) | SER0044 + C270 measured | T5 head |
+| M3 | −2 | head_cradle 7.2, cam_bracket ×2 5.7 (rev3.6 STS3215 pocket) | STS3215 ID 7 centred + C270 measured | T5 head |
 | S | −1 | Spares: stage_bracket #2 5.9, cam_bracket, spine clips, funnel clip, TPU pads | — | — |
 | S2 | 0-2 (A1 otherwise idle) | Optional: `so100_deck` #2 11.5, `carrier_u` #2 7.3 | — | Faster repair of a cracked deck / carrier |
 
@@ -140,7 +142,7 @@ Total about 3 h 30 min.
 | Module | Builder | Interface to the robot | Own check before joining |
 |---|---|---|---|
 | Base | Base/electronics lead | Mast foot bolts on the side rail; 4 tray studs | Teleop on blocks; T0 / T2 |
-| Mast + lift | Mast lead | Mast foot; plugs at the tray (lift motor, home, ribbon, e-stop) | **T8 on the bare mast**; T2-T5; home trip |
+| Mast + lift | Mast lead | Mast foot; plugs at the tray (lift motor, home, ribbon) | **T8 on the bare mast**; T2-T5; home trip |
 | Stage + SO-100 | Arm lead | **4× M5 on the carriage face (40 × 120)**; stage-bracket panel (J12S, J17, J18) | Stage homes / r 339; BT-2b; one verified chain on the bench; post-mount TCP check |
 | Head | Software/head lead | 2× M5 + J6 | Tag seen; yaw stop holds |
 | Electronics tray | Base/electronics lead | Tray studs + plugs | `elec/BUILD_GUIDE.md` steps 1-8 |
@@ -152,7 +154,7 @@ Swap cards (servo, whole arm, bus adapter, stage wheel, carriage, lead screw, dr
 The SO-100 is one bolt-on module: the deck unit (SO-100 + deck + rest) plus its 330 mm service loop. It comes off only
 to repair or replace the arm. Tools: 2.5 mm and 4 mm hex keys, an 8 mm spanner.
 
-**Before you start:** stage at r 0, lift at 300, arm seated on its rest; DISARM, then **unplug J1** (rev C8: the SO-100 bus is not cut by the e-stop).
+**Before you start:** stage at r 0, lift at 300, arm seated on its rest; DISARM, then **unplug J1** (the SO-100 bus is live whenever J1 is in).
 
 **Connections** (all at the stage-bracket module panel; each is keyed; unplug only at the panel, never at the laptop):
 **J12S** ARM-12V (F7 10 A, always-on) to the bus adapter; **J17** USB to the adapter; **J18** wrist-camera USB.
@@ -178,21 +180,21 @@ Small forces are checked with weights weighed on a kitchen scale. Record every r
 
 | Gate | Owner | Pass | Time |
 |---|---|---|---|
-| Rail / ILIM / G1 inrush / T0 / base T2 / battery and drawer / R-P4 | Base/electronics lead | as 2026-11-22: rail 4.9-5.2 V; 21.4 kΩ; no BMS trip; ≥ 60 N drawbar; 10/10 crossings at 0.30 m/s; 3 swaps < 2 min; rail ≥ 4.7 V with the head pan servo stalled | 80 min |
+| ILIM / G1 inrush / T0 / base T2 / battery and drawer | Base/electronics lead | as 2026-11-22: 21.4 kΩ; no BMS trip; ≥ 60 N drawbar; 10/10 crossings at 0.30 m/s; 3 swaps < 2 min (2026-12-05: the 5 V rail check and R-P4 are gone with the SER0044) | 80 min |
 | T1, T3, T4 lift | Mast lead | as 2026-11-22, run at the **TR8x8** current (**0.8 A fixed**) and **48 mm/s**. T1 (self-lock) and T1b (brake creep) are dropped (rev C8: no brake; the powered driver holds). T4c: rev C8 has no nut switch; the pinch force is accepted for the demo (homing + soft limits + stall/timeout) | 25 min |
-| **E-stop hold (rev C8, replaces T1b)** | Mast lead | 3.0 kg at the carriage, parked mid-stroke: press the e-stop 30 s: the lift does not move (driver holding) and is still homed after release + ARM; e-stop during a 48 mm/s move: it stops dead and re-homes after ARM | 5 min |
+| **Stop hold (rev C9, replaces T1b)** | Mast lead | 3.0 kg at the carriage, parked mid-stroke: software STOP 30 s: the lift does not move (driver holding) and is still homed after ARM; STOP during a 48 mm/s move: it decelerates and stays homed. Once, hand under the carriage at ~0.4 m: pull J1: it settles slowly (TVS) | 5 min |
 | **T2 lift current check (TR8x8)** | Mast lead | Run current is **fixed at 0.8 A RMS, hold = run** (rev C7: `sw/constants.yaml tmc.lift`, written over UART and read back; heatsink on; no Vref). **2x load (6.1 kg) for dynamic SF 2**: 3 full strokes 300-960 at **48 mm/s**. Pass: end error ≤ 0.1 mm (HOME LOG line), no stall, driver not hot. **If it stalls, ship 32 mm/s**: repeat at 32 mm/s and set `lift_screws.tr8x8.vmax: 0.032`. The current is not raised. A stall while raising lets the load back-drive the screw onto the bottom stop: catch it by hand | 25 min |
 | **T5 lift whip (TR8x8)** | Mast lead | sweep 12 → 48 mm/s, then **50 mm/s (400 rpm) at most**, carriage at the bottom and at the top: no visible whirl > 1 mm, no rattle at 48-50. **Nothing above 400 rpm / 50 mm/s** (80 mm/s is not reachable on 12 V, SF 0.5-0.7). The firmware cap stays **0.050 m/s** | 10 min |
 | **T8 carriage at 12 N·m, on the BARE mast** (1.75 kg at 700 mm, mast C1) | Mast lead | Right after the carriage goes on, **before** the screw, top block, cables and head (the carriage is easy to take off only then). Droop ≤ 4 mm, no growth in 10 min; ±3 N sideways ≤ 3 mm, no clunk. One load only. Fail: preload / spare carriage | 15 min |
 | Stage stall; **BT-2b with the SO-100 on the carrier** | Arm lead | Stall: one pass/fail (the stage moves the SO-100 and stalls against a hand; current is a YAML number). BT-2b ≤ 2.6 N gives SF 2; 2.6-3.5 N is W-A1 | 10 min |
-| **SO-100 bring-up** | Arm lead + Software/head lead | calibration jig + 5 mm FK ruler check; **back up `so100_calib.json`**; e-stop hold test (rev C8: the arm keeps torque and holds pose + item); stow → `/so100/status` `stowed: true`; post-mount TCP check | 30 min |
+| **SO-100 bring-up** | Arm lead + Software/head lead | calibration jig + 5 mm FK ruler check; **back up `so100_calib.json`**; STOP hold test (the arm keeps torque and holds pose + item); stow → `/so100/status` `stowed: true`; post-mount TCP check | 30 min |
 | **G-P** open-loop grasps | Software/head lead | 10 per shelf, docked by hand to 420 ± 3 mm, items to the venue rule: ≥ 9/10 | 30 min |
 | **G5** self-push | Arm lead | slow 10 N push at the TCP at high-shelf height: the arm freezes before 3° tilt | 5 min |
 | Cable loop | Arm lead | 5 sill crossings with the arm seated, stage cycled 50×: no snag, loop radius ≥ 25 mm | 10 min |
 | **DOCK** (F1) | Base/electronics lead + Software/head lead | 10 parks per shelf: measured face within −10..+5 mm after ≤ 2 docks ≥ 9/10; undock never aborts | 30 min |
-| T5 head | Software/head lead | ramp shove; rev3.5 yaw stop holds | 5 min |
+| T5 head | Software/head lead | ramp shove; rev3.6 yaw stop holds | 5 min |
 | Push (Day 3) | all | 10 N at the TCP at the high pick, 0 / 4 kg: no tip; forward rock onto the catch caster is expected, and the tilt guard stops motion | 5 min |
-| E-stop coast (Day 3) | Base/electronics lead | tape-measure the coast (sim ≤ 530 mm) | 5 min |
+| Stop coast (Day 3) | Base/electronics lead | software STOP at full speed, and once a J1 pull: tape-measure the coast (sim ≤ 530 mm) | 5 min |
 
 ---
 
@@ -201,8 +203,8 @@ Small forces are checked with weights weighed on a kitchen scale. Record every r
 | Person | Module(s) | Interfaces | Gates |
 |---|---|---|---|
 | **Software/head lead** | Head; print queue (A1); ROS 2 software (Nav2, perception, mission incl. the so100 states and the **DOCK / UNDOCK mission integration**) | Head 2× M5 + J6; laptop USB map; `CONTRACT.md` | SHELF (day 0), G-P, T5, DOCK (with Base/electronics lead) |
-| **Base/electronics lead** | Base + electronics + firmware; **dock / undock base-motion primitive** (arc sidestep, straight back-out) | Tray bulkhead, mast foot, e-stop loop, drawer | Rail, ILIM, G1, T0, T2, R-P4, DOCK, push, coast |
-| **Mast lead** | Mast + lift (wheel coupon, both carriages, T8 on the bare mast, umbilical mock); from Day 1 also helps run the DOCK tests | Carriage face 4× M5 (gauge); umbilical | T8, T2-T5, e-stop hold, umbilical mock |
+| **Base/electronics lead** | Base + electronics + firmware; **dock / undock base-motion primitive** (arc sidestep, straight back-out) | Tray bulkhead, mast foot, J1 pull tag, drawer | ILIM, G1, T0, T2, DOCK, push, coast |
+| **Mast lead** | Mast + lift (wheel coupon, both carriages, T8 on the bare mast, umbilical mock); from Day 1 also helps run the DOCK tests | Carriage face 4× M5 (gauge); umbilical | T8, T2-T5, stop hold, umbilical mock |
 | **Arm lead** | Stage (strip templates) + `carrier_u` + **SO-100 module** (day-0 gate, deck coupon, deck, rest, service loop, TPU pad; SO-100 swap cards) | Stage bracket 4× M5; module panel J12S / J17 / J18 | Day-0 gate, stall, BT-2b, SO-100 bring-up, G5, cable loop |
 
 Integration lead each evening: Software/head lead (software) + Base/electronics lead (wiring).
@@ -214,18 +216,18 @@ Integration lead each evening: Software/head lead (software) + Base/electronics 
 | Day | Goal | Checkpoint (end of day) | Fallback if missed |
 |---|---|---|---|
 | **−7** | **Day-0 SO-100 gate (section 2)**; order the team items (section 9); print A0 (coupons, templates), then A1 | GO / NO-GO recorded; deck numbers in `spec.py`; `arm_so100.py` rc 0; **wheel + deck coupons PASS** | NO-GO item fixed in place (section 2) |
-| −6 … −1 | Print A2-S. Mast: carriage on the bare mast → **T8** → screw / top block / align, then the lift bench (T2-T5 + e-stop hold; TR8x8). Stage: strips drilled through the template, stage bench (stall, BT-2b) as parts arrive; Software/head lead writes the so100 bring-up and Base/electronics lead starts the dock primitive in the mock robot | Lift moves 300→960; stage homes and reaches 339 | — |
+| −6 … −1 | Print A2-S. Mast: carriage on the bare mast → **T8** → screw / top block / align, then the lift bench (T2-T5 + stop hold; TR8x8). Stage: strips drilled through the template, stage bench (stall, BT-2b) as parts arrive; Software/head lead writes the so100 bring-up and Base/electronics lead starts the dock primitive in the mock robot | Lift moves 300→960; stage homes and reaches 339 | — |
 | **0 (Sun)** | Build18 parts in hand: identification (2b), flash, laptop; A1 prints spares (block S) if not done | HELLO over USB; rail and ILIM metered | Spare DevKitC |
-| **1** | Base/electronics lead: tray wiring, G1, e-stop. Mast lead: lift T4, umbilical mock + loops. Arm lead: SO-100 deck module on the stage (bench), service loop, SO-100 bring-up, BT-2b. Software/head lead: lidar + slam, so100_driver on the bench | G1 PASS; SO-100 runs one verified chain on the bench stage into the bin | Drag → W-A1 |
-| **2** | Base drive, T0, T2; G-P on a bench shelf (docked by hand); G5; cable loop; e-stop limp test on the TPU pad | Base under teleop; G-P ≥ 9/10 | If G-P < 9/10: wrist camera on the SO-100 gripper |
+| **1** | Base/electronics lead: tray wiring, G1, J1 stop (pull tag, one-hand reach). Mast lead: lift T4, umbilical mock + loops. Arm lead: SO-100 deck module on the stage (bench), service loop, SO-100 bring-up, BT-2b. Software/head lead: lidar + slam, so100_driver on the bench | G1 PASS; SO-100 runs one verified chain on the bench stage into the bin | Drag → W-A1 |
+| **2** | Base drive, T0, T2; G-P on a bench shelf (docked by hand); G5; cable loop; J1-pull limp test on the TPU pad | Base under teleop; G-P ≥ 9/10 | If G-P < 9/10: wrist camera on the SO-100 gripper |
 | **3** | **Join** (mast on base, stage + SO-100 on the carriage, head). Interlocks on the floor (no drive unless the SO-100 reports stowed: bridge, rev C8). Push and coast. First DOCK tests | Full robot homes; SO-100 bring-up passes on the robot | Join base + mast first; the SO-100 keeps running on the bench stage |
 | **4** | Map; Nav2 + collision_monitor; thresholds at 0.30 m/s; **DOCK / UNDOCK gate (section 5)** | Dock ≥ 9/10 per shelf; undock clean; threshold 10/10 | Hand-placed robot at the shelf for Day-5 picks (debug only) |
 | **5** | Perception + grasp: AprilTag LOOK → chain → bin, both shelves. **Day-5 module gate:** SO-100 picks ≥ 9/10 per shelf **including the dock** | Gate PASS → freeze. Gate FAIL → tighten the venue rule (section 8), fit the wrist camera, re-dock | Front-row items only |
-| **6** | Full mission: 3-item order × 10; e-stop mid-pick; missed-grasp retry; battery swap drill; one timed servo swap from the swap card | ≥ 9/10 full orders | 2-item orders |
-| **7 (demo)** | Freeze the software; spares out; start-of-session checklist | Demo | Spotter on the e-stop |
+| **6** | Full mission: 3-item order × 10; software STOP mid-pick; missed-grasp retry; battery swap drill; one timed servo swap from the swap card | ≥ 9/10 full orders | 2-item orders |
+| **7 (demo)** | Freeze the software; spares out; start-of-session checklist | Demo | Spotter on the order-page STOP, within reach of J1 |
 
 **Each morning:**
-- e-stop press test; rail voltage;
+- STOP test on the order page; J1 reachable (red tag visible, nothing on top); rail voltage;
 - paint marks (structural bolts, eccentrics, lift collars + coupler, **deck M5s**);
 - `/so100/status` reports stowed at the stow pose (rev C8: no switch);
 - battery ≥ 13.0 V (SO-100: **wait if > 13.8 V**, surface charge, G3);
@@ -252,11 +254,11 @@ These come from the sims. They are enforced in firmware or the mission unless ma
 - **Placement (venue).** Weighed and measured items; taped outline ±10 mm. **≥ 60 mm free gap on both sides of each item** along the shelf face (the jaws open along the face). Round items within ±10 mm in depth. Heavy items in the front row.
 - **Shelf (venue).** Board tops measured into the shelf map; **≥ 360 mm free above the high board**.
 - **Motion.** The lift moves only with the stage at r ≤ 150. Only the verified chains run (no free planning). Drop points x 150 / 210 / 270. Re-dock outside −10..+5 mm; undock to ≥ 0.49 m before any NavigateToPose.
-- **E-stop (operator).** It is for emergencies. Rev C8: wheels, head servo and stage stop; the **lift and the SO-100 stay powered and hold** (the item stays in the jaws). Release + Resume: if the arm is off its rest the page asks for it to be seated (torque off, seat it by hand, Resume again); the stage re-homes and the mission restarts the item from LOOK.
+- **Stop (operator, rev C9).** Software STOP on the order page first: the wheels coast, the lift, the stage and the SO-100 hold (the item stays in the jaws); Resume continues. **Emergency: pull J1** (red tag): everything goes limp, the lift settles slowly, the SO-100 folds; then seat the arm by hand, J1 in, ARM: the lift and the stage re-home and the mission restarts the item from LOOK.
 - **Calibration (operator).** Never run `lerobot-calibrate` except after a servo swap (it rewrites `Homing_Offset`); keep a backup of `so100_calib.json`.
 - **Power-off.** Stow (seated) first, lift at its lowest (300) before unplugging J1: unpowered, the TR8x8 lift back-drives (the TVS slows it to ~0.2 m/s; catch it by hand).
-- **After an e-stop** the lift stays homed (rev C8; only an e-stop while it was moving, or a power loss, re-homes it); the stage re-homes.
-- **Lift driver / motor work (operator).** Unplug J1 first (the e-stop does not cut the lift VM since rev C8); lower the lift first so it does not drop.
+- **After a STOP** the lift and the stage stay homed; only a power loss (J1 out) re-homes them.
+- **Driver / motor / fuse work (operator).** Unplug J1 first (every motor branch is powered whenever J1 is in); lower the lift first so it does not drop.
 
 ---
 
@@ -302,17 +304,17 @@ These come from the sims. They are enforced in firmware or the mission unless ma
 ## 10. Spares
 
 - **Printed:** carriage_adapter (printed with the first), carrier_u and so100_deck (block S2, if time allows), stage_bracket, cam_bracket, deck strike pad, the 5 mm nose, funnel clip, TPU sleeves, spine clips, 40×120 gauge. Keep the coupons and drill templates.
-- **Bought or owned:** as 2026-11-22 (SER0044 head pan, FIT0185, DRV8871 with its logic tail + ILIM pre-soldered, TMC2209, switch, caster, V-wheels, relay, fuses, ESP32, connectors); the original set-screw 5-to-8 coupler once the clamp coupler is fitted.
-- **Electronics (rev C7), kept on the tray:** spare DevKitC (flashed again at every swap, ~3 min) + tested micro-USB data cable, the third TMC2209 (heatsink on), 4 spare relays from the 5-pack (rev C8 uses one), a spare 1.5KE22A, one fuse of each rating. Swap procedures: `elec/BUILD_GUIDE.md` section 6.
+- **Bought or owned:** as 2026-11-22 (FIT0185, DRV8871 with its logic tail + ILIM pre-soldered, TMC2209, switch, caster, V-wheels, fuses, ESP32, connectors); the original set-screw 5-to-8 coupler once the clamp coupler is fitted.
+- **Electronics (rev C7), kept on the tray:** spare DevKitC (flashed again at every swap, ~3 min) + tested micro-USB data cable, the third TMC2209 (heatsink on), a spare 1.5KE22A, one fuse of each rating. Swap procedures: `elec/BUILD_GUIDE.md` section 6.
 - **SO-100 servos:** many spare 12 V STS3215s and a complete backup SO-ARM100 are owned (2026-11-23). A failed servo: swap it, set its ID, redo the jig (MECH guide section 7). Calibrate the backup arm on Day 1 and keep its own `so100_calib.json`. A damaged arm: swap the whole arm (same deck, same adapter). The elbow fallback is dropped.
-- **Lead screw:** the Tr8x2 from the Build18 order is the spare for the TR8x8 (swap screw + nut, then `lift_screw: tr8x2`, regenerate, re-flash: 12 mm/s, self-locking). Relay 5-pack: the e-stop relay fitted, 4 spare (rev C8: no brake relays).
+- **Lead screw:** the Tr8x2 from the Build18 order is the spare for the TR8x8 (swap screw + nut, then `lift_screw: tr8x2`, regenerate, re-flash: 12 mm/s, self-locking). (Rev C9: no relays on the robot; the relay 5-pack and the e-stop button are off the BOM.)
 - **Single points (no spare):** RPLIDAR C1, BNO085, battery, laptop; the Waveshare adapter until the team spare arrives.
 
 ---
 
 ## 11. Software bring-up order
 
-Steps 1-10 are as 2026-11-22: laptop, firmware, e-stop, drive, IMU, lidar, Nav2, lift and stage homing, head camera. Then:
+Steps 1-10 are as 2026-11-22: laptop, firmware, stop (software STOP + J1), drive, IMU, lidar, Nav2, lift and stage homing, head camera. Then:
 
 11. **SO-100:**
     1. `so100.launch.py` with the real bus;
@@ -329,11 +331,11 @@ Steps 1-10 are as 2026-11-22: laptop, firmware, e-stop, drive, IMU, lidar, Nav2,
 
 - **Rev C8 (2026-11-23):** `elec/wiring_table.csv` (126 rows) + `pinmap.json`; ERC 0 FAIL (`python3 elec/erc/erc.py`, SO-100 only; C14 fails on any note naming a deleted row). Build order, checks and swaps: **`elec/BUILD_GUIDE.md`**.
 - **Electronics build steps (Base/electronics lead; each step passes before the next, `elec/erc/ringout_checklist.md` B1-B8):**
-  1. power tray + relay + e-stop (F3 / F7 on BUS_AO), bench supply: relay click, GPIO35 sense levels (B1-B2);
+  1. power tray (rev C9: no relay / e-stop; every fuse on BUS_AO), bench supply: every branch live, J1 out = 0 V (B1-B2);
   2. main board soldered with the sockets EMPTY: every logic socket pin <= 3.3 V (B2);
   3. ESP32 in, USB only: `sil_smoke.py --bare` (B3);
-  4. TMC2209s in ONE AT A TIME (bench supply at 1 A and OFF while seating, paint marks checked), motors unplugged: lift 'configured + verified' (arm 'no reply' expected), then both; e-stop press/release re-verifies the arm driver; ladder bands (B4);
-  5. battery + e-stop with the SO-100 fitted (B5); 6. wheels one at a time with the bench-only `arm base` (no mast / SO-100 / steppers needed) (B6-B7); 7. steppers one at a time, plugged at the motor body with J1 OUT (rev C8: the e-stop does not cut the lift VM), arm spring scale 6-10 N (B8).
+  4. TMC2209s in ONE AT A TIME (bench supply at 1 A and OFF while seating, paint marks checked), motors unplugged: lift 'configured + verified' (arm 'no reply' expected), then both; supply off/on re-verifies both drivers; ladder bands (B4);
+  5. battery, J1 out/in 10× with the SO-100 fitted, no BMS cut-out (B5); 6. wheels one at a time with the bench-only `arm base` (no mast / SO-100 / steppers needed) (B6-B7); 7. steppers one at a time, plugged at the motor body with J1 OUT, arm spring scale 6-10 N (B8).
 - No breadboards, no Vref adjustment, no status LEDs, no Dupont on the stepper phases or DRV8871 logic (main-board screw terminals). Hot glue on J2/J3/J4H after they pass.
 - **Module panel** on the stage bracket (rev C8, SO-100 only): J12S ARM-12V (always-on), J17 ARM USB, J18 WRIST USB. J15, J16/J16S and the elbow ribbon are deleted.
 - **SO-100 stage loop:** free-hanging 330 mm service loop, flat-laced about 14 × 6 mm, P-clip to P-clip.
@@ -352,8 +354,8 @@ These are bigger changes. They touch verified geometry, the electronics, or safe
 | **A** *(superseded by rev C8: TR8x8 kept, brake deleted)* | **Fit the Tr8x2 now** (already on the Build18 order; self-locking). *elec* | Both brake relays and their diodes, ~12 wiring rows, T1b, the daily hand-push check, the 'lower before power work' and 'lift motor plug' rules, the re-home after every e-stop, and the powered-descent-on-stall hazard | Lift 12 mm/s instead of 48: about 35 s more per full traverse. Lift sims stay valid (same thread and nut). **If TR8x8 stays:** J4M is already a main-board screw terminal (elec C7.1); swap to the Tr8x2 at the first T1b or B8 trouble rather than debugging it | 1 h screw swap + 1 config line |
 | **B** *(ADOPTED rev C8)* | **Delete the SO100_STOWED lever switch.** "Stowed" becomes all six STS3215 joints within tolerance of the stow pose, read from their absolute encoders. *elec + sw* | The switch, the rest-post pocket and slot, the J15 pair, one ladder-B band, the 3.5 mm trip / 3 mm overtravel set-up, and a false "not stowed" on demo day | Software only (about 1 h). The rest post stays as a plain pad. The stowed status must come from the driver, so with the arm bus off it reads not-stowed, which is safe | 1 h sw + elec rows |
 | **C** *(ADOPTED rev C8)* | **Delete the nut-separation switch and flag.** *elec* | V-15 switch, nut_flag (2 prints), 2× M3, the 3-point lead tie 1.4-2.3 mm from the top block, one ladder-B band, the Y-hole lead route | The 5 mm lost motion still limits the first contact to the carriage's own weight, and a spotter is required anyway. **The pinch force without the switch was not checked**; the team should decide | 1 h CAD / fw / wiring |
-| **D** *(ADOPTED rev C8, with the lift stepper VM too)* | **Leave the SO-100 12 V bus (F7) outside the e-stop**; the driver freezes the arm on the e-stop signal. *elec* | Arm fold and item drop on every e-stop, the TPU strike pad, the back-drive gate, the hand re-seat, the repeated strikes that loosen printed links and shift calibration | **Safety trade-off:** the arm stays powered when the e-stop is pressed. Base, lift and stage still lose power. If you say no, add a software soft-stop button that the spotter presses first | 1 wiring row + ~1 h driver |
-| **E** | **Fixed head** (`decision_head.md` `make_fixed_head()` with `dummy_boss` is already drawn). The base turns to look | The last SER0044, its 5 V rail load, the R-P4 stall test, the metal yaw stop + sleeves, the in-drum USB loop, J6, a PWM pin and an ADC pin, and the pan repeatability gate (7.2° spline clocking). The camera-to-arm transform becomes a constant | Mission code must not command pan; LOOK uses a base turn. A 0.7 h print instead of fitting a servo | ~0.5 day sw |
+| **D** *(ADOPTED rev C8, with the lift stepper VM too; rev C9: moot, there is no e-stop)* | **Leave the SO-100 12 V bus (F7) outside the e-stop**; the driver freezes the arm on the e-stop signal. *elec* | Arm fold and item drop on every e-stop, the TPU strike pad, the back-drive gate, the hand re-seat, the repeated strikes that loosen printed links and shift calibration | **Safety trade-off:** the arm stays powered when the e-stop is pressed. Base, lift and stage still lose power. If you say no, add a software soft-stop button that the spotter presses first | 1 wiring row + ~1 h driver |
+| **E** | **Fixed head** (`decision_head.md` `make_fixed_head()` with `dummy_boss` is already drawn). The base turns to look | The head STS3215 (ID 7) and its 7 V bus leg, the metal yaw stop + sleeves, the in-drum USB loop, J6, and the pan repeatability gate. The camera-to-arm transform becomes a constant | Mission code must not command pan; LOOK uses a base turn. A 0.7 h print instead of fitting a servo | ~0.5 day sw |
 | **F** | **Simpler lift umbilical.** If B and C are adopted the J5 ribbon leaves the loop. If the user-owned USB hub rides on the deck, one USB goes up the mast instead of two (J17 + J18). The loop then carries J12, J14 and one USB: one band on the blade, or a bought 10 × 15 mm drag chain. *elec* | The second rolling loop (sig), the printed saddle, the 10 mm signal / power spacing rule | `ribbon_bracket` and the loop CAD change (mast geometry): re-run `mast.py` interference. Mock it on the bare mast before printing | ~2 h CAD + wiring |
 | **G** | **Stage = two positions.** Every pick uses r 339 and stow uses r 0. Spend 1 h in the existing sim: if the SO-100 reaches both shelves from a fixed deck position, the whole stage axis goes (NEMA 17, driver, belt, 4 V-wheels, home switch, service loop, the drag gate). If not, keep it as home → fixed count only | Possibly a whole axis | Needs the sim check before anyone acts; it changes the verified SO-100 mount if adopted | 1 h sim |
 | **H** | **Demo route with no sill**, elevator leg as a stretch only | Three operating rules and the crossing gate from the critical path | Nothing to build | a decision |

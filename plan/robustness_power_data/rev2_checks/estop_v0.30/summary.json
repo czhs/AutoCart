@@ -1,0 +1,90 @@
+{
+ "robot": "~/autocart/proj/sim/model/autocart.xml",
+ "out": "~/autocart/runs/robustness_power/rev2/estop_v0.30",
+ "mods": {},
+ "params": {
+  "v": 0.3
+ },
+ "all_ok": false,
+ "tiers": {
+  "pass": [
+   "estop_locked_stowed",
+   "drive_estop_raised"
+  ],
+  "marginal": [],
+  "fail": [
+   "estop_locked_raised"
+  ]
+ },
+ "results": [
+  {
+   "name": "estop_locked_raised",
+   "ok": false,
+   "passed": false,
+   "tier": "fail",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0072,
+   "max_tilt_deg": 3.96,
+   "drive_wheel_airborne_s": 0.096,
+   "drive_wheel_airborne_max_episode_s": 0.086,
+   "contact_support_lost_s": 0.938,
+   "battery_peak_A": 2.236,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.6608191590363721,
+    "v_at_stop": 0.2999927201005769,
+    "stop_distance_m": -0.0038,
+    "goal_reached": true
+   },
+   "wall_s": 3.1,
+   "error": null
+  },
+  {
+   "name": "estop_locked_stowed",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0878,
+   "min_dynamic_margin_m": 0.0455,
+   "max_tilt_deg": 3.81,
+   "drive_wheel_airborne_s": 0.094,
+   "drive_wheel_airborne_max_episode_s": 0.076,
+   "contact_support_lost_s": 0.74,
+   "battery_peak_A": 2.236,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.6608334330329202,
+    "v_at_stop": 0.2999930143085723,
+    "stop_distance_m": -0.0013,
+    "goal_reached": true
+   },
+   "wall_s": 2.9,
+   "error": null
+  },
+  {
+   "name": "drive_estop_raised",
+   "ok": true,
+   "passed": true,
+   "tier": "pass",
+   "expect_fail": false,
+   "min_static_margin_m": 0.0877,
+   "min_dynamic_margin_m": 0.0439,
+   "max_tilt_deg": 1.65,
+   "drive_wheel_airborne_s": 0.06,
+   "drive_wheel_airborne_max_episode_s": 0.06,
+   "contact_support_lost_s": 0.596,
+   "battery_peak_A": 2.236,
+   "contact_counts": {},
+   "marks": {
+    "x_at_stop": -1.6608191590363721,
+    "v_at_stop": 0.2999927201005769,
+    "stop_distance_m": 0.0192,
+    "goal_reached": true
+   },
+   "wall_s": 3.0,
+   "error": null
+  }
+ ]
+}

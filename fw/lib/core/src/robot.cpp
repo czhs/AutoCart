@@ -31,7 +31,6 @@ void Robot::begin() {
   hal_.wheelOutput(SIDE_L, 0, false);
   hal_.wheelOutput(SIDE_R, 0, false);
   hal_.servoWrite(SV_GRIP, 0);
-  hal_.servoWrite(SV_PAN, 0);
   hal_.servoWrite(SV_ELBOW, 0);  // elbow position unknown until ARM (ELBOW_STOWED closed) or a re-ARM after DISARM
 
   // Lift-only RTC retention (CONTRACT 1.4): trusted after SW / panic / watchdog resets with the lift stationary.
@@ -130,13 +129,12 @@ void Robot::handleCmd(const pkt_cmd_t& in, uint8_t seq) {
   if (!isFiniteF(c.wheel_r)) c.wheel_r = 0;
   if (!isFiniteF(c.lift_pos)) c.joint_mask &= ~J_LIFT;
   if (!isFiniteF(c.arm_pos)) c.joint_mask &= ~J_ARM;
-  if (!isFiniteF(c.pan_pos)) c.joint_mask &= ~J_PAN;
+  c.joint_mask &= (uint8_t)~J_PAN;  // elec rev C10: the head pan is on the laptop; CMD pan_pos / pan_vmax are ignored
   if (!isFiniteF(c.grip_gap)) c.joint_mask &= ~J_GRIP;
   if (!isFiniteF(c.elbow_pos)) c.joint_mask &= ~J_ELBOW;
   if (base_only_) c.joint_mask = 0;  // bench base ARM: no stepper / servo is ever commanded
   if (!isFiniteF(c.lift_vmax) || c.lift_vmax < 0) c.lift_vmax = 0;
   if (!isFiniteF(c.arm_vmax) || c.arm_vmax < 0) c.arm_vmax = 0;
-  if (!isFiniteF(c.pan_vmax) || c.pan_vmax < 0) c.pan_vmax = 0;
   if (so100()) c.joint_mask &= (uint8_t)~(J_GRIP | J_ELBOW);  // SO-100 module: no gripper / elbow on this MCU
 
   // SOFT_LIMIT: a tracked target outside the soft range (reported for ~one STATE, CONTRACT 1.3)
@@ -145,7 +143,6 @@ void Robot::handleCmd(const pkt_cmd_t& in, uint8_t seq) {
     clamped = true;
   if ((c.joint_mask & J_ARM) && (c.arm_pos < lowLimit(ST_ARM) - 1e-5f || c.arm_pos > highLimit(ST_ARM) + 1e-5f))
     clamped = true;
-  if ((c.joint_mask & J_PAN) && (c.pan_pos < -P::PAN_LIMIT - 1e-5f || c.pan_pos > P::PAN_LIMIT + 1e-5f)) clamped = true;
   if ((c.joint_mask & J_GRIP) && (c.grip_gap < -1e-5f || c.grip_gap > P::GRIP_GAP_MAX + 1e-5f)) clamped = true;
   if ((c.joint_mask & J_ELBOW) && (c.elbow_pos < P::ELBOW_MIN - 1e-4f || c.elbow_pos > P::ELBOW_MAX + 1e-4f))
     clamped = true;
@@ -166,10 +163,9 @@ void Robot::updateArmGate(const pkt_cmd_t& c) {
   if (!gate_ && !drive_gate_) return;
   if (gate_ & J_LIFT && (!(c.joint_mask & J_LIFT) || fabsf(c.lift_pos - liftPos()) <= P::ARM_GATE_LIN)) gate_ &= ~J_LIFT;
   if (gate_ & J_ARM && (!(c.joint_mask & J_ARM) || fabsf(c.arm_pos - armPos()) <= P::ARM_GATE_LIN)) gate_ &= ~J_ARM;
-  if (gate_ & J_PAN && (!(c.joint_mask & J_PAN) || fabsf(c.pan_pos - pan_meas_) <= P::ARM_GATE_PAN)) gate_ &= ~J_PAN;
   if (gate_ & J_GRIP && (!(c.joint_mask & J_GRIP) || fabsf(c.grip_gap - grip_meas_) <= P::ARM_GATE_LIN))
     gate_ &= ~J_GRIP;
-  if (gate_ & J_ELBOW && (!(c.joint_mask & J_ELBOW) || fabsf(c.elbow_pos - elbow_cmd_) <= P::ARM_GATE_PAN))
+  if (gate_ & J_ELBOW && (!(c.joint_mask & J_ELBOW) || fabsf(c.elbow_pos - elbow_cmd_) <= P::ARM_GATE_ELBOW))
     gate_ &= ~J_ELBOW;
   if (drive_gate_ && (!(c.flags & CMDF_DRIVE_ENABLE) ||
                       (fabsf(c.wheel_l) <= P::ARM_GATE_WHEEL && fabsf(c.wheel_r) <= P::ARM_GATE_WHEEL)))
@@ -182,14 +178,12 @@ void Robot::updateArmGate(const pkt_cmd_t& c) {
 }
 
 uint8_t Robot::armRefusal(bool base_only) const {
-  if (mode_ == MODE_ESTOP) return ARMR_VSW_LOW;
   if (mode_ == MODE_FAULT) return ARMR_LATCHED;
   if (mode_ != MODE_DISARMED) return ARMR_NOT_DISARMED;
   if (!configOk()) return ARMR_CONFIG;
-  if (latched_ & (1u << F_BATTERY_LOW)) return ARMR_BATTERY_LOW;
+  if (latched_ & (1u << F_BATTERY_LOW)) return ARMR_BATTERY_LOW;  // rev C10 (only from a valid battery reading)
   if (latched_) return ARMR_LATCHED;
-  if (!vsw_ok_) return ARMR_VSW_LOW;
-  if (tmc_.weld()) return ARMR_DRIVER;  // welded main relay: never, not even for the bench base ARM
+  // ARMR_VSW_LOW is never sent (no e-stop since rev C9). Battery out = both TMC2209 silent = ARMR_DRIVER below (the bench base ARM does not check them: wheels unpowered then just do nothing).
   // Bench-only base ARM (ACTION ARM arg ARM_BASE_BENCH, bench.py `arm base`): wheels only. The stepper drivers, the
   // SO-100 interlocks and the module check are skipped; steppers / servos are never commanded (handleCmd, HOME).
   if (base_only) return ARMR_NONE;
@@ -200,7 +194,6 @@ uint8_t Robot::armRefusal(bool base_only) const {
   if (gripFbPresent() == so100()) return ARMR_MODULE;
   // SO-100 (elec rev C8): no stowed switch. "Seated on the rest" comes from the SO-100 joint encoders in the laptop's
   // so100 driver; the bridge / mission enforce it (base motion, stage HOME) and the bridge asserts TCP_CLEAR for R9.
-  // The SO-100 bus stays powered through an e-stop (it holds its pose), so nothing has to be re-stowed by hand to ARM.
   if (!so100() && !elbow_known_ && !stowed_sw_) {
     return ARMR_ELBOW;  // never start pulses at an unknown elbow angle (no FB)
   }
@@ -229,7 +222,7 @@ void Robot::handleAction(const pkt_action_t& a, uint8_t seq) {
     }
     case OP_DISARM:
       if (mode_ == MODE_ARMED || mode_ == MODE_HOMING || mode_ == MODE_BOOT) setMode(MODE_DISARMED);
-      return sendAck(seq, PKT_ACTION, ACK_OK);  // ESTOP / FAULT are already disarmed
+      return sendAck(seq, PKT_ACTION, ACK_OK);  // FAULT is already disarmed (MODE_ESTOP is never entered, rev C9)
     case OP_HOME: {
       if (mode_ == MODE_HOMING) return sendAck(seq, PKT_ACTION, ACK_OK);
       if (mode_ != MODE_ARMED || base_only_) return sendAck(seq, PKT_ACTION, ACK_REFUSED_STATE);
@@ -243,7 +236,7 @@ void Robot::handleAction(const pkt_action_t& a, uint8_t seq) {
       if (batt_n_ >= 50 && batt_mean_ < P::BATT_LOW_MV) remaining |= 1u << F_BATTERY_LOW;
       if (ladder_b_bad_) remaining |= 1u << F_LADDER_FAULT;
       if (!so100() && !stowed_sw_) remaining |= 1u << F_ELBOW;  // re-pin the fuse, swing the forearm to the stow
-      if (tmc_.anyError() || tmc_.weld()) remaining |= 1u << F_DRIVER;
+      if (tmc_.anyError()) remaining |= 1u << F_DRIVER;
       if (remaining & latched_) {
         log(LOG_WARN, "CLEAR_FAULT refused: cause still present (0x%04x)", remaining & latched_);
         return sendAck(seq, PKT_ACTION, ACK_REFUSED_STATE);
@@ -364,7 +357,7 @@ void Robot::sendState() {
   s.enc_r = enc_[SIDE_R];
   s.lift_pos = liftPos();
   s.arm_pos = armPos();
-  s.pan_pos = pan_meas_;
+  s.pan_pos = 0.0f;  // elec rev C10: the head pan is on the laptop (HELLO FEAT_PAN_EXTERNAL)
   s.elbow_pos = (elbow_known_ && !so100()) ? elbow_cmd_ : NAN;
   s.grip_gap = so100() ? NAN : grip_meas_;  // SO-100: its gripper is on the laptop's servo bus
   s.yaw = yaw_;
@@ -374,14 +367,13 @@ void Robot::sendState() {
   uint8_t mv = 0;
   if (hal_.stepperRunning(ST_LIFT)) mv |= J_LIFT;
   if (hal_.stepperRunning(ST_ARM)) mv |= J_ARM;
-  if (servos_on_ && (fabsf(pan_cmd_ - pan_target_) > 0.01f || fabsf(pan_vel_) > 1e-3f)) mv |= J_PAN;
   if (servos_on_ && !so100() && !(grip_flags_ & 1) && fabsf(grip_meas_ - grip_out_) > P::GRIP_CONTACT_SHORT)
     mv |= J_GRIP;
   if (elbow_moving_) mv |= J_ELBOW;
   s.moving_mask = mv;
   s.switch_bits = (uint8_t)(switch_bits_ | (stowed_sw_ ? SW_ELBOW_STOWED : 0) | (ladder_b_bad_ ? SW_LADDER_B_BAD : 0));
   s.grip_flags = grip_flags_;
-  s.vsw_mV = vsw_mv_;
+  s.vsw_mV = vbat_mv_;  // rev C10: battery voltage (GPIO35, filtered), as measured even when not valid
   s.ladder_mV = ladder_mv_;
   s.grip_fb_mV = grip_fb_mv_;  // raw in both modules: ~0 mV with the SO-100 (no SER0044) = the module check
   bool cliff_fresh = cliff_seen_ && (now_ - cliff_last_valid_) < P::CLIFF_STALE_MS;
@@ -411,26 +403,22 @@ void Robot::setMode(uint8_t m) {
   uint8_t old = mode_;
   if (m == old) return;
   mode_ = m;
-  if (m == MODE_DISARMED || m == MODE_ESTOP || m == MODE_FAULT) {
+  if (m == MODE_DISARMED || m == MODE_FAULT) {  // MODE_ESTOP is never entered (elec rev C9: no hardware e-stop)
     stopHoming();
     for (int s = 0; s < 2; ++s) {
       hal_.wheelOutput((Side)s, 0, false);  // coast
       w_ref_[s] = integ_[s] = duty_[s] = 0;
       stall_since_[s] = ovl_since_[s] = 0;
     }
-    // E-stop (elec rev C8): the relay cuts the STAGE driver VM only; the LIFT driver is on the always-on bus and keeps
-    // holding (full current, no standstill reduction), so a stationary lift stays homed through an e-stop. A lift that
-    // was stepping is stopped dead (no ramp) and may have slipped a step: it is un-homed if it ran within
-    // ESTOP_LIFT_UNHOME_MS. A real power loss (lift driver silent / reset) un-homes it in tmcTick.
-    bool lift_recent = hal_.stepperRunning(ST_LIFT) || (lift_ran_ && now_ - lift_run_ms_ < P::ESTOP_LIFT_UNHOME_MS);
+    // Software stop (elec rev C9): both stepper drivers stay powered (always-on bus) and hold at standstill; the
+    // steppers decelerate, so both axes stay homed. Only a driver power loss / reset un-homes (tmcTick).
     for (int a = 0; a < ST_COUNT; ++a) {
-      if (m == MODE_ESTOP) hal_.stepperForceStop((Stepper)a);
-      else hal_.stepperStop((Stepper)a);
+      hal_.stepperStop((Stepper)a);
       holding_[a] = true;
     }
     // Gripper: a held object stays held through DISARMED and FAULT (a wheel stall must not drop the jar). It is
-    // released only by an explicit opening CMD after re-ARM, or by ESTOP (servo power is cut anyway).
-    bool keep_grip = m != MODE_ESTOP && (grip_kept_ || (servos_on_ && (grip_flags_ & 0x02)));
+    // released only by an explicit opening CMD after re-ARM.
+    bool keep_grip = grip_kept_ || (servos_on_ && (grip_flags_ & 0x02));
     if (!keep_grip) {
       hal_.servoWrite(SV_GRIP, 0);
       grip_flags_ = 0;
@@ -439,37 +427,21 @@ void Robot::setMode(uint8_t m) {
           m == MODE_FAULT ? "FAULT" : "DISARMED");
     }
     grip_kept_ = keep_grip;
-    hal_.servoWrite(SV_PAN, 0);
     // Elbow: no feedback, so the pulse is KEPT through DISARMED / FAULT (the angle stays known and nothing snaps on
-    // re-ARM). A flip in progress stops where it is. ESTOP cuts servo power: the angle becomes unknown.
+    // re-ARM). A flip in progress stops where it is.
     elbow_target_ = elbow_cmd_;
     elbow_vel_ = 0;
     elbow_moving_ = false;
-    if (m == MODE_ESTOP) {
-      hal_.servoWrite(SV_ELBOW, 0);
-      elbow_on_ = false;
-      elbow_known_ = false;
-    }
     servos_on_ = false;
     cliff_override_ = false;
     gate_ = 0;
     drive_gate_ = false;
-    if (m == MODE_ESTOP && old != MODE_BOOT) {
-      if (homed_[ST_ARM]) unhome(ST_ARM, "e-stop");
-      if (homed_[ST_LIFT] && lift_recent) unhome(ST_LIFT, "e-stop while moving (stopped dead: a step may have slipped)");
-    }
   }
   if (m == MODE_ARMED && old == MODE_DISARMED) {
     // Command each servo to where it is now (no snap when it is re-powered), CONTRACT 1.3 ARM.
     grip_fb_f_ = grip_fb_mv_ = hal_.adcMilliVolts(ADC_GRIP_FB);
-    pan_fb_f_ = pan_fb_mv_ = hal_.adcMilliVolts(ADC_PAN_FB);
     fb_init_ = true;
     grip_meas_ = gripGapFromFb(grip_fb_mv_);
-    pan_meas_ = panFromFb(pan_fb_mv_);
-    pan_target_ = pan_cmd_ = clampf(pan_meas_, -P::PAN_LIMIT, P::PAN_LIMIT);
-    pan_vel_ = 0;
-    pan_last_meas_ = pan_meas_;
-    pan_still_since_ = now_;
     grip_closing_since_ = 0;
     for (int i = 0; i < 8; ++i) grip_hist_[i] = grip_meas_;
     if (!grip_kept_) {  // a held object keeps its hold point and flags
@@ -478,7 +450,6 @@ void Robot::setMode(uint8_t m) {
     }
     grip_kept_ = false;
     servos_on_ = true;
-    hal_.servoWrite(SV_PAN, panUsFromAngle(pan_cmd_));
     if (so100()) {  // SO-100 module: GPIO13 / GPIO19 stay LOW (no pulses); its servos are driven from the laptop
       hal_.servoWrite(SV_GRIP, 0);
       hal_.servoWrite(SV_ELBOW, 0);
@@ -509,12 +480,10 @@ void Robot::setMode(uint8_t m) {
     for (int s = 0; s < 2; ++s) w_ref_[s] = integ_[s] = 0;
     for (int a = 0; a < ST_COUNT; ++a) holding_[a] = true;
     // Stale targets streamed while disarmed must not move anything (see updateArmGate).
-    gate_ = J_LIFT | J_ARM | J_PAN | J_GRIP | J_ELBOW;
+    gate_ = J_LIFT | J_ARM | J_GRIP | J_ELBOW;
     drive_gate_ = true;
     gate_logged_ = false;
     lift_block_ = 0;
-    if ((cfg_rx_ & 0xF00000u) != 0xF00000u)
-      log(LOG_WARN, "pan calibration CONFIG 20-23 not all received: using compiled defaults");
   }
   if (m == MODE_HOMING)
     for (int a = 0; a < ST_COUNT; ++a) holdAxis((Stepper)a);
@@ -539,9 +508,8 @@ void Robot::setFault(uint8_t bit, bool on, uint8_t axis, int32_t data) {
 void Robot::updateFaults() {
   uint16_t f = latched_;
   if (!hb_ok_) f |= 1u << F_HEARTBEAT;
-  if (mode_ == MODE_ESTOP || estop_now_) f |= 1u << F_ESTOP;
-  if (ovl_active_) f |= 1u << F_DRIVE_OVERLOAD;
   if (batt_n_ >= 50 && batt_mean_ < P::BATT_WARN_MV) f |= 1u << F_BATTERY_WARN;
+  if (ovl_active_) f |= 1u << F_DRIVE_OVERLOAD;
   if (cliff_fitted_) {
     if (cliff_drop_n_ >= P::CLIFF_SAMPLES) f |= 1u << F_CLIFF;
     if (!cliff_seen_ || now_ - cliff_last_valid_ >= P::CLIFF_STALE_MS) f |= 1u << F_CLIFF_STALE;
@@ -550,7 +518,7 @@ void Robot::updateFaults() {
   if (soft_limit_seen_ && now_ - (uint32_t)fault_data_[F_SOFT_LIMIT] < 25) f |= 1u << F_SOFT_LIMIT;
   else soft_limit_seen_ = false;
   if (unexpected_mask_) f |= 1u << F_UNEXPECTED_SWITCH;
-  if (tmc_.anyError() || tmc_.weld()) f |= 1u << F_DRIVER;  // shown while present even when not latched
+  if (tmc_.anyError()) f |= 1u << F_DRIVER;  // shown while present even when not latched (battery out: code 1)
   faults_ = f;
   uint16_t edges = f ^ reported_;
   if (!edges) return;
@@ -567,70 +535,32 @@ void Robot::updateFaults() {
 }
 
 // =====================================================================================================================
-// safety tick: VSW (e-stop) and the home-switch ladder, every 1 ms
+// safety tick: the home-switch ladder, every 1 ms (elec rev C9: no hardware e-stop / VSW input any more; the stop
+// is software STOP / DISARM, the heartbeat timeout, or unplugging the battery)
 // =====================================================================================================================
 void Robot::safetyTick() {
-  uint32_t mv = (uint32_t)(hal_.adcMilliVolts(ADC_VSW) * P::VSW_DIVIDER + 0.5f);
-  vsw_mv_ = mv > 65535 ? 65535 : (uint16_t)mv;
-  if (vsw_mv_ < P::VSW_ESTOP_MV) {
-    if (vsw_low_n_ < 255) ++vsw_low_n_;
-  } else {
-    vsw_low_n_ = 0;
-  }
-  if (vsw_mv_ > P::VSW_ARM_MV) {
-    if (!vsw_ok_since_) vsw_ok_since_ = now_ ? now_ : 1;
-    vsw_ok_ = now_ - vsw_ok_since_ >= P::VSW_OK_MS;
-  } else {
-    vsw_ok_since_ = 0;
-    vsw_ok_ = false;
-  }
-  // Digital e-stop sense (if fitted) is the fast path; VSW then needs a longer confirmation.
-  int es = hal_.estopSense();
-  if (es > 0) {
-    if (es_n_ < 255) ++es_n_;
-  } else {
-    es_n_ = 0;
-  }
-  uint8_t vsw_need = es >= 0 ? P::VSW_LOW_SAMPLES_WITH_SENSE : P::VSW_LOW_SAMPLES;
-  estop_now_ = vsw_low_n_ >= vsw_need || es_n_ >= P::ESTOP_SENSE_SAMPLES;
-  if (hal_.stepperRunning(ST_LIFT)) {
-    lift_run_ms_ = now_;
-    lift_ran_ = true;
-  }
-  if (estop_now_ && mode_ != MODE_ESTOP && mode_ != MODE_BOOT) {
-    fault_data_[F_ESTOP] = vsw_mv_;
-    setMode(MODE_ESTOP);
-  } else if (mode_ == MODE_ESTOP && vsw_ok_ && es <= 0) {
-    setMode(MODE_DISARMED);
-  }
   readLadder();
   if (!so100()) readLadderB();  // rev C8: ladder B (GPIO14) is not wired; only the legacy elbow module path reads it
 }
 
-// TMC2209 UART (elec rev C7): configure + verify both drivers whenever VM appears, poll them while it stays, and turn
-// their events into F_DRIVER / LOG. vm_on = the relay is closed (VSW armed level); vm_surely_off = coil side ~0 V.
+// TMC2209 UART (elec rev C7): configure + verify both drivers, poll them, and turn their events into F_DRIVER / LOG.
+// Elec rev C9: both drivers are on the always-on bus and there is no VM sense: VM is assumed and a driver that does not
+// answer is unpowered (battery out) or broken; it is retried every 2 s and re-configured once it answers.
 static const char* tmcErrName(uint8_t e) {
   static const char* n[] = {"ok", "no reply", "wrong chip or straps", "write lost", "read-back mismatch",
-                            "driver reset (VM dip)", "over-temperature", "short to GND/VS", "charge-pump undervoltage",
-                            "VM on during e-stop (welded relay?)"};
-  return e < 10 ? n[e] : "?";
+                            "driver reset (VM dip)", "over-temperature", "short to GND/VS", "charge-pump undervoltage"};
+  return e < 9 ? n[e] : "?";
 }
 
 void Robot::tmcTick() {
-  // Stage driver VM (BUS_SW): rises with vsw_ok_ (20 ms above 11 V), falls only with a confirmed e-stop.
-  if (vsw_ok_) tmc_vm_ = true;
-  else if (estop_now_) tmc_vm_ = false;
-  // Lift driver VM (BUS_AO, rev C8): the relay closing proves BUS_AO is live; an e-stop does NOT remove it. It is only
-  // assumed gone when the lift driver itself stops answering while the relay is open (J1 out, F1/F3 blown, flat pack):
-  // see the E_NO_REPLY case below. A GSTAT reset (brownout) re-configures it through the normal path.
-  if (vsw_ok_) tmc_lift_vm_ = true;
-  tmc_.tick(hal_, now_, tmc_lift_vm_, tmc_vm_, vsw_mv_ < P::VSW_SURELY_OFF_MV);
+  tmc_.tick(hal_, now_);  // VM assumed on both (always-on bus); no reply = battery out or a driver problem
   tmc::Event e;
   while (tmc_.pollEvent(e)) {
     uint8_t ax = e.axis == ST_LIFT ? AX_LIFT : e.axis == ST_ARM ? AX_ARM : AX_NONE;
     const char* name = e.axis == ST_LIFT ? "lift" : e.axis == ST_ARM ? "arm" : "bus";
     switch (e.kind) {
       case tmc::EV_CONFIGURED:
+        if (e.axis < 2) tmc_last_err_[e.axis] = 0;
         log(LOG_INFO, "TMC2209 %s configured + verified (IHOLD_IRUN 0x%05lx)", name, (unsigned long)e.data);
         break;
       case tmc::EV_OTPW:
@@ -638,27 +568,28 @@ void Robot::tmcTick() {
             (unsigned long)e.data);
         break;
       case tmc::EV_ERROR:
-      case tmc::EV_RESET:
-      case tmc::EV_WELD:
+      case tmc::EV_RESET: {
+        // the same error again (battery left unplugged: E_NO_REPLY every 2 s) is not logged / re-processed
+        const bool repeat = e.axis < 2 && e.kind == tmc::EV_ERROR && tmc_last_err_[e.axis] == e.err;
+        if (e.axis < 2) tmc_last_err_[e.axis] = e.err;
+        if (repeat) break;
         // code 1 split by the echo (log text only, <= 120 chars): which half of the UART bus to look at
         if (e.err == tmc::E_NO_REPLY && e.data == tmc::NR_NO_ECHO)
           log(LOG_ERROR, "TMC2209 %s: no reply, NO ECHO of our bytes: ESP32 side (GPIO19, 1k, GPIO13, bus joint)", name);
         else if (e.err == tmc::E_NO_REPLY && e.data == tmc::NR_NO_ANSWER)
-          log(LOG_ERROR, "TMC2209 %s: no reply, echo OK, addr %u silent: driver side (seating, strap, VM/F3, chip)", name,
+          log(LOG_ERROR, "TMC2209 %s: no reply, echo OK, addr %u silent: battery out (J1) / fuse, or seating, strap, chip",
+              name,
               (unsigned)tmc::axisConfig(e.axis == ST_LIFT ? ST_LIFT : ST_ARM).addr);
         else if (e.err == tmc::E_NO_REPLY && e.data == tmc::NR_BAD_REPLY)
           log(LOG_ERROR, "TMC2209 %s: no reply, echo OK, reply corrupt: bad contact / noise on the UART bus", name);
         else
           log(LOG_ERROR, "TMC2209 %s: %s (0x%08lx)", name, tmcErrName(e.err), (unsigned long)e.data);
-        // Lift driver lost (no reply, reset, short, over-temperature): its outputs were off, the carriage may have
-        // moved (the Tr8x8 back-drives): the position is no longer trusted (rev C8: the only way the lift un-homes
-        // besides an e-stop while stepping).
-        if (e.axis == ST_LIFT && homed_[ST_LIFT]) unhome(ST_LIFT, "lift driver lost (power loss / driver fault)");
-        if (e.axis == ST_LIFT && e.err == tmc::E_NO_REPLY && !tmc_vm_) {
-          tmc_lift_vm_ = false;  // relay open and the lift driver silent: power loss; re-tried when the relay closes
-          log(LOG_WARN, "lift driver silent during the e-stop: battery / F3 power lost (re-home after power returns)");
-        }
-        if ((armedLike() && !base_only_) || e.kind == tmc::EV_WELD) {  // bench base ARM: steppers unused
+        // Driver lost (no reply = battery unplugged / fuse, reset, short, over-temperature): its outputs were off, the
+        // axis may have moved (the Tr8x8 lift back-drives): the position is no longer trusted. Rev C9: this is the only
+        // way either axis un-homes besides UNEXPECTED_SWITCH (software STOP / DISARM keeps both homed).
+        if (e.axis < 2 && homed_[e.axis])
+          unhome((Stepper)e.axis, "driver lost (battery unplugged / fuse / driver fault): re-home");
+        if (armedLike() && !base_only_) {  // bench base ARM: steppers unused
           setFault(F_DRIVER, true, ax, e.err);  // latching: FAULT if armed (steppers stop)
         } else {
           fault_axis_[F_DRIVER] = ax;
@@ -666,6 +597,7 @@ void Robot::tmcTick() {
         }
         updateFaults();
         break;
+      }
       default: break;
     }
   }
@@ -811,20 +743,18 @@ void Robot::sensorsTick() {
     tof_seen_ = true;
     send(PKT_TOF, &t, sizeof(t));
   }
-  // Servo feedback
-  // Servo feedback: one conversion per channel per tick into a first-order IIR (tau ~25 ms), not a burst.
-  float g = hal_.adcMilliVolts(ADC_GRIP_FB), pn = hal_.adcMilliVolts(ADC_PAN_FB);
+  // Gripper feedback + battery (rev C10, GPIO35): one conversion per tick into a first-order IIR (tau ~25 ms).
+  float g = hal_.adcMilliVolts(ADC_GRIP_FB), vb = hal_.adcMilliVolts(ADC_VBAT) * P::VBAT_DIVIDER;
   if (!fb_init_) {
     grip_fb_f_ = g;
-    pan_fb_f_ = pn;
+    vbat_f_ = vb;
     fb_init_ = true;
   }
   grip_fb_f_ += P::FB_IIR_ALPHA * (g - grip_fb_f_);
-  pan_fb_f_ += P::FB_IIR_ALPHA * (pn - pan_fb_f_);
+  vbat_f_ += P::FB_IIR_ALPHA * (vb - vbat_f_);
   grip_fb_mv_ = (uint16_t)(grip_fb_f_ + 0.5f);
-  pan_fb_mv_ = (uint16_t)(pan_fb_f_ + 0.5f);
+  vbat_mv_ = vbat_f_ > 65535.f ? 65535 : (uint16_t)(vbat_f_ + 0.5f);
   grip_meas_ = gripGapFromFb(grip_fb_mv_);
-  pan_meas_ = panFromFb(pan_fb_mv_);
   // Tilt interlock (base SAFETY_INTERLOCKS). Only with a live IMU; IMU_STALE is reported separately.
   bool imu_ok = imu_seen_ && now_ - imu_last_ < P::IMU_STALE_MS;
   bool freeze = false, stop_drive = false;
@@ -841,27 +771,6 @@ void Robot::sensorsTick() {
   tilt_stop_drive_ = stop_drive;
 }
 
-void Robot::batteryTick() {
-  if (now_ - last_batt_ < 100) return;
-  last_batt_ = now_;
-  if (mode_ == MODE_ESTOP || vsw_mv_ < P::VSW_ESTOP_MV) {
-    batt_n_ = 0;
-    batt_i_ = 0;
-    return;
-  }
-  batt_ring_[batt_i_] = vsw_mv_;
-  batt_i_ = (uint8_t)((batt_i_ + 1) % 50);
-  if (batt_n_ < 50) ++batt_n_;
-  uint32_t sum = 0;
-  for (int i = 0; i < batt_n_; ++i) sum += batt_ring_[i];
-  batt_mean_ = (float)sum / batt_n_;
-  if (batt_n_ >= 50 && batt_mean_ < P::BATT_LOW_MV && !(latched_ & (1u << F_BATTERY_LOW))) {
-    log(LOG_ERROR, "BATTERY_LOW: 5 s mean %u mV", (unsigned)batt_mean_);
-    setFault(F_BATTERY_LOW, true, AX_NONE, (int32_t)batt_mean_);
-  }
-  fault_data_[F_BATTERY_WARN] = (int32_t)batt_mean_;
-}
-
 bool Robot::travelPose() const {
   return homed_[ST_LIFT] && homed_[ST_ARM] && liftPos() <= P::TRAVEL_LIFT_MAX && armPos() <= P::TRAVEL_REACH_MAX;
 }
@@ -873,7 +782,7 @@ uint8_t Robot::homedMask() const {
   uint8_t m = so100() ? 0 : J_GRIP;  // gripper servo: always reports homed (CONTRACT 1.3); SO-100: not on this MCU
   if (homed_[ST_LIFT]) m |= J_LIFT;
   if (homed_[ST_ARM]) m |= J_ARM;
-  if (armedLike()) m |= J_PAN;  // pan servo: homed whenever armed (CONTRACT 2.2 servo path)
+  if (armedLike()) m |= J_PAN;  // unchanged for the bridge: "homed" whenever armed (rev C10: pan is on the laptop)
   if (elbow_known_ && !so100()) m |= J_ELBOW;  // elbow servo: angle known (ARMed with ELBOW_STOWED closed, kept since)
   return m;
 }
@@ -974,7 +883,7 @@ void Robot::startHoming(uint8_t mask) {
   // SO-100: a lift home always homes the stage first (it ends at r 0), so the lift never moves at r > 150.
   if ((mask & J_ARM) || ((mask & J_LIFT) && (!homed_[ST_ARM] || so100()))) home_queue_[home_qn_++] = ST_ARM;
   if (mask & J_LIFT) home_queue_[home_qn_++] = ST_LIFT;
-  if (!home_qn_) return;  // pan-only request: the pan servo never homes
+  if (!home_qn_) return;  // pan-only request: no-op (rev C10: the pan is not on this MCU)
   hstate_ = H_IDLE;
   setMode(MODE_HOMING);
 }
@@ -1121,16 +1030,6 @@ float Robot::gripGapFromFb(uint16_t mv) const {
 float Robot::gripUsFromGap(float gap) const {
   return lerp2(clampf(gap, 0, P::GRIP_GAP_MAX), 0.0f, cfg_[K_GRIP_US_CLOSED], P::GRIP_GAP_MAX, cfg_[K_GRIP_US_OPEN]);
 }
-static const float HALF_PI = 1.5707963f;
-float Robot::panFromFb(uint16_t mv) const {
-  return lerp2(mv, cfg_[K_PAN_FB_NEG90], -HALF_PI, cfg_[K_PAN_FB_POS90], HALF_PI);
-}
-float Robot::panUsFromAngle(float a) const {
-  return clampf(lerp2(clampf(a, -P::PAN_LIMIT, P::PAN_LIMIT), -HALF_PI, cfg_[K_PAN_US_NEG90], HALF_PI,
-                      cfg_[K_PAN_US_POS90]),
-                500, 2500);
-}
-
 float Robot::elbowUsFromAngle(float a) const {
   return clampf(lerp2(clampf(a, P::ELBOW_MIN, P::ELBOW_MAX), P::ELBOW_MIN, cfg_[K_ELBOW_US_0], P::ELBOW_MAX,
                       cfg_[K_ELBOW_US_180]),
@@ -1142,13 +1041,12 @@ bool Robot::baseStill() const {
          fabsf(w_meas_[1]) < P::BASE_STILL_W;
 }
 
-// R-E4 + e2e CR (d): a flip starts only with the base, lift, arm and pan still, the gripper not closing, the arm
+// R-E4 + e2e CR (d): a flip starts only with the base, lift and arm still, the gripper not closing, the arm
 // retracted (the forearm sweep stays clear of the shelf) and the lift high enough that the gripper clears the basket pile.
 bool Robot::elbowMayStart() const {
   return mode_ == MODE_ARMED && baseStill() && !hal_.stepperRunning(ST_LIFT) && !hal_.stepperRunning(ST_ARM) &&
          homed_[ST_LIFT] && homed_[ST_ARM] && liftPos() >= P::ELBOW_SWING_LIFT_MIN - 0.002f &&
-         armPos() <= P::TRAVEL_REACH_MAX && fabsf(pan_cmd_ - pan_target_) < 1e-3f && pan_vel_ == 0.0f &&
-         !grip_closing_since_ && !tilt_freeze_;
+         armPos() <= P::TRAVEL_REACH_MAX && !grip_closing_since_ && !tilt_freeze_;
 }
 
 void Robot::elbowTick(float dt) {
@@ -1165,7 +1063,7 @@ void Robot::elbowTick(float dt) {
         log(LOG_INFO, "elbow %.2f -> %.2f rad", (double)elbow_cmd_, (double)t);
       } else if (now_ - elbow_refuse_log_ > 2000) {  // rate-limited note: the bridge sees no motion and times out
         elbow_refuse_log_ = now_;
-        log(LOG_WARN, "elbow move refused: needs base/lift/arm/pan still, arm retracted, lift >= %.2f m (lift %.3f)",
+        log(LOG_WARN, "elbow move refused: needs base/lift/arm still, arm retracted, lift >= %.2f m (lift %.3f)",
             (double)P::ELBOW_SWING_LIFT_MIN, (double)liftPos());
       }
     }
@@ -1216,43 +1114,6 @@ void Robot::elbowTick(float dt) {
 void Robot::servosTick(float dt) {
   if (!servos_on_) return;
   elbowTick(dt);
-  // ---- pan: trapezoidal slew of the commanded angle (held while the elbow flips, R-E4) ----
-  if ((jmask() & J_PAN) && hb_ok_ && !elbow_moving_) {
-    float t = clampf(cmd_.pan_pos, -P::PAN_LIMIT, P::PAN_LIMIT);
-    if (fabsf(t - pan_stall_block_) > 0.02f) {
-      pan_target_ = t;
-      pan_stall_block_ = 1e9f;
-    }
-  } else {
-    pan_target_ = pan_cmd_;  // hold
-  }
-  float vmax = cmd_.pan_vmax > 0 ? (cmd_.pan_vmax > P::PAN_VMAX_CAP ? P::PAN_VMAX_CAP : cmd_.pan_vmax)
-                                 : P::PAN_VMAX_DEFAULT;
-  float acc = cfg_[K_PAN_ACCEL];
-  float err = pan_target_ - pan_cmd_;
-  float vdes = (err > 0 ? 1.f : -1.f) * fminf(vmax, sqrtf(2.f * acc * fabsf(err)));
-  float dv = clampf(vdes - pan_vel_, -acc * dt, acc * dt);
-  pan_vel_ += dv;
-  float step = pan_vel_ * dt;
-  if (fabsf(err) < 1e-4f || (step != 0 && fabsf(step) >= fabsf(err) && (step > 0) == (err > 0))) {
-    pan_cmd_ = pan_target_;
-    pan_vel_ = 0;
-  } else {
-    pan_cmd_ += step;
-  }
-  // Stall rule (elec 12): |cmd - fb| > 5 deg and fb not moving for 1 s -> target := measured.
-  if (fabsf(pan_meas_ - pan_last_meas_) > P::PAN_STILL_RAD) {
-    pan_last_meas_ = pan_meas_;
-    pan_still_since_ = now_;
-  }
-  if (fabsf(pan_cmd_ - pan_meas_) > P::PAN_STALL_ERR && now_ - pan_still_since_ > P::PAN_STALL_MS) {
-    log(LOG_WARN, "pan stalled: cmd %.2f fb %.2f rad, holding fb", (double)pan_cmd_, (double)pan_meas_);
-    pan_stall_block_ = pan_target_;
-    pan_cmd_ = pan_target_ = clampf(pan_meas_, -P::PAN_LIMIT, P::PAN_LIMIT);
-    pan_vel_ = 0;
-    pan_still_since_ = now_;
-  }
-  hal_.servoWrite(SV_PAN, panUsFromAngle(pan_cmd_));
   if (so100()) return;  // SO-100 module: no SER0044 gripper (GPIO13 stays LOW)
 
   // ---- gripper: close until feedback stops, then hold contact + squeeze (never hold a full stall) ----
@@ -1371,9 +1232,9 @@ void Robot::wheelsTick(float dt) {
   drive_block_why_ = (tgt[0] != 0.0f || tgt[1] != 0.0f) ? why : 0;
   if (why) tgt[0] = tgt[1] = 0.0f;
 
-  float vsw_v = vsw_mv_ * 1e-3f;
-  float cap = vsw_v > 1.0f ? fminf(1.0f, P::DRIVE_VNOM / vsw_v) : 1.0f;
-  float noload = P::WHEEL_NOLOAD_12V * (vsw_v > 1.0f ? vsw_v / P::DRIVE_VNOM : 1.0f);
+  // The 12 V motors never see more than 12 V average; feed-forward at the nominal pack voltage.
+  const float cap = driveCap();
+  const float noload = P::WHEEL_NOLOAD_12V * (P::DRIVE_V_NOMINAL / P::DRIVE_VNOM);
 
   if (ovl_active_ && after(now_, ovl_until_)) {
     ovl_active_ = false;
@@ -1432,6 +1293,34 @@ void Robot::wheelsTick(float dt) {
     }
     hal_.wheelOutput((Side)s, duty * DIR[s], true);
   }
+}
+
+// Duty cap = min(1, 12.0 V / V): the measured battery (rev C10) when valid, else the fixed DRIVE_V_ASSUMED (14.0 V).
+float Robot::driveCap() const {
+  float v = vbat_mv_ >= P::VBAT_VALID_MIN_MV ? fmaxf(vbat_mv_ * 1e-3f, P::DRIVE_VNOM) : P::DRIVE_V_ASSUMED;
+  return fminf(1.0f, P::DRIVE_VNOM / v);
+}
+
+// Battery (rev C10, every 100 ms): BATTERY_WARN / BATTERY_LOW from the mean of the last 50 valid samples (5 s). A reading
+// below VBAT_VALID_MIN_MV (J1 out on laptop USB, broken divider) is "no sense": the window restarts, no battery flags.
+void Robot::batteryTick() {
+  if (now_ - last_batt_ < 100) return;
+  last_batt_ = now_;
+  if (vbat_mv_ < P::VBAT_VALID_MIN_MV) {
+    batt_n_ = batt_i_ = 0;
+    return;
+  }
+  batt_ring_[batt_i_] = vbat_mv_;
+  batt_i_ = (uint8_t)((batt_i_ + 1) % 50);
+  if (batt_n_ < 50) ++batt_n_;
+  uint32_t sum = 0;
+  for (int i = 0; i < batt_n_; ++i) sum += batt_ring_[i];
+  batt_mean_ = (float)sum / batt_n_;
+  if (batt_n_ >= 50 && batt_mean_ < P::BATT_LOW_MV && !(latched_ & (1u << F_BATTERY_LOW))) {
+    log(LOG_ERROR, "BATTERY_LOW: 5 s mean %u mV", (unsigned)batt_mean_);
+    setFault(F_BATTERY_LOW, true, AX_NONE, (int32_t)batt_mean_);
+  }
+  fault_data_[F_BATTERY_WARN] = (int32_t)batt_mean_;
 }
 
 void Robot::setEndEffector(uint8_t ee) {  // only while not ARMED / HOMING (handleConfig)

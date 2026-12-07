@@ -17,7 +17,7 @@ from rclpy.node import Node
 
 from nav_msgs.msg import Odometry
 from rosgraph_msgs.msg import Clock
-from sensor_msgs.msg import LaserScan
+from sensor_msgs.msg import JointState, LaserScan
 from std_srvs.srv import SetBool, Trigger
 from builtin_interfaces.msg import Time
 
@@ -52,6 +52,9 @@ class AutocartSim:
         # defaults = spec baseline (head override 2026-11-21): pan servo, no tilt; AMG8833 removed (no thermal)
         self.tilt_fitted = bool(dp('tilt_fitted', False).value)
         self.pan_servo = bool(dp('pan_servo', True).value)
+        # elec rev C10 (emulator mode): HELLO bit5, the head_driver (fake:=true, sim.launch.py) owns head_pan_joint; the
+        # MuJoCo pan follows its /joint_states so the head camera view matches the TF
+        self.c10 = bool(dp('c10', True).value) and self.mode == 'emulator'
         self.thermal_fitted = False
         arm_max = float(dp('arm_max', 0.339).value)
         meta_file = dp('lidar_meta_file', os.path.join(share, 'config', 'c1_scan_meta.yaml')).value
@@ -72,7 +75,7 @@ class AutocartSim:
             self.hw = MujocoHardware(self.world, pan_servo=self.pan_servo)
             self.emu = Esp32Emulator(self.hw, self.link.write, arm_max=arm_max, elbow_fitted=True,
                                      pan_servo=self.pan_servo, pan_limit=2.0420 if self.pan_servo else 2.967, thermal_fitted=self.thermal_fitted,
-                                     log=lambda s: self.log.info('[emulator] ' + s))
+                                     log=lambda s: self.log.info('[emulator] ' + s), c10=self.c10)
         elif self.mode == 'fil':
             from .sim_hal import HalSimEndpoint
             cmd = dp('firmware_cmd', 'python3 -m autocart_sim_bridge.fil_standin').value
@@ -91,6 +94,8 @@ class AutocartSim:
         self.pub_scan = self.lidar.create_publisher(LaserScan, '/scan', 10)
         self.sim.create_service(SetBool, '/sim/estop', self._srv_estop)
         self.sim.create_service(Trigger, '/sim/reset', self._srv_reset)
+        if self.c10:
+            self.sim.create_subscription(JointState, '/joint_states', self._on_js, 10)
 
         self.camera = None
         if bool(dp('camera', True).value):
@@ -116,11 +121,17 @@ class AutocartSim:
         if self.camera is not None:
             self.camera.start()
 
+    def _on_js(self, m):
+        if 'head_pan_joint' in m.name:
+            with self.lock:
+                self.world.ctrl_target['pan'] = float(m.position[list(m.name).index('head_pan_joint')])
+
     # ------------------------------------------------------------------ services
     def _srv_estop(self, req, res):
         self.world.estop = bool(req.data)
         res.success = True
-        res.message = 'VSW %s' % ('0 V (e-stop pressed)' if req.data else 'restored')
+        # elec rev C9: no hardware e-stop; /sim/estop (name kept) now simulates the battery plug J1 pulled
+        res.message = 'battery J1 %s' % ('unplugged (every actuator unpowered)' if req.data else 'plugged back')
         self.log.warning('/sim/estop: ' + res.message)
         return res
 

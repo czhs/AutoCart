@@ -1,6 +1,7 @@
 """CONTRACT 4 robot.launch.py: description + hardware sensors (lidar, webcam; respawn) + bridge
 (port /dev/autocart_esp32) + scan_mask (autocart_hw_bridge, contract 2.8) -> /scan_filtered
-+ END_EFFECTOR so100 (default, sw/constants.yaml): so100_driver on /dev/autocart_so100 (CONTRACT 10).
++ END_EFFECTOR so100 (default, sw/constants.yaml): so100_driver on /dev/autocart_so100 (CONTRACT 10)
++ head_driver (autocart_so100, elec rev C10): head pan STS3215 ID 7 on its own bus /dev/autocart_head (CONTRACT 15).
 The laser_filters alternative was removed (guide rev: one masking path, one thing to get right)."""
 import os
 import sys
@@ -41,7 +42,12 @@ def generate_launch_description():
         DeclareLaunchArgument('sensors', default_value='true'),
         end_effector_arg(),
         DeclareLaunchArgument('so100_port', default_value='/dev/autocart_so100'),
+        DeclareLaunchArgument('head_port', default_value='/dev/autocart_head'),
         OpaqueFunction(function=_module),                     # close-out: CAD URDF on hw
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(get_package_share_directory('autocart_so100'), 'launch',
+                                                       'head.launch.py')),
+            launch_arguments={'port': LaunchConfiguration('head_port'), 'fake': 'false'}.items()),
         IncludeLaunchDescription(L('hardware_sensors.launch.py'), condition=IfCondition(LaunchConfiguration('sensors'))),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(bridge_share, 'launch', 'bridge.launch.py')),

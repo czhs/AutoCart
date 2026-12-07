@@ -472,6 +472,19 @@ class MissionStateMachine:
             raise SkipItem(skip_reason, '%s: %s %s' % (tag, res.code, res.message))
         return res
 
+    def _pan_to(self, pan, tag):
+        """Head pan, best effort (elec rev C10: own servo bus, head_driver). A failed pan (head bus down, supply fault,
+        timeout) is logged and the mission goes on with the head where it is; a safety stop still interrupts."""
+        res = self._move({R.PAN: pan}, tag=tag)
+        if not res.ok:
+            d = self._evaluate()
+            if d.level >= HOLD:
+                self.interrupt.clear()
+                raise Interrupted(d)
+            self._event('warn', 'head pan failed (%s): %s %s - continuing with the head where it is'
+                        % (tag, res.code, res.message))
+        return res.ok
+
     def _retract_arm(self, open_gripper=None):
         q = self.robot.joint_positions()
         if open_gripper is not None and q.get(R.GRIP, 0.0) < open_gripper - 0.004:
@@ -507,7 +520,7 @@ class MissionStateMachine:
             self._move_ok({R.LIFT: self.p.travel_lift}, 'lower for travel')
         pan = clamp(self.p.travel_pan, self.geo.pan_min, self.geo.pan_max)
         if abs(q.get(R.PAN, pan) - pan) > 0.05:
-            self._move_ok({R.PAN: pan}, 'head forward')
+            self._pan_to(pan, 'head forward')
 
     def _drive(self, pose, tag):
         q = self.robot.joint_positions()
@@ -939,8 +952,9 @@ class MissionStateMachine:
         taken after the call started, i.e. after the head (and base) stopped and look_settle passed."""
         for pan in pans:
             pan = clamp(pan, self.geo.pan_min, self.geo.pan_max)
-            if abs(self.robot.joint_positions().get(R.PAN, 1e9) - pan) > 0.01:
-                self._move_ok({R.PAN: pan}, 'look pan %.2f' % pan)
+            if abs(self.robot.joint_positions().get(R.PAN, 1e9) - pan) > 0.01 and \
+                    not self._pan_to(pan, 'look pan %.2f' % pan):
+                pan = self.robot.joint_positions().get(R.PAN, pan)   # look from wherever the head is
             self.robot.sleep(self.p.look_settle)
             tag = self.robot.find_tag(tag_id, self.p.look_timeout)
             if tag is not None:

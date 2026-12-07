@@ -1,0 +1,359 @@
+{
+ "job": "estop",
+ "mode": "emulator",
+ "started": "2026-11-22 01:17:32",
+ "seed": 0,
+ "robot": "rev3",
+ "person_mode": "ideal",
+ "aim_dx": 0.028499999999999998,
+ "ready_wall_s": 12.2,
+ "ready": true,
+ "order": [
+  {
+   "shelf_id": "A",
+   "tag_id": 13,
+   "name": "juice_can",
+   "width": 0.05
+  }
+ ],
+ "post": [
+  202,
+  {
+   "order_id": "order-1",
+   "items": 1
+  }
+ ],
+ "grasps": [
+  {
+   "t": 91.632,
+   "item": "item13",
+   "lat_tcp": 0.0294,
+   "depth_tcp": 0.046,
+   "lat_err": 0.0009,
+   "dz": 0.0188,
+   "gap": 0.1062,
+   "arm": 0.1045,
+   "lift": 0.9413
+  }
+ ],
+ "order_sim_s": 131.9,
+ "report": {
+  "order_id": "order-1",
+  "outcome": "completed",
+  "note": "",
+  "picked": 1,
+  "skipped": 0,
+  "not_attempted": 0,
+  "items": [
+   {
+    "index": 0,
+    "name": "juice_can",
+    "shelf_id": "A",
+    "tag_id": 13,
+    "status": "picked",
+    "reason": "ok",
+    "detail": "",
+    "grip_attempts": 1,
+    "interruptions": 0,
+    "holds": 0,
+    "started": 1628983.249199428,
+    "finished": 1629090.36049836
+   }
+  ],
+  "finished": 1629108.656495167,
+  "wall_time": 1795339202.552979
+ },
+ "outcome": "completed",
+ "picked": 1,
+ "items": [
+  {
+   "name": "juice_can",
+   "tag_id": 13,
+   "status": "picked",
+   "reason": "ok",
+   "detail": "",
+   "grip_attempts": 1,
+   "interruptions": 0,
+   "holds": 0,
+   "started": 1628983.249199428,
+   "finished": 1629090.36049836,
+   "duration_s": 107.1
+  }
+ ],
+ "in_basket": {
+  "item10": false,
+  "item11": false,
+  "item12": false,
+  "item13": true,
+  "item14": false
+ },
+ "home_err_m": 0.09,
+ "loc_err_max_m": 0.027,
+ "loc_err_mean_m": 0.015,
+ "home_err_yaw": 0.174,
+ "phases": [
+  {
+   "item": 0,
+   "phase": "NAVIGATE",
+   "t": 1628983.25,
+   "dur": 27.2
+  },
+  {
+   "item": 0,
+   "phase": "LOOK",
+   "t": 1629010.43,
+   "dur": 7.1
+  },
+  {
+   "item": 0,
+   "phase": "LIFT",
+   "t": 1629017.49,
+   "dur": 34.6
+  },
+  {
+   "item": 0,
+   "phase": "REACH",
+   "t": 1629052.07,
+   "dur": 0.7
+  },
+  {
+   "item": 0,
+   "phase": "ALIGN",
+   "t": 1629052.77,
+   "dur": 0.1
+  },
+  {
+   "item": 0,
+   "phase": "GRIP",
+   "t": 1629052.83,
+   "dur": 1.6
+  },
+  {
+   "item": 0,
+   "phase": "VERIFY",
+   "t": 1629054.47,
+   "dur": 1.3
+  },
+  {
+   "item": 0,
+   "phase": "RETRACT",
+   "t": 1629055.78,
+   "dur": 1.4
+  },
+  {
+   "item": 0,
+   "phase": "LOWER",
+   "t": 1629057.22,
+   "dur": 32.1
+  },
+  {
+   "item": 0,
+   "phase": "DROP",
+   "t": 1629089.32,
+   "dur": 1.0
+  }
+ ],
+ "events": [
+  {
+   "t": 1628967.11,
+   "level": "warn",
+   "msg": "safety STOP link_lost"
+  },
+  {
+   "t": 1628967.22,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1628973.14,
+   "level": "info",
+   "msg": "state PREFLIGHT"
+  },
+  {
+   "t": 1628973.18,
+   "level": "info",
+   "msg": "homing ['arm_joint', 'lift_joint']: True accepted"
+  },
+  {
+   "t": 1628980.26,
+   "level": "info",
+   "msg": "homed"
+  },
+  {
+   "t": 1628981.58,
+   "level": "info",
+   "msg": "limits: lift 0.300..0.975 arm_max 0.339 vmax lift 0.0200 arm 0.100 (hardware: none reported)"
+  },
+  {
+   "t": 1628983.24,
+   "level": "info",
+   "msg": "gripper calibration: empty gap 0.0000 -> hold threshold 0.0030 m; ToF finger zones 0"
+  },
+  {
+   "t": 1628983.24,
+   "level": "info",
+   "msg": "state PICKING"
+  },
+  {
+   "t": 1628983.25,
+   "level": "info",
+   "msg": "item 0 (juice_can) start: shelf A tag 13"
+  },
+  {
+   "t": 1628983.25,
+   "level": "info",
+   "msg": "item 0: NAVIGATE"
+  },
+  {
+   "t": 1628986.65,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629001.11,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629001.61,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629010.43,
+   "level": "info",
+   "msg": "item 0: LOOK"
+  },
+  {
+   "t": 1629010.43,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629012.9,
+   "level": "info",
+   "msg": "nudge base 0.143 m"
+  },
+  {
+   "t": 1629017.48,
+   "level": "info",
+   "msg": "plan lift 0.941 reach 0.128 (pre 0.028) open 0.107"
+  },
+  {
+   "t": 1629017.49,
+   "level": "info",
+   "msg": "item 0: LIFT"
+  },
+  {
+   "t": 1629052.07,
+   "level": "info",
+   "msg": "item 0: REACH"
+  },
+  {
+   "t": 1629052.77,
+   "level": "info",
+   "msg": "item 0: ALIGN"
+  },
+  {
+   "t": 1629052.83,
+   "level": "info",
+   "msg": "item 0: GRIP"
+  },
+  {
+   "t": 1629054.47,
+   "level": "info",
+   "msg": "item 0: VERIFY"
+  },
+  {
+   "t": 1629055.78,
+   "level": "info",
+   "msg": "grip verified, gap 0.0486 m"
+  },
+  {
+   "t": 1629055.78,
+   "level": "info",
+   "msg": "item 0: RETRACT"
+  },
+  {
+   "t": 1629057.22,
+   "level": "info",
+   "msg": "item 0: LOWER"
+  },
+  {
+   "t": 1629089.32,
+   "level": "info",
+   "msg": "item 0: DROP"
+  },
+  {
+   "t": 1629090.36,
+   "level": "info",
+   "msg": "item 0 picked ok"
+  },
+  {
+   "t": 1629090.36,
+   "level": "info",
+   "msg": "state RETURNING"
+  },
+  {
+   "t": 1629090.36,
+   "level": "info",
+   "msg": "safety SLOW obstacle_near"
+  },
+  {
+   "t": 1629093.55,
+   "level": "info",
+   "msg": "safety CLEAR "
+  },
+  {
+   "t": 1629108.66,
+   "level": "info",
+   "msg": "home reached"
+  },
+  {
+   "t": 1629108.66,
+   "level": "info",
+   "msg": "order order-1 completed: 1 picked, 0 skipped"
+  }
+ ],
+ "estop": {
+  "wheel_power_any": false,
+  "servo_power_any": false,
+  "max_base_speed": 0,
+  "lift_drift_mm": 0,
+  "arm_drift_mm": 0,
+  "resumes_needed": 1,
+  "recovery_s": null,
+  "pressed_s": 0
+ },
+ "checks": {
+  "pressed_mid_pick": false,
+  "drive_cut": true,
+  "servo_cut": true,
+  "base_still": true,
+  "lift_holds": true,
+  "mission_paused": false,
+  "resumed_and_picked": true,
+  "outcome_completed": true,
+  "home": true
+ },
+ "pass": false,
+ "wall_s": 137.6,
+ "video": "",
+ "rtf": [
+  1.0,
+  0.99,
+  0.9,
+  0.98,
+  1.0,
+  1.0,
+  0.9,
+  0.95,
+  0.95,
+  1.0,
+  1.0,
+  0.93,
+  0.91,
+  0.98,
+  0.94
+ ]
+}

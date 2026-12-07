@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoCart Arm Reach</title>
+<style>
+/* VOICE: clinical engineering check. IDEA: a lab bench model you can turn in your hand.
+   PICTURE: the reach cloud with shelf, basket and robot. COLOUR: white/black, green = OK, amber = light only, wood shelves.
+   TYPE: Archivo + Inter. LAYOUT: one line of context, full-width 3D view, controls below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--line:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:18px max(4vw,16px) 6px;border-top:6px solid #111}
+h1{font:800 clamp(24px,3.4vw,36px)/1.08 Archivo,system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 6px;color:var(--mute);max-width:75ch;font-size:15px}
+#plot{width:100%;height:min(78vh,820px);min-height:420px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px max(4vw,16px) 22px;align-items:center}
+button{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid #e4002b;outline-offset:2px}
+button[aria-pressed=false]{opacity:.45}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#status{font-size:14px;color:var(--mute);padding:0 max(4vw,16px)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head><body>
+<header>
+<h1>Front-mounted arm reaches the floor shelf, the 0.8 m shelf and over the basket</h1>
+<p>The shaded volume is everywhere the SO-100 gripper can grasp pointing roughly down, with the arm 180 mm lower and 200 mm forward on the stage. Drag to rotate, scroll or pinch to zoom.</p>
+<p>Simplified model: gripper position and servo strength only. It does not check the arm's links hitting the robot, shelf or basket walls.</p>
+<div class="key"><span><i style="background:#2e9d4f"></i>full servo margin (0.25 kg)</span><span><i style="background:#e9b40c"></i>light items only</span><span><i style="background:#c8a97e"></i>shelf boards 25 / 50 / 800 / 850 mm</span><span><i style="background:#3f6fb5"></i>basket</span><span><i style="background:#999"></i>robot base</span><span><i style="background:#222"></i>mast</span></div>
+</header>
+<div id="status">Loading reach data…</div>
+<div id="plot"></div>
+<div class="bar">
+<button id="tg" aria-pressed="true">Full margin</button>
+<button id="ty" aria-pressed="true">Light only</button>
+<button data-v="iso">3/4 view</button><button data-v="side">Side view</button><button data-v="top">Top view</button><button data-v="front">From the shelf</button>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+{
+const st=document.getElementById('status');
+const boxes=[
+ ...[25,50,800,850].map(z=>({n:'shelf '+z+' mm',b:[420,750,-400,180,z-18,z],c:'#c8a97e',o:.55})),
+ {n:'basket',b:[82,328,-206,-30,114,204],c:'#3f6fb5',o:.35},
+ {n:'robot base',b:[-205,200,-205,245,60,140],c:'#999999',o:.3},
+ {n:'mast',b:[-185,-145,-120,-100,110,1110],c:'#222222',o:.8}];
+function mesh(o){const [x0,x1,y0,y1,z0,z1]=o.b;
+ return {type:'mesh3d',name:o.n,hoverinfo:'name',x:[x0,x1,x1,x0,x0,x1,x1,x0],y:[y0,y0,y1,y1,y0,y0,y1,y1],z:[z0,z0,z0,z0,z1,z1,z1,z1],
+  i:[0,0,4,4,0,0,1,1,2,2,3,3],j:[1,2,5,6,1,5,2,6,3,7,0,4],k:[2,3,6,7,5,4,6,5,7,6,4,7],color:o.c,opacity:o.o,flatshading:true,showlegend:false}}
+function pts(a,c,n){return {type:'scatter3d',mode:'markers',name:n,x:a.map(p=>p[0]),y:a.map(p=>p[1]),z:a.map(p=>p[2]),
+ marker:{size:2.2,color:c,opacity:.35},hovertemplate:'x %{x} y %{y} z %{z} mm<extra>'+n+'</extra>'}}
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+const V={iso:{eye:{x:1.4,y:-1.5,z:.8}},side:{eye:{x:0,y:-2.3,z:.1}},top:{eye:{x:0,y:0,z:2.5},up:{x:1,y:0,z:0}},front:{eye:{x:2.4,y:0,z:.2}}};
+fetch('field_A.json').then(r=>r.json()).then(d=>{
+ const [nx,ny,nz]=d.n,X=[],Y=[],Z=[];
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){X.push(d.o[0]+i*d.s);Y.push(d.o[1]+j*d.s);Z.push(d.o[2]+k*d.s)}
+ const iso=(v,c,n,op)=>({type:'isosurface',name:n,x:X,y:Y,z:Z,value:Array.from(v,Number),isomin:4,isomax:9,surface:{count:1},
+  caps:{x:{show:false},y:{show:false},z:{show:false}},colorscale:[[0,c],[1,c]],showscale:false,opacity:op,
+  lighting:{ambient:.6,diffuse:.7,specular:.15,roughness:.6},hovertemplate:'x %{x} y %{y} z %{z} mm<extra>'+n+'</extra>'});
+ const data=[iso(d.good,'#2e9d4f','full margin',.75),iso(d.all,'#e9b40c','light only',.28),...boxes.map(mesh)];
+ const ax=(t,r)=>({title:t,range:r,color:dark?'#bbb':'#333',gridcolor:dark?'#333':'#ddd',zerolinecolor:dark?'#444':'#ccc'});
+ const layout={margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'rgba(0,0,0,0)',showlegend:false,
+  scene:{xaxis:ax('toward shelf (mm)',[-250,750]),yaxis:ax('along shelf (mm)',[-450,300]),zaxis:ax('height (mm)',[0,1150]),
+   aspectmode:'manual',aspectratio:{x:1,y:.75,z:1.15},camera:V.iso}};
+ Plotly.newPlot('plot',data,layout,{responsive:true,displaylogo:false});
+ st.textContent='Built from 200,000 sampled arm poses, smoothed over 20 mm cells.';
+ const tog=(id,i)=>document.getElementById(id).addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);Plotly.restyle('plot',{visible:on},[i])});
+ tog('tg',0);tog('ty',1);
+ document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>Plotly.relayout('plot',{'scene.camera':V[b.dataset.v]})));
+}).catch(()=>{st.textContent='Could not load the reach data.'});
+}
+</script>
+</body></html>

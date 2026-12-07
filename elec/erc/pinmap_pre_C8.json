@@ -1,0 +1,552 @@
+{
+  "project": "AutoCart (CMU Build18)",
+  "board": "Espressif ESP32-DevKitC V4 (38-pin, GPIO0 broken out), ESP32-WROOM-32/32E, NO PSRAM (can label must not say N4R2/N8R2; not a WROVER). Day-0 identify: see day0_identification.",
+  "status": "FROZEN 2026-11-21, rev C (supersedes rev B); rev C1 + rev C2 ERC fixes (no GPIO moves). Matches the five final decisions (lift Tr8x2 (Tr8x2 fallback only; see section 20 / rev C5), arm rev3, head = SER0044 pan servo + fixed tilt + webcam + no AMG8833, base rev F, interfaces/CONTRACT v1.1). 23 of 24 usable GPIOs used, 1 spare (GPIO14). One ESP32, no second controller. Changes vs rev B: see changes_from_rev_B. | rev C3 2026-11-22: strapping pins empty, ladder B, SER0044 elbow, ILIM 2.99 A + F2 10 A | rev C4 2026-11-22: swappable arm module (END_EFFECTOR = so100 default | elbow fallback): F7 10 A -> J12 ARM-12V, elbow 5 V on gender-reversed J16, stage-bracket module panel J12S/J16S/J15/J17, ladder-B 1.0k moved to the tray (return on J5:13), TB4 #2 = ARM. No GPIO moves; 21/21 used in both variants. | rev C4.1 2026-11-22 (C4 review): J12 path one 16 AWG per leg, ADuM3160 on the SO-100 USB, first-mate gate, J17 cable-tied. No pin changes. | rev C5 2026-11-23: lift Tr8x8 (200 steps/mm) + fail-safe coil-short brake (BRK1/BRK2 from the relay 5-pack, coils on the e-stop loop). No pin changes. | rev C5.1 2026-11-23 (lift review close-out): lift run current 0.8 A RMS fixed (Vref 1.13 V); lift PDN_UART strapped to VIO 3V3 (standstill current reduction OFF, REQUIRED; arm PDN_UART stays on GND); lift 48 mm/s both ways, firmware cap 0.050 m/s, accel 0.10 m/s^2; no 80 mm/s stretch. No pin changes. | rev C6 2026-11-23 (user-owned USB hub): hub on TB4 #2 carries the arm USB (J17, hub port 1) and the NEW wrist-camera run (J18, hub port 2) so the SO-100 gets its wrist camera back; ESP32, lidar and head camera stay on direct ports. No pin changes. | rev C7 2026-11-23: SO-100 only (elbow module dropped): GPIO13/19 = TMC2209 single-wire UART (RX / TX via 1k), GPIO36 spare (20/21 used); TMC current, hold, microsteps and chopper mode set + read back over UART (no Vref pots); removed: J16/J16S, elbow + gripper servo signals, DRV / servo pull-downs, POWER/ARMED LEDs, encoder dividers, DIR_ARM 1k, EN 10k.",
+  "power": {
+    "board_supply": "laptop USB only (micro-USB J9). Never connect the DFR1015 or any other source to the 5V pin while USB is plugged.",
+    "3V3_pin_loads_mA": {
+      "ESP32 (Wi-Fi/BT off)": 80,
+      "CP210x/CH340": 20,
+      "BNO085": 15,
+      "TMC2209 VIO x2": 4,
+      "encoders (3.3 V)": 20,
+      "ladders/dividers/UART": 6,
+      "total": 145
+    },
+    "5V_pin": "rev C7: NOTHING connected to the DevKitC 5V/VIN pin (encoders moved to 3V3). The ESP32 is powered only from laptop USB.",
+    "GND": "ESP32 GND pins -> perfboard 18 AWG GND bus (W033). The bus joins GND_LOGIC and VM_GND on purpose and reaches STAR_GND through W020. The TMC carriers and each DRV8871 board (W150/W151 || W016/W017) are further ties: there is no single tie.",
+    "3V3_regulator_note": "AMS1117-class LDO from USB VBUS minus the DevKitC diode: little headroom. Measure VBUS at the DevKitC 5V pin under load (>= 4.75 V). Dissipation ~0.5-0.6 W: keep it in free air. Wi-Fi and BT stay OFF.",
+    "arm_module_branches": {
+      "SO-100 (the only end effector, rev C7)": "BUS_SW -> F7 10 A ATC (7th inline holder) -> J12 ARM-12V XT30 -> ONE 16 AWG per leg (rev C4.1), lift pwr loop -> J12S (stage bracket) -> SO-100 module lead (16 AWG, 330 mm service loop) -> 470 uF/35 V + Waveshare Bus Servo Adapter (A) on the deck (USB via the ADuM3160 isolator) -> STS3215 x6. Cut by the e-stop.",
+      "rule": "Never mate J12/J12S with the relay closed. (Elbow module and J16/J16S deleted in rev C7.)"
+    }
+  },
+  "gpio": [
+    {
+      "gpio": 4,
+      "net": "STEP_ARM",
+      "function": "TMC2209 #2 (arm) STEP",
+      "peripheral": "FastAccelStepper (DRIVER_RMT)",
+      "direction": "out",
+      "pull": "external 10k pull-down",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "none (internal pull-down at reset)",
+      "connector": "perfboard (TMC socket 2)",
+      "rate": "40 steps/mm (GT2 20T, 1/8 step): 4 kHz at 100 mm/s"
+    },
+    {
+      "gpio": 5,
+      "net": "DIR_LIFT",
+      "function": "TMC2209 #1 (lift) DIR",
+      "peripheral": "GPIO",
+      "direction": "out",
+      "pull": "none (internal pull-up at reset)",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "Strap for SDIO-slave timing only (unused): any level boots from flash. TMC DIR is high-Z. Bring-up step 5 boot test runs with the drivers powered (lift decision request).",
+      "connector": "perfboard"
+    },
+    {
+      "gpio": 13,
+      "net": "TMC_UART_RX",
+      "function": "TMC2209 single-wire UART receive (both drivers, PDN_UART bus)",
+      "peripheral": "UART1 RX (GPIO matrix), 115200 8N1",
+      "direction": "in",
+      "pull": "none (the bus idles HIGH through the 1k from GPIO19; a driver replies push-pull at VIO = 3V3)",
+      "level": "3.3 V (TMC VIO = ESP32 3V3)",
+      "boot_strap_note": "none",
+      "connector": "perfboard (TMC_UART node, W231)",
+      "changed": "rev C7: was PWM_GRIP (elbow module dropped)"
+    },
+    {
+      "gpio": 14,
+      "net": "ADC_LADDER_B",
+      "function": "Ladder B: LIFT_NUT_SEATED (2.2k) + MODULE_STOWED (4.7k) = ELBOW_STOWED (elbow module) or SO100_STOWED (SO-100 deck rest), same network and bands as the home ladder",
+      "peripheral": "ADC2_CH6, 11 dB, calibrated; sampled at 1 kHz in the safety tick. ADC2 is readable only because Wi-Fi/BT are never started (USB link); firmware stops Wi-Fi if it finds it running",
+      "adc2_wifi_off": true,
+      "direction": "in",
+      "pull": "3V3 -10k- LADDER_B_NODE -10k series- GPIO14, 100 nF at the pin",
+      "level": "0.30 (seated + stowed) / 0.80 (nut separated) / 1.20 (module not stowed) / 1.46 V (both); > 1.75 or < 0.15 V for 100 ms = LADDER_FAULT (also: no module plugged on J15)",
+      "boot_strap_note": "not a strapping pin; its boot-time pull-up/activity only lifts the ladder node through the 10k series (harmless, firmware starts reading after boot)",
+      "connector": "perfboard ladder B node; chain leaves on J5:1 -> carriage nut switch -> J15:10 -> module [4.7k || STOWED switch] -> J15:9 -> J5:13 -> tray 1.0k -> GND_SENS (rev C4)",
+      "changed": "rev C3 (2026-11-22): strapping pins GPIO0/2/12 carry no signal: was SPARE. Replaces separate digital inputs (no free pins once 0/2/12 are empty). Fail-safe: an open chain reads 3.3 V = fault, both switches read 'not OK'. | rev C4: the 1.0k bottom resistor moved from the carrier to the tray (return conductor J15:9 / J5:13), so both ladder conductors in a module harness are current-limited at the tray; the module carries only [4.7k || switch]."
+    },
+    {
+      "gpio": 15,
+      "net": "IMU_RVC_RX",
+      "function": "BNO085 UART-RVC TX (Adafruit SDA pad) -> ESP32",
+      "peripheral": "UART2 RX (GPIO matrix), 115200 8N1, 100 Hz 19-byte frames",
+      "direction": "in",
+      "pull": "none (BNO drives push-pull, idles HIGH)",
+      "level": "3.3 V (BNO VIN = 3V3)",
+      "boot_strap_note": "STRAP MTDO: either level boots (low only silences the ROM log). The BNO TX idles high.",
+      "connector": "perfboard -> BNO085 (tray)",
+      "changed": "rev B: DIR_PAN. IMU moved here from GPIO34 so GPIO34 (ADC1) can read the pan feedback."
+    },
+    {
+      "gpio": 16,
+      "net": "PWM_PAN",
+      "function": "SER0044 #2 head pan servo signal",
+      "peripheral": "LEDC ch5, 50 Hz, 16-bit (timer 2)",
+      "direction": "out",
+      "pull": "1k series at the ESP32 (rev C7: no pull-down; a servo without pulses holds nothing)",
+      "level": "3.3 V into the 5 V servo (OK)",
+      "boot_strap_note": "Only usable on a module WITHOUT PSRAM (can label must not say N4R2/N8R2; not WROVER).",
+      "connector": "J6 pin 3",
+      "changed": "rev B: PWM_TILT (MG90S tilt removed: fixed tilt)."
+    },
+    {
+      "gpio": 17,
+      "net": "ENC_R_B",
+      "function": "Right wheel encoder channel B",
+      "peripheral": "PCNT unit 1 ch1 (glitch filter 1 us)",
+      "direction": "in",
+      "pull": "6.8k series at the J2/J3 header pin + ESP32 internal pull-up (firmware); encoder powered from 3V3 only (rev C7): the only GPIO lines sharing a jacket with 12 V (FIT0185 motor leads)",
+      "level": "0-3.3 V (encoder on 3V3)",
+      "boot_strap_note": "Same PSRAM caveat as GPIO16.",
+      "connector": "J3 pin 4"
+    },
+    {
+      "gpio": 18,
+      "net": "STEP_LIFT",
+      "function": "TMC2209 #1 (lift) STEP",
+      "peripheral": "FastAccelStepper (DRIVER_RMT)",
+      "direction": "out",
+      "pull": "external 10k pull-down",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "none (not a strapping pin); the 10k pull-down keeps STEP LOW through reset",
+      "connector": "perfboard (TMC socket 1)",
+      "rate": "rev C5: 200 steps/mm (Tr8x8, 1/8 step): 9.6 kHz at 48 mm/s (360 rpm, same step rate as before) both ways; firmware cap 0.050 m/s (10 kHz); no faster stretch (rev C5.1: 80 mm/s is not reachable on 12 V, SF 0.5-0.7); descent <= 48 mm/s also keeps the brake capture (CR-C5-FW1)",
+      "changed": "rev C3 (2026-11-22): strapping pins GPIO0/2/12 carry no signal: STEP_LIFT moved here from GPIO2 (download strap)"
+    },
+    {
+      "gpio": 19,
+      "net": "TMC_UART_TX",
+      "function": "TMC2209 single-wire UART transmit (both drivers, PDN_UART bus)",
+      "peripheral": "UART1 TX (GPIO matrix), 115200 8N1",
+      "direction": "out",
+      "pull": "1k series to the bus node (W230): lets a driver answer on the same wire",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "none (not a strapping pin)",
+      "connector": "perfboard (TMC_UART node, W230)",
+      "changed": "rev C7: was PWM_ELBOW (elbow module dropped); the old 1k position is reused"
+    },
+    {
+      "gpio": 21,
+      "net": "DRV_R_IN2",
+      "function": "DRV8871 right IN2 (slow-decay PWM)",
+      "peripheral": "LEDC ch3, 20 kHz, 11-bit (timer 1)",
+      "direction": "out",
+      "pull": "DRV8871 internal 100k pull-down only (rev C7: the external 10k removed)",
+      "level": "3.3 V CMOS (DRV VIH 1.5 V)",
+      "boot_strap_note": "No pull at reset from the ESP32: the DRV8871 100k holds the input LOW (coast).",
+      "connector": "perfboard -> DRV_R header",
+      "changed": "rev C3 (2026-11-22): strapping pins GPIO0/2/12 carry no signal: DRV_R_IN2 moved here from GPIO12 (MTDI flash-voltage strap)"
+    },
+    {
+      "gpio": 22,
+      "net": "DIR_ARM",
+      "function": "TMC2209 #2 (arm) DIR",
+      "peripheral": "GPIO",
+      "direction": "out",
+      "pull": "none (rev C7: the 1k series removed, on-board wire)",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "none (not a strapping pin). TMC DIR is high-Z.",
+      "connector": "perfboard (TMC socket 2)",
+      "changed": "rev C3 (2026-11-22): strapping pins GPIO0/2/12 carry no signal: DIR_ARM moved here from GPIO0 (strap, BOOT button, auto-reset toggling)"
+    },
+    {
+      "gpio": 23,
+      "net": "ENC_R_A",
+      "function": "Right wheel encoder channel A",
+      "peripheral": "PCNT unit 1 ch0 (glitch filter 1 us)",
+      "direction": "in",
+      "pull": "6.8k series at the J2/J3 header pin + ESP32 internal pull-up (firmware); encoder powered from 3V3 only (rev C7): the only GPIO lines sharing a jacket with 12 V (FIT0185 motor leads)",
+      "level": "0-3.3 V (encoder on 3V3)",
+      "boot_strap_note": "none",
+      "connector": "J3 pin 3"
+    },
+    {
+      "gpio": 25,
+      "net": "DRV_L_IN1",
+      "function": "DRV8871 left IN1",
+      "peripheral": "LEDC ch0, 20 kHz, 11-bit (timer 0)",
+      "direction": "out",
+      "pull": "DRV8871 internal 100k pull-down only (rev C7: the external 10k removed)",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "No pull at reset from the ESP32: the DRV8871 100k holds the input LOW (coast).",
+      "connector": "perfboard -> DRV_L header"
+    },
+    {
+      "gpio": 26,
+      "net": "DRV_L_IN2",
+      "function": "DRV8871 left IN2",
+      "peripheral": "LEDC ch1, 20 kHz, 11-bit (timer 0)",
+      "direction": "out",
+      "pull": "DRV8871 internal 100k pull-down only (rev C7: the external 10k removed)",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "No pull at reset from the ESP32: the DRV8871 100k holds the input LOW (coast).",
+      "connector": "perfboard -> DRV_L header"
+    },
+    {
+      "gpio": 27,
+      "net": "DRV_R_IN1",
+      "function": "DRV8871 right IN1",
+      "peripheral": "LEDC ch2, 20 kHz, 11-bit (timer 1)",
+      "direction": "out",
+      "pull": "DRV8871 internal 100k pull-down only (rev C7: the external 10k removed)",
+      "level": "3.3 V CMOS",
+      "boot_strap_note": "No pull at reset from the ESP32: the DRV8871 100k holds the input LOW (coast).",
+      "connector": "perfboard -> DRV_R header"
+    },
+    {
+      "gpio": 32,
+      "net": "ENC_L_A",
+      "function": "Left wheel encoder channel A",
+      "peripheral": "PCNT unit 0 ch0 (glitch filter 1 us)",
+      "direction": "in",
+      "pull": "6.8k series at the J2/J3 header pin + ESP32 internal pull-up (firmware); encoder powered from 3V3 only (rev C7): the only GPIO lines sharing a jacket with 12 V (FIT0185 motor leads)",
+      "level": "0-3.3 V (encoder on 3V3)",
+      "boot_strap_note": "none",
+      "connector": "J2 pin 3"
+    },
+    {
+      "gpio": 33,
+      "net": "ENC_L_B",
+      "function": "Left wheel encoder channel B",
+      "peripheral": "PCNT unit 0 ch1",
+      "direction": "in",
+      "pull": "6.8k series at the J2/J3 header pin + ESP32 internal pull-up (firmware); encoder powered from 3V3 only (rev C7): the only GPIO lines sharing a jacket with 12 V (FIT0185 motor leads)",
+      "level": "0-3.3 V (encoder on 3V3)",
+      "boot_strap_note": "none",
+      "connector": "J2 pin 4"
+    },
+    {
+      "gpio": 34,
+      "net": "ADC_PAN_FB",
+      "function": "SER0044 #2 (head pan) analog position feedback",
+      "peripheral": "ADC1_CH6, 6 dB, calibrated, 16-sample average",
+      "direction": "in (input-only pin)",
+      "pull": "divider 10k / 10k + 100 nF at the pin (same parts as the gripper)",
+      "level": "0-3.3 V servo FB -> 0-1.65 V. Referenced to the servo's ground: includes the GND_SERVO drop (~0.07 V at stall).",
+      "boot_strap_note": "Input-only, no internal pulls.",
+      "connector": "J6 pin 4",
+      "changed": "rev B: IMU_RVC_RX. Team head override: pan feedback on an ADC1 pin."
+    },
+    {
+      "gpio": 35,
+      "net": "ADC_VSW",
+      "function": "E-stop loop voltage at the relay coil (+86) = battery V when armed, ~0 V within 1 ms of a press",
+      "peripheral": "ADC1_CH7, 11 dB, calibrated",
+      "direction": "in (input-only pin)",
+      "pull": "100k at the SOURCE end (relay 86 socket lead, W031) / 15k + 100 nF at the pin",
+      "level": "14.6 V -> 1.90 V; 12.8 V -> 1.67 V; 12.0 V -> 1.57 V; 10.0 V -> 1.30 V",
+      "boot_strap_note": "none",
+      "connector": "perfboard (sense wire from the relay coil + terminal 86)",
+      "changed": "rev C2 (ERC): was BUS_SW (relay 87). BUS_SW decays in 180-310 ms after a press (spice check 1c), the coil node in < 1 ms. Net name and CONTRACT field vsw_mV unchanged; welded-contact check moves to the ARMED LED."
+    },
+    {
+      "gpio": 36,
+      "net": "SPARE",
+      "function": "spare (input only, no internal pull): nothing fitted",
+      "peripheral": "-",
+      "direction": "in (input-only pin)",
+      "pull": "none",
+      "level": "-",
+      "boot_strap_note": "-",
+      "connector": "DevKitC pin only",
+      "changed": "rev C7: was ADC_GRIP_FB (elbow module dropped). Firmware ADC_GRIP_FB reads 0 mV (= SO-100 module, ARM check 7 passes)."
+    },
+    {
+      "gpio": 39,
+      "net": "ADC_HOME",
+      "function": "Home-switch ladder, 2 switches (lift, arm NC)",
+      "peripheral": "ADC1_CH3, 11 dB, calibrated; sampled at 1 kHz in the safety tick, 5-sample debounce (CONTRACT 1.5)",
+      "direction": "in (input-only pin)",
+      "pull": "3V3 -10k- LADDER_NODE -10k series- GPIO39, 100 nF at the pin",
+      "level": "4 states 0.30 / 0.80 / 1.20 / 1.46 V, >= 258 mV apart: decoded with absolute bands",
+      "boot_strap_note": "Erratum GPIO-3.11 irrelevant (ADC use).",
+      "connector": "perfboard ladder; switches via J4H (lift) and J5 15-16 (arm)",
+      "changed": "rev B: 3 switches (pan included), 8 bands 98 mV apart, homing by step-change detection. Now 2 switches, absolute bands."
+    }
+  ],
+  "gpio_used": 20,
+  "gpio_spare": 1,
+  "gpio_spare_list": [
+    36
+  ],
+  "pin_budget": {
+    "usable": 21,
+    "used": 20,
+    "spare": 1,
+    "by_function": {
+      "drive PWM (2x DRV8871)": 4,
+      "wheel encoders": 4,
+      "stepper STEP/DIR (lift, arm)": 4,
+      "TMC2209 UART (TX, RX)": 2,
+      "IMU UART-RVC RX": 1,
+      "analog: VSW, pan FB, home ladder, ladder B (nut + SO100_STOWED)": 4,
+      "servo PWM (pan)": 1
+    },
+    "freed_vs_rev_B": [
+      "STEP_PAN (GPIO0)",
+      "DIR_PAN (GPIO15)",
+      "PWM_TILT (GPIO16, reused as PWM_PAN)",
+      "pan home switch segment of the ladder"
+    ],
+    "added_vs_rev_B": [
+      "PWM_PAN (GPIO16)",
+      "ADC_PAN_FB (GPIO34)"
+    ],
+    "why_a_ladder_is_kept": "Two direct digital switch inputs would cost the only spare (24/24). With 2 switches the ladder has 4 states >= 258 mV apart, so it decodes with fixed bands (no step-change homing logic, no per-board calibration) and keeps the CONTRACT fields (switch_bits, ladder_mV, LADDER_FAULT) unchanged. If the team prefers no ladder: HOME_ARM -> GPIO14 (digital, 10k pull-up + 100 nF), GPIO39 -> HOME_LIFT (digital, external 10k pull-up), 24/24 used, 0 spare.",
+    "second_controller": "Not used. One ESP32 has 1 spare pin; a second MCU would add a firmware, a USB port and a protocol (head decision option E, rejected).",
+    "strapping_pins": "rev C3: GPIO0, GPIO2 and GPIO12 are left UNCONNECTED (no pull resistors needed: DevKitC pull-up on GPIO0, internal pull-downs on 2/12). GPIO5 (DIR_LIFT, any level boots) and GPIO15 (IMU RX, boot-log only) stay. Usable = 24 - 3 = 21, all used.",
+    "rev_C7": "SO-100 only: GPIO13 (PWM_GRIP) and GPIO19 (PWM_ELBOW) became the TMC2209 UART (RX / TX via 1k); GPIO36 (GRIP_FB) is spare. 20 of 21 used."
+  },
+  "not_on_gpio": {
+    "TMC2209 EN (2 tied)": "tied to GND by a wire link (rev C7; was 10k): enabled whenever VM is present. The e-stop removes VM. Firmware checks IOIN.ENN = 0.",
+    "TMC2209 MS1/MS2": "rev C7: UART ADDRESS straps only (microstepping is set over UART): lift MS1 = MS2 = GND -> address 0; arm MS1 = 3V3, MS2 = GND -> address 1",
+    "TMC2209 PDN_UART": "rev C7: both on the single-wire UART bus (GPIO19 TX via 1k, GPIO13 RX). Standstill current reduction is set in firmware: lift IHOLD = IRUN (no reduction, REQUIRED), arm ~50 %. The rev C5.1 3V3 / GND straps are deleted.",
+    "TMC2209 SPREAD": "GND if exposed (it would invert GCONF.en_spreadCycle); chopper mode is set in firmware (lift SpreadCycle, arm StealthChop). Firmware checks IOIN.",
+    "TMC2209 VIO": "ESP32 3V3",
+    "TMC2209 VM": "relay-switched bus BUS_SW via F3 5 A + 470 uF/35 V + 100 nF per carrier (cut by the e-stop since rev C2)",
+    "TMC socket 3": "REMOVED (no pan stepper). The third TMC2209 is a bench spare.",
+    "BNO085 P0": "3V3 (UART-RVC); P1 low",
+    "GPIO1/GPIO3 (UART0)": "USB link to the laptop: COBS + CRC-16/CCITT-FALSE framed packets, 921600 8N1, protocol = sw/CONTRACT.md section 1 (PROTO 1.1). Never print raw text: LOG frames only.",
+    "GPIO6-11": "SPI flash - never use",
+    "TMC2209 VREF potentiometer": "NOT USED (GCONF I_scale_analog = 0): leave it as shipped. Current = sw/constants.yaml tmc:.",
+    "TMC2209 CLK": "GND if exposed (internal clock)"
+  },
+  "home_switch_ladder": {
+    "topology": "3V3 -10k- LADDER_NODE -[2.2k || LIFT NC]-[4.7k || ARM NC]- 1.0k - GND; LADDER_NODE -10k series- GPIO39, 100 nF from GPIO39 to GND. A pressed switch, a broken switch wire or an unplugged J4H/J5 opens the NC contact and inserts its resistor (reads 'home' = fail-safe). All 1 %.",
+    "bands_V": {
+      "none": 0.3,
+      "lift": 0.8,
+      "arm": 1.198,
+      "lift+arm": 1.456
+    },
+    "thresholds_V": {
+      "none|lift": 0.55,
+      "lift|arm": 1.0,
+      "arm|both": 1.33,
+      "fault_high": 1.75,
+      "fault_low": 0.15
+    },
+    "margin": "min gap 258 mV (half-gap 129 mV) vs about +-90 mV worst-case ESP32 ADC error + rail dip: fixed thresholds work without calibration; log the 4 real readings at bring-up anyway.",
+    "fault": "outside 0.15-1.75 V continuously for 100 ms -> LADDER_FAULT (latching), stop both steppers (CONTRACT 1.5).",
+    "sampling": "1 kHz in the safety tick, an edge counts after 5 consecutive samples in the same band (CONTRACT 1.5). RC at the pin = 1 ms.",
+    "zero_positions": "q = 0 (arm stowed) and q = 0.300 (lift lowest) sit 3 mm OFF their switches (CONTRACT 1.8): a switch closing in normal motion = UNEXPECTED_SWITCH (non-latching, un-homes that axis).",
+    "ladder_b": {
+      "pin": 14,
+      "topology": "3V3 -10k- LADDER_B_NODE -[J5:1]- carriage: [2.2k || LIFT_NUT_SEATED COM-NO] -[J15:10]- module: [4.7k || MODULE_STOWED COM-NO] -[J15:9 / J5:13]- tray: 1.0k - GND_SENS; LADDER_B_NODE -10k- GPIO14, 100 nF at the pin. All 1 %. rev C4: MODULE_STOWED = ELBOW_STOWED (elbow module, carrier lever) or SO100_STOWED (SO-100, deck-rest lever).",
+      "bands_V": {
+        "seated+stowed": 0.3,
+        "nut separated": 0.8,
+        "module not stowed": 1.198,
+        "both": 1.456
+      },
+      "debounce": "nut 25 ms (R-L3); module stowed 50 ms closing / 200 ms opening",
+      "fault": "> 1.75 V or < 0.15 V for 100 ms -> LADDER_FAULT (latching); an unplugged J15 (no module) reads 3.3 V = LADDER_FAULT"
+    }
+  },
+  "i2c": [
+    {
+      "bus": "UART2",
+      "rx": 15,
+      "baud": 115200,
+      "devices": [
+        {
+          "device": "BNO085 (Adafruit #4754) in UART-RVC",
+          "addr": "n/a",
+          "where": "tray, ~0.1 m",
+          "notes": "yaw/pitch/roll go into CONTRACT STATE; also feeds the firmware tilt interlock (base decision SAFETY_INTERLOCKS)"
+        }
+      ]
+    }
+  ],
+  "peripherals": {
+    "LEDC": "ch0-1 timer0 and ch2-3 timer1: 20 kHz 11-bit (DRV inputs; slow decay; both LOW = coast at boot, e-stop, fault). ch4-5 timer2: 50 Hz 16-bit (gripper, pan). Drive duty cap = min(1, 12.0 V / VSW).",
+    "PCNT": "unit0 = left encoder (32 A, 33 B), unit1 = right (23 A, 17 B), x4, glitch filter 1 us. FastAccelStepper uses DRIVER_RMT explicitly (2 RMT channels), never PCNT.",
+    "UART0": "GPIO1/3 USB link 921600 8N1 (CONTRACT section 1)",
+    "UART2": "RX only on GPIO15 (BNO085 RVC)",
+    "ADC1": "GPIO34 (pan FB), 35 (e-stop loop / battery V at relay 86), 36 (grip FB), 39 (home ladder); ADC2 unused; Wi-Fi/BT off",
+    "toolchain": "PlatformIO espressif32 6.x (arduino-esp32 2.0.x) + FastAccelStepper (RMT)"
+  },
+  "actuators": [
+    {
+      "axis": "lift",
+      "driver": "TMC2209 #1 (socket 1), UART address 0",
+      "motor": "Motech MT-1704HS168A (1.68 A/phase, ~1.5 ohm, ~2.8 mH, ~0.40 N.m)",
+      "step": 18,
+      "dir": 5,
+      "microsteps": 8,
+      "steps_per_mm": 200,
+      "mechanics": "rev C5 (2026-11-23): Tr8x8 lead screw (8 mm lead, 4-start, NOT self-locking), 780 mm, direct via 5-8 mm flexible coupler; motor and home switch FIXED at the mast foot. (Tr8x2 = fallback on the frozen Build18 order: 800 steps/mm)",
+      "speed": "rev C5.1: 48 mm/s (9.6 kHz) both ways, firmware cap 0.050 m/s, accel 0.10 m/s^2; no 80 mm/s stretch anywhere (not reachable on 12 V, SF 0.5-0.7); if T2 stalls at 2x load ship 32 mm/s. Descent never above 48 mm/s (brake capture, CR-C5-FW1). sw/constants.yaml owner updates the value",
+      "run_current": "rev C7: 0.80 A RMS run AND hold (IHOLD = IRUN, no standstill reduction), set over UART from sw/constants.yaml tmc.lift; read back at every boot / e-stop release. No Vref.",
+      "mode": "SpreadCycle (GCONF, firmware)",
+      "hold": "rev C5: armed = driver holds; VM off (e-stop, power loss) = phases shorted by brake relays BRK1/BRK2 (87a): creep 1-2 mm/s nominal (3.8 mm/s worst) down, no fall. Lift is NOT homed after an e-stop (CR-C5-FW2)",
+      "homing": "down only: retract arm first, fast approach, back off 3 mm, re-approach 2 mm/s; NC sanity check; timeout stroke + 10 mm",
+      "position_retention": "lift only: RTC_NOINIT step counter (magic + CRC), trusted after SW/PANIC/WDT reset with the lift stationary; rev C5: NOT kept through an e-stop or VM loss (the carriage creeps with VM off): re-home after every ESTOP (CR-C5-FW2)"
+    },
+    {
+      "axis": "arm",
+      "driver": "TMC2209 #2 (socket 2), UART address 1",
+      "motor": "MT-1704HS168A, fixed on the stage bracket",
+      "step": 4,
+      "dir": 22,
+      "microsteps": 8,
+      "steps_per_mm": 40,
+      "mechanics": "GT2 20T belt, 304 mm reach",
+      "speed": "50 mm/s (2 kHz), accel 0.2 m/s^2 (actuators R-A2)",
+      "run_current": "rev C7: 0.35 A RMS run / 0.18 A hold from sw/constants.yaml tmc.arm (was Vref 0.49 V). Bring-up B8: spring scale on the belt clamp, stall must fall at 6-10 N; if not, change run_a_rms (not a pot).",
+      "mode": "StealthChop (GCONF, firmware)",
+      "homing": "retract to the switch (trips at -0.003 m), q = 0 is 3 mm off it; re-home at every stow and after every e-stop"
+    },
+    {
+      "axis": "head pan",
+      "driver": "none (servo)",
+      "motor": "DFRobot SER0044 #2 (270 deg, analog feedback)",
+      "pwm": 16,
+      "feedback_adc": 34,
+      "range": "soft clamp +-130 deg (servo +-135 deg)",
+      "speed": "slew <= 120 deg/s (2.09 rad/s); the CONTRACT pan_vmax default 1.57 rad/s (90 deg/s) is inside it",
+      "homing": "none: absolute angle from PAN_FB; reports homed whenever powered (CONTRACT 2.2 servo path, HELLO bit2 = 1)",
+      "arm_rule": "at ARM read PAN_FB and command that angle first (no snap); never detach PWM while armed"
+    },
+    {
+      "axis": "wheels",
+      "driver": "2x DRV8871 (Adafruit #3190), ILIM 30k || 75k = 21.4 kOhm = 2.99 A from day 0 (actuators R-D1), F2 10 A",
+      "motor": "DFRobot FIT0185 12 V 131:1 83 rpm, Hall encoder",
+      "pins": {
+        "L": [
+          25,
+          26
+        ],
+        "R": [
+          27,
+          21
+        ]
+      },
+      "encoder_counts_per_wheel_rev": "~8384 (16 x 4 x 131), measure"
+    }
+  ],
+  "fit0185_check": {
+    "vendor": "12 V, 83 rpm, 131:1, no-load 0.35 A, stall 7 A, stall torque 45 kg.cm (4.4 N.m) (DFRobot/RobotShop listings). Same motor as FIT0186 (also 7 A stall); only the gearbox differs.",
+    "kt_output": "4.4 N.m / (7 - 0.35 A) = 0.66 N.m/A (= the base decision's pessimistic case)",
+    "at_stock_ILIM_30k": "2.13 A (1.95-2.32): 1.18 N.m per wheel (1.06-1.30) = 52 N pair at r 45 mm; 27 % of stall torque",
+    "at_fallback_21k4": "75k || 30k = 21.4 k: 2.99 A (2.76-3.22): 1.74 N.m = 77 N, traction-capped at 66 N; 40 % of stall torque. Only if base test T0 < 60 N. Never below 21.4 k (<= 3.0 A, BD-10).",
+    "unlimited_stall": "7 A at 12 V, 8.5 A at 14.6 V: 4.4 N.m would damage the 131:1 gearbox; the DRV8871 limit is the gearbox protection. Continuous current should stay <= 25 % of stall (1.75 A): ILIM current is only ever transient (stall watchdog 0.5 s, overload back-off 2 s).",
+    "drv_ocp": "DRV8871 OCP >= 3.7 A, above both ILIM settings",
+    "speed": "0.39 m/s no-load; CONTRACT clamps 8.0 rad/s (0.36 m/s); Nav2 0.25 m/s; base max 0.30 m/s, 0.10 m/s outside travel pose"
+  },
+  "safety_thresholds": {
+    "VSW_armed_above_V": 11.0,
+    "VSW_disarmed_below_V": 10.0,
+    "debounce_ms": 20,
+    "battery_warn_V": 12.4,
+    "battery_stop_V": 12.0,
+    "battery_filter": "5 s mean while armed",
+    "host_heartbeat_timeout_ms": 250,
+    "task_wdt_ms": 200,
+    "drive_stall": "duty > 40 % and encoder < 2 % of expected for 0.5 s -> both IN low, DRIVE_STALL (latching)",
+    "drive_overload": "duty > 70 % and speed < 25 % of command for 2 s -> back off 1 s",
+    "cliff": "REMOVED close-out 2026-11-22 (VL53L4CD removed by the team; demo area must be free of drop-offs)",
+    "tilt_interlock": "BNO085: |roll| or |pitch| > 4 deg outside travel pose (z_arm > 0.7 m or reach > 50 mm) freezes lift, arm, drive; > 8 deg in travel pose stops the drive (base decision)",
+    "drive_duty_cap": "min(1, 12.0 / VSW)",
+    "homing_timeout": "(stroke + 10 mm) / approach speed + 5 s; whole sequence <= 120 s",
+    "ladder": "LADDER_FAULT only after 100 ms out of 0.15-1.75 V"
+  },
+  "gpio_drop_order": [
+    {
+      "order": 0,
+      "gpio": [
+        36
+      ],
+      "feature": "spare (input only)",
+      "note": "a damaged INPUT pin moves here (no internal pull: fit the external pull the old pin had)"
+    },
+    {
+      "order": 1,
+      "gpio": [
+        34
+      ],
+      "feature": "pan position feedback",
+      "replacement": "command the last setpoint at ARM and flag camera frames invalid for 0.5 s (head decision)"
+    }
+  ],
+  "debug_channel": "LOG (0x7E) and FAULT (0x7F) frames inside the framed link (CONTRACT 1.2). Spare GPIO36 is input-only (no scope trigger output).",
+  "spare_controller": "rev C7: DevKitC sits in 2x19 female headers. Spare: a second identical 38-pin DevKitC, pre-flashed with the same firmware, kept in an anti-static bag on the tray. Swap = elec/BUILD_GUIDE.md section 6 (2 minutes). udev must key /dev/autocart_esp32 on the USB port path (ID_PATH), not the CP210x serial, or the spare will not appear.",
+  "alternate_driver_straps": {
+    "rule": "rev C7: the firmware configures TMC2209s over UART and refuses ARM (detail 8, F_DRIVER 2) for anything else in a socket. Use only TMC2209 carriers (spare: the third TMC2209).",
+    "LAST RESORT, Vref (standalone) mode": "only if the UART cannot be made to work on the day: build `pio run -e esp32_tmc_standalone` (skips the UART check), cut W230/W232 at the bus node, strap lift PDN_UART -> 3V3 and arm PDN_UART -> GND, MS1 = MS2 = GND on both, set Vref with the motor unplugged: lift 1.13 V (0.8 A), arm 0.49 V (then spring scale 6-10 N). This is the rev C6 setup; nothing else changes."
+  },
+  "day0_identification": {
+    "esp32_board": "rev C7: 38-pin DevKitC V4 only (20 of 21 usable pins used; a 30-pin DOIT has no home for DIR_ARM any more). ESP32-S2/S3/C3/C6: map void.",
+    "esp32_module": "WROOM-32/32D/32E/32U, no R2 suffix, not WROVER (GPIO16/17 needed).",
+    "usb_bridge": "CP2102/CP2102N = 10c4:ea60 (same as the lidar: key udev on ATTRS{serial} or by-path). CH340 = 1a86:7523, CH9102 = 1a86:55d4: key the ESP32 rule on VID:PID instead.",
+    "stepper_drivers": "rev C7: TMC2209 only (UART). Read the two sense resistors (R110 = 0.11 ohm, else change sw/constants.yaml tmc.rsense_ohm). Find the PDN_UART pin (PDN / UART / RX+TX on BTT: meter from the chip pin 14 side; use the pin WITHOUT an on-board 1k).",
+    "relay": "4-pin (30/87/85/86) or 5-pin ISO-mini, 12 V coil ~85 ohm. Since rev C2 87a is unused (cap it on a 5-pin relay).",
+    "fuses": "Need ATC 7.5 A (F2), 5 A (F3), 3 A (F4), 2 A or 1 A (F5), 5 A (F6). Borrow from a car fuse kit / Build18 / TechSpark.",
+    "servos": "Measure the pan SER0044 stall current at 5 V on a bench supply and its centre / +-90 deg pulse widths and feedback mV (calibration for bridge.yaml).",
+    "laptop_ports": "ThinkPad P1 Gen 7: 1x USB-A 5 Gbps + 1x USB-C 10 Gbps + 2x Thunderbolt 4 = 4 data ports, no hub (see usb_ports). rev C6: + the user-owned hub on TB4 #2 (read its label: if it is a USB 2.0-only hub the camera still works; if it has a DC jack leave it unpowered); lsusb -t must show the CH343 at 12M and the wrist camera at 480M behind it.",
+    "resistors": "Lab stock is assumed 5 %; the ERC passes at 5 % (rev C2). The home ladder (10k, 2.2k, 4.7k, 1.0k) and the 100k/15k GPIO35 divider must be metered within 1 % before soldering; write the values on the build sheet (elec/erc/ringout_checklist.md, day-0 sheet).",
+    "connectors": "In hand before the bulkhead is cut: XT30 pair (J12), polarized 4-pin taking 20 AWG (J6: Micro-Fit 3.0 2x2 or GX12-4), 5.08 mm PCB screw terminals (J4M, J14, DRV-L, DRV-R). If no polarized 4-pin is in stock: J6 power on a second XT30 (+5V/GND) and PWM/FB on a 1x2 Dupont, never a screw terminal."
+  },
+  "usb_ports": {
+    "laptop": "ThinkPad P1 Gen 7, Ubuntu 22.04 + ROS 2 Humble, own battery, lid closed",
+    "USB-A (5 Gbps)": "J11 head webcam (Logitech C270, native USB-A plug), ~0.2 A",
+    "USB-C 10 Gbps": "J10 RPLIDAR C1 (own port, 0.8 A at spin-up), C-to-C or the C1 adapter cable <= 0.5 m",
+    "Thunderbolt 4 #1": "J9 ESP32-DevKitC: micro-USB to USB-C DATA cable <= 0.5 m, power cores >= 24 AWG, clamped to the tray within 30 mm of the plug (~0.35 A); tested spare cable and pre-flashed spare DevKitC kept on the robot",
+    "Thunderbolt 4 #2": "rev C6: USB HUB (user-owned, model unknown, assumed bus-powered USB 3.x; W8005) on the tray. Hub port 1 'ARM' = W8010 3 m extension -> J17 (SO-100: ADuM3160 isolator -> Waveshare adapter CH343, full speed through the hub TT, /dev/autocart_so100; elbow module: its wrist webcam). Hub port 2 'WRIST' = W8020 3 m extension (>= 24 AWG power cores) -> J18 -> SO-100 wrist camera (W5330 0.6 m in the stage loop + W5331 camera lead >= 1.0 m), /dev/autocart_wristcam. Load 0.40 A (hub 0.10 + arm 0.10 + camera 0.20) of 3.0 A; downstream 0.30 A of the 0.9 A a bus-powered hub may supply: no powered hub needed.",
+    "hub": "rev C6: ONE user-owned hub on TB4 #2, ONLY for the arm-module USB + the wrist camera (no safety function behind it). ESP32 (TB4 #1), RPLIDAR C1 (USB-C 10G) and the head C270 (USB-A) stay direct: ESP32 = 3V3 LDO headroom + heartbeat link, lidar = 0.8 A spin-up / >= 4.8 V and the Nav2 config has no stale-scan stop; cameras never share a hub with another camera. Hub dropout = SO-100 comm loss (servos hold, driver relaxes after 3 timeouts, mission stops) + wrist view lost (mission falls back to the head cam + sag offset).",
+    "udev": "/dev/autocart_esp32 and /dev/autocart_lidar with -hupcl and power/control=on (CONTRACT 1.7); key on ATTRS{serial} or VID:PID; rev C4: /dev/autocart_so100 (SO-100 bus adapter); rev C6: /dev/autocart_wristcam (video4linux, keyed on the camera's ATTRS{idVendor}/{idProduct} + ATTRS{serial} if set, else the hub port 2 path: MEAS lsusb on day 0); /dev/autocart_wrist_cam kept as an alias for the elbow module"
+  },
+  "connector_keying": {
+    "numbering": "IDC numbering on J5: pin 1 at the key/triangle, odd pins in row A, even pins in row B, so ribbon conductor n = pin n.",
+    "J2/J3": "1x5 Dupont, male header on tray, pin 5 clipped + cable cavity 5 blocked (off-centre key): 1 ENC_V, 2 GND, 3 A, 4 B, 5 KEY",
+    "J4M": "REV C7.1: 4-way 5.08 mm screw terminal on the main board (never opened): 1A, 1B, 2A, 2B (lift motor, mast foot). The lift module unplugs at the motor's own lead at the motor body",
+    "J4H": "1x2 Dupont, female on the tray: HOME_C, HOME_NC",
+    "J14": "REV C7.1: 4-way 5.08 mm screw terminal on the main board (never opened): 1A, 1B, 2A, 2B (arm motor). The arm module unplugs at the motor's own lead at the motor body.",
+    "J5": "2x8 shrouded keyed box header + 16-way IDC (MAST-16). Rev C7: only pins 1 (LADDER_B), 13 (LADDER_B_RET), 15/16 (HOME_ARM) are used; nothing above 3.3 V.",
+    "J6": "REV C2: HEAD = one polarized latching 4-pin connector (Molex Micro-Fit 3.0 2x2 or GX12-4 aviation, must take 20 AWG), FEMALE contacts on the tray: 1 +5V_SERVO, 2 GND_SERVO, 3 PWM_PAN, 4 PAN_FB. Replaces the 16-way J6 ribbon and the J13 pair.",
+    "J7": "2-way screw terminal, mast e-stop loop; the ONLY screw terminal on the bulkhead, mounted apart and labelled; harness ends in ferrules (reversal harmless: it is a switch)",
+    "J12": "REV C4: 'ARM 12V' XT30 (polarized), FEMALE on the tray pigtail, fed from BUS_SW via F7 10 A; ONE 16 AWG per leg to J12S on the stage bracket (rev C4.1). ORANGE heat-shrink on both halves.",
+    "drive motors": "DRV8871 output screw terminals, no plug",
+    "mis-mate summary": "No two off-tray connectors share a housing type except J2/J3 (odometry swap) and J12/J12S (same supply). J7 cannot take any XT30 or J6.",
+    "J15": "2x5 module connector on the stage-bracket cheek: rev C7 only 9 LADDER_B_RET and 10 LADDER_B_CHAIN (SO100_STOWED lever); 1-8 empty.",
+    "J17": "REV C4: 'ARM USB' USB-A female at the stage bracket (end of the shared extension), rev C4.1: plug and socket cable-tied through a printed anchor, both cables clamped <= 30 mm, >= 10 mm from the J14 lead; module side USB-A plug.",
+    "J12S": "stage-bracket end of the J12 harness: XT30 FEMALE; the SO-100 lead plugs in (XT30 MALE)."
+  },
+  "mast16_pinout": {
+    "scope": "J5 ARM (rev C7)",
+    "1": "LADDER_B (tray node -> carriage LIFT_NUT_SEATED switch)",
+    "2-12": "NC both ends (rev C7: no servo signals or servo ground; elbow module dropped)",
+    "13": "LADDER_B_RET (tray 1.0k to GND_SENS) -> carriage -> J15:9",
+    "14": "NC at the tray; at the carriage tab position 10 carries LADDER_B_CHAIN (nut switch NO -> J15:10)",
+    "15": "HOME_ARM_C",
+    "16": "HOME_ARM_NC"
+  },
+  "changes_from_rev_B": [
+    "Head pan stepper (TMC #3, STEP GPIO0, DIR GPIO15) and pan home switch removed; pan = SER0044 #2 servo on GPIO16 with feedback on GPIO34 (ADC1).",
+    "MG90S tilt servo removed (fixed tilt); GPIO16 reused for PWM_PAN.",
+    "AMG8833 removed: bus A is now the cliff VL53L4CD only, on the tray; J6 pins 11-14 not connected at the tray.",
+    "BNO085 RVC RX moved GPIO34 -> GPIO15; DIR_ARM moved GPIO14 -> GPIO0 (1k series); GPIO14 is the spare.",
+    "Home ladder 3 -> 2 switches, absolute bands; lift switch and lift motor are fixed at the mast foot.",
+    "Lift: Tr8x2 lead screw, 800 steps/mm (was worm + belt, 600), run current from test T2 (0.40-0.55 A, ceiling 0.8 A). (Tr8x2 fallback only; see section 20 / rev C5: Tr8x8, 200 steps/mm, 0.8 A fixed)",
+    "10k pull-downs added on all four DRV8871 inputs and both servo PWM pins (LOW through reset, CONTRACT 1.4).",
+    "Task watchdog 1 s -> 200 ms; ladder sampled at 1 kHz; lift-only RTC retention, lift stays homed through an e-stop (Tr8x2 fallback only; see section 20 / rev C5: Tr8x8 lift re-homes after every e-stop).",
+    "Single mast e-stop; ES_LINK removed.",
+    "USB: P1 Gen 7, 4 ports, no hub; camera = C270 webcam on USB-A.",
+    "F6 3 A -> 5 A (two SER0044 at ~1.2 A stall each, buck limit 5 A); new J13 head servo power pair.",
+    "ERC pass (rev C1, 2026-11-21, elec/erc/erc_report.md): servo +5 V removed from MAST-16 pins 6-7 (28 AWG ribbon/IDC behind the 5 A F6); J12/J13 pairs 20 AWG are the only servo supply; encoder 5 V push-pull divider 10k/20k -> 10k/15k; J8 wiring rows added; holder leads W024/W026 14 AWG; W025 18 AWG; frame bond W007 14 AWG.",
+    "ERC rev C2 (2026-11-21, guide review): TMC VM moved to BUS_SW (e-stop cuts every actuator; 87a/33k/JP1/E-STOPPED LED deleted, EN = 10k to GND, 4-pin relay OK); GPIO35 senses relay coil 86 (sub-ms e-stop detection) instead of BUS_SW; J12 = XT30, J13 deleted, head = one polarized 4-pin J6 (was 16-way ribbon + J13); arm phases moved out of the J5 ribbon to J14 (2x2 Dupont); bus B default 100 kHz; encoder 5 V divider 15k/22k (valid at 5 %); ERC run at 5 % resistor tolerance; micro-USB clamp + spare cable.",
+    "CLOSE-OUT 2026-11-22: VL53L4CD (bus A, J8) and VL53L5CX (bus B) removed; GPIO19 = PWM_ELBOW (MG90S elbow) on J5:12; GPIO18/21/22 spare; wrist webcam on laptop USB (W8000)."
+  ],
+  "i2c_note": "close-out 2026-11-22: I2C bus A (VL53L4CD cliff) and bus B (VL53L5CX gripper ToF) are deleted with their sensors (team decisions 2026-11-22). The BNO085 runs UART-RVC on GPIO15.",
+  "end_effector": {
+    "switch": "rev C7: the SO-ARM100 is the ONLY end effector (user decision 2026-11-23); END_EFFECTOR = so100 always.",
+    "module_panel": "stage bracket: J15 (2x5, pins 9/10 only: SO100_STOWED with 4.7k), J12S (12 V), J17 (USB-A ARM), J18 (USB-A WRIST).",
+    "so100": "J12S + J15 (pins 9/10 only: SO100_STOWED with 4.7k) + J17 (USB-A A-A 0.6 m extension -> ADuM3160 isolator on the deck -> A-C 0.3 m to the adapter, rev C4.1). J16S capped. GPIO13/19 idle LOW, GPIO36 ignored. rev C6: + J18 (W5330 0.6 m extension in the service loop -> deck socket -> wrist camera lead W5331).",
+    "erc": "python3 erc/erc.py (SO-100 only; the elbow variant and its reports are deleted in rev C7)"
+  }
+}

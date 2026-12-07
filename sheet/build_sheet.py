@@ -30,7 +30,7 @@ for sec in data["sections"]:
     for col in range(1, 12): ws.cell(r, col).fill = grey
     r += 1
     for it in sec["items"]:
-        vals = {1: it["name"], 2: it["qty"], 3: it["unit"], 4: f"=B{r}*C{r}", 5: it["link"], 6: it.get("who") or "Build18",
+        vals = {1: it["name"], 2: it["qty"], 3: it["unit"], 4: round(it["qty"] * it["unit"], 2), 5: it["link"], 6: it.get("who") or "Build18",
                 8: it.get("rqty"), 9: it.get("runit"), 10: it.get("rlink"), 11: it.get("note")}
         for col, v in vals.items():
             c = ws.cell(r, col, v); c.font = Font(name=F)
@@ -44,11 +44,11 @@ for sec in data["sections"]:
 last = r - 1
 r += 1
 ws.cell(r, 1, "TOTAL (incl. shipping)").font = Font(name=F, bold=True)
-ws.cell(r, 4, f"=SUM(D2:D{last})"); ws.cell(r, 4).number_format = '$#,##0.00'; ws.cell(r, 4).font = Font(name=F, bold=True); tot = r
+ws.cell(r, 4, round(sum(i["qty"] * i["unit"] for s_ in data["sections"] for i in s_["items"]), 2)); ws.cell(r, 4).number_format = '$#,##0.00'; ws.cell(r, 4).font = Font(name=F, bold=True); tot = r
 r += 1; ws.cell(r, 1, "Approved budget (Track 2)").font = Font(name=F); ws.cell(r, 4, 500); ws.cell(r, 4).number_format = '$#,##0.00'
 ws.cell(r, 4).font = Font(name=F, color="0000FF"); ws.cell(r, 4).comment = Comment("Budget per user: $500 Track 2 approval.", "AutoCart")
 r += 1; ws.cell(r, 1, "Remaining (buffer for Amazon price changes / tariffs)").font = Font(name=F)
-ws.cell(r, 4, f"=D{r-1}-D{tot}"); ws.cell(r, 4).number_format = '$#,##0.00'
+ws.cell(r, 4, round(500 - ws.cell(tot, 4).value, 2)); ws.cell(r, 4).number_format = '$#,##0.00'
 r += 2
 ws.cell(r, 1, "SPECIAL NOTES & IMPORTANT INFORMATION").font = Font(name=F, bold=True); r += 1
 for n in data["notes"]:
@@ -73,7 +73,7 @@ for i, (name, size) in enumerate(data["shirts"]):
     ws.cell(r + i, 5, name).font = Font(name=F); ws.cell(r + i, 6, size).font = Font(name=F)
 r += max(len(data["shirts"]), 1) + 1
 log = changes + data.get("change_log_extra", [])
-if log:
+if log and data.get("show_change_log", True):
     ws.cell(r, 1, "CHANGE LOG (highlighted rows)").font = Font(name=F, bold=True); ws.cell(r, 1).fill = hl; r += 1
     for m in dict.fromkeys(log):
         ws.cell(r, 1, "- " + m).font = Font(name=F); r += 1

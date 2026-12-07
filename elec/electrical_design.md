@@ -1,6 +1,165 @@
-# AutoCart electrical design (final, rev C8, 2026-11-23)
+# AutoCart electrical design (final, rev C10, 2026-12-05)
 
-## Rev C8 (2026-11-23): demo simplification. READ THIS FIRST (then C7)
+## Rev C10 (2026-12-05): head pan on its own STS3215 bus. READ THIS FIRST (then C9, C8, C7)
+
+**User decisions:** the head pan is a team-owned Feetech **STS3215, 7.4 V version** (ID 7) instead of the SER0044 PWM
+servo; the SER0044 and the DFR1015 5 V buck are off the BOM; the head servo must **never** see the 12 V arm bus. Also:
+the team-owned Schottky goes in series in the F3 lift branch, and the battery-voltage sense comes back. Edits scripted in
+`erc/apply_c10_head_bus.py` (pre-edit copies `erc/*_pre_C10.*`). **ERC: 0 FAIL / 13 WARN / 229 PASS / 18 INFO** over
+119 rows (new C15 "head servo bus"; the 3 new WARNs are the head's stock ~24 AWG servo leads, ERC-ACCEPT like the arm's).
+Ring-out sheet regenerated. Firmware: 74/74 native tests, all ESP32 envs build. Software: `head_driver` (autocart_so100).
+
+**Topology chosen (simplest robust, no moving cable, no new purchase except possibly the buck):** a SEPARATE head bus on
+the tray. The backup arm's Waveshare Bus Servo Adapter (A) (team-owned, "HEAD_ADP") sits on the tray beside the USB hub,
+powered ONLY by an **LM2596 adjustable buck set to 7.0 V** on F4; its servo port runs up the mast on the existing head
+harness to the servo; its USB goes to hub port 3 'HEAD'. Rejected: (b) chaining from the arm (a new cable through the
+moving lift / stage loop, and 12 V on the chain); (a) moving the arm adapter to the tray to share one bus (re-harnesses the
+lift loop, ~4 m of unterminated 1 Mbps star, and the head leg would need its V+ broken out of a 12 V bus: one wrong plug =
+a dead servo). With (c) the arm bus (IDs 1-6, 12 V, /dev/autocart_so100, ADuM3160) is untouched.
+
+```
+BUS_AO -> F4 3 A -> LM2596 (7.0 V, pot locked) -> HEAD_ADP (tray) -> J6 Micro-Fit 2x2 -> 1.8 m mast harness -> J19 JST-XH 4 -> STS3215 7.4 V, ID 7
+                     (F4 also feeds the stage TMC2209)   USB-C -> hub port 3 'HEAD' (/dev/autocart_head, by port path)
+J6 / J19 pins: 1 +7V_HEAD, 2 GND_HEAD, 3 SCS_HEAD (data), 4 empty
+```
+
+| | Rev C9 | **Rev C10** |
+|---|---|---|
+| Head pan | SER0044 PWM servo, 5 V, PWM GPIO16 + analog feedback GPIO34 | **STS3215 7.4 V version, ID 7, own bus**, driven by the laptop (`head_driver`), position mode, soft ±117°, Torque_Limit 30 % |
+| Head supply | F4 → DFR1015 5 V → F6 5 A → +5V_SERVO (470 µF) → J6 → head board (1000 µF) | **F4 → LM2596 7.0 V → HEAD_ADP** (no F6, no external caps, no head board) |
+| Deleted | - | DFR1015 + its 220 µF, F6 (6th holder), +5V_SERVO terminal + 470 µF (W038), head-board 1000 µF + 100 nF, PWM 1k, FB 10k/10k + 100 nF, J6 pin 4 (W6040/W6041), GPIO16 / GPIO34 use |
+| Added | - | LM2596 module (lab stock; else ~$2, "LM2596 DC-DC buck converter adjustable module"), HEAD_ADP (team-owned), J19 JST-XH 4, USB A-C 0.3 m (W8030), 2 rows of the head servo lead (W691/W692) |
+| Battery sense | none (vsw_mV = 0) | **GPIO35 = ADC_VBAT**: 100k from BUS_AO (source end) / 15k + 100 nF (W031, lab stock); STATE vsw_mV, BATTERY_WARN 12.4 V / LOW 12.0 V when ≥ 9.0 V; drive duty cap 12 V / measured |
+| Lift branch | F3 → VM_LIFT (470 µF + TVS) | **F3 → D3 Schottky → VM_LIFT** (team-owned, ≥ 2 A / ≥ 30 V) |
+| GPIOs | 18 of 21 (spare 14, 35, 36) | **17 of 21** (spare 14, 16, 34, 36) |
+| Fuses | F1-F4, F6, F7 | **F1-F4, F7** |
+
+**Counts (C9 → C10):** wiring rows 117 → **119**; fuses 6 → **5**; buck 1 → 1 (DFR1015 → LM2596); servo boards +1
+(HEAD_ADP, owned); connectors +1 (J19; J6 now 3-pin); resistors −3 +2, capacitors −5 +1, diodes +1 (D3); GPIOs 18 → **17**.
+
+### C10.1 Current budget
+
+| Branch | Load | Check |
+|---|---|---|
+| F7 10 A (SO-100 only, unchanged) | hold 3.5 A, 3-joint jam 9.6 A ≤ 2 s | unchanged: the head is NOT on F7 (the original plan to tap F7 is void with the 7.4 V servo) |
+| F4 3 A (stage TMC2209 + head buck) | head at Torque_Limit 30 %: 0.86 A at 7 V → 0.60 A at 12 V; full stall 2.7 A (power-up, before the driver writes the limit; ends ≤ 2 s) → 1.88 A; stage ≤ 0.8 A | 1.40 A × 1.25 = 1.75 A cont; 2.68 A peak ≤ 3 A |
+| LM2596 (3 A module, 2 A without heatsink) | 0.86 A cont, 2.7 A peak | PASS (80 % of 2 A cont; peak ≤ 3 A) |
+| Head voltage at a full stall | loop ~0.2 Ω (pigtail + 1.8 m harness + servo lead) | ≥ 6.3 V at 2.7 A from 6.9 V (servo min 6.0 V) |
+| Battery continuous / 5 s | head adds 0.6 A cont | 5.8 A / 10 A; peaks unchanged |
+
+The 7.4 V STS3215 at 7.0 V gives ~1.8 N·m stall (19.5 kg·cm at 7.4 V); the head needs < 0.05 N·m (camera, balanced on
+the axis), so even at Torque_Limit 30 % (~0.5 N·m) the margin is > 10×, and the yaw stop is never hit hard.
+
+### C10.2 "Never 12 V on the head servo" (ERC C15)
+
+- Its only supply is the LM2596 output; no VBAT / VM conductor lands on HEAD_ADP, J6, J19 or the servo (checked
+  on the conductor graph). The arm adapter is on the deck and has no wire to the tray adapter.
+- **Keying:** J6 is a Micro-Fit 3.0 2x2 and J19 a JST-XH 4; the only connectors carrying battery voltage off the tray are
+  XT30 (J12/J12S). The head leg cannot be plugged into a 12 V bus leg. YELLOW heat-shrink "7 V HEAD BUS" on J6; yellow
+  tape "7.4 V HEAD ONLY - ID 7" on the servo body.
+- **Setpoint:** 6.9-7.1 V, set on the bench with nothing connected, pot locked (nail varnish / hot glue), metered again at
+  B2 before J6 is mated. `head_driver` relaxes torque and flags OVERVOLTAGE outside 6.0-7.6 V.
+- **Residual (INFO):** an LM2596 whose switch fails shorted (or a pot turned with a screwdriver) passes the pack to the
+  head servo only; the cheapest part to lose: pin the head at pan 0 (fallback pin) and the demo runs.
+- Separate bus, own ID (7 ≠ 1-6): a head servo plugged into the arm chain cannot alias an arm joint.
+
+### C10.3 D3 Schottky in the lift branch
+
+**D3** (the team-owned Schottky; required ≥ 2 A, ≥ 30 V: read the marking at day 0, e.g. 1N5822 / SB540 / SS34; a
+1N400x is not one) in series F3:out → VM_LIFT, band (cathode) to VM_LIFT, soldered on the perfboard between the VM_LIFT
+input terminal and the bus (W019 / W019D). On a J1 pull with the lift raised the back-driven TR8x8 pumps only VM_LIFT,
+which the TVS still clamps at 21-23 V (C8.1); D3 blocks it from BUS_AO, so the DRVs, the stage driver, the head buck and
+the SO-100 (F7, STS3215 rated 12.6-14 V) never see it. This closes the C9.2 residual ("the generated bus reaches every
+BUS_AO load"). Cost: ~0.45 V less on the lift VM (11.6 V at the 12.0 V stop; TMC2209 needs 4.75 V), ~0.2 W. Reverse
+voltage on D3 ≤ 23.1 V. The TVS now absorbs the whole clamp energy alone, which is what the C8.1 sim assumed (470 µF only).
+
+### C10.4 Battery sense back (GPIO35)
+
+100k at the BUS_AO terminal end (heat-shrunk in-line; the wire is current-limited to 0.15 mA, no fuse) / 15k + 100 nF at
+GPIO35: 14.6 V → 1.90 V (2.08 V worst at 5 %). Pack voltage only: no e-stop meaning, the firmware never stops on it.
+STATE vsw_mV is the filtered value; BATTERY_WARN (< 12.4 V, info) and BATTERY_LOW (< 12.0 V, latching, ARM refused)
+use 5 s means and only readings ≥ 9.0 V (J1 out on laptop USB reads ~0 V: no flags, the duty cap falls back to 12/14).
+The mission takes the pack voltage from vsw_mV again (servo bus voltage as fallback), and the SO-100 ground-fault guard
+(CR-C4-SW3) has its reference again: check the divider against a meter at B2 (a wrong ratio would trip the guard).
+
+### C10.5 Rules that change
+
+- No F6, no 5 V servo rail, no head board, no "5.0-5.2 V" check. New: LM2596 set + locked before HEAD_ADP is wired.
+- J6 is the 3-wire 7 V head bus; mate it only with J1 out (as every power plug). The head servo is set up on the bench
+  (ID 7, centre) with `head_calibrate` at 7.0 V before it is fitted.
+- Hub ports are fixed: 1 ARM, 2 WRIST, 3 HEAD (udev by port path: both adapters are CH343 with the same VID:PID).
+- B8(c) now meters VM_LIFT (≤ 23 V) and BUS_AO (stays < 1 V) on the power-loss drop.
+
+Superseded by C10: every SER0044 / DFR1015 / F6 / +5V_SERVO / PWM_PAN / PAN_FB / head-board / J6 4-pin statement below
+(sections 2, 4 (GPIO16, GPIO34, GPIO35), 6, 10, 11, C7/C8 tables), and C9's "GPIO35 spare / battery not sensed" and the
+C9.2 back-EMF residual. They are kept as history.
+
+---
+
+## Rev C9 (2026-12-05): no hardware e-stop. (read after C10, then C8, C7)
+
+**User decision:** no e-stop button, no relay: "lets just unplug battery". Stop = **software STOP / DISARM** (order page,
+bridge; heartbeat 250 ms) or **pull J1** (battery XT60). Edits scripted in `erc/apply_c9_no_estop.py` (wiring table +
+pinmap; pre-edit copies `erc/*_pre_C9.*`). **ERC: 0 FAIL / 10 WARN / 213 PASS / 18 INFO** over 117 rows (new C10 "stop /
+power-off"; the only new WARN is the J1 plug-in inrush, a day-0 gate). Ring-out sheet regenerated.
+
+| | Rev C8 | **Rev C9** |
+|---|---|---|
+| Stop | mast e-stop → relay cuts BUS_SW (wheels, servo buck, stage) | **software STOP / DISARM**, or **J1 out** (every actuator) |
+| Deleted | - | main relay RLY (W010, W011, W029, W030) + its 1N4007; F5 + loop (W026, W027); J7 + mast e-stop harness (W040, W041); GPIO35 divider 100k / 15k / 100 nF (W031) |
+| Actuator bus | BUS_AO (F3 lift, F7 SO-100) + BUS_SW (F2 drive, F4 buck + stage) | **one BUS_AO**: F2, F3, F4, F7 holder leads all on the BUS_AO terminal block (W013, W021 re-landed); each branch keeps its fuse |
+| GPIO35 | ADC_VSW (e-stop state + pack voltage) | **spare** (18 of 21 used; spare 14, 35, 36) |
+| Battery voltage | GPIO35 | **not sensed** (STATE vsw_mV = 0); pack BMS is the under-voltage cut-off; the mission reads the SO-100 servo bus voltage for its elevator check |
+| Stage stepper | cut by the e-stop, re-homed after each | always powered: holds through STOP; re-homes only after a power loss |
+| Firmware | ESTOP mode, F_DRIVER 9 welded relay, duty cap 12 V / VSW | no ESTOP entry (enum kept, PROTO 1.3 unchanged), code 9 gone, a silent driver = battery out (code 1); duty cap fixed 12 / 14.0 V |
+
+**Counts (C8 → C9):** wiring rows 126 → **117**; relays 1 → **0** (the relay 5-pack is off the BOM); fuses 7 → **6**
+(F1-F4, F6, F7); connectors −1 (J7); switches 3 → **2** (lift home, arm home); diodes −1 (1N4007); resistors −2,
+capacitors −1; GPIOs used 19 → **18**.
+
+### C9.1 J1 is the stop: reachable, one hand
+
+J1 sits on the **open tray top behind the laptop's rear edge** (tray x 5, y −92, z 117; plugged from +X through the
+right-edge battery notch; base.py connector register). Reach it from above / the rear-right without moving anything.
+Rules: the robot half (MALE) is **zip-tied in the J1 tray slots** so a pull on the battery half comes off in one hand;
+a **red PULL tag** (zip tie + tape flag, "PULL = STOP") on the battery half (FEMALE); **nothing may cover J1** (no lid,
+bag or cable bundle). Day-0 item: one-hand pull from where the operator stands, < 2 s, with the laptop and the SO-100
+fitted. Pulling J1 means: the wheels coast, the stage and pan go limp, the SO-100 goes limp (folds: seat it first when
+there is time), and a raised lift settles at ~0.2 m/s on its TVS brake (C8.1, unchanged).
+
+### C9.2 Unplugging J1 is safe for the electronics
+
+- **Lift back-EMF:** unchanged from C8: the 1.5KE22A across the lift VM clamps the generated bus at 21-23 V (TMC2209
+  abs max 29 V). It now also sees the DRV, buck and stage bulk caps and loads on the same bus, which only lowers the
+  peak. Residual (already true in C8, not new): the generated bus reaches every BUS_AO load, including the SO-100
+  (STS3215 rated 12.6-14 V) via F7, for the ~3 s of the drop; their idle draw keeps it below the clamp in practice, but
+  this is unmeasured. Bring-up B8(c) meters it once; the usual power-off (lift low, arm seated, then J1) avoids it.
+- **No back-power from the laptop (J1 out, USB in):** DRV8871 IN1/IN2 are logic inputs (abs max 7 V, no path to VM);
+  the TMC2209 STEP/DIR/UART/VIO sit in the 3V3 VIO domain, separate from VM; PWM_PAN reaches the unpowered servo through
+  1k (≤ 2.7 mA, harmless); the SO-100 USB is behind the ADuM3160; encoders, IMU, ladder are 3V3-only; lidar / cameras
+  are laptop-only. With the GPIO35 divider gone no battery-side conductor touches the ESP32 (ERC C10 / C11).
+- **Plug-in inrush:** with no relay, J1 charges every bulk cap at once (~1.8 mF). Expect ~130 A for a few 100 µs
+  (spice 2d/2e scale): a spark at the XT60 is normal; a BMS short-circuit trip is possible but harmless. Day-0 gate B5:
+  10 plug-ins, no BMS cut-out; fallback as spice §2d (drop the external 220 µF at the DFR1015 input, then DRV caps
+  100 µF). The C11 overshoot check passes (14.6 V, ζ 1.07).
+- **Outputs through a reset** (now the only thing between a crashed ESP32 and motion with J1 in): STEP 10k pull-downs,
+  DRV8871 internal 100k, servo needs pulses (C10 PASS). Task WDT 200 ms + heartbeat 250 ms unchanged.
+
+### C9.3 Rules that change
+
+- Before touching ANY driver, motor plug, DRV8871 or fuse: **J1 out** (was: e-stop for the stage side).
+- Mate J12/J12S only with J1 out (unchanged). End of session: lift low, arm seated, **unplug J1**.
+- Deleted: e-stop pre-session check, welded-relay check (F_DRIVER 9), "press the e-stop before plugging J1", J7 bench
+  jumper, relay swap procedure, GPIO35 divider metering, the e-stop recovery label (replaced by a stop label at J1).
+
+Superseded by C9: every "e-stop" / "BUS_SW" / "relay" / "J7" / "F5" / "GPIO35 sense" statement below (section 2 incl.
+"E-stop and relay circuit", sections 3, 4 (GPIO35), 10 (J7), 11 (bring-up), 18.6, C7.2, the C8 table rows "E-stop cuts",
+C8.2 / C8.3 e-stop lines, `spice/` check 1). They are kept as history.
+
+---
+
+
+## Rev C8 (2026-11-23): demo simplification (read after C9, then C7)
 
 **User decision:** "we don't need to worry about brake relays even with 8x8 ... since this is a demo, no need to worry too
 much about safety, just the thing working." The TR8x8 lift stays. Wiring: `wiring_table.csv` (126 rows), `pinmap.json`,

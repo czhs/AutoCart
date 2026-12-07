@@ -1,0 +1,69 @@
+{
+ "urdf": "sw/ws/src/autocart_description/urdf/autocart_so100.urdf",
+ "n_links": 21,
+ "n_joints": 20,
+ "roots": [
+  "base_footprint"
+ ],
+ "duplicate_links": 0,
+ "missing_parent": [],
+ "tcp": {
+  "stow": {
+   "urdf": [
+    -0.11,
+    -0.13116,
+    0.44368
+   ],
+   "cad": [
+    -0.11000010755551323,
+    -0.1311639194959314,
+    0.4436797918845513
+   ],
+   "err_mm": 0.0,
+   "root": "base_footprint"
+  },
+  "pick_low": {
+   "urdf": [
+    -0.11,
+    -0.52,
+    0.41
+   ],
+   "cad": [
+    -0.11000010755551323,
+    -0.5200037225436303,
+    0.41000307156868904
+   ],
+   "err_mm": 0.0,
+   "root": "base_footprint"
+  },
+  "pick_high": {
+   "urdf": [
+    -0.11,
+    -0.52,
+    0.91
+   ],
+   "cad": [
+    -0.11000010755551323,
+    -0.5200037225436303,
+    0.9100030715686891
+   ],
+   "err_mm": 0.0,
+   "root": "base_footprint"
+  },
+  "place_basket": {
+   "urdf": [
+    -0.16,
+    -0.2,
+    0.339
+   ],
+   "cad": [
+    -0.15999884560558042,
+    -0.20000425302630842,
+    0.33900173771722986
+   ],
+   "err_mm": 0.0,
+   "root": "base_footprint"
+  }
+ },
+ "ok": true
+}

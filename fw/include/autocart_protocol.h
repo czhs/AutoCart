@@ -17,6 +17,23 @@
 // never set; ACTION 8 OVERRIDE answers ACK_BAD_ARG. The lift driver is on the always-on bus: it holds through an
 // e-stop and the lift stays homed (un-homed only if it was stepping at the press or its driver lost power); F_DRIVER 9
 // (welded relay) probes the stage driver only.
+// Elec rev C9 (2026-12-05, NO wire change, PROTO stays 1.3): the hardware e-stop (button, relay, GPIO35 sense) is
+// deleted; every actuator is on the always-on battery bus. MODE_ESTOP and F_ESTOP are never sent; STATE vsw_mV is
+// always 0 (no battery / VSW sense), so F_BATTERY_WARN / F_BATTERY_LOW and ARM details 1 / 3 are never sent either.
+// F_DRIVER code 9 (welded relay) is gone (reserved). Battery unplugged = both TMC2209 silent = F_DRIVER code 1 (shown
+// non-latching while DISARMED, ARM refused with detail 8); they re-configure by themselves when it is plugged back.
+// Stop = software DISARM / STOP, the heartbeat timeout, or unplugging the battery (J1).
+// Elec rev C10 (2026-12-05, NO wire change, PROTO stays 1.3): (a) the head pan left the ESP32: it is a Feetech STS3215
+// bus servo (ID 7) on its own adapter driven by the laptop; GPIO16 (pan PWM) and GPIO34 (pan feedback) are spare. CMD
+// pan_pos / pan_vmax and joint_mask bit2 (J_PAN) are accepted and ignored; STATE pan_pos is always 0.0 and moving_mask
+// bit2 always 0 (homed_mask bit2 is still set while ARMED / HOMING, as before); HOME with J_PAN is a no-op for the pan.
+// CONFIG 6, 14, 20-23 (pan) are accepted with their old ranges and ignored. HELLO features keep FEAT_PAN_SERVO (0x04,
+// "pan needs no homing") and add FEAT_PAN_EXTERNAL (0x20): ignore STATE pan_pos. AX_PAN / J_PAN stay reserved.
+// (b) Battery sense is back on GPIO35 (100k from the always-on bus / 15k + 100 nF; no e-stop meaning): STATE vsw_mV =
+// the filtered pack voltage, as measured. Only a valid reading (>= vbat_valid_min_mV, sw/constants.yaml) feeds the
+// 50-sample means: F_BATTERY_WARN (info) and F_BATTERY_LOW (latching, ARM refused with detail 3 ARMR_BATTERY_LOW);
+// below it (J1 out on laptop USB, broken divider) there are no battery flags. MODE_ESTOP / F_ESTOP / ARM detail 1 are
+// still never sent. Drive duty cap = min(1, 12.0 V / V) when valid, else 12.0 / 14.0.
 // Packed little-endian structs; sizes are checked at compile time against the contract table.
 #pragma once
 #include <stdint.h>
@@ -50,8 +67,8 @@ typedef struct {
   int32_t enc_r;
   float lift_pos;
   float arm_pos;
-  float pan_pos;
-  float elbow_pos;  // rad, commanded (ramped) elbow angle; NaN = unknown (not ARMed since an e-stop / boot)
+  float pan_pos;    // rev C10: always 0.0 (the pan is on the laptop, FEAT_PAN_EXTERNAL)
+  float elbow_pos;  // rad, commanded (ramped) elbow angle; NaN = unknown (not ARMed since boot)
   float grip_gap;
   int16_t yaw;    // 0.01 deg
   int16_t pitch;  // 0.01 deg
@@ -60,7 +77,7 @@ typedef struct {
   uint8_t moving_mask;
   uint8_t switch_bits;
   uint8_t grip_flags;
-  uint16_t vsw_mV;
+  uint16_t vsw_mV;  // rev C10: battery voltage (GPIO35 divider, filtered; rev C9 always 0)
   uint16_t ladder_mV;
   uint16_t grip_fb_mV;
   uint16_t ladder_b_mV;  // GPIO14: LIFT_NUT_SEATED + ELBOW_STOWED ladder (PROTO 1.1: cliff_mm)
@@ -121,7 +138,7 @@ typedef struct {
   float wheel_r;
   float lift_pos;
   float arm_pos;
-  float pan_pos;
+  float pan_pos;    // rev C10: ignored (as pan_vmax and joint_mask bit2)
   float elbow_pos;  // rad, 0 = forearm along the reach, pi = stowed over the basket
   float grip_gap;
   float lift_vmax;
@@ -158,17 +175,18 @@ static_assert(sizeof(pkt_config_t) == 6, "CONFIG size");
 #endif
 
 // ---- enums ----
+// MODE_ESTOP: rev C9 never entered (no hardware e-stop); kept for the wire layout
 enum Mode : uint8_t { MODE_BOOT = 0, MODE_DISARMED = 1, MODE_HOMING = 2, MODE_ARMED = 3, MODE_ESTOP = 4, MODE_FAULT = 5 };
 
 enum FaultBit : uint8_t {
   F_HEARTBEAT = 0,
-  F_ESTOP = 1,
+  F_ESTOP = 1,  // rev C9: never set (no hardware e-stop)
   F_DRIVE_STALL = 2,
   F_DRIVE_OVERLOAD = 3,
   F_HOMING_TIMEOUT = 4,
   F_LADDER_FAULT = 5,
-  F_BATTERY_WARN = 6,
-  F_BATTERY_LOW = 7,
+  F_BATTERY_WARN = 6,  // rev C10: 5 s mean of a valid battery reading < battery_warn_mV (info, not latching)
+  F_BATTERY_LOW = 7,   // rev C10: 5 s mean of a valid battery reading < battery_low_mV (latching; ARM detail 3)
   F_CLIFF = 8,
   F_CLIFF_STALE = 9,
   F_IMU_STALE = 10,
@@ -179,8 +197,8 @@ enum FaultBit : uint8_t {
   F_UNEXPECTED_SWITCH = 14,
   F_DRIVER = 15,  // elec rev C7, TMC2209 UART: axis = AX_LIFT / AX_ARM (AX_NONE = bus-wide), data = tmc::Err code:
                   // 1 no reply, 2 wrong chip / straps, 3 write lost, 4 read-back mismatch, 5 driver reset (VM dip),
-                  // 6 over-temperature, 7 short, 8 charge-pump UV, 9 the STAGE driver still answers > 3 s into an
-                  // e-stop (welded relay; rev C8: the lift driver is on the always-on bus and is not probed).
+                  // 6 over-temperature, 7 short, 8 charge-pump UV; 9 reserved (was the welded relay, deleted rev C9).
+                  // Code 1 on both drivers while DISARMED usually just means the battery (J1) is unplugged.
                   // Latching while ARMED / HOMING (-> FAULT); while DISARMED it is shown non-latching and ARM is refused
                   // with detail ARMR_DRIVER until both drivers verify.
 };
@@ -188,6 +206,7 @@ enum FaultBit : uint8_t {
   ((1u << F_DRIVE_STALL) | (1u << F_HOMING_TIMEOUT) | (1u << F_LADDER_FAULT) | (1u << F_BATTERY_LOW) | (1u << F_ELBOW) | \
    (1u << F_DRIVER))
 
+// AX_PAN / J_PAN: reserved since rev C10 (the pan is on the laptop)
 enum Axis : uint8_t { AX_NONE = 0, AX_LIFT = 1, AX_ARM = 2, AX_PAN = 3, AX_ELBOW = 4, AX_GRIP = 5, AX_WHEEL_L = 6, AX_WHEEL_R = 7 };
 
 // joint_mask / homed_mask / moving_mask bits
@@ -238,8 +257,9 @@ enum ActionOp : uint8_t {
 enum AckResult : uint8_t { ACK_OK = 0, ACK_BAD_ARG = 1, ACK_REFUSED_STATE = 2, ACK_BUSY = 3, ACK_UNKNOWN_KEY = 4 };
 enum ArmRefuse : uint8_t {
   ARMR_NONE = 0, ARMR_VSW_LOW = 1, ARMR_CONFIG = 2, ARMR_BATTERY_LOW = 3, ARMR_NOT_DISARMED = 4, ARMR_LATCHED = 5,
+  // 1 (VSW_LOW) is never sent (no e-stop since rev C9); 3 (BATTERY_LOW) is back in rev C10 (latched F_BATTERY_LOW)
   ARMR_ELBOW = 6,  // elbow position unknown and ELBOW_STOWED open: swing the (unpowered) forearm to the stow by hand
-  ARMR_DRIVER = 8,  // elec rev C7: a TMC2209 is not configured + verified over UART yet (boot / e-stop release take
+  ARMR_DRIVER = 8,  // elec rev C7: a TMC2209 is not configured + verified over UART yet (boot / battery plug-in take
                     // ~50 ms), or it failed (F_DRIVER says which and why)
   ARMR_MODULE = 7  // PROTO 1.3: CONFIG 26 disagrees with the module on the carrier (SER0044 gripper feedback present on
                    // GPIO36 <=> elbow module); fix END_EFFECTOR or swap the module
@@ -254,9 +274,10 @@ enum EndEffector : uint8_t { EE_SO100 = 0, EE_ELBOW = 1 };
 // HELLO features
 #define FEAT_ELBOW 0x01  // PROTO 1.2 (1.1: FEAT_TILT). 0 with the SO-100 module
 #define FEAT_GRIP_FB 0x02  // 0 with the SO-100 module (its gripper is on the laptop's servo bus)
-#define FEAT_PAN_SERVO 0x04
+#define FEAT_PAN_SERVO 0x04     // pan needs no homing (always set)
 #define FEAT_ARM_TWO_STAGE 0x08
 #define FEAT_THERMAL 0x10
+#define FEAT_PAN_EXTERNAL 0x20  // rev C10: the pan is not on the ESP32 (head servo bus on the laptop); ignore STATE pan_pos
 
 // LOG levels
 #define LOG_DEBUG 10

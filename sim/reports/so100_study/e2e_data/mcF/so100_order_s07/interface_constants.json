@@ -1,0 +1,34 @@
+{
+ "limits": {
+  "lift_min": 0.3,
+  "lift_max": 0.96,
+  "lift_vmax": 0.012,
+  "arm_max": 0.339,
+  "grip_gap_max": 0.107,
+  "grip_fixed_face_x": -0.025,
+  "grasp_centre_beyond_tcp": 0.035,
+  "aim": "gap_centre",
+  "elbow": {
+   "L": 0.13,
+   "drop": 0.045,
+   "vmax": 5.0
+  }
+ },
+ "bridge": {
+  "gripper_gap_max": 0.107,
+  "arm_max_fallback": 0.339,
+  "lift_min": 0.3,
+  "lift_max": 0.96,
+  "vmax_lift": 0.012
+ },
+ "mission": {
+  "geometry.arm_max": 0.339,
+  "geometry.lift_min": 0.3,
+  "geometry.lift_max": 0.96,
+  "vmax.lift": 0.012,
+  "geometry.tcp_x": -0.11,
+  "end_effector": "so100"
+ },
+ "perception": {},
+ "robot": "so100"
+}

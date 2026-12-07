@@ -46,7 +46,7 @@ class SimHal : public Hal {
   std::deque<uint8_t> rx;     // bytes towards the robot (laptop -> ESP)
   std::vector<uint8_t> tx;    // bytes from the robot
   int tx_capacity = 4096;
-  double vsw_bus_mV = 13200;
+  double bat_mV = 13200;  // pack voltage; rev C10: the firmware reads it on GPIO35 (ADC_VBAT, 0 V with J1 out)
   bool ladder_override = false;
   uint16_t ladder_override_mV = 0;
   double lift_trip_m = 0.297, arm_trip_m = -0.003;
@@ -59,21 +59,16 @@ class SimHal : public Hal {
   bool wheel_en[2] = {false, false};
   double wheel_tau = 0.08;
   int32_t enc_glitch_once[2] = {0, 0};  // added to the next encoderCount() read only
-  int estop_sense = -1;                 // -1 = not fitted (default), 0 = run, 1 = e-stopped
-  // TMC2209 UART bus (lift addr 0, arm addr 1). Rev C8: the LIFT driver VM is on the always-on bus (present while the
-  // battery is connected); the STAGE (arm) driver VM is on the relay bus (vsw_bus_mV > 5 V, or tmc_vm_welded).
+  // TMC2209 UART bus (lift addr 0, arm addr 1). Rev C9: both drivers' VM is on the always-on bus (present while the
+  // battery is connected; no relay, no hardware e-stop).
   SimTmc tmc[2];
-  bool bat_connected = true;            // false = J1 out / F1 or F3 blown: the lift driver loses VM too
-  bool tmc_vm_welded = false;
+  bool bat_connected = true;            // false = J1 out / F1 blown: every actuator (and both drivers) loses power
   bool tmc_bus_open = false;            // broken bus wire: nothing is echoed, nothing answers
   std::deque<uint8_t> tmc_rx;           // bytes towards the ESP32 (echo + replies)
   uint32_t tmc_writes = 0, tmc_reads = 0;
-  bool tmcVm(int i) const {
-    return bat_connected && (i == 0 || vsw_bus_mV > 5000 || tmc_vm_welded);
-  }
+  bool tmcVm(int) const { return bat_connected; }
   // servos
   double grip_gap = 0.05, grip_object = -1;  // object width (m) between the fingers, < 0 = none
-  double pan = 0.3, pan_obstacle = 1e9;      // rad; pan cannot pass pan_obstacle (stall test)
   float servo_us[SV_COUNT] = {0, 0, 0};
   // elbow: forearm angle (rad). The servo turns it at the SER0044 no-load speed unless the fuse pins are sheared.
   double elbow = 3.14159265, elbow_servo = 3.14159265;
@@ -129,7 +124,6 @@ class SimHal : public Hal {
   bool stepperRunning(Stepper a) override { return st[a].active; }
   void servoWrite(Servo s, float us) override { servo_us[s] = us; }
   uint16_t adcMilliVolts(AdcCh ch) override;
-  int estopSense() override { return estop_sense; }
   void tmcUartWrite(const uint8_t* buf, int n) override;
   int tmcUartRead(uint8_t* buf, int max) override;
   int imuRead(uint8_t* buf, int max) override;
@@ -160,7 +154,6 @@ class SimHal : public Hal {
     return !so100Fitted() && elbow >= 3.054;
   }
   double gripFbMv() const;
-  double panFbMv() const;
 
  private:
   void stepPlant(double dt);

@@ -1,0 +1,2507 @@
+{
+ "cables": {
+  "rows": [
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "elbow": 0.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "elbow": 0.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "elbow": 180.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": -3.0,
+    "elbow": 180.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "elbow": 0.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "elbow": 0.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "elbow": 180.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 290.0,
+    "reach": 342.0,
+    "elbow": 180.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 363.4,
+      "slack_mm": 106.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 280.25,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 367.6,
+      "slack_mm": 152.9,
+      "fixed_run_mm": 391.0,
+      "moving_run_mm": 29.0,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 264.0,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 106.9,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 152.9,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "elbow": 0.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "elbow": 0.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "elbow": 180.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": -3.0,
+    "elbow": 180.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 64.5,
+      "slack_mm": 385.8,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 172.0,
+      "moving_run_mm": 228.0,
+      "runs_ok": true,
+      "far_edge_x": 166.0,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "elbow": 0.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "elbow": 0.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 86.3,
+      "slack_mm": 53.7,
+      "min_bend_R_mm": 28.6,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 66.0,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 53.7,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "elbow": 180.0,
+    "pan": -120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 78.5,
+      "slack_mm": 21.5,
+      "slack_vs_helix_mm": 16.4,
+      "at_pan": -120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 21.5,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   },
+   {
+    "z_arm": 971.6,
+    "reach": 342.0,
+    "elbow": 180.0,
+    "pan": 120.0,
+    "segments": {
+     "lift_sig": {
+      "segment": "lift rolling loop (sig, R16)",
+      "joint": "lift",
+      "installed_mm": 470.3,
+      "taut_mm": 321.2,
+      "slack_mm": 149.1,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 16.0,
+      "bend_bottom_z": 621.05,
+      "tension": false,
+      "loose": false
+     },
+     "lift_pwr": {
+      "segment": "lift rolling loop (pwr, R32)",
+      "joint": "lift",
+      "installed_mm": 520.5,
+      "taut_mm": 325.9,
+      "slack_mm": 194.6,
+      "fixed_run_mm": 50.2,
+      "moving_run_mm": 369.8,
+      "runs_ok": true,
+      "bend_R_mm": 32.0,
+      "bend_bottom_z": 604.8,
+      "tension": false,
+      "loose": false
+     },
+     "reach": {
+      "segment": "reach rolling loop (10-way ribbon + wrist USB, R16/R15)",
+      "joint": "reach",
+      "installed_mm": 450.3,
+      "taut_mm": 290.8,
+      "slack_mm": 159.5,
+      "length_change_mm": 0.0,
+      "fixed_run_mm": 344.5,
+      "moving_run_mm": 55.5,
+      "runs_ok": true,
+      "far_edge_x": 338.5,
+      "end_cap_x": 380.0,
+      "bend_R_mm": 16.0,
+      "tension": false,
+      "loose": false
+     },
+     "elbow": {
+      "segment": "elbow arch loop A-B (wrist USB + gripper servo 4-way)",
+      "joint": "elbow",
+      "installed_mm": 140.0,
+      "taut_mm": 54.9,
+      "slack_mm": 85.1,
+      "min_bend_R_mm": 20.3,
+      "usb_min_bend_ok": true,
+      "solver_ok": true,
+      "keepout_penalty": 0.0,
+      "arch_top_rel_z_arm": 63.7,
+      "tension": false,
+      "loose": false
+     },
+     "pan": {
+      "segment": "pan loop in the drum (C270 USB)",
+      "joint": "pan",
+      "installed_mm": 100.0,
+      "taut_mm": 63.2,
+      "slack_mm": 36.8,
+      "slack_vs_helix_mm": 34.5,
+      "at_pan": 120.0,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "chains": {
+     "J5 16-way ribbon -> arm 10-way ribbon (to the gripper board on the elbow yoke)": {
+      "segments": [
+       "lift_sig",
+       "reach"
+      ],
+      "min_slack_mm": 149.1,
+      "tension": false,
+      "loose": false
+     },
+     "wrist cam USB (J17 USB-A extension in the lift sig loop -> wrist cam)": {
+      "segments": [
+       "lift_sig",
+       "reach",
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "J14 arm motor 4x22 AWG + J16 ARM-5V 4x18 AWG (elbow + gripper servos; mast rev3f umbilical)": {
+      "segments": [
+       "lift_pwr"
+      ],
+      "min_slack_mm": 194.6,
+      "tension": false,
+      "loose": false
+     },
+     "gripper servo 4-way extension": {
+      "segments": [
+       "elbow"
+      ],
+      "min_slack_mm": 85.1,
+      "tension": false,
+      "loose": false
+     },
+     "head C270 USB": {
+      "segments": [
+       "pan"
+      ],
+      "min_slack_mm": 36.8,
+      "tension": false,
+      "loose": false
+     }
+    },
+    "cad_clearance": {
+     "mast/ribbon_fixed_run": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "mast/ribbon_moving_run": {
+      "min_mm": 3.5,
+      "nearest": "arm/stage_bracket",
+      "hits": []
+     },
+     "mast/ribbon_bend": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/ribbon_10way": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/usb_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     },
+     "arm/elbow_loop": {
+      "min_mm": null,
+      "nearest": null,
+      "hits": []
+     }
+    }
+   }
+  ],
+  "n_combos": 16,
+  "no_tension_no_loose": true,
+  "no_cad_hits": true,
+  "servo_stop_pan_135": [
+   {
+    "segment": "pan loop in the drum (C270 USB)",
+    "joint": "pan",
+    "installed_mm": 100.0,
+    "taut_mm": 83.5,
+    "slack_mm": 16.5,
+    "slack_vs_helix_mm": 10.5,
+    "at_pan": -135.0,
+    "tension": false,
+    "loose": false
+   },
+   {
+    "segment": "pan loop in the drum (C270 USB)",
+    "joint": "pan",
+    "installed_mm": 100.0,
+    "taut_mm": 67.5,
+    "slack_mm": 32.5,
+    "slack_vs_helix_mm": 29.5,
+    "at_pan": 135.0,
+    "tension": false,
+    "loose": false
+   }
+  ],
+  "static": {
+   "head_4core": "does not cross the pan joint (servo body fixed)",
+   "estop_J6_head_usb_static_run": "static in the mast spine channel (foot -> top)",
+   "nut_switch_lead": "rides on the carriage with J5's carriage end (no relative motion)",
+   "elbow_servo_lead": "servo on the stationary side of the elbow: never crosses it",
+   "elbow_stowed_switch_leads": "on the yoke plate outside the striker circle: never swept",
+   "lift_motor_home": "fixed at the mast foot",
+   "battery_lead": "moves only when the battery is removed (J1 unplugged first)",
+   "drawer": "no cable attached to or under the drawer (base report)"
+  }
+ }
+}
